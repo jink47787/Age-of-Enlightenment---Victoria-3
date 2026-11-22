@@ -28,15 +28,16 @@ VARIANTS = [  # (file suffix, priority, trigger)
     ("", 1, None),
     ("_monarchy", 10, "coa_def_monarchy_flag_trigger = yes"),
     ("_republic", 10, "coa_def_republic_flag_trigger = yes"),
-    ("_dominion", 20, "scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration }"),
+    ("_dominion", 20, "scope:actor ?= { has_law = law_type:law_colonial_administration }"),
 ]
 CANTON_TRIGGER = "aoe_coa_def_british_colony_trigger"
 COA_TRIGGERS = f"""# Flag definitions allow the overlord canton only under this trigger: a colony,
-# dominion, crown land or chartered company whose direct overlord is Britain.
+# dominion, crown land or chartered company whose overlord is Britain or England
+# (or a subject of theirs). The vanilla ensign trigger reads scope:overlord and
+# checks the no_subject_flags game rule.
 {CANTON_TRIGGER} = {{
-	NOT = {{ has_game_rule = no_subject_flags }}
+	coa_def_british_ensign_trigger = yes
 	scope:actor ?= {{
-		overlord ?= {{ c:GBR ?= this }}
 		OR = {{
 			is_subject_type = subject_type_colony
 			is_subject_type = subject_type_dominion

@@ -45,14 +45,14 @@
 		subject_canton = aoe_ABB_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_ABB_dominion
 		subject_canton = aoe_ABB_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -135,14 +135,14 @@ ABU = {
 		subject_canton = aoe_ABU_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_ABU_dominion
 		subject_canton = aoe_ABU_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -193,14 +193,14 @@ ACH = {
 		subject_canton = aoe_ACH_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_ACH_dominion
 		subject_canton = aoe_ACH_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -251,14 +251,14 @@ AFG = {
 		subject_canton = aoe_AFG_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_AFG_dominion
 		subject_canton = aoe_AFG_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -309,14 +309,14 @@ AGC = {
 		subject_canton = aoe_AGC_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_AGC_dominion
 		subject_canton = aoe_AGC_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -383,14 +383,14 @@ ALD = {
 		subject_canton = aoe_ALD_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_ALD_dominion
 		subject_canton = aoe_ALD_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -457,14 +457,14 @@ ANH = {
 		subject_canton = aoe_ANH_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_ANH_dominion
 		subject_canton = aoe_ANH_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -515,14 +515,14 @@ ANS = {
 		subject_canton = aoe_ANS_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_ANS_dominion
 		subject_canton = aoe_ANS_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -573,14 +573,14 @@ APC = {
 		subject_canton = aoe_APC_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_APC_dominion
 		subject_canton = aoe_APC_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -631,14 +631,14 @@ ARK = {
 		subject_canton = aoe_ARK_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_ARK_dominion
 		subject_canton = aoe_ARK_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -689,14 +689,14 @@ ARO = {
 		subject_canton = aoe_ARO_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_ARO_dominion
 		subject_canton = aoe_ARO_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -763,14 +763,14 @@ ASH = {
 		subject_canton = aoe_ASH_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_ASH_dominion
 		subject_canton = aoe_ASH_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -821,14 +821,14 @@ ASM = {
 		subject_canton = aoe_ASM_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_ASM_dominion
 		subject_canton = aoe_ASM_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -911,14 +911,14 @@ ATJ = {
 		subject_canton = aoe_ATJ_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_ATJ_dominion
 		subject_canton = aoe_ATJ_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -985,14 +985,14 @@ AUG = {
 		subject_canton = aoe_AUG_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_AUG_dominion
 		subject_canton = aoe_AUG_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -1044,14 +1044,14 @@ AWA = {
 		subject_canton = aoe_AWA_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_AWA_dominion
 		subject_canton = aoe_AWA_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -1102,14 +1102,14 @@ AWS = {
 		subject_canton = aoe_AWS_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_AWS_dominion
 		subject_canton = aoe_AWS_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -1160,14 +1160,14 @@ AYO = {
 		subject_canton = aoe_AYO_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_AYO_dominion
 		subject_canton = aoe_AYO_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -1218,14 +1218,14 @@ BAD = {
 		subject_canton = aoe_BAD_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_BAD_dominion
 		subject_canton = aoe_BAD_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -1276,14 +1276,14 @@ BAL = {
 		subject_canton = aoe_BAL_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_BAL_dominion
 		subject_canton = aoe_BAL_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -1306,14 +1306,14 @@ BAS = {
 		subject_canton = aoe_BAS_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_BAS_dominion
 		subject_canton = aoe_BAS_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -1364,14 +1364,14 @@ BAV = {
 		subject_canton = aoe_BAV_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_BAV_dominion
 		subject_canton = aoe_BAV_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -1422,14 +1422,14 @@ BBG = {
 		subject_canton = aoe_BBG_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_BBG_dominion
 		subject_canton = aoe_BBG_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -1480,14 +1480,14 @@ BDK = {
 		subject_canton = aoe_BDK_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_BDK_dominion
 		subject_canton = aoe_BDK_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -1538,14 +1538,14 @@ BEN = {
 		subject_canton = aoe_BEN_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_BEN_dominion
 		subject_canton = aoe_BEN_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -1582,14 +1582,14 @@ BHU = {
 		subject_canton = aoe_BHU_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_BHU_dominion
 		subject_canton = aoe_BHU_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -1640,14 +1640,14 @@ BIH = {
 		subject_canton = aoe_BIH_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_BIH_dominion
 		subject_canton = aoe_BIH_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -1698,14 +1698,14 @@ BIJ = {
 		subject_canton = aoe_BIJ_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_BIJ_dominion
 		subject_canton = aoe_BIJ_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -1772,14 +1772,14 @@ BNG = {
 		subject_canton = aoe_BNG_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_BNG_dominion
 		subject_canton = aoe_BNG_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -1816,14 +1816,14 @@ BRA = {
 		subject_canton = aoe_BRA_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_BRA_dominion
 		subject_canton = aoe_BRA_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -1874,14 +1874,14 @@ BRN = {
 		subject_canton = aoe_BRN_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_BRN_dominion
 		subject_canton = aoe_BRN_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -1932,14 +1932,14 @@ BRR = {
 		subject_canton = aoe_BRR_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_BRR_dominion
 		subject_canton = aoe_BRR_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -1990,14 +1990,14 @@ BRS = {
 		subject_canton = aoe_BRS_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_BRS_dominion
 		subject_canton = aoe_BRS_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -2048,14 +2048,14 @@ BRU = {
 		subject_canton = aoe_BRU_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_BRU_dominion
 		subject_canton = aoe_BRU_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -2138,14 +2138,14 @@ BTN = {
 		subject_canton = aoe_BTN_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_BTN_dominion
 		subject_canton = aoe_BTN_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -2196,14 +2196,14 @@ BUK = {
 		subject_canton = aoe_BUK_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_BUK_dominion
 		subject_canton = aoe_BUK_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -2226,14 +2226,14 @@ BUN = {
 		subject_canton = aoe_BUN_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_BUN_dominion
 		subject_canton = aoe_BUN_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -2284,14 +2284,14 @@ BUR = {
 		subject_canton = aoe_BUR_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_BUR_dominion
 		subject_canton = aoe_BUR_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -2358,14 +2358,14 @@ CAM = {
 		subject_canton = aoe_CAM_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_CAM_dominion
 		subject_canton = aoe_CAM_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -2464,14 +2464,14 @@ CHG = {
 		subject_canton = aoe_CHG_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_CHG_dominion
 		subject_canton = aoe_CHG_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -2522,14 +2522,14 @@ CHP = {
 		subject_canton = aoe_CHP_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_CHP_dominion
 		subject_canton = aoe_CHP_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -2580,14 +2580,14 @@ CIT = {
 		subject_canton = aoe_CIT_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_CIT_dominion
 		subject_canton = aoe_CIT_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -2654,14 +2654,14 @@ CLA = {
 		subject_canton = aoe_CLA_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_CLA_dominion
 		subject_canton = aoe_CLA_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -2728,14 +2728,14 @@ CMG = {
 		subject_canton = aoe_CMG_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_CMG_dominion
 		subject_canton = aoe_CMG_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -2772,14 +2772,14 @@ COB = {
 		subject_canton = aoe_COB_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_COB_dominion
 		subject_canton = aoe_COB_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -2830,14 +2830,14 @@ COC = {
 		subject_canton = aoe_COC_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_COC_dominion
 		subject_canton = aoe_COC_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -2904,14 +2904,14 @@ CRI = {
 		subject_canton = aoe_CRI_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_CRI_dominion
 		subject_canton = aoe_CRI_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -2962,14 +2962,14 @@ CRL = {
 		subject_canton = aoe_CRL_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_CRL_dominion
 		subject_canton = aoe_CRL_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -3132,14 +3132,14 @@ DAH = {
 		subject_canton = aoe_DAH_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_DAH_dominion
 		subject_canton = aoe_DAH_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -3241,14 +3241,14 @@ DJA = {
 		subject_canton = aoe_DJA_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_DJA_dominion
 		subject_canton = aoe_DJA_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -3315,14 +3315,14 @@ DLM = {
 		subject_canton = aoe_DLM_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_DLM_dominion
 		subject_canton = aoe_DLM_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -3373,14 +3373,14 @@ DLT = {
 		subject_canton = aoe_DLT_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_DLT_dominion
 		subject_canton = aoe_DLT_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -3431,14 +3431,14 @@ DMS = {
 		subject_canton = aoe_DMS_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_DMS_dominion
 		subject_canton = aoe_DMS_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -3489,14 +3489,14 @@ DNN = {
 		subject_canton = aoe_DNN_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_DNN_dominion
 		subject_canton = aoe_DNN_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -3547,14 +3547,14 @@ DON = {
 		subject_canton = aoe_DON_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_DON_dominion
 		subject_canton = aoe_DON_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -3605,14 +3605,14 @@ DOR = {
 		subject_canton = aoe_DOR_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_DOR_dominion
 		subject_canton = aoe_DOR_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -3663,14 +3663,14 @@ DPR = {
 		subject_canton = aoe_DPR_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_DPR_dominion
 		subject_canton = aoe_DPR_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -3721,14 +3721,14 @@ DZN = {
 		subject_canton = aoe_DZN_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_DZN_dominion
 		subject_canton = aoe_DZN_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -3779,14 +3779,14 @@ EFR = {
 		subject_canton = aoe_EFR_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_EFR_dominion
 		subject_canton = aoe_EFR_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -3837,14 +3837,14 @@ EIC = {
 		subject_canton = aoe_EIC_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_EIC_dominion
 		subject_canton = aoe_EIC_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -3911,14 +3911,14 @@ ETH = {
 		subject_canton = aoe_ETH_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_ETH_dominion
 		subject_canton = aoe_ETH_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -3969,14 +3969,14 @@ FCA = {
 		subject_canton = aoe_FCA_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_FCA_dominion
 		subject_canton = aoe_FCA_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -4043,14 +4043,14 @@ FRA = {
 		subject_canton = aoe_FRA_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_FRA_dominion
 		subject_canton = aoe_FRA_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -4087,14 +4087,14 @@ FRM = {
 		subject_canton = aoe_FRM_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_FRM_dominion
 		subject_canton = aoe_FRM_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -4145,14 +4145,14 @@ FUL = {
 		subject_canton = aoe_FUL_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_FUL_dominion
 		subject_canton = aoe_FUL_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -4203,14 +4203,14 @@ GAZ = {
 		subject_canton = aoe_GAZ_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_GAZ_dominion
 		subject_canton = aoe_GAZ_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -4261,14 +4261,14 @@ GBR = {
 		subject_canton = aoe_GBR_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_GBR_dominion
 		subject_canton = aoe_GBR_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -4319,14 +4319,14 @@ GBU = {
 		subject_canton = aoe_GBU_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_GBU_dominion
 		subject_canton = aoe_GBU_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -4377,14 +4377,14 @@ GEL = {
 		subject_canton = aoe_GEL_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_GEL_dominion
 		subject_canton = aoe_GEL_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -4435,14 +4435,14 @@ GEN = {
 		subject_canton = aoe_GEN_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_GEN_dominion
 		subject_canton = aoe_GEN_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -4493,14 +4493,14 @@ GFL = {
 		subject_canton = aoe_GFL_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_GFL_dominion
 		subject_canton = aoe_GFL_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -4583,14 +4583,14 @@ GOL = {
 		subject_canton = aoe_GOL_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_GOL_dominion
 		subject_canton = aoe_GOL_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -4708,14 +4708,14 @@ GUJ = {
 		subject_canton = aoe_GUJ_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_GUJ_dominion
 		subject_canton = aoe_GUJ_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -4798,14 +4798,14 @@ GZK = {
 		subject_canton = aoe_GZK_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_GZK_dominion
 		subject_canton = aoe_GZK_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -4856,14 +4856,14 @@ HAM = {
 		subject_canton = aoe_HAM_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_HAM_dominion
 		subject_canton = aoe_HAM_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -4914,14 +4914,14 @@ HAN = {
 		subject_canton = aoe_HAN_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_HAN_dominion
 		subject_canton = aoe_HAN_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -4972,14 +4972,14 @@ HAR = {
 		subject_canton = aoe_HAR_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_HAR_dominion
 		subject_canton = aoe_HAR_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -5030,14 +5030,14 @@ HAW = {
 		subject_canton = aoe_HAW_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_HAW_dominion
 		subject_canton = aoe_HAW_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -5090,14 +5090,14 @@ HES = {
 		subject_canton = aoe_HES_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_HES_dominion
 		subject_canton = aoe_HES_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -5148,14 +5148,14 @@ HET = {
 		subject_canton = aoe_HET_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_HET_dominion
 		subject_canton = aoe_HET_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -5192,14 +5192,14 @@ HOL = {
 		subject_canton = aoe_HOL_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_HOL_dominion
 		subject_canton = aoe_HOL_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -5282,14 +5282,14 @@ HSA = {
 		subject_canton = aoe_HSA_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_HSA_dominion
 		subject_canton = aoe_HSA_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -5372,14 +5372,14 @@ IMO = {
 		subject_canton = aoe_IMO_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_IMO_dominion
 		subject_canton = aoe_IMO_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -5446,14 +5446,14 @@ IQS = {
 		subject_canton = aoe_IQS_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_IQS_dominion
 		subject_canton = aoe_IQS_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -5506,14 +5506,14 @@ JAI = {
 		subject_canton = aoe_JAI_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_JAI_dominion
 		subject_canton = aoe_JAI_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -5564,14 +5564,14 @@ JAV = {
 		subject_canton = aoe_JAV_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_JAV_dominion
 		subject_canton = aoe_JAV_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -5622,14 +5622,14 @@ JEY = {
 		subject_canton = aoe_JEY_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_JEY_dominion
 		subject_canton = aoe_JEY_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -5684,14 +5684,14 @@ JOD = {
 		subject_canton = aoe_JOD_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_JOD_dominion
 		subject_canton = aoe_JOD_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -5742,14 +5742,14 @@ JOH = {
 		subject_canton = aoe_JOH_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_JOH_dominion
 		subject_canton = aoe_JOH_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -5802,14 +5802,14 @@ KAL = {
 		subject_canton = aoe_KAL_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_KAL_dominion
 		subject_canton = aoe_KAL_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -5846,14 +5846,14 @@ KAS = {
 		subject_canton = aoe_KAS_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_KAS_dominion
 		subject_canton = aoe_KAS_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -5904,14 +5904,14 @@ KAZ = {
 		subject_canton = aoe_KAZ_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_KAZ_dominion
 		subject_canton = aoe_KAZ_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -5962,14 +5962,14 @@ KED = {
 		subject_canton = aoe_KED_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_KED_dominion
 		subject_canton = aoe_KED_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -6020,14 +6020,14 @@ KHI = {
 		subject_canton = aoe_KHI_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_KHI_dominion
 		subject_canton = aoe_KHI_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -6078,14 +6078,14 @@ KLD = {
 		subject_canton = aoe_KLD_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_KLD_dominion
 		subject_canton = aoe_KLD_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -6136,14 +6136,14 @@ KLM = {
 		subject_canton = aoe_KLM_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_KLM_dominion
 		subject_canton = aoe_KLM_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -6194,14 +6194,14 @@ KMK = {
 		subject_canton = aoe_KMK_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_KMK_dominion
 		subject_canton = aoe_KMK_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -6252,14 +6252,14 @@ KML = {
 		subject_canton = aoe_KML_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_KML_dominion
 		subject_canton = aoe_KML_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -6310,14 +6310,14 @@ KND = {
 		subject_canton = aoe_KND_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_KND_dominion
 		subject_canton = aoe_KND_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -6368,14 +6368,14 @@ KOL = {
 		subject_canton = aoe_KOL_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_KOL_dominion
 		subject_canton = aoe_KOL_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -6426,14 +6426,14 @@ KON = {
 		subject_canton = aoe_KON_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_KON_dominion
 		subject_canton = aoe_KON_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -6484,14 +6484,14 @@ KOR = {
 		subject_canton = aoe_KOR_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_KOR_dominion
 		subject_canton = aoe_KOR_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -6558,14 +6558,14 @@ KRN = {
 		subject_canton = aoe_KRN_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_KRN_dominion
 		subject_canton = aoe_KRN_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -6616,14 +6616,14 @@ KTH = {
 		subject_canton = aoe_KTH_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_KTH_dominion
 		subject_canton = aoe_KTH_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -6674,14 +6674,14 @@ KTI = {
 		subject_canton = aoe_KTI_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_KTI_dominion
 		subject_canton = aoe_KTI_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -6732,14 +6732,14 @@ KUR = {
 		subject_canton = aoe_KUR_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_KUR_dominion
 		subject_canton = aoe_KUR_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -6794,14 +6794,14 @@ LAD = {
 		subject_canton = aoe_LAD_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_LAD_dominion
 		subject_canton = aoe_LAD_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -6852,14 +6852,14 @@ LAU = {
 		subject_canton = aoe_LAU_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_LAU_dominion
 		subject_canton = aoe_LAU_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -6910,14 +6910,14 @@ LIG = {
 		subject_canton = aoe_LIG_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_LIG_dominion
 		subject_canton = aoe_LIG_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -6954,14 +6954,14 @@ LIP = {
 		subject_canton = aoe_LIP_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_LIP_dominion
 		subject_canton = aoe_LIP_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -7012,14 +7012,14 @@ LNP = {
 		subject_canton = aoe_LNP_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_LNP_dominion
 		subject_canton = aoe_LNP_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -7070,14 +7070,14 @@ LOR = {
 		subject_canton = aoe_LOR_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_LOR_dominion
 		subject_canton = aoe_LOR_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -7114,14 +7114,14 @@ LUB = {
 		subject_canton = aoe_LUB_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_LUB_dominion
 		subject_canton = aoe_LUB_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -7158,14 +7158,14 @@ LUC = {
 		subject_canton = aoe_LUC_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_LUC_dominion
 		subject_canton = aoe_LUC_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -7216,14 +7216,14 @@ LXA = {
 		subject_canton = aoe_LXA_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_LXA_dominion
 		subject_canton = aoe_LXA_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -7274,14 +7274,14 @@ MAD = {
 		subject_canton = aoe_MAD_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_MAD_dominion
 		subject_canton = aoe_MAD_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -7332,14 +7332,14 @@ MAH = {
 		subject_canton = aoe_MAH_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_MAH_dominion
 		subject_canton = aoe_MAH_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -7390,14 +7390,14 @@ MAJ = {
 		subject_canton = aoe_MAJ_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_MAJ_dominion
 		subject_canton = aoe_MAJ_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -7434,14 +7434,14 @@ MAK = {
 		subject_canton = aoe_MAK_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_MAK_dominion
 		subject_canton = aoe_MAK_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -7492,14 +7492,14 @@ MAL = {
 		subject_canton = aoe_MAL_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_MAL_dominion
 		subject_canton = aoe_MAL_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -7566,14 +7566,14 @@ MAW = {
 		subject_canton = aoe_MAW_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_MAW_dominion
 		subject_canton = aoe_MAW_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -7656,14 +7656,14 @@ MDR = {
 		subject_canton = aoe_MDR_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_MDR_dominion
 		subject_canton = aoe_MDR_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -7716,14 +7716,14 @@ MEC = {
 		subject_canton = aoe_MEC_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_MEC_dominion
 		subject_canton = aoe_MEC_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -7760,14 +7760,14 @@ MEI = {
 		subject_canton = aoe_MEI_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_MEI_dominion
 		subject_canton = aoe_MEI_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -7804,14 +7804,14 @@ MEW = {
 		subject_canton = aoe_MEW_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_MEW_dominion
 		subject_canton = aoe_MEW_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -7862,14 +7862,14 @@ MGL = {
 		subject_canton = aoe_MGL_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_MGL_dominion
 		subject_canton = aoe_MGL_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -7920,14 +7920,14 @@ MGP = {
 		subject_canton = aoe_MGP_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_MGP_dominion
 		subject_canton = aoe_MGP_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -7978,14 +7978,14 @@ MGW = {
 		subject_canton = aoe_MGW_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_MGW_dominion
 		subject_canton = aoe_MGW_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -8036,14 +8036,14 @@ MHR = {
 		subject_canton = aoe_MHR_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_MHR_dominion
 		subject_canton = aoe_MHR_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -8110,14 +8110,14 @@ MLD = {
 		subject_canton = aoe_MLD_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_MLD_dominion
 		subject_canton = aoe_MLD_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -8168,14 +8168,14 @@ MLT = {
 		subject_canton = aoe_MLT_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_MLT_dominion
 		subject_canton = aoe_MLT_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -8242,14 +8242,14 @@ MNP = {
 		subject_canton = aoe_MNP_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_MNP_dominion
 		subject_canton = aoe_MNP_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -8300,14 +8300,14 @@ MNT = {
 		subject_canton = aoe_MNT_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_MNT_dominion
 		subject_canton = aoe_MNT_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -8374,14 +8374,14 @@ MNZ = {
 		subject_canton = aoe_MNZ_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_MNZ_dominion
 		subject_canton = aoe_MNZ_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -8418,14 +8418,14 @@ MOD = {
 		subject_canton = aoe_MOD_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_MOD_dominion
 		subject_canton = aoe_MOD_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -8476,14 +8476,14 @@ MOL = {
 		subject_canton = aoe_MOL_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_MOL_dominion
 		subject_canton = aoe_MOL_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -8534,14 +8534,14 @@ MOR = {
 		subject_canton = aoe_MOR_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_MOR_dominion
 		subject_canton = aoe_MOR_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -8608,14 +8608,14 @@ MSK = {
 		subject_canton = aoe_MSK_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_MSK_dominion
 		subject_canton = aoe_MSK_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -8714,14 +8714,14 @@ MUG = {
 		subject_canton = aoe_MUG_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_MUG_dominion
 		subject_canton = aoe_MUG_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -8772,14 +8772,14 @@ MUL = {
 		subject_canton = aoe_MUL_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_MUL_dominion
 		subject_canton = aoe_MUL_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -8830,14 +8830,14 @@ MUN = {
 		subject_canton = aoe_MUN_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_MUN_dominion
 		subject_canton = aoe_MUN_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -8860,14 +8860,14 @@ MYS = {
 		subject_canton = aoe_MYS_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_MYS_dominion
 		subject_canton = aoe_MYS_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -9880,14 +9880,14 @@ NAS = {
 		subject_canton = aoe_NAS_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_NAS_dominion
 		subject_canton = aoe_NAS_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -9940,14 +9940,14 @@ NEJ = {
 		subject_canton = aoe_NEJ_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_NEJ_dominion
 		subject_canton = aoe_NEJ_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -9984,14 +9984,14 @@ NEP = {
 		subject_canton = aoe_NEP_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_NEP_dominion
 		subject_canton = aoe_NEP_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -10042,14 +10042,14 @@ NET = {
 		subject_canton = aoe_NET_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_NET_dominion
 		subject_canton = aoe_NET_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -10100,14 +10100,14 @@ NGU = {
 		subject_canton = aoe_NGU_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_NGU_dominion
 		subject_canton = aoe_NGU_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -10158,14 +10158,14 @@ NJN = {
 		subject_canton = aoe_NJN_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_NJN_dominion
 		subject_canton = aoe_NJN_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -10232,14 +10232,14 @@ NUR = {
 		subject_canton = aoe_NUR_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_NUR_dominion
 		subject_canton = aoe_NUR_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -10306,14 +10306,14 @@ NYE = {
 		subject_canton = aoe_NYE_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_NYE_dominion
 		subject_canton = aoe_NYE_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -10364,14 +10364,14 @@ OMA = {
 		subject_canton = aoe_OMA_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_OMA_dominion
 		subject_canton = aoe_OMA_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -10408,14 +10408,14 @@ ORI = {
 		subject_canton = aoe_ORI_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_ORI_dominion
 		subject_canton = aoe_ORI_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -10498,14 +10498,14 @@ OYO = {
 		subject_canton = aoe_OYO_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_OYO_dominion
 		subject_canton = aoe_OYO_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -10556,14 +10556,14 @@ PAL = {
 		subject_canton = aoe_PAL_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_PAL_dominion
 		subject_canton = aoe_PAL_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -10630,14 +10630,14 @@ PAP = {
 		subject_canton = aoe_PAP_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_PAP_dominion
 		subject_canton = aoe_PAP_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -10674,14 +10674,14 @@ PAR = {
 		subject_canton = aoe_PAR_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_PAR_dominion
 		subject_canton = aoe_PAR_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -10732,14 +10732,14 @@ PAT = {
 		subject_canton = aoe_PAT_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_PAT_dominion
 		subject_canton = aoe_PAT_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -10790,14 +10790,14 @@ PBZ = {
 		subject_canton = aoe_PBZ_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_PBZ_dominion
 		subject_canton = aoe_PBZ_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -10848,14 +10848,14 @@ PER = {
 		subject_canton = aoe_PER_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_PER_dominion
 		subject_canton = aoe_PER_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -10906,14 +10906,14 @@ PLC = {
 		subject_canton = aoe_PLC_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_PLC_dominion
 		subject_canton = aoe_PLC_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -10964,14 +10964,14 @@ PLM = {
 		subject_canton = aoe_PLM_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_PLM_dominion
 		subject_canton = aoe_PLM_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -11038,14 +11038,14 @@ PNJ = {
 		subject_canton = aoe_PNJ_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_PNJ_dominion
 		subject_canton = aoe_PNJ_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -11096,14 +11096,14 @@ POR = {
 		subject_canton = aoe_POR_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_POR_dominion
 		subject_canton = aoe_POR_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -11154,14 +11154,14 @@ PRK = {
 		subject_canton = aoe_PRK_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_PRK_dominion
 		subject_canton = aoe_PRK_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -11212,14 +11212,14 @@ PTK = {
 		subject_canton = aoe_PTK_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_PTK_dominion
 		subject_canton = aoe_PTK_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -11302,14 +11302,14 @@ PYG = {
 		subject_canton = aoe_PYG_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_PYG_dominion
 		subject_canton = aoe_PYG_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -11392,14 +11392,14 @@ QNG = {
 		subject_canton = aoe_QNG_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_QNG_dominion
 		subject_canton = aoe_QNG_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -11466,14 +11466,14 @@ QSM = {
 		subject_canton = aoe_QSM_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_QSM_dominion
 		subject_canton = aoe_QSM_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -11591,14 +11591,14 @@ REW = {
 		subject_canton = aoe_REW_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_REW_dominion
 		subject_canton = aoe_REW_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -11665,14 +11665,14 @@ RTP = {
 		subject_canton = aoe_RTP_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_RTP_dominion
 		subject_canton = aoe_RTP_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -11723,14 +11723,14 @@ RUS = {
 		subject_canton = aoe_RUS_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_RUS_dominion
 		subject_canton = aoe_RUS_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -11781,14 +11781,14 @@ SAA = {
 		subject_canton = aoe_SAA_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_SAA_dominion
 		subject_canton = aoe_SAA_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -11839,14 +11839,14 @@ SAL = {
 		subject_canton = aoe_SAL_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_SAL_dominion
 		subject_canton = aoe_SAL_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -11913,14 +11913,14 @@ SAT = {
 		subject_canton = aoe_SAT_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_SAT_dominion
 		subject_canton = aoe_SAT_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -11971,14 +11971,14 @@ SAX = {
 		subject_canton = aoe_SAX_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_SAX_dominion
 		subject_canton = aoe_SAX_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -12029,14 +12029,14 @@ SBP = {
 		subject_canton = aoe_SBP_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_SBP_dominion
 		subject_canton = aoe_SBP_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -12087,14 +12087,14 @@ SCO = {
 		subject_canton = aoe_SCO_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_SCO_dominion
 		subject_canton = aoe_SCO_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -12145,14 +12145,14 @@ SEG = {
 		subject_canton = aoe_SEG_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_SEG_dominion
 		subject_canton = aoe_SEG_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -12203,14 +12203,14 @@ SEN = {
 		subject_canton = aoe_SEN_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_SEN_dominion
 		subject_canton = aoe_SEN_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -12261,14 +12261,14 @@ SFL = {
 		subject_canton = aoe_SFL_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_SFL_dominion
 		subject_canton = aoe_SFL_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -12319,14 +12319,14 @@ SGJ = {
 		subject_canton = aoe_SGJ_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_SGJ_dominion
 		subject_canton = aoe_SGJ_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -12377,14 +12377,14 @@ SGM = {
 		subject_canton = aoe_SGM_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_SGM_dominion
 		subject_canton = aoe_SGM_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -12421,14 +12421,14 @@ SHI = {
 		subject_canton = aoe_SHI_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_SHI_dominion
 		subject_canton = aoe_SHI_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -12511,14 +12511,14 @@ SIE = {
 		subject_canton = aoe_SIE_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_SIE_dominion
 		subject_canton = aoe_SIE_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -12541,14 +12541,14 @@ SIK = {
 		subject_canton = aoe_SIK_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_SIK_dominion
 		subject_canton = aoe_SIK_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -12622,14 +12622,14 @@ SKH = {
 		subject_canton = aoe_SKH_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_SKH_dominion
 		subject_canton = aoe_SKH_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -12696,14 +12696,14 @@ SLW = {
 		subject_canton = aoe_SLW_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_SLW_dominion
 		subject_canton = aoe_SLW_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -12754,14 +12754,14 @@ SPA = {
 		subject_canton = aoe_SPA_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_SPA_dominion
 		subject_canton = aoe_SPA_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -12828,14 +12828,14 @@ SUD = {
 		subject_canton = aoe_SUD_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_SUD_dominion
 		subject_canton = aoe_SUD_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -12886,14 +12886,14 @@ SUL = {
 		subject_canton = aoe_SUL_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_SUL_dominion
 		subject_canton = aoe_SUL_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -12960,14 +12960,14 @@ SVY = {
 		subject_canton = aoe_SVY_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_SVY_dominion
 		subject_canton = aoe_SVY_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -13018,14 +13018,14 @@ SWE = {
 		subject_canton = aoe_SWE_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_SWE_dominion
 		subject_canton = aoe_SWE_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -13076,14 +13076,14 @@ SWI = {
 		subject_canton = aoe_SWI_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_SWI_dominion
 		subject_canton = aoe_SWI_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -13166,14 +13166,14 @@ THC = {
 		subject_canton = aoe_THC_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_THC_dominion
 		subject_canton = aoe_THC_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -13240,14 +13240,14 @@ TIB = {
 		subject_canton = aoe_TIB_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_TIB_dominion
 		subject_canton = aoe_TIB_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -13298,14 +13298,14 @@ TKG = {
 		subject_canton = aoe_TKG_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_TKG_dominion
 		subject_canton = aoe_TKG_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -13356,14 +13356,14 @@ TKL = {
 		subject_canton = aoe_TKL_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_TKL_dominion
 		subject_canton = aoe_TKL_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -13478,14 +13478,14 @@ TOS = {
 		subject_canton = aoe_TOS_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_TOS_dominion
 		subject_canton = aoe_TOS_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -13522,14 +13522,14 @@ TRA = {
 		subject_canton = aoe_TRA_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_TRA_dominion
 		subject_canton = aoe_TRA_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -13580,14 +13580,14 @@ TRH = {
 		subject_canton = aoe_TRH_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_TRH_dominion
 		subject_canton = aoe_TRH_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -13638,14 +13638,14 @@ TRK = {
 		subject_canton = aoe_TRK_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_TRK_dominion
 		subject_canton = aoe_TRK_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -13696,14 +13696,14 @@ TRP = {
 		subject_canton = aoe_TRP_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_TRP_dominion
 		subject_canton = aoe_TRP_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -13754,14 +13754,14 @@ TRR = {
 		subject_canton = aoe_TRR_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_TRR_dominion
 		subject_canton = aoe_TRR_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -13828,14 +13828,14 @@ TRZ = {
 		subject_canton = aoe_TRZ_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_TRZ_dominion
 		subject_canton = aoe_TRZ_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -13902,14 +13902,14 @@ TUR = {
 		subject_canton = aoe_TUR_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_TUR_dominion
 		subject_canton = aoe_TUR_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -13960,14 +13960,14 @@ TUS = {
 		subject_canton = aoe_TUS_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_TUS_dominion
 		subject_canton = aoe_TUS_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -14018,14 +14018,14 @@ ULM = {
 		subject_canton = aoe_ULM_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_ULM_dominion
 		subject_canton = aoe_ULM_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -14092,14 +14092,14 @@ VEN = {
 		subject_canton = aoe_VEN_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_VEN_dominion
 		subject_canton = aoe_VEN_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -14150,14 +14150,14 @@ VNS = {
 		subject_canton = aoe_VNS_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_VNS_dominion
 		subject_canton = aoe_VNS_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -14208,14 +14208,14 @@ VOP = {
 		subject_canton = aoe_VOP_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_VOP_dominion
 		subject_canton = aoe_VOP_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -14266,14 +14266,14 @@ WAL = {
 		subject_canton = aoe_WAL_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_WAL_dominion
 		subject_canton = aoe_WAL_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -14326,14 +14326,14 @@ WEI = {
 		subject_canton = aoe_WEI_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_WEI_dominion
 		subject_canton = aoe_WEI_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -14384,14 +14384,14 @@ WRI = {
 		subject_canton = aoe_WRI_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_WRI_dominion
 		subject_canton = aoe_WRI_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -14442,14 +14442,14 @@ WRL = {
 		subject_canton = aoe_WRL_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_WRL_dominion
 		subject_canton = aoe_WRL_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -14516,14 +14516,14 @@ WUL = {
 		subject_canton = aoe_WUL_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_WUL_dominion
 		subject_canton = aoe_WUL_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -14560,14 +14560,14 @@ WUR = {
 		subject_canton = aoe_WUR_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_WUR_dominion
 		subject_canton = aoe_WUR_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -14650,14 +14650,14 @@ XIN = {
 		subject_canton = aoe_XIN_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_XIN_dominion
 		subject_canton = aoe_XIN_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -14756,14 +14756,14 @@ YZW = {
 		subject_canton = aoe_YZW_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_YZW_dominion
 		subject_canton = aoe_YZW_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -14814,14 +14814,14 @@ ZAN = {
 		subject_canton = aoe_ZAN_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_ZAN_dominion
 		subject_canton = aoe_ZAN_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
 
@@ -14872,13 +14872,13 @@ ZZH = {
 		subject_canton = aoe_ZZH_dominion
 		allow_overlord_canton = no
 		priority = 20
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
 	}
 	flag_definition = {
 		coa = aoe_ZZH_dominion
 		subject_canton = aoe_ZZH_dominion
 		allow_overlord_canton = yes
 		priority = 21
-		trigger = { scope:actor ?= { has_law_or_variant = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
 }
