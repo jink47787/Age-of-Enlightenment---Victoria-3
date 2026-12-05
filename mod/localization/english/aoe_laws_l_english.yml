@@ -2,12 +2,23 @@
 
  
   # Government Principles group
+ law_presidential_republic: "Republic" 
+ 
  law_strat_aristo:0 "Stratified Aristocracy"
  law_strat_aristo_desc:0 "Stratified Aristocracy"
  law_state_service_aristo:0 "Aristocracy By State Service"
  law_state_service_aristo_desc:0 "Aristocracy By State Service"
- law_landed_elite:0 "Open Elite"
- law_landed_elite_desc:0 "Open Elite"
+ law_middling_sort_represented:0 "Middling Sort Represented"
+ law_middling_sort_represented_desc:0 "Middling Sort Represented"
+ 
+ lawgroup_land_titles: "Middling Sort Representation"
+ 
+ law_strict_land_titles_hierarchy: "Urban Patriciate"
+ law_strict_land_titles_hierarchy_desc: "Urban Patriciate"
+ law_loose_land_titles_hierarchy: "Wealth Representation"
+ law_loose_land_titles_hierarchy_desc: "Wealth Representation"
+ law_very_loose_land_titles_hierarchy: "Civic Estate"
+ law_very_loose_land_titles_hierarchy_desc: "Civic Estate"
  
  lawgroup_executive_structure: "Executive Structure"
  lawgroup_executive_structure_desc: "The relationship between the [Concept('concept_ruler','Head of State')] and the Head of Government."
@@ -37,7 +48,7 @@
  law_supreme_legislature_desc: "The legislature is the supreme authority in the state, performing both legislative and executive functions."
  
  law_diet: "Estate Diet"
- law_diet_desc: "The legislature is merely an advisory body, with no authority to pass laws. Under Ceremonial [GetPlayer.GetRuler.GetPrimaryRoleTitle], the [GetPlayer.GetCustom('bpm_hog_title')] will be a dictator for life."
+ law_diet_desc: "An assembly of the estates (nobility, clergy and towns) must be summoned to grant new taxes and voice grievances, but the [concept_government] answers to the ruler, not to the Diet."
  
  law_hereditary_bureaucrats: "Hereditary Governors"
  
@@ -82,6 +93,8 @@
  law_strict_nobile_hierarchy_desc: "High Noblity status is granted only to those who can demonstrate descent from at least eight noble ancestors within their family lineage. Claims to aristocratic standing are subject to genealogical scrutiny, with ancestry serving as the sole basis for recognition. Those unable to satisfy the required lineage remain commoners, regardless of wealth or personal achievement."
  law_international_nobility: "International Nobility"
  law_international_nobility_desc: "International Nobility"
+ law_equal_nobility: "Equality Of The Szlachta"
+ law_equal_nobility_desc: "Noble Parity"
  law_loose_nobile_hierarchy: "Six Generations Lineage"
  law_loose_nobile_hierarchy_desc: "High Nobility status is granted only to those who can demonstrate descent from at least six noble ancestors within their family lineage. Claims to aristocratic standing are subject to genealogical scrutiny, with ancestry serving as the sole basis for recognition. Those unable to satisfy the required lineage remain commoners, regardless of wealth or personal achievement."
  law_very_loose_nobile_hierarchy: "Four Generations Lineage"
@@ -133,8 +146,8 @@
  law_low_guild_tax_desc: "Low Guild Tax."
  law_medium_guild_tax: "Medium Guild Tax"
  law_medium_guild_tax_desc: "Medium Guild Tax."
- law_high_land_tax: "High Guild Tax"
- law_high_land_tax_desc: "High Guild Tax."
+ law_high_guild_tax: "High Guild Tax"
+ law_high_guild_tax_desc: "High Guild Tax."
  
  lawgroup_per_capita_tax: "Per-Capita Taxation"
  
@@ -188,6 +201,9 @@
  law_strict_state_hierarchy: "Military-Civil Service Ethos"
  law_loose_state_hierarchy: "Military Service Ethos"
  law_very_loose_state_hierarchy: "Civil Service Ethos"
+ law_strict_state_hierarchy_desc: "Rank and nobility are earned through compulsory service in both the army and the administration."
+ law_loose_state_hierarchy_desc: "Military service is the main road to rank and nobility."
+ law_very_loose_state_hierarchy_desc: "Rank and nobility are earned chiefly through civil service."
  
  law_lese_majeste: "Lèse-Majesté"
  
@@ -226,5 +242,77 @@
  law_allotment_system_desc: "Military recruitment is conducted through periodic allotments, with each administrative district required to provide a predetermined quota of men. Local authorities distribute the burden among the population, selecting eligible individuals to fill the army's ranks. The system ensures a steady supply of recruits while leaving the state considerable flexibility in determining its military needs."
  law_levee_en_masse: "Levée En Masse"
  law_levee_en_masse_desc: "The entire nation is called upon to defend the state, with military service becoming a collective duty rather than an obligation limited to particular classes. All able-bodied men may be summoned to the ranks, while the civilian population is mobilised to sustain the war effort. The system enables the state to raise vast armies, often at the cost of placing society under extraordinary strain."
+ law_serfdom_tied_impressment: "Serfdom-Tied Impressment"
+ law_serfdom_tied_impressment_desc: "The lord of the manor chooses which of his serfs go to the colours. Recruits are drawn from the bonded peasantry alone, cheaply and in great numbers, while the nobility that delivers them holds the army in its hand."
+ aoe_serfdom_impressment_ends_tt: "#v Serfdom-Tied Impressment#! will be replaced by #v Land-Tied Impressment#!"
  
- BARRACKS_ONLY_IN_CAPITAL_STATE: "Barracks only in Capital State"
+  # Welfare group (laws in common/laws/02_welfare.txt)
+ law_no_social_security: "Church Alms"
+ law_no_social_security_desc: "Monasteries, parishes and pious lords feed the poor at the church door. The crown only lends its officials."
+ law_poor_laws: "Parish Relief"
+ law_poor_laws_desc: "Each parish levies a poor rate and relieves its own paupers."
+ law_wage_subsidies: "Workhouses"
+ law_wage_subsidies_desc: "Beggars and vagrants are taken off the streets into houses of correction, where relief is earned by work."
+ law_old_age_pension: "State Relief"
+ law_old_age_pension_desc: "The crown takes on the duty to feed the poor, paying doles tied to the price of bread."
+ 
+  # Taxation group
+ lawgroup_taxation: "Taxation"
+ lawgroup_taxation_desc: "Which estates of the realm are liable to pay taxes, and so which taxes the state may levy."
+ law_commoners_only_taxation: "Commoners Only"
+ law_commoners_only_taxation_desc: "The nobility and the clergy are exempt. The burden of the state falls on the commons alone, collected mostly by tax farmers."
+ law_estate_contributions: "Estate Contributions"
+ law_estate_contributions_desc: "The privileged estates keep their exemptions but pay a share through a head tax that falls on every subject alike."
+ law_noble_liability: "Noble Liability"
+ law_noble_liability_desc: "The nobility answers for its income like any other subject. Only the clergy still stands apart from the fisc."
+ law_universal_taxation: "Universal Taxation"
+ law_universal_taxation_desc: "No estate is exempt. Every subject is assessed on what they own and earn, at the cost of a large body of assessors."
+ 
+  # Income Tax group
+ lawgroup_income_tax: "Income Taxation"
+ law_no_income_tax: "No Income Tax"
+ law_no_income_tax_desc: "No Income Tax."
+ law_low_income_tax: "Low Income Tax"
+ law_low_income_tax_desc: "Low Income Tax."
+ law_medium_income_tax: "Medium Income Tax"
+ law_medium_income_tax_desc: "Medium Income Tax."
+ 
+  # Tax law group concepts (hover text in the Taxation law tooltips)
+ concept_aoe_lawgroup_land_tax: "Land Taxation"
+ concept_aoe_lawgroup_land_tax_desc: "A tax on land and what it yields, paid mostly by those who work and hold it.\n\nLow: #P +40%#! Land Tax\nMedium: #P +70%#! Land Tax\nHigh: #P +100%#! Land Tax\n\nAvailable under any Taxation law."
+ concept_aoe_lawgroup_consumption_tax: "Consumption Taxation"
+ concept_aoe_lawgroup_consumption_tax_desc: "Excises and duties on goods as they are bought and sold.\n\nLow: #P +15%#! Consumption Tax\nMedium: #P +25%#! Consumption Tax\nHigh: #P +35%#! Consumption Tax\n\nAvailable under any Taxation law."
+ concept_aoe_lawgroup_per_capita_tax: "Per-Capita Taxation"
+ concept_aoe_lawgroup_per_capita_tax_desc: "A head tax charged on every subject alike, privileged or not.\n\nLow: #P +40%#! Per-Capita Tax\nMedium: #P +70%#! Per-Capita Tax\nHigh: #P +100%#! Per-Capita Tax\n\nAvailable under Estate Contributions, Noble Liability or Universal Taxation."
+ concept_aoe_lawgroup_guild_tax: "Guild Taxation"
+ concept_aoe_lawgroup_guild_tax_desc: "A levy on the dividends paid out to the owners of workshops and enterprises.\n\nLow: #P +5%#! Dividends Tax\nMedium: #P +10%#! Dividends Tax\nHigh: #P +20%#! Dividends Tax\n\nAvailable under Noble Liability or Universal Taxation."
+ concept_aoe_lawgroup_income_tax: "Income Taxation"
+ concept_aoe_lawgroup_income_tax_desc: "A direct tax on the wages and earnings of every subject.\n\nLow: #P +10%#! Income Tax\nMedium: #P +20%#! Income Tax\n\nAvailable under Universal Taxation."
+ 
+  # Taxation law tooltip lines
+ country_aoe_unlocks_lawgroup_land_tax_bool: "Allows [concept_aoe_lawgroup_land_tax]"
+ country_aoe_unlocks_lawgroup_land_tax_bool_desc: "The Land Taxation laws are available while this law is in force."
+ country_aoe_unlocks_lawgroup_consumption_tax_bool: "Allows [concept_aoe_lawgroup_consumption_tax]"
+ country_aoe_unlocks_lawgroup_consumption_tax_bool_desc: "The Consumption Taxation laws are available while this law is in force."
+ country_aoe_unlocks_lawgroup_per_capita_tax_bool: "Allows [concept_aoe_lawgroup_per_capita_tax]"
+ country_aoe_unlocks_lawgroup_per_capita_tax_bool_desc: "The Per-Capita Taxation laws are available while this law is in force."
+ country_aoe_unlocks_lawgroup_guild_tax_bool: "Allows [concept_aoe_lawgroup_guild_tax]"
+ country_aoe_unlocks_lawgroup_guild_tax_bool_desc: "The Guild Taxation laws are available while this law is in force."
+ country_aoe_unlocks_lawgroup_income_tax_bool: "Allows [concept_aoe_lawgroup_income_tax]"
+ country_aoe_unlocks_lawgroup_income_tax_bool_desc: "The Income Taxation laws are available while this law is in force."
+ 
+  # Distribution of Power
+ law_magnate_oligarchy: "Magnate Oligarchy"
+ law_magnate_oligarchy_desc: "Power in the Commonwealth rests with its great magnate families, whose wealth, clients and private armies let them steer the Sejm and the sejmiks as they please."
+
+  # Governance Principles
+ law_elective_monarchy: "Elective Monarchy"
+ law_elective_monarchy_desc: "The King of Poland and Grand Duke of Lithuania is chosen for life by the assembled szlachta at a free election, and must swear to the Henrician Articles and his own pacta conventa before he is crowned. No heir is named: when the king dies, the Primate rules as interrex until the nobility elects a successor."
+ 
+  # Internal Security (vanilla keys renamed in replace/aoe_internal_security_l_english.yml)
+ law_courts_and_sovereign_councils: "Courts & Sovereign Councils"
+ law_courts_and_sovereign_councils_desc: "Established courts and sovereign councils retain considerable independence, frequently challenging royal decrees and limiting the ruler's authority through their judicial and administrative privileges."
+ law_centralized_court: "Centralized Court"
+ law_centralized_court_desc: "The monarch concentrates political influence around the royal court, diminishing the aristocracy's independent power while maintaining an expensive court apparatus that drains state revenues."
+ law_internal_affairs_ministry: "Internal Affairs Ministry"
+ law_internal_affairs_ministry_desc: "A dedicated ministry oversees the provinces, keeps the realm's records and puts the government's reforms into practice."

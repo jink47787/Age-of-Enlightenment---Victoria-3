@@ -1,0 +1,44 @@
+# Age of Enlightenment - EU5 clothing pilot: Charles XII of Sweden (Carolean uniform, after David von Krafft's portrait)
+# Copy of vanilla Vic3 male_legwear_european_military_01 (riding breeches with tall boots), textures unchanged.
+pdxmesh = {
+	name = "aoe_male_legwear_charles_mesh"
+	file = "aoe_male_legwear_charles.mesh"
+
+	blend_shape = { id = "aoe_male_legwear_charles_bs_fat"		type = "aoe_male_legwear_charles_bs_fat.mesh" }
+	blend_shape = { id = "aoe_male_legwear_charles_bs_gaunt"		type = "aoe_male_legwear_charles_bs_gaunt.mesh" }
+	blend_shape = { id = "aoe_male_legwear_charles_bs_infant"		type = "aoe_male_legwear_charles_bs_infant.mesh" }
+	blend_shape = { id = "aoe_male_legwear_charles_bs_old"		type = "aoe_male_legwear_charles_bs_old.mesh" }
+	blend_shape = { id = "aoe_male_legwear_charles_bs_thick"		type = "aoe_male_legwear_charles_bs_thick.mesh" }
+	blend_shape = { id = "aoe_male_legwear_charles_bs_thin"		type = "aoe_male_legwear_charles_bs_thin.mesh" }
+
+	meshsettings = {
+		name = "male_legwear_european_military_01Shape"
+		index = 0
+		texture_diffuse = "aoe_legwear_military_diffuse.dds"
+		texture_normal = "aoe_legwear_military_normal.dds"
+		texture_specular = "aoe_legwear_military_properties.dds"
+		shader = "portrait_attachment_pattern"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "aoe_male_legwear_charles_entity"
+	pdxmesh = "aoe_male_legwear_charles_mesh"
+
+	attribute = { name = "body_bs_fat"		blend_shape = "aoe_male_legwear_charles_bs_fat" }
+	attribute = { name = "body_bs_gaunt"		blend_shape = "aoe_male_legwear_charles_bs_gaunt" }
+	attribute = { name = "body_bs_infant"		blend_shape = "aoe_male_legwear_charles_bs_infant" }
+	attribute = { name = "body_bs_old"		blend_shape = "aoe_male_legwear_charles_bs_old" }
+	attribute = { name = "body_bs_thick"		blend_shape = "aoe_male_legwear_charles_bs_thick" }
+	attribute = { name = "body_bs_thin"		blend_shape = "aoe_male_legwear_charles_bs_thin" }
+
+	game_data = {
+		portrait_entity_user_data = {
+			portrait_accessory = {
+				pattern_mask = "gfx/models/aoe_eu5_pilot/aoe_legwear_military_masks.dds"
+				variation = "aoe_charles_legwear"
+			}
+		}
+	}
+}

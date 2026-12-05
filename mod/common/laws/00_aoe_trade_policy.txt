@@ -1,0 +1,91 @@
+﻿# Age of Enlightenment trade policy laws, in order:
+#   Isolationism (vanilla), Heavy Mercantilism, Light Mercantilism (this file), Protectionism (vanilla).
+# Both laws here are variants of vanilla Mercantilism (parent = law_mercantilism), so they inherit its
+# ideological stances and count as Mercantilism in vanilla scripts (has_law_or_variant).
+# Vanilla Mercantilism and Free Trade are hidden in 99_aoe_trade_policy_hidden.txt.
+# The ladder runs one way, row by row: Heavy Mercantilism is the most one-sided (high import tariffs and
+# export subventions, low export tariffs and import subventions, strong export bias); Light Mercantilism sits
+# halfway; vanilla Protectionism ends it with 50% on all four and no export bias.
+# Progressiveness: Isolationism -50, Heavy -25, Light 25, Protectionism 50.
+
+# Colbertism: prohibitive duties, export bounties, navigation acts, chartered monopolies
+law_heavy_mercantilism = {
+	group = lawgroup_trade_policy
+	parent = law_mercantilism # inherits ideological stances from Mercantilism
+
+	icon = "gfx/interface/icons/law_icons/mercantilism.dds"
+
+	progressiveness = -25
+
+	unlocking_technologies = {
+		international_trade
+	}
+
+	modifier = {
+		state_tariff_import_add = 0.75
+		state_tariff_export_add = 0.10
+		state_subvention_export_add = 0.75
+		state_subvention_import_add = 0.10
+		state_import_advantage_mult = -0.40
+		state_export_advantage_mult = 0.40
+		state_trade_capacity_mult = -0.10
+	}
+
+	# Don't go back to Heavy Mercantilism once on a freer trade law
+	ai_will_do = {
+		NOR = {
+			has_law = law_type:law_light_mercantilism
+			has_law_or_variant = law_type:law_protectionism
+			has_law_or_variant = law_type:law_free_trade
+		}
+	}
+
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+	}
+}
+
+# Relaxed mercantilism: duties still favour home industry and exports, prohibitions eased
+law_light_mercantilism = {
+	group = lawgroup_trade_policy
+	parent = law_mercantilism # inherits ideological stances from Mercantilism
+
+	icon = "gfx/interface/icons/law_icons/mercantilism.dds"
+
+	progressiveness = 25
+
+	unlocking_technologies = {
+		international_trade
+	}
+
+	modifier = {
+		state_tariff_import_add = 0.60
+		state_tariff_export_add = 0.30
+		state_subvention_export_add = 0.60
+		state_subvention_import_add = 0.30
+		state_import_advantage_mult = -0.20
+		state_export_advantage_mult = 0.20
+	}
+
+	# Don't go back to mercantilism once on Protectionism
+	ai_will_do = {
+		NOR = {
+			has_law_or_variant = law_type:law_protectionism
+			has_law_or_variant = law_type:law_free_trade
+		}
+	}
+
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+	}
+}

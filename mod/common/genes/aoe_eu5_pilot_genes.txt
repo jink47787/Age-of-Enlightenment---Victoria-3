@@ -1,0 +1,570 @@
+﻿# Age of Enlightenment - EU5 clothing pilot
+# Two new special accessory genes, so vanilla gene files stay untouched.
+# Index 0 is empty: anyone the pilot portrait modifier doesn't pick gets nothing from these genes.
+
+special_genes = {
+	accessory_genes = {
+
+		aoe_eu5_wigs = {
+			inheritable = no
+
+			aoe_no_eu5_wig = {
+				index = 0
+				male = {
+					1 = empty
+				}
+				female = male
+				boy = male
+				girl = male
+			}
+
+			aoe_eu5_powdered_wig_long = {
+				index = 1
+				male = {
+					1 = aoe_male_hair_powdered_wig
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_wig_long_natural = {
+				index = 2
+				male = {
+					1 = aoe_male_hair_wig_long_natural
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+		}
+
+		aoe_eu5_hats = {
+			inheritable = no
+
+			aoe_no_eu5_hat = {
+				index = 0
+				male = {
+					1 = empty
+				}
+				female = male
+				boy = male
+				girl = male
+			}
+
+			aoe_eu5_tricorn_noble = {
+				index = 1
+				male = {
+					1 = aoe_male_headgear_tricorn_noble
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+		}
+
+		# Facial hair for specific characters, built from vanilla moustache models.
+		aoe_mustaches = {
+			inheritable = no
+
+			aoe_no_mustache = {
+				index = 0
+				male = {
+					1 = empty
+				}
+				female = male
+				boy = male
+				girl = male
+			}
+
+			aoe_mustache_european_03 = {
+				index = 1
+				male = {
+					1 = aoe_male_mustache_european_03
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+		}
+
+		# EU5 late-era clothing (Frederick and Charles XII tests)
+		aoe_eu5_clothes = {
+			inheritable = no
+
+			aoe_no_eu5_clothes = {
+				index = 0
+				male = {
+					1 = empty
+				}
+				female = male
+				boy = male
+				girl = male
+			}
+
+			aoe_eu5_ditto_suit_high = {
+				index = 1
+				male = {
+					1 = aoe_male_clothes_ditto_suit_high
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_ditto_suit_frederick = {
+				index = 2
+				male = {
+					1 = aoe_male_clothes_ditto_suit_frederick
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_long_coat_charles = {
+				index = 3
+				male = {
+					1 = aoe_male_clothes_long_coat_charles
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_ditto_suit_monarch_1 = {
+				index = 4
+				male = {
+					1 = aoe_male_clothes_ditto_suit_monarch_1
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_ditto_suit_monarch_2 = {
+				index = 5
+				male = {
+					1 = aoe_male_clothes_ditto_suit_monarch_2
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_ditto_suit_monarch_3 = {
+				index = 6
+				male = {
+					1 = aoe_male_clothes_ditto_suit_monarch_3
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_ditto_suit_monarch_4 = {
+				index = 7
+				male = {
+					1 = aoe_male_clothes_ditto_suit_monarch_4
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_ditto_suit_monarch_5 = {
+				index = 8
+				male = {
+					1 = aoe_male_clothes_ditto_suit_monarch_5
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_ditto_suit_monarch_6 = {
+				index = 9
+				male = {
+					1 = aoe_male_clothes_ditto_suit_monarch_6
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_ditto_suit_monarch_7 = {
+				index = 10
+				male = {
+					1 = aoe_male_clothes_ditto_suit_monarch_7
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+		}
+
+		# EU5 royal mantles (Frederick test)
+		aoe_eu5_capes = {
+			inheritable = no
+
+			aoe_no_eu5_cape = {
+				index = 0
+				male = {
+					1 = empty
+				}
+				female = male
+				boy = male
+				girl = male
+			}
+
+			aoe_eu5_cape_royal_ermine = {
+				index = 1
+				male = {
+					1 = aoe_male_cape_royal_ermine
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_cape_royal_ermine_frederick = {
+				index = 2
+				male = {
+					1 = aoe_male_cape_royal_ermine_frederick
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+		}
+
+		# EU5 sashes (Frederick test)
+		aoe_eu5_sashes = {
+			inheritable = no
+
+			aoe_no_eu5_sash = {
+				index = 0
+				male = {
+					1 = empty
+				}
+				female = male
+				boy = male
+				girl = male
+			}
+
+			aoe_eu5_sash_late = {
+				index = 1
+				male = {
+					1 = aoe_male_sash_late
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_sash_frederick = {
+				index = 2
+				male = {
+					1 = aoe_male_sash_frederick
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+		}
+
+		# Coat skirts worn under the EU5 late-era coats
+		aoe_coat_skirts = {
+			inheritable = no
+
+			aoe_no_coat_skirt = {
+				index = 0
+				male = {
+					1 = empty
+				}
+				female = male
+				boy = male
+				girl = male
+			}
+
+			aoe_coat_skirt_frederick = {
+				index = 1
+				male = {
+					1 = aoe_male_coat_skirt_frederick
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_coat_skirt_charles = {
+				index = 2
+				male = {
+					1 = aoe_male_coat_skirt_charles
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_coat_skirt_monarch_1 = {
+				index = 3
+				male = {
+					1 = aoe_male_coat_skirt_monarch_1
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_coat_skirt_monarch_2 = {
+				index = 4
+				male = {
+					1 = aoe_male_coat_skirt_monarch_2
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_coat_skirt_monarch_3 = {
+				index = 5
+				male = {
+					1 = aoe_male_coat_skirt_monarch_3
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_coat_skirt_monarch_4 = {
+				index = 6
+				male = {
+					1 = aoe_male_coat_skirt_monarch_4
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_coat_skirt_monarch_5 = {
+				index = 7
+				male = {
+					1 = aoe_male_coat_skirt_monarch_5
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_coat_skirt_monarch_6 = {
+				index = 8
+				male = {
+					1 = aoe_male_coat_skirt_monarch_6
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_coat_skirt_monarch_7 = {
+				index = 9
+				male = {
+					1 = aoe_male_coat_skirt_monarch_7
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+		}
+
+		# Vanilla hairstyle chosen for specific characters (the vanilla hairstyles gene picks at random from a list)
+		aoe_hairstyles = {
+			inheritable = no
+
+			aoe_no_hairstyle = {
+				index = 0
+				male = {
+					1 = empty
+				}
+				female = male
+				boy = male
+				girl = male
+			}
+
+			aoe_hair_european_01 = {
+				index = 1
+				male = {
+					1 = male_hair_european_01
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+		}
+
+		# Broad sword belt (Charles XII test)
+		aoe_belts = {
+			inheritable = no
+
+			aoe_no_belt = {
+				index = 0
+				male = {
+					1 = empty
+				}
+				female = male
+				boy = male
+				girl = male
+			}
+
+			aoe_belt_charles = {
+				index = 1
+				male = {
+					1 = aoe_male_belt_charles
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+		}
+
+		# Riding breeches and boots in fixed colours (Charles XII test)
+		aoe_legwear = {
+			inheritable = no
+
+			aoe_no_legwear = {
+				index = 0
+				male = {
+					1 = empty
+				}
+				female = male
+				boy = male
+				girl = male
+			}
+
+			aoe_legwear_charles = {
+				index = 1
+				male = {
+					1 = aoe_male_legwear_charles
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+		}
+
+		# Gloves in fixed colours (Charles XII test)
+		aoe_gloves = {
+			inheritable = no
+
+			aoe_no_gloves = {
+				index = 0
+				male = {
+					1 = empty
+				}
+				female = male
+				boy = male
+				girl = male
+			}
+
+			aoe_gloves_charles = {
+				index = 1
+				male = {
+					1 = aoe_male_gloves_charles
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+		}
+
+		# Gauntlet cuffs worn over the coat cuffs, with the gloves (Charles XII test)
+		aoe_gauntlet_cuffs = {
+			inheritable = no
+
+			aoe_no_gauntlet_cuffs = {
+				index = 0
+				male = {
+					1 = empty
+				}
+				female = male
+				boy = male
+				girl = male
+			}
+
+			aoe_gauntlet_cuffs_charles = {
+				index = 1
+				male = {
+					1 = aoe_male_gauntlet_cuffs_charles
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+		}
+	}
+}

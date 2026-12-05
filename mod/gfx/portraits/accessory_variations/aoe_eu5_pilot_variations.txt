@@ -1,0 +1,531 @@
+﻿# Age of Enlightenment - EU5 clothing pilot
+# Patterns, layouts and variation copied from EU5 northern_german.txt (north_german_nobility_tricorn_1).
+
+pattern_textures = {
+	name = "aoe_felt_plain_01"
+	colormask	= "gfx/models/aoe_eu5_pilot/aoe_pattern_felt_plain_mask.dds"
+	normal		= "gfx/models/aoe_eu5_pilot/aoe_pattern_felt_plain_normal.dds"
+	properties	= "gfx/models/aoe_eu5_pilot/aoe_pattern_felt_plain_properties.dds"
+}
+pattern_textures = {
+	name = "aoe_trim_german_01"
+	colormask	= "gfx/models/aoe_eu5_pilot/aoe_pattern_trim_german_masks.dds"
+	normal		= "gfx/models/aoe_eu5_pilot/aoe_pattern_trim_german_normal.dds"
+	properties	= "gfx/models/aoe_eu5_pilot/aoe_pattern_trim_german_properties.dds"
+}
+pattern_textures = {
+	name = "aoe_silk_brocade_01"
+	colormask	= "gfx/models/aoe_eu5_pilot/aoe_pattern_silk_brocade_masks.dds"
+	normal		= "gfx/models/aoe_eu5_pilot/aoe_pattern_silk_brocade_normal.dds"
+	properties	= "gfx/models/aoe_eu5_pilot/aoe_pattern_silk_brocade_properties.dds"
+}
+
+pattern_layout = {
+	name = "aoe_plain_fabric_layout"
+	scale 		= { min = 0.325	max = 0.325 }
+	rotation 	= { min = 0	max = 0 }
+	offset 		= { x = { min = 0	max = 0 }    y = { min = 0	max = 0 } }
+}
+pattern_layout = {
+	name = "aoe_collar_trim_layout"
+	scale 		= { min = 0.2	max = 0.2 }
+	rotation 	= { min = 0	max = 0 }
+	offset 		= { x = { min = 0	max = 0 }    y = { min = 0	max = 0 } }
+}
+pattern_layout = {
+	name = "aoe_brocade_fabric_layout"
+	scale 		= { min = 0.2	max = 0.2 }
+	rotation 	= { min = 0	max = 0 }
+	offset 		= { x = { min = 0	max = 0 }    y = { min = 0	max = 0 } }
+}
+
+variation = {
+	name = "aoe_tricorn_noble_1"
+
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_felt_plain_01"	layout = "aoe_plain_fabric_layout" }
+		g = { textures = "aoe_trim_german_01"	layout = "aoe_collar_trim_layout" }
+		b = { textures = "aoe_silk_brocade_01"	layout = "aoe_brocade_fabric_layout" }
+		a = { textures = "aoe_felt_plain_01"	layout = "aoe_plain_fabric_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_tricorn_noble.dds" }
+}
+
+# ---- Frederick test: late-era suit, royal ermine mantle and sash ----
+# Patterns and palettes copied from EU5 northern_german.txt.
+pattern_textures = {
+	name = "aoe_silk_brocade_02"
+	colormask	= "gfx/models/aoe_eu5_pilot/aoe_pattern_silk_brocade_02_masks.dds"
+	normal		= "gfx/models/aoe_eu5_pilot/aoe_pattern_silk_brocade_02_normal.dds"
+	properties	= "gfx/models/aoe_eu5_pilot/aoe_pattern_silk_brocade_02_properties.dds"
+}
+pattern_textures = {
+	name = "aoe_silk_brocade_04"
+	colormask	= "gfx/models/aoe_eu5_pilot/aoe_pattern_silk_brocade_04_masks.dds"
+	normal		= "gfx/models/aoe_eu5_pilot/aoe_pattern_silk_brocade_04_normal.dds"
+	properties	= "gfx/models/aoe_eu5_pilot/aoe_pattern_silk_brocade_04_properties.dds"
+}
+pattern_textures = {
+	name = "aoe_silk_brocade_08"
+	colormask	= "gfx/models/aoe_eu5_pilot/aoe_pattern_silk_brocade_08_masks.dds"
+	normal		= "gfx/models/aoe_eu5_pilot/aoe_pattern_silk_brocade_08_normal.dds"
+	properties	= "gfx/models/aoe_eu5_pilot/aoe_pattern_silk_brocade_08_properties.dds"
+}
+pattern_textures = {
+	name = "aoe_silk_plain_01"
+	colormask	= "gfx/models/aoe_eu5_pilot/aoe_pattern_felt_plain_mask.dds"
+	normal		= "gfx/models/aoe_eu5_pilot/aoe_pattern_silk_plain_01_normal.dds"
+	properties	= "gfx/models/aoe_eu5_pilot/aoe_pattern_silk_plain_01_properties.dds"
+}
+pattern_textures = {
+	name = "aoe_silk_plain_02"
+	colormask	= "gfx/models/aoe_eu5_pilot/aoe_pattern_felt_plain_mask.dds"
+	normal		= "gfx/models/aoe_eu5_pilot/aoe_pattern_silk_plain_02_normal.dds"
+	properties	= "gfx/models/aoe_eu5_pilot/aoe_pattern_silk_plain_02_properties.dds"
+}
+
+# EU5 north_german_high_nobility_02 (late ditto suit)
+variation = {
+	name = "aoe_ditto_suit_high"
+
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_silk_brocade_02"	layout = "aoe_brocade_fabric_layout" }
+		g = { textures = "aoe_silk_brocade_02"	layout = "aoe_brocade_fabric_layout" }
+		b = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		a = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+	}
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_silk_brocade_04"	layout = "aoe_brocade_fabric_layout" }
+		g = { textures = "aoe_silk_brocade_04"	layout = "aoe_brocade_fabric_layout" }
+		b = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		a = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+	}
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_silk_brocade_08"	layout = "aoe_brocade_fabric_layout" }
+		g = { textures = "aoe_silk_brocade_08"	layout = "aoe_brocade_fabric_layout" }
+		b = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		a = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+	}
+	pattern = {
+		weight = 2
+		r = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		g = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		b = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		a = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_ditto_suit_high.dds" }
+}
+
+# EU5 north_german_royalty_01 (royal ermine). EU5's first pattern as is; the second uses brocade 04 where EU5 uses
+# brocade 05, to save copying more textures.
+variation = {
+	name = "aoe_cape_royal_ermine"
+
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_silk_brocade_01"	layout = "aoe_brocade_fabric_layout" }
+		g = { textures = "aoe_silk_brocade_08"	layout = "aoe_brocade_fabric_layout" }
+		b = { textures = "aoe_silk_brocade_01"	layout = "aoe_brocade_fabric_layout" }
+		a = { textures = "aoe_silk_brocade_01"	layout = "aoe_brocade_fabric_layout" }
+	}
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_silk_brocade_08"	layout = "aoe_brocade_fabric_layout" }
+		g = { textures = "aoe_silk_brocade_04"	layout = "aoe_brocade_fabric_layout" }
+		b = { textures = "aoe_silk_brocade_08"	layout = "aoe_brocade_fabric_layout" }
+		a = { textures = "aoe_silk_brocade_08"	layout = "aoe_brocade_fabric_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_cape_royal_ermine.dds" }
+}
+
+# EU5 north_german_low_nobility_04 (late-era sash)
+variation = {
+	name = "aoe_sash_late"
+
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_silk_plain_02"	layout = "aoe_plain_fabric_layout" }
+		g = { textures = "aoe_silk_plain_02"	layout = "aoe_plain_fabric_layout" }
+		b = { textures = "aoe_felt_plain_01"	layout = "aoe_plain_fabric_layout" }
+		a = { textures = "aoe_silk_plain_02"	layout = "aoe_plain_fabric_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_sash_late.dds" }
+}
+
+# ---- Frederick of Brandenburg: fixed colours from his coronation portrait ----
+# One-row colour sheets, so the colours never vary. Each sheet has four groups of four colours, one group per
+# channel of the garment's pattern mask; in each group the first colour is the cloth, the second the brocade motif.
+#   suit:   waistcoat and coat in gold brocade, cravat and lace cuffs white
+#   mantle: crimson velvet with a gold motif (the gold crowns of the portrait); the ermine is in the texture itself
+#   sash:   blue
+#   skirt:  gold brocade like the coat (cut from the vanilla Tocqueville coat, see aoe_male_coat_skirt_frederick.asset)
+
+# The skirt's fabric coordinates are spread ~1.7x wider than the EU5 coat's, so its layouts are scaled down to match.
+pattern_layout = {
+	name = "aoe_brocade_skirt_layout"
+	scale 		= { min = 0.117	max = 0.117 }
+	rotation 	= { min = 0	max = 0 }
+	offset 		= { x = { min = 0	max = 0 }    y = { min = 0	max = 0 } }
+}
+pattern_layout = {
+	name = "aoe_plain_skirt_layout"
+	scale 		= { min = 0.19	max = 0.19 }
+	rotation 	= { min = 0	max = 0 }
+	offset 		= { x = { min = 0	max = 0 }    y = { min = 0	max = 0 } }
+}
+
+variation = {
+	name = "aoe_frederick_suit"
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_silk_brocade_08"	layout = "aoe_brocade_fabric_layout" }
+		g = { textures = "aoe_silk_brocade_08"	layout = "aoe_brocade_fabric_layout" }
+		b = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		a = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_frederick_suit.dds" }
+}
+
+variation = {
+	name = "aoe_frederick_mantle"
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_silk_brocade_04"	layout = "aoe_brocade_fabric_layout" }
+		g = { textures = "aoe_silk_brocade_04"	layout = "aoe_brocade_fabric_layout" }
+		b = { textures = "aoe_silk_brocade_04"	layout = "aoe_brocade_fabric_layout" }
+		a = { textures = "aoe_silk_brocade_04"	layout = "aoe_brocade_fabric_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_frederick_mantle.dds" }
+}
+
+variation = {
+	name = "aoe_frederick_sash"
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_silk_plain_02"	layout = "aoe_plain_fabric_layout" }
+		g = { textures = "aoe_silk_plain_02"	layout = "aoe_plain_fabric_layout" }
+		b = { textures = "aoe_felt_plain_01"	layout = "aoe_plain_fabric_layout" }
+		a = { textures = "aoe_silk_plain_02"	layout = "aoe_plain_fabric_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_frederick_sash.dds" }
+}
+
+variation = {
+	name = "aoe_frederick_skirt"
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_silk_brocade_08"	layout = "aoe_brocade_skirt_layout" }
+		g = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_skirt_layout" }
+		b = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_skirt_layout" }
+		a = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_skirt_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_frederick_skirt.dds" }
+}
+
+# ---- Charles XII of Sweden: Carolean uniform in fixed colours (after David von Krafft's portrait) ----
+# Vanilla Vic3 fabric patterns (wool, leather, cotton, silk, metal). One-row colour sheets, so the colours never vary:
+#   coat:    dark blue wool, black neck stock
+#   skirt:   dark blue wool, brass buttons
+#   legwear: buff elk-leather breeches (the boots are black in the texture itself)
+#   belt:    buff leather, brass buckle
+#   gloves and gauntlet cuffs: buff leather
+# Buff leather uses generic_leather_standard_fine_02, which is matte (generic_leather_standard_plain_01 is glossy).
+# The colours are the first test's buff (205,165,60) as that leather showed it: x0.33 in linear light, now built into
+# the palette instead of coming from the material.
+# The pattern coordinates of these meshes are spread differently, so each gets a layout that makes the weave
+# the same size as on the vanilla legwear (vanilla plain_fabric_layout, scale 0.25).
+pattern_layout = {
+	name = "aoe_wool_long_coat_layout"
+	scale 		= { min = 0.44	max = 0.44 }
+	rotation 	= { min = 0	max = 0 }
+	offset 		= { x = { min = 0	max = 0 }    y = { min = 0	max = 0 } }
+}
+pattern_layout = {
+	name = "aoe_wool_skirt_layout"
+	scale 		= { min = 0.11	max = 0.11 }
+	rotation 	= { min = 0	max = 0 }
+	offset 		= { x = { min = 0	max = 0 }    y = { min = 0	max = 0 } }
+}
+pattern_layout = {
+	name = "aoe_leather_belt_layout"
+	scale 		= { min = 0.3	max = 0.3 }
+	rotation 	= { min = 0	max = 0 }
+	offset 		= { x = { min = 0	max = 0 }    y = { min = 0	max = 0 } }
+}
+
+variation = {
+	name = "aoe_charles_coat"
+	pattern = {
+		weight = 1
+		r = { textures = "generic_wool_standard_fine_01"	layout = "aoe_wool_long_coat_layout" }
+		g = { textures = "generic_wool_standard_fine_01"	layout = "aoe_wool_long_coat_layout" }
+		b = { textures = "generic_silk_standard_plain_01"	layout = "aoe_wool_long_coat_layout" }
+		a = { textures = "generic_wool_standard_fine_01"	layout = "aoe_wool_long_coat_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_charles_coat.dds" }
+}
+
+variation = {
+	name = "aoe_charles_skirt"
+	pattern = {
+		weight = 1
+		r = { textures = "generic_wool_standard_fine_01"	layout = "aoe_wool_skirt_layout" }
+		g = { textures = "generic_cotton_standard_fine_01"	layout = "aoe_wool_skirt_layout" }
+		b = { textures = "generic_silk_standard_plain_01"	layout = "aoe_wool_skirt_layout" }
+		a = { textures = "generic_medal_metals_01"			layout = "aoe_wool_skirt_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_charles_skirt.dds" }
+}
+
+variation = {
+	name = "aoe_charles_legwear"
+	pattern = {
+		weight = 1
+		r = { textures = "generic_leather_standard_fine_02"	layout = "plain_fabric_layout" }
+		g = { textures = "generic_medal_metals_01"				layout = "plain_fabric_layout" }
+		b = { textures = "generic_cotton_standard_fine_01"		layout = "plain_fabric_layout" }
+		a = { textures = "generic_wool_standard_fine_01"		layout = "plain_fabric_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_charles_legwear.dds" }
+}
+
+variation = {
+	name = "aoe_charles_belt"
+	pattern = {
+		weight = 1
+		r = { textures = "generic_leather_standard_fine_02"	layout = "aoe_leather_belt_layout" }
+		g = { textures = "generic_medal_metals_01"				layout = "aoe_leather_belt_layout" }
+		b = { textures = "generic_velvet_standard_plain_01"		layout = "aoe_leather_belt_layout" }
+		a = { textures = "generic_silk_standard_plain_01"		layout = "aoe_leather_belt_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_charles_belt.dds" }
+}
+
+variation = {
+	name = "aoe_charles_gloves"
+	pattern = {
+		weight = 1
+		r = { textures = "generic_leather_standard_fine_02"	layout = "plain_fabric_layout" }
+		g = { textures = "generic_leather_standard_fine_02"	layout = "plain_fabric_layout" }
+		b = { textures = "generic_leather_standard_fine_02"	layout = "plain_fabric_layout" }
+		a = { textures = "generic_leather_standard_fine_02"	layout = "plain_fabric_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_charles_gloves.dds" }
+}
+
+variation = {
+	name = "aoe_charles_cuffs"
+	pattern = {
+		weight = 1
+		r = { textures = "generic_leather_standard_fine_02"	layout = "plain_fabric_layout" }
+		g = { textures = "generic_leather_standard_fine_02"	layout = "plain_fabric_layout" }
+		b = { textures = "generic_leather_standard_fine_02"	layout = "plain_fabric_layout" }
+		a = { textures = "generic_leather_standard_fine_02"	layout = "plain_fabric_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_charles_cuffs.dds" }
+}
+
+# ---- European monarchs: the EU5 late-era suit with a matching coat skirt, in seven fixed colourways ----
+# Colours are the rows of EU5's north_german_high_nobility_02 sheet (aoe_palette_ditto_suit_high.dds), one per colourway,
+# each on a one-row sheet so the suit and the skirt always match (two random sheets would pick different rows).
+# Suit mask: r waistcoat, g coat, b lace, cuffs and buttons (a unused). The skirt's cloth (r) takes the suit's coat colours (g).
+
+# colourway 1: olive coat, fawn waistcoat, brocade (EU5 row 0)
+variation = {
+	name = "aoe_monarch_suit_1"
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_silk_brocade_02"	layout = "aoe_brocade_fabric_layout" }
+		g = { textures = "aoe_silk_brocade_02"	layout = "aoe_brocade_fabric_layout" }
+		b = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		a = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_monarch_suit_1.dds" }
+}
+variation = {
+	name = "aoe_monarch_skirt_1"
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_silk_brocade_02"	layout = "aoe_brocade_skirt_layout" }
+		g = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_skirt_layout" }
+		b = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_skirt_layout" }
+		a = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_skirt_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_monarch_skirt_1.dds" }
+}
+
+# colourway 2: brown coat, pale buff waistcoat, brocade (EU5 row 1)
+variation = {
+	name = "aoe_monarch_suit_2"
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_silk_brocade_08"	layout = "aoe_brocade_fabric_layout" }
+		g = { textures = "aoe_silk_brocade_08"	layout = "aoe_brocade_fabric_layout" }
+		b = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		a = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_monarch_suit_2.dds" }
+}
+variation = {
+	name = "aoe_monarch_skirt_2"
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_silk_brocade_08"	layout = "aoe_brocade_skirt_layout" }
+		g = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_skirt_layout" }
+		b = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_skirt_layout" }
+		a = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_skirt_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_monarch_skirt_2.dds" }
+}
+
+# colourway 3: plum, brocade (EU5 row 2)
+variation = {
+	name = "aoe_monarch_suit_3"
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_silk_brocade_04"	layout = "aoe_brocade_fabric_layout" }
+		g = { textures = "aoe_silk_brocade_04"	layout = "aoe_brocade_fabric_layout" }
+		b = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		a = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_monarch_suit_3.dds" }
+}
+variation = {
+	name = "aoe_monarch_skirt_3"
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_silk_brocade_04"	layout = "aoe_brocade_skirt_layout" }
+		g = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_skirt_layout" }
+		b = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_skirt_layout" }
+		a = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_skirt_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_monarch_skirt_3.dds" }
+}
+
+# colourway 4: green coat, olive waistcoat, plain silk (EU5 row 3)
+variation = {
+	name = "aoe_monarch_suit_4"
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		g = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		b = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		a = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_monarch_suit_4.dds" }
+}
+variation = {
+	name = "aoe_monarch_skirt_4"
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_skirt_layout" }
+		g = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_skirt_layout" }
+		b = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_skirt_layout" }
+		a = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_skirt_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_monarch_skirt_4.dds" }
+}
+
+# colourway 5: blue-grey, plain silk (EU5 row 4)
+variation = {
+	name = "aoe_monarch_suit_5"
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		g = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		b = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		a = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_monarch_suit_5.dds" }
+}
+variation = {
+	name = "aoe_monarch_skirt_5"
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_skirt_layout" }
+		g = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_skirt_layout" }
+		b = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_skirt_layout" }
+		a = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_skirt_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_monarch_skirt_5.dds" }
+}
+
+# colourway 6: charcoal, brocade (EU5 row 5)
+variation = {
+	name = "aoe_monarch_suit_6"
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_silk_brocade_02"	layout = "aoe_brocade_fabric_layout" }
+		g = { textures = "aoe_silk_brocade_02"	layout = "aoe_brocade_fabric_layout" }
+		b = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		a = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_monarch_suit_6.dds" }
+}
+variation = {
+	name = "aoe_monarch_skirt_6"
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_silk_brocade_02"	layout = "aoe_brocade_skirt_layout" }
+		g = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_skirt_layout" }
+		b = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_skirt_layout" }
+		a = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_skirt_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_monarch_skirt_6.dds" }
+}
+
+# colourway 7: dark blue coat, slate-blue waistcoat, plain silk (EU5 row 6)
+variation = {
+	name = "aoe_monarch_suit_7"
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		g = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		b = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		a = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_monarch_suit_7.dds" }
+}
+variation = {
+	name = "aoe_monarch_skirt_7"
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_skirt_layout" }
+		g = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_skirt_layout" }
+		b = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_skirt_layout" }
+		a = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_skirt_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_monarch_skirt_7.dds" }
+}

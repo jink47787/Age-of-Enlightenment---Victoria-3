@@ -1,0 +1,8 @@
+﻿l_english:
+ law_serf_retrieval: "Serf Retrieval"
+ law_serf_retrieval_desc: "Runaway serfs may be hunted down and returned to their lords without time limit. Peasants are bound to the estate, and the towns grow only slowly."
+ law_urban_freedom: "Urban Freedom"
+ law_urban_freedom_desc: "Stadtluft macht frei: town air makes free. Newcomers may settle in the towns, though citizenship rights and the guilds decide who is admitted."
+ law_open_migration: "Open Migration"
+ law_open_migration_desc: "The country welcomes refugees and settlers of any nation, as the Dutch Republic took in the Huguenots and the Sephardim."
+ aoe_serf_retrieval_ends_tt: "#v Serf Retrieval#! will be replaced by #v Urban Freedom#!"

@@ -1,4 +1,4 @@
-﻿first_estate_class = {
+﻿greater_nobility_class = {
 	social_hierarchy = strat_aristo
 	strata = upper
 
@@ -7,7 +7,7 @@
 	}
 }
 
-second_estate_class = {
+clergy_class = {
 	social_hierarchy = strat_aristo
 	strata = middle
 
@@ -16,31 +16,48 @@ second_estate_class = {
 	}
 }
 
-statesmen_class = {
+petty_nobility_class = {
 	social_hierarchy = strat_aristo
 	strata = middle
 	
 	allowed_professions = {
 		officers
-		academics
-		bureaucrats
-		capitalists
-		engineers
 	}
 }
 
-third_estate_class = {
+landless_nobility_class = {
+	social_hierarchy = strat_aristo
+	strata = lower
+	
+	allowed_professions = {
+		academics
+		clerks
+		bureaucrats
+	}
+
+}
+
+commoners_class = {
 	social_hierarchy = strat_aristo
 	strata = lower
 
 	allowed_professions = {
-		clerks
 		laborers
 		machinists
 		peasants
 		farmers
 		shopkeepers
-		slaves
 		soldiers
+		capitalists
+		engineers
+	}
+}
+
+outcast_class = {
+	social_hierarchy = strat_aristo
+	strata = lower
+	
+	allowed_professions = {
+		slaves
 	}
 }

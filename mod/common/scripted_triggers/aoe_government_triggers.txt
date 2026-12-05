@@ -1,0 +1,19 @@
+﻿# AoE monarchy kinds, used by government types (00_aoe_government_types.txt and the AoE copy of 01_monarchies.txt).
+
+# Parliamentary: a voting law, Magnate Oligarchy, or a legislature on Separation of Powers or Supreme Legislature.
+# Plain Oligarchy does not count (it stays traditional).
+aoe_parliamentary_monarchy = {
+	OR = {
+		country_has_voting_franchise = yes
+		has_law = law_type:law_magnate_oligarchy
+		has_law = law_type:law_seperation_of_powers
+		has_law = law_type:law_supreme_legislature
+	}
+}
+
+# Absolutist: Autocracy with a Unified Executive, unless the country is parliamentary.
+aoe_absolutist_monarchy = {
+	has_law_or_variant = law_type:law_autocracy
+	has_law = law_type:law_unified_executive
+	aoe_parliamentary_monarchy = no
+}

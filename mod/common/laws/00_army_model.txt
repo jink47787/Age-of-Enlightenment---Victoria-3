@@ -8,14 +8,13 @@
 	
 	modifier = {
 		state_building_barrack_max_level_add = 50
-		state_building_conscription_center_max_level_add = 25
 		country_military_goods_cost_mult = -0.15
 		unit_experience_gain_mult = -0.25
 		unit_morale_loss_mult = 0.10
-		
-		custom_tooltip = {
-			text = BINGUS
-		}
+	}
+	
+	institution_modifier = {
+		country_aristocrats_pol_str_mult = 0.05
 	}
 }
 
@@ -35,9 +34,12 @@ law_officer_corps_centred = {
 	modifier = {
 		state_building_barrack_max_level_add = 150
 		country_officers_pol_str_mult = 2
-		unit_provinces_lost_mult = -0.15
-		unit_provinces_captured_mult = -0.15
 		country_institution_army_model_max_investment_add = 2
+		unit_provinces_captured_mult = -0.15
+	}
+
+	institution_modifier = {
+		country_military_goods_cost_mult = 0.1 #added on to of the already existing -5% on the institution which equals to +5%	
 	}
 }
 
@@ -55,7 +57,7 @@ law_regimental_administration = {
 		country_soldiers_pol_str_mult = 0.5
 		unit_provinces_lost_mult = -0.15
 		unit_provinces_captured_mult = -0.15
-		country_institution_army_model_max_investment_add = 2
+		country_institution_army_model_max_investment_add = 3
 	}
 }
 

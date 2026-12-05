@@ -1,0 +1,6 @@
+﻿l_english:
+ # AoE: the health law group and its institution are both called "Sanitation" (laws in common/laws/00_aoe_sanitation.txt).
+ lawgroup_health_system:0 "Sanitation"
+ lawgroup_health_system_desc:0 "Laws about how the state keeps plague and pestilence away from its people and its herds."
+ institution_health_system:0 "Sanitation"
+ institution_health_system_desc:0 "Keeping the spread of disease among people and livestock at bay."

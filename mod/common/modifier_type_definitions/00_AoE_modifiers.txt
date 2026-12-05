@@ -1,4 +1,4 @@
-﻿REPLACE_OR_CREATE:country_institution_size_change_speed_institution_army_model_mult={
+﻿country_institution_size_change_speed_institution_army_model_mult={
 	decimals=0
 	color=good
 	percent=yes
@@ -7,7 +7,7 @@
 	}
 }
 
-REPLACE_OR_CREATE:country_institution_army_model_max_investment_add={
+country_institution_army_model_max_investment_add={
 	decimals=0
 	color=good
 	game_data={
@@ -15,11 +15,115 @@ REPLACE_OR_CREATE:country_institution_army_model_max_investment_add={
 	}
 }
 
-REPLACE_OR_CREATE:country_institution_cost_institution_army_model_mult={
+country_institution_cost_institution_army_model_mult={
 	decimals=0
 	color=bad
 	percent=yes
 	game_data={
 		ai_value=0
 	}
+}
+
+# Foreign Affairs institution (Diplomatic Corps laws)
+# Institution modifiers are defined plainly, like vanilla's own. With a REPLACE_OR_CREATE:
+# prefix the caps of Army Model and Foreign Affairs stayed at 1 in game.
+country_institution_foreign_affairs_max_investment_add={
+	decimals=0
+	color=good
+	game_data={
+		ai_value=0
+	}
+}
+
+country_institution_cost_institution_foreign_affairs_mult={
+	decimals=0
+	color=bad
+	percent=yes
+	game_data={
+		ai_value=0
+	}
+}
+
+# Local Government laws. These booleans only add a tooltip line to each law listing the decree it gives
+# under each governor law, with effects. The unlock itself is unlocking_laws + country_trigger in
+# common/decrees/aoe_local_government_decrees.txt.
+country_aoe_lg_decrees_local_custom_bool = {
+	color = good
+	boolean = yes
+}
+
+country_aoe_lg_decrees_state_subservient_bool = {
+	color = good
+	boolean = yes
+}
+
+country_aoe_lg_decrees_self_governance_bool = {
+	color = good
+	boolean = yes
+}
+
+# Religious Tests (Minority Worship Rights laws). These booleans only generate tooltip lines;
+# events/aoe_religious_tests.txt reads them with modifier:<name> to decide what applies.
+country_religious_test_ig_leaders_bool = {
+	color = bad
+	boolean = yes
+}
+
+country_religious_test_commanders_bool = {
+	color = bad
+	boolean = yes
+}
+
+country_religious_test_no_dispensation_bool = {
+	color = bad
+	boolean = yes
+}
+
+country_religious_disability_bool = {
+	color = bad
+	boolean = yes
+}
+
+# Taxation laws. These booleans only add a tooltip line to each Taxation law saying which tax law groups it opens;
+# the unlock itself is unlocking_laws on the tax laws in common/laws/01_lawgroup_*_tax.txt.
+country_aoe_unlocks_lawgroup_land_tax_bool = {
+	color = good
+	boolean = yes
+}
+
+country_aoe_unlocks_lawgroup_consumption_tax_bool = {
+	color = good
+	boolean = yes
+}
+
+country_aoe_unlocks_lawgroup_per_capita_tax_bool = {
+	color = good
+	boolean = yes
+}
+
+country_aoe_unlocks_lawgroup_guild_tax_bool = {
+	color = good
+	boolean = yes
+}
+
+country_aoe_unlocks_lawgroup_income_tax_bool = {
+	color = good
+	boolean = yes
+}
+
+# Sanitation laws (Husbandry Remedies): vanilla does not declare a harvest-condition modifier for locust swarms.
+state_harvest_condition_locust_swarm_impact_mult={
+	decimals=0
+	color=bad
+	percent=yes
+	game_data={
+		ai_value=0
+	}
+}
+
+# Conscription Model laws. This boolean only adds a tooltip line to Recruitment Officers naming the decree it gives,
+# with effects. The unlock itself is unlocking_laws in common/decrees/aoe_conscription_decrees.txt.
+country_aoe_conscription_decree_recruiting_parties_bool = {
+	color = good
+	boolean = yes
 }

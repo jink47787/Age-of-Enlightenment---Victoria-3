@@ -6,4 +6,12 @@
     pm_officer_corps_administered: "Officer Corps Administered"
     pm_state_administered: "Regimental Administration"
     pm_nco_incorporation_adm: "NCO incorporated Administration"
-    
+
+    pmg_aoe_recruitment: "Recruitment"
+
+    pm_aoe_customary_muster: "Customary Muster"
+    pm_aoe_recruiting_parties: "Recruiting Parties"
+    pm_aoe_parish_quotas: "Parish Quotas"
+    pm_aoe_rote_crofters: "Rote Crofters"
+    pm_aoe_mass_requisition: "Mass Requisition"
+    pm_aoe_lords_selection: "Lord's Selection"

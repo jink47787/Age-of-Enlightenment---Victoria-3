@@ -1,0 +1,4 @@
+﻿l_english:
+ # AoE: the Social Security institution is called "Poor Relief" (welfare laws in common/laws/02_welfare.txt).
+ institution_social_security:0 "Poor Relief"
+ institution_social_security_desc:0 "Relief of the poor, the sick and the old, paid out by the church, the parish or the crown."

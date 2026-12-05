@@ -1,0 +1,69 @@
+# Age of Enlightenment - EU5 clothing pilot
+# Mesh converted from EU5 male_capes_german_royal_ermine (royal ermine mantle) with tools convert_eu5_body_item.py:
+# re-posed onto the Vic3 body rig, fitted to the Vic3 body, re-skinned to Vic3 bones,
+# with Vic3's six body-shape morphs (blend shapes) so it follows fat/thin/gaunt/thick/old bodies.
+
+pdxmesh = {
+	name = "aoe_male_cape_royal_ermine_mesh"
+	file = "aoe_male_cape_royal_ermine.mesh"
+
+	blend_shape = { id = "aoe_male_cape_royal_ermine_bs_fat"		type = "aoe_male_cape_royal_ermine_bs_fat.mesh" }
+	blend_shape = { id = "aoe_male_cape_royal_ermine_bs_gaunt"		type = "aoe_male_cape_royal_ermine_bs_gaunt.mesh" }
+	blend_shape = { id = "aoe_male_cape_royal_ermine_bs_infant"		type = "aoe_male_cape_royal_ermine_bs_infant.mesh" }
+	blend_shape = { id = "aoe_male_cape_royal_ermine_bs_old"		type = "aoe_male_cape_royal_ermine_bs_old.mesh" }
+	blend_shape = { id = "aoe_male_cape_royal_ermine_bs_thick"		type = "aoe_male_cape_royal_ermine_bs_thick.mesh" }
+	blend_shape = { id = "aoe_male_cape_royal_ermine_bs_thin"		type = "aoe_male_cape_royal_ermine_bs_thin.mesh" }
+
+	meshsettings = {
+		name = "male_capes_german_royal_ermineShape"
+		index = 0
+		texture_diffuse = "aoe_cape_royal_ermine_diffuse.dds"
+		texture_normal = "aoe_cape_royal_ermine_normal.dds"
+		texture_specular = "aoe_cape_royal_ermine_properties.dds"
+		shader = "portrait_attachment_pattern_alpha_to_coverage"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "aoe_male_cape_royal_ermine_entity"
+	pdxmesh = "aoe_male_cape_royal_ermine_mesh"
+
+	attribute = { name = "body_bs_fat"		blend_shape = "aoe_male_cape_royal_ermine_bs_fat" }
+	attribute = { name = "body_bs_gaunt"		blend_shape = "aoe_male_cape_royal_ermine_bs_gaunt" }
+	attribute = { name = "body_bs_infant"		blend_shape = "aoe_male_cape_royal_ermine_bs_infant" }
+	attribute = { name = "body_bs_old"		blend_shape = "aoe_male_cape_royal_ermine_bs_old" }
+	attribute = { name = "body_bs_thick"		blend_shape = "aoe_male_cape_royal_ermine_bs_thick" }
+	attribute = { name = "body_bs_thin"		blend_shape = "aoe_male_cape_royal_ermine_bs_thin" }
+
+	game_data = {
+		portrait_entity_user_data = {
+			portrait_accessory = {
+				pattern_mask = "gfx/models/aoe_eu5_pilot/aoe_cape_royal_ermine_masks.dds"
+				variation = "aoe_cape_royal_ermine"
+			}
+		}
+	}
+}
+
+# Frederick of Brandenburg: fixed colours from his coronation portrait (see aoe_eu5_pilot_variations.txt)
+entity = {
+	name = "aoe_male_cape_royal_ermine_frederick_entity"
+	pdxmesh = "aoe_male_cape_royal_ermine_mesh"
+
+	attribute = { name = "body_bs_fat"		blend_shape = "aoe_male_cape_royal_ermine_bs_fat" }
+	attribute = { name = "body_bs_gaunt"		blend_shape = "aoe_male_cape_royal_ermine_bs_gaunt" }
+	attribute = { name = "body_bs_infant"		blend_shape = "aoe_male_cape_royal_ermine_bs_infant" }
+	attribute = { name = "body_bs_old"		blend_shape = "aoe_male_cape_royal_ermine_bs_old" }
+	attribute = { name = "body_bs_thick"		blend_shape = "aoe_male_cape_royal_ermine_bs_thick" }
+	attribute = { name = "body_bs_thin"		blend_shape = "aoe_male_cape_royal_ermine_bs_thin" }
+
+	game_data = {
+		portrait_entity_user_data = {
+			portrait_accessory = {
+				pattern_mask = "gfx/models/aoe_eu5_pilot/aoe_cape_royal_ermine_masks.dds"
+				variation = "aoe_frederick_mantle"
+			}
+		}
+	}
+}

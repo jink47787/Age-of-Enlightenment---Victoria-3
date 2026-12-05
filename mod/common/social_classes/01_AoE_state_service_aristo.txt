@@ -1,4 +1,4 @@
-big_chungus = {
+﻿titled_nobility_class = {
 	social_hierarchy = state_service_aristo
 	strata = upper
 
@@ -7,7 +7,28 @@ big_chungus = {
 	}
 }
 
-big_big_chungus = {
+military_service_class = {
+	social_hierarchy = state_service_aristo
+	strata = middle
+
+	allowed_professions = {
+		officers
+	}
+}
+
+civil_service_class = {
+	social_hierarchy = state_service_aristo
+	strata = middle
+
+	allowed_professions = {
+		bureaucrats
+		academics
+		engineers
+		clerks
+	}
+}
+
+state_clergy_class = {
 	social_hierarchy = state_service_aristo
 	strata = middle
 
@@ -16,31 +37,42 @@ big_big_chungus = {
 	}
 }
 
-big_big_big_chungus = {
+burgher_estate_class = {
 	social_hierarchy = state_service_aristo
 	strata = middle
-	
+
 	allowed_professions = {
-		officers
-		academics
-		bureaucrats
 		capitalists
-		engineers
+		shopkeepers
 	}
 }
 
-tungus = {
+tax_paying_estates_class = {
 	social_hierarchy = state_service_aristo
 	strata = lower
 
 	allowed_professions = {
-		clerks
-		laborers
-		machinists
 		peasants
 		farmers
-		shopkeepers
-		slaves
+		laborers
+		machinists
+	}
+}
+
+rank_and_file_class = {
+	social_hierarchy = state_service_aristo
+	strata = lower
+
+	allowed_professions = {
 		soldiers
+	}
+}
+
+bonded_class = {
+	social_hierarchy = state_service_aristo
+	strata = lower
+
+	allowed_professions = {
+		slaves
 	}
 }

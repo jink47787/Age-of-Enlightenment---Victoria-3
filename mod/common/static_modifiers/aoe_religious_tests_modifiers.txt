@@ -1,0 +1,19 @@
+﻿# Religious Tests (see events/aoe_religious_tests.txt)
+
+# Character outside the State Religion, in a country with a Religious Disability law
+aoe_religious_disability = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	character_popularity_add = -25
+}
+
+# Character who converted to keep an office
+aoe_occasional_conformist = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	character_popularity_add = -15
+}
+
+# Country that let a non-conforming character keep an office
+aoe_religious_dispensation = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	interest_group_ig_devout_approval_add = -2
+}

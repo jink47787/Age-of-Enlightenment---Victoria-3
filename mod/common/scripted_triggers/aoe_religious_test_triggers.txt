@@ -1,0 +1,17 @@
+﻿# Religious Tests (see events/aoe_religious_tests.txt)
+
+# Character scope: not of the owner's State Religion. Rulers and heirs are exempt.
+aoe_is_religious_nonconformist = {
+	exists = owner
+	NOT = { religion = owner.religion }
+	NOR = {
+		has_role_of_type = ruler
+		has_role_of_type = heir
+	}
+}
+
+# Character scope: should carry the Religious Disability modifier
+aoe_should_have_religious_disability = {
+	aoe_is_religious_nonconformist = yes
+	owner = { modifier:country_religious_disability_bool = yes }
+}

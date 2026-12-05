@@ -4214,7 +4214,7 @@ GAZ = {
 	}
 }
 
-GBR = {
+ENG = {
 	flag_definition = {
 		coa = aoe_GBR
 		subject_canton = aoe_GBR

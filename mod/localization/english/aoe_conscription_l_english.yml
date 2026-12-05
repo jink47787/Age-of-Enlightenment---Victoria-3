@@ -1,0 +1,11 @@
+﻿l_english:
+ decree_aoe_recruiting_parties: "Recruiting Parties"
+ decree_aoe_recruiting_parties_desc: "Officers and drummers tour the province's towns and fairs with bounty money, enlisting any man, native or foreign, who will take the King's shilling."
+
+ # Decree concept (hover text in the Recruitment Officers law tooltip)
+ concept_aoe_decree_recruiting_parties: "Recruiting Parties"
+ concept_aoe_decree_recruiting_parties_desc: "Officers and drummers tour the province's towns and fairs with bounty money, enlisting any man, native or foreign, who will take the King's shilling.\n\n#P +7.5%#! Conscription Rate\n#P +30%#! Training Rate\n#P +10%#! Migration Pull\n\nCannot be given to a State that already has Enlistment Efforts."
+
+ # Recruitment Officers law tooltip line
+ country_aoe_conscription_decree_recruiting_parties_bool: "Unlocks the [concept_aoe_decree_recruiting_parties] [concept_decree]"
+ country_aoe_conscription_decree_recruiting_parties_bool_desc: "States can be given this [concept_decree] while this law is in force. Changing the law removes it."

@@ -1,0 +1,24 @@
+# Age of Enlightenment - EU5 clothing pilot: Charles XII of Sweden (Carolean uniform, after David von Krafft's portrait)
+# Vanilla Vic3 gloves (male_prop_gloves_01) used as they are, in Charles's buff leather (no files copied).
+# (The riding breeches are in aoe_male_legwear_charles.asset, as a copy with a brighter texture.)
+
+entity = {
+	name = "aoe_male_gloves_charles_entity"
+	pdxmesh = "male_prop_gloves_01_mesh"
+
+	attribute = { name = "body_bs_fat"		blend_shape = "md_gloves_bs_fat" }
+	attribute = { name = "body_bs_gaunt"		blend_shape = "md_gloves_bs_gaunt" }
+	attribute = { name = "body_bs_infant"		blend_shape = "md_gloves_bs_infant" }
+	attribute = { name = "body_bs_old"		blend_shape = "md_gloves_bs_old" }
+	attribute = { name = "body_bs_thick"		blend_shape = "md_gloves_bs_thick" }
+	attribute = { name = "body_bs_thin"		blend_shape = "md_gloves_bs_thin" }
+
+	game_data = {
+		portrait_entity_user_data = {
+			portrait_accessory = {
+				pattern_mask = "gfx/models/portraits/attachments/props/male_gloves/generic/md_gloves_masks.dds"
+				variation = "aoe_charles_gloves"
+			}
+		}
+	}
+}

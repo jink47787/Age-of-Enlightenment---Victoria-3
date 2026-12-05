@@ -1,10 +1,21 @@
-﻿law_recruitment_officers = {
+﻿# Conscription Model: the wartime draft (who is called up, how many, how cheaply, who resents it).
+# Army Model (00_army_model.txt) covers the standing army; keep barracks caps, officer clout, XP and morale loss out of this group.
+# Each law unlocks one method in pmg_aoe_recruitment on the conscription center (common/production_methods/00_AoE_military.txt).
+# Conscription centers get their max level only from these laws.
+
+law_recruitment_officers = {
 	group = lawgroup_conscription_model
 
 	icon = "gfx/interface/icons/law_icons/recruitment_officers.dds"
 
 	progressiveness = -100
 
+	modifier = {
+		state_building_conscription_center_max_level_add = 25
+		country_military_wages_mult = 0.15
+		unit_morale_recovery_mult = 0.1
+		country_aoe_conscription_decree_recruiting_parties_bool = yes
+	}
 
 	# AI shouldn't try to abolish institutions
 	ai_will_do = {
@@ -18,12 +29,14 @@ law_land_tied_impressment = {
 
 	icon = "gfx/interface/icons/law_icons/land_impressment.dds"
 
-
-
 	progressiveness = 0
-	
+
+	# The community owes men: drafts from the working population, not from subsistence farms
 	modifier = {
-	
+		state_conscription_rate_add = 0.04
+		state_building_conscription_center_max_level_add = 75
+		country_military_wages_mult = -0.15
+		building_mobilization_cost_mult = -0.1
 	}
 
 }
@@ -36,7 +49,12 @@ law_allotment_system = {
 	progressiveness = 25
 
 	modifier = {
-		
+		state_conscription_rate_add = 0.03
+		state_building_conscription_center_max_level_add = 50
+		building_mobilization_cost_mult = -0.25
+		country_military_wages_mult = -0.1
+		country_peasants_pol_str_mult = 0.1
+		building_subsistence_output_mult = -0.03
 	}
 
 }
@@ -46,10 +64,43 @@ law_levee_en_masse = {
 
 	icon = "gfx/interface/icons/law_icons/levee_en_masse.dds"
 
-	progressiveness = -25
+	progressiveness = 75
 
 	modifier = {
-		
+		state_conscription_rate_add = 0.08
+		state_building_conscription_center_max_level_add = 150
+		country_can_conscript_protected_subsistence_employment_bool = yes
+		military_formation_attrition_risk_mult = 0.15
+	}
+
+}
+
+law_serfdom_tied_impressment = {
+	group = lawgroup_conscription_model
+
+	icon = "gfx/interface/icons/law_icons/serf_impressment.dds"
+
+	progressiveness = -75
+
+	# Only under Heavy Peasant Burden (land reform)
+	is_visible = {
+		has_law = law_type:law_heavy_peasant_burden
+	}
+
+	can_enact = {
+		has_law = law_type:law_heavy_peasant_burden
+	}
+
+	# The lord hands over his serfs: peasants only, subsistence farms included
+	modifier = {
+		state_conscription_rate_add = 0.06
+		state_building_conscription_center_max_level_add = 100
+		country_can_only_conscript_peasants_bool = yes
+		country_can_conscript_protected_subsistence_employment_bool = yes
+		building_mobilization_cost_mult = -0.25
+		country_military_wages_mult = -0.2
+		unit_morale_recovery_mult = -0.15
+		country_aristocrats_pol_str_mult = 0.15
 	}
 
 }

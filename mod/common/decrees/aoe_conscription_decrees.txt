@@ -1,0 +1,52 @@
+﻿# Age of Enlightenment - Conscription Model decrees.
+# Recruiting Parties: the stronger recruitment decree, available only under Recruitment Officers.
+# Can't share a state with vanilla Enlistment Efforts (either version).
+# Icon is a placeholder: renamed copy of vanilla decree_enlistment_efforts.dds, to repaint.
+
+decree_aoe_recruiting_parties = {
+	texture = "gfx/interface/icons/decree/aoe_decree_recruiting_parties.dds"	# copy of vanilla decree_enlistment_efforts.dds
+	# Unlocked by country_trigger, not unlocking_laws, so the law's own "Unlocks ... Decree" line does not repeat
+	# the tooltip line from country_aoe_conscription_decree_recruiting_parties_bool. The game drops the decree
+	# when the trigger stops being true.
+	country_trigger = {
+		has_law = law_type:law_recruitment_officers
+	}
+	state_trigger = {
+		NOT = { has_decree = decree_enlistment_efforts }
+		NOT = { has_decree = decree_enlistment_efforts_tsarpoints }
+	}
+	modifier = {
+		state_conscription_rate_add = 0.075
+		building_training_rate_mult = 0.3
+		state_migration_pull_mult = 0.1
+	}
+	cost = 125
+
+	ai_weight = {
+		value = 0
+		if = {
+			limit = {
+				any_scope_building = {
+					is_building_type = building_barrack
+					count >= 5
+				}
+			}
+			add = 10
+		}
+		if = {
+			limit = {
+				any_scope_building = {
+					is_building_type = building_barrack
+					count >= 10
+				}
+			}
+			add = 15
+		}
+		if = {
+			limit = {
+				scope:country = { is_at_war = yes }
+			}
+			add = 50
+		}
+	}
+}

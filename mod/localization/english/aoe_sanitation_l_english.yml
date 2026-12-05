@@ -1,0 +1,14 @@
+﻿l_english:
+ law_local_sanitation: "Local Sanitation"
+ law_local_sanitation_desc: "Each parish and town looks after itself, with plague bylaws, street scavengers and the burning of infected goods."
+ law_lazaretto_sanitation: "Lazaretto Sanitation"
+ law_lazaretto_sanitation_desc: "Health magistrates hold ships and travellers in quarantine stations, and soldiers man cordons against the plague."
+ law_husbandry_remedies: "Husbandry Remedies"
+ law_husbandry_remedies_desc: "The state fights cattle plague with veterinarians, culling and quarantine, and orders the peasantry to destroy locust eggs."
+ law_charity_hospitals: "Charity Hospitals"
+ law_charity_hospitals_desc: "Hospitals run by the Church and religious orders take in the sick and the dying poor, paid for by alms and endowments."
+ law_free_pratique: "Free Pratique"
+ law_free_pratique_desc: "Port health officers inspect arriving ships, and those with a clean bill of health may land without quarantine."
+
+ state_harvest_condition_locust_swarm_impact_mult: "[GetHarvestConditionType('locust_swarm').GetName] [concept_harvest_condition] Impact"
+ state_harvest_condition_locust_swarm_impact_mult_desc: "An increase or decrease to the impact of Locust Swarms."

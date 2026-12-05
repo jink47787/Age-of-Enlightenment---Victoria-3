@@ -1,0 +1,1380 @@
+﻿### acceptance_min_add
+
+country_greater_nobility_class_acceptance_min_add = {
+	decimals = 0
+	color = good
+	percent = no
+	game_data = {
+		ai_value = 0
+		tags = { cultural_acceptance }
+	}
+}
+
+country_clergy_class_acceptance_min_add = {
+	decimals = 0
+	color = good
+	percent = no
+	game_data = {
+		ai_value = 0
+		tags = { cultural_acceptance }
+	}
+}
+
+country_petty_nobility_class_acceptance_min_add = {
+	decimals = 0
+	color = good
+	percent = no
+	game_data = {
+		ai_value = 0
+		tags = { cultural_acceptance }
+	}
+}
+
+country_landless_nobility_class_acceptance_min_add = {
+	decimals = 0
+	color = good
+	percent = no
+	game_data = {
+		ai_value = 0
+		tags = { cultural_acceptance }
+	}
+}
+
+country_outcast_class_acceptance_min_add = {
+	decimals = 0
+	color = good
+	percent = no
+	game_data = {
+		ai_value = 0
+		tags = { cultural_acceptance }
+	}
+}
+
+country_commoners_class_acceptance_min_add = {
+	decimals = 0
+	color = good
+	percent = no
+	game_data = {
+		ai_value = 0
+		tags = { cultural_acceptance }
+	}
+}
+
+country_titled_nobility_class_acceptance_min_add = {
+	decimals = 0
+	color = good
+	percent = no
+	game_data = {
+		ai_value = 0
+		tags = { cultural_acceptance }
+	}
+}
+
+country_military_service_class_acceptance_min_add = {
+	decimals = 0
+	color = good
+	percent = no
+	game_data = {
+		ai_value = 0
+		tags = { cultural_acceptance }
+	}
+}
+
+country_civil_service_class_acceptance_min_add = {
+	decimals = 0
+	color = good
+	percent = no
+	game_data = {
+		ai_value = 0
+		tags = { cultural_acceptance }
+	}
+}
+
+country_state_clergy_class_acceptance_min_add = {
+	decimals = 0
+	color = good
+	percent = no
+	game_data = {
+		ai_value = 0
+		tags = { cultural_acceptance }
+	}
+}
+
+country_burgher_estate_class_acceptance_min_add = {
+	decimals = 0
+	color = good
+	percent = no
+	game_data = {
+		ai_value = 0
+		tags = { cultural_acceptance }
+	}
+}
+
+country_tax_paying_estates_class_acceptance_min_add = {
+	decimals = 0
+	color = good
+	percent = no
+	game_data = {
+		ai_value = 0
+		tags = { cultural_acceptance }
+	}
+}
+
+country_bonded_class_acceptance_min_add = {
+	decimals = 0
+	color = good
+	percent = no
+	game_data = {
+		ai_value = 0
+		tags = { cultural_acceptance }
+	}
+}
+
+country_patriciate_class_acceptance_min_add = {
+	decimals = 0
+	color = good
+	percent = no
+	game_data = {
+		ai_value = 0
+		tags = { cultural_acceptance }
+	}
+}
+
+country_moneyed_interest_class_acceptance_min_add = {
+	decimals = 0
+	color = good
+	percent = no
+	game_data = {
+		ai_value = 0
+		tags = { cultural_acceptance }
+	}
+}
+
+country_learned_professions_class_acceptance_min_add = {
+	decimals = 0
+	color = good
+	percent = no
+	game_data = {
+		ai_value = 0
+		tags = { cultural_acceptance }
+	}
+}
+
+country_middling_sort_class_acceptance_min_add = {
+	decimals = 0
+	color = good
+	percent = no
+	game_data = {
+		ai_value = 0
+		tags = { cultural_acceptance }
+	}
+}
+
+country_labouring_poor_class_acceptance_min_add = {
+	decimals = 0
+	color = good
+	percent = no
+	game_data = {
+		ai_value = 0
+		tags = { cultural_acceptance }
+	}
+}
+
+country_unfree_class_acceptance_min_add = {
+	decimals = 0
+	color = good
+	percent = no
+	game_data = {
+		ai_value = 0
+		tags = { cultural_acceptance }
+	}
+}
+
+country_rank_and_file_class_acceptance_min_add = {
+	decimals = 0
+	color = good
+	percent = no
+	game_data = {
+		ai_value = 0
+		tags = { cultural_acceptance }
+	}
+}
+
+### acceptance_max_add
+
+country_greater_nobility_class_acceptance_max_add = {
+	decimals = 0
+	color = bad
+	percent = no
+	game_data = {
+		ai_value = 0
+		tags = { cultural_acceptance }
+	}
+}
+
+country_clergy_class_acceptance_max_add = {
+	decimals = 0
+	color = bad
+	percent = no
+	game_data = {
+		ai_value = 0
+		tags = { cultural_acceptance }
+	}
+}
+
+country_petty_nobility_class_acceptance_max_add = {
+	decimals = 0
+	color = bad
+	percent = no
+	game_data = {
+		ai_value = 0
+		tags = { cultural_acceptance }
+	}
+}
+
+country_landless_nobility_class_acceptance_max_add = {
+	decimals = 0
+	color = bad
+	percent = no
+	game_data = {
+		ai_value = 0
+		tags = { cultural_acceptance }
+	}
+}
+
+country_outcast_class_acceptance_max_add = {
+	decimals = 0
+	color = bad
+	percent = no
+	game_data = {
+		ai_value = 0
+		tags = { cultural_acceptance }
+	}
+}
+
+country_commoners_class_acceptance_max_add = {
+	decimals = 0
+	color = bad
+	percent = no
+	game_data = {
+		ai_value = 0
+		tags = { cultural_acceptance }
+	}
+}
+
+country_titled_nobility_class_acceptance_max_add = {
+	decimals = 0
+	color = bad
+	percent = no
+	game_data = {
+		ai_value = 0
+		tags = { cultural_acceptance }
+	}
+}
+
+country_military_service_class_acceptance_max_add = {
+	decimals = 0
+	color = bad
+	percent = no
+	game_data = {
+		ai_value = 0
+		tags = { cultural_acceptance }
+	}
+}
+
+country_civil_service_class_acceptance_max_add = {
+	decimals = 0
+	color = bad
+	percent = no
+	game_data = {
+		ai_value = 0
+		tags = { cultural_acceptance }
+	}
+}
+
+country_state_clergy_class_acceptance_max_add = {
+	decimals = 0
+	color = bad
+	percent = no
+	game_data = {
+		ai_value = 0
+		tags = { cultural_acceptance }
+	}
+}
+
+country_burgher_estate_class_acceptance_max_add = {
+	decimals = 0
+	color = bad
+	percent = no
+	game_data = {
+		ai_value = 0
+		tags = { cultural_acceptance }
+	}
+}
+
+country_tax_paying_estates_class_acceptance_max_add = {
+	decimals = 0
+	color = bad
+	percent = no
+	game_data = {
+		ai_value = 0
+		tags = { cultural_acceptance }
+	}
+}
+
+country_bonded_class_acceptance_max_add = {
+	decimals = 0
+	color = bad
+	percent = no
+	game_data = {
+		ai_value = 0
+		tags = { cultural_acceptance }
+	}
+}
+
+country_patriciate_class_acceptance_max_add = {
+	decimals = 0
+	color = bad
+	percent = no
+	game_data = {
+		ai_value = 0
+		tags = { cultural_acceptance }
+	}
+}
+
+country_moneyed_interest_class_acceptance_max_add = {
+	decimals = 0
+	color = bad
+	percent = no
+	game_data = {
+		ai_value = 0
+		tags = { cultural_acceptance }
+	}
+}
+
+country_learned_professions_class_acceptance_max_add = {
+	decimals = 0
+	color = bad
+	percent = no
+	game_data = {
+		ai_value = 0
+		tags = { cultural_acceptance }
+	}
+}
+
+country_middling_sort_class_acceptance_max_add = {
+	decimals = 0
+	color = bad
+	percent = no
+	game_data = {
+		ai_value = 0
+		tags = { cultural_acceptance }
+	}
+}
+
+country_labouring_poor_class_acceptance_max_add = {
+	decimals = 0
+	color = bad
+	percent = no
+	game_data = {
+		ai_value = 0
+		tags = { cultural_acceptance }
+	}
+}
+
+country_unfree_class_acceptance_max_add = {
+	decimals = 0
+	color = bad
+	percent = no
+	game_data = {
+		ai_value = 0
+		tags = { cultural_acceptance }
+	}
+}
+
+country_rank_and_file_class_acceptance_max_add = {
+	decimals = 0
+	color = bad
+	percent = no
+	game_data = {
+		ai_value = 0
+		tags = { cultural_acceptance }
+	}
+}
+
+### cultural_acceptance_add
+
+country_greater_nobility_class_cultural_acceptance_add = {
+	decimals = 0
+	color = good
+	percent = no
+}
+
+country_clergy_class_cultural_acceptance_add = {
+	decimals = 0
+	color = good
+	percent = no
+}
+
+country_petty_nobility_class_cultural_acceptance_add = {
+	decimals = 0
+	color = good
+	percent = no
+}
+
+country_landless_nobility_class_cultural_acceptance_add = {
+	decimals = 0
+	color = good
+	percent = no
+}
+
+country_outcast_class_cultural_acceptance_add = {
+	decimals = 0
+	color = good
+	percent = no
+}
+
+country_commoners_class_cultural_acceptance_add = {
+	decimals = 0
+	color = good
+	percent = no
+}
+
+country_titled_nobility_class_cultural_acceptance_add = {
+	decimals = 0
+	color = good
+	percent = no
+}
+
+country_military_service_class_cultural_acceptance_add = {
+	decimals = 0
+	color = good
+	percent = no
+}
+
+country_civil_service_class_cultural_acceptance_add = {
+	decimals = 0
+	color = good
+	percent = no
+}
+
+country_state_clergy_class_cultural_acceptance_add = {
+	decimals = 0
+	color = good
+	percent = no
+}
+
+country_burgher_estate_class_cultural_acceptance_add = {
+	decimals = 0
+	color = good
+	percent = no
+}
+
+country_tax_paying_estates_class_cultural_acceptance_add = {
+	decimals = 0
+	color = good
+	percent = no
+}
+
+country_bonded_class_cultural_acceptance_add = {
+	decimals = 0
+	color = good
+	percent = no
+}
+
+country_patriciate_class_cultural_acceptance_add = {
+	decimals = 0
+	color = good
+	percent = no
+}
+
+country_moneyed_interest_class_cultural_acceptance_add = {
+	decimals = 0
+	color = good
+	percent = no
+}
+
+country_learned_professions_class_cultural_acceptance_add = {
+	decimals = 0
+	color = good
+	percent = no
+}
+
+country_middling_sort_class_cultural_acceptance_add = {
+	decimals = 0
+	color = good
+	percent = no
+}
+
+country_labouring_poor_class_cultural_acceptance_add = {
+	decimals = 0
+	color = good
+	percent = no
+}
+
+country_unfree_class_cultural_acceptance_add = {
+	decimals = 0
+	color = good
+	percent = no
+}
+
+country_rank_and_file_class_cultural_acceptance_add = {
+	decimals = 0
+	color = good
+	percent = no
+}
+
+### cultural_acceptance_mult
+
+country_greater_nobility_class_cultural_acceptance_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_clergy_class_cultural_acceptance_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_petty_nobility_class_cultural_acceptance_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_landless_nobility_class_cultural_acceptance_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_outcast_class_cultural_acceptance_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_commoners_class_cultural_acceptance_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_titled_nobility_class_cultural_acceptance_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_military_service_class_cultural_acceptance_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_civil_service_class_cultural_acceptance_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_state_clergy_class_cultural_acceptance_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_burgher_estate_class_cultural_acceptance_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_tax_paying_estates_class_cultural_acceptance_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_bonded_class_cultural_acceptance_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_patriciate_class_cultural_acceptance_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_moneyed_interest_class_cultural_acceptance_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_learned_professions_class_cultural_acceptance_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_middling_sort_class_cultural_acceptance_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_labouring_poor_class_cultural_acceptance_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_unfree_class_cultural_acceptance_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_rank_and_file_class_cultural_acceptance_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+### education_access_add
+
+country_greater_nobility_class_education_access_add = {
+	decimals = 0
+	color = good
+	percent = no
+}
+
+country_clergy_class_education_access_add = {
+	decimals = 0
+	color = good
+	percent = no
+}
+
+country_petty_nobility_class_education_access_add = {
+	decimals = 0
+	color = good
+	percent = no
+}
+
+country_landless_nobility_class_education_access_add = {
+	decimals = 0
+	color = good
+	percent = no
+}
+
+country_outcast_class_education_access_add = {
+	decimals = 0
+	color = good
+	percent = no
+}
+
+country_commoners_class_education_access_add = {
+	decimals = 0
+	color = good
+	percent = no
+}
+
+country_titled_nobility_class_education_access_add = {
+	decimals = 0
+	color = good
+	percent = no
+}
+
+country_military_service_class_education_access_add = {
+	decimals = 0
+	color = good
+	percent = no
+}
+
+country_civil_service_class_education_access_add = {
+	decimals = 0
+	color = good
+	percent = no
+}
+
+country_state_clergy_class_education_access_add = {
+	decimals = 0
+	color = good
+	percent = no
+}
+
+country_burgher_estate_class_education_access_add = {
+	decimals = 0
+	color = good
+	percent = no
+}
+
+country_tax_paying_estates_class_education_access_add = {
+	decimals = 0
+	color = good
+	percent = no
+}
+
+country_bonded_class_education_access_add = {
+	decimals = 0
+	color = good
+	percent = no
+}
+
+country_patriciate_class_education_access_add = {
+	decimals = 0
+	color = good
+	percent = no
+}
+
+country_moneyed_interest_class_education_access_add = {
+	decimals = 0
+	color = good
+	percent = no
+}
+
+country_learned_professions_class_education_access_add = {
+	decimals = 0
+	color = good
+	percent = no
+}
+
+country_middling_sort_class_education_access_add = {
+	decimals = 0
+	color = good
+	percent = no
+}
+
+country_labouring_poor_class_education_access_add = {
+	decimals = 0
+	color = good
+	percent = no
+}
+
+country_unfree_class_education_access_add = {
+	decimals = 0
+	color = good
+	percent = no
+}
+
+country_rank_and_file_class_education_access_add = {
+	decimals = 0
+	color = good
+	percent = no
+}
+
+### education_access_mult
+
+country_greater_nobility_class_education_access_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_petty_nobility_class_education_access_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_landless_nobility_class_education_access_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_outcast_class_education_access_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_commoners_class_education_access_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_titled_nobility_class_education_access_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_military_service_class_education_access_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_civil_service_class_education_access_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_state_clergy_class_education_access_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_burgher_estate_class_education_access_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_tax_paying_estates_class_education_access_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_bonded_class_education_access_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_patriciate_class_education_access_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_moneyed_interest_class_education_access_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_learned_professions_class_education_access_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_middling_sort_class_education_access_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_labouring_poor_class_education_access_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_unfree_class_education_access_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_clergy_class_education_access_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_rank_and_file_class_education_access_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+### qualification_growth_add
+
+country_greater_nobility_class_qualification_growth_add = {
+	decimals = 0
+	color = good
+	percent = no
+}
+
+country_clergy_class_qualification_growth_add = {
+	decimals = 0
+	color = good
+	percent = no
+}
+
+country_petty_nobility_class_qualification_growth_add = {
+	decimals = 0
+	color = good
+	percent = no
+}
+
+country_landless_nobility_class_qualification_growth_add = {
+	decimals = 0
+	color = good
+	percent = no
+}
+
+country_outcast_class_qualification_growth_add = {
+	decimals = 0
+	color = good
+	percent = no
+}
+
+country_commoners_class_qualification_growth_add = {
+	decimals = 0
+	color = good
+	percent = no
+}
+
+country_titled_nobility_class_qualification_growth_add = {
+	decimals = 0
+	color = good
+	percent = no
+}
+
+country_military_service_class_qualification_growth_add = {
+	decimals = 0
+	color = good
+	percent = no
+}
+
+country_civil_service_class_qualification_growth_add = {
+	decimals = 0
+	color = good
+	percent = no
+}
+
+country_state_clergy_class_qualification_growth_add = {
+	decimals = 0
+	color = good
+	percent = no
+}
+
+country_burgher_estate_class_qualification_growth_add = {
+	decimals = 0
+	color = good
+	percent = no
+}
+
+country_tax_paying_estates_class_qualification_growth_add = {
+	decimals = 0
+	color = good
+	percent = no
+}
+
+country_bonded_class_qualification_growth_add = {
+	decimals = 0
+	color = good
+	percent = no
+}
+
+country_patriciate_class_qualification_growth_add = {
+	decimals = 0
+	color = good
+	percent = no
+}
+
+country_moneyed_interest_class_qualification_growth_add = {
+	decimals = 0
+	color = good
+	percent = no
+}
+
+country_learned_professions_class_qualification_growth_add = {
+	decimals = 0
+	color = good
+	percent = no
+}
+
+country_middling_sort_class_qualification_growth_add = {
+	decimals = 0
+	color = good
+	percent = no
+}
+
+country_labouring_poor_class_qualification_growth_add = {
+	decimals = 0
+	color = good
+	percent = no
+}
+
+country_unfree_class_qualification_growth_add = {
+	decimals = 0
+	color = good
+	percent = no
+}
+
+country_rank_and_file_class_qualification_growth_add = {
+	decimals = 0
+	color = good
+	percent = no
+}
+
+### qualification_growth_mult
+
+country_greater_nobility_class_qualification_growth_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_clergy_class_qualification_growth_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_petty_nobility_class_qualification_growth_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_landless_nobility_class_qualification_growth_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_outcast_class_qualification_growth_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_commoners_class_qualification_growth_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_titled_nobility_class_qualification_growth_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_military_service_class_qualification_growth_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_civil_service_class_qualification_growth_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_state_clergy_class_qualification_growth_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_burgher_estate_class_qualification_growth_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_tax_paying_estates_class_qualification_growth_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_bonded_class_qualification_growth_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_patriciate_class_qualification_growth_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_moneyed_interest_class_qualification_growth_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_learned_professions_class_qualification_growth_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_middling_sort_class_qualification_growth_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_labouring_poor_class_qualification_growth_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_unfree_class_qualification_growth_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_rank_and_file_class_qualification_growth_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+### qualification_growth_same_class_mult
+
+country_greater_nobility_class_qualification_growth_same_class_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_clergy_class_qualification_growth_same_class_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_petty_nobility_class_qualification_growth_same_class_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_landless_nobility_class_qualification_growth_same_class_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_outcast_class_qualification_growth_same_class_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_commoners_class_qualification_growth_same_class_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_titled_nobility_class_qualification_growth_same_class_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_military_service_class_qualification_growth_same_class_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_civil_service_class_qualification_growth_same_class_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_state_clergy_class_qualification_growth_same_class_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_burgher_estate_class_qualification_growth_same_class_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_tax_paying_estates_class_qualification_growth_same_class_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_bonded_class_qualification_growth_same_class_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_patriciate_class_qualification_growth_same_class_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_moneyed_interest_class_qualification_growth_same_class_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_learned_professions_class_qualification_growth_same_class_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_middling_sort_class_qualification_growth_same_class_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_labouring_poor_class_qualification_growth_same_class_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_unfree_class_qualification_growth_same_class_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_rank_and_file_class_qualification_growth_same_class_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+### qualification_growth_other_class_mult
+
+country_greater_nobility_class_qualification_growth_other_class_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_clergy_class_qualification_growth_other_class_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_petty_nobility_class_qualification_growth_other_class_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_landless_nobility_class_qualification_growth_other_class_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_outcast_class_qualification_growth_other_class_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_commoners_class_qualification_growth_other_class_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_titled_nobility_class_qualification_growth_other_class_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_military_service_class_qualification_growth_other_class_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_civil_service_class_qualification_growth_other_class_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_state_clergy_class_qualification_growth_other_class_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_burgher_estate_class_qualification_growth_other_class_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_tax_paying_estates_class_qualification_growth_other_class_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_bonded_class_qualification_growth_other_class_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_patriciate_class_qualification_growth_other_class_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_moneyed_interest_class_qualification_growth_other_class_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_learned_professions_class_qualification_growth_other_class_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_middling_sort_class_qualification_growth_other_class_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_labouring_poor_class_qualification_growth_other_class_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_unfree_class_qualification_growth_other_class_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_rank_and_file_class_qualification_growth_other_class_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+

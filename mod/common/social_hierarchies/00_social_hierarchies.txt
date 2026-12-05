@@ -25,18 +25,78 @@ edo_system = {
 
 strat_aristo = {
 	pop_criteria = {
-	
+		OR = {
+			pop_has_primary_culture = yes
+			custom_tooltip = {
+				text = aoe_sh_shared_heritage_group_tt
+				this.culture = {
+					shares_heritage_trait_group_with_any_primary_culture = prev.owner
+				}
+			}
+			custom_tooltip = {
+				text = aoe_sh_shared_language_group_tt
+				this.culture = {
+					shares_language_trait_group_with_any_primary_culture = prev.owner
+				}
+			}
+			custom_tooltip = {
+				text = aoe_sh_shared_faith_tt
+				this.religion = {
+					shares_heritage_trait_with_state_religion = prev.owner
+				}
+			}
+		}
 	}
 }
 
 landed_elite = {
 	pop_criteria = {
-	
+		OR = {
+			pop_has_primary_culture = yes
+			custom_tooltip = {
+				text = aoe_sh_shared_heritage_group_tt
+				this.culture = {
+					shares_heritage_trait_group_with_any_primary_culture = prev.owner
+				}
+			}
+			custom_tooltip = {
+				text = aoe_sh_shared_language_group_tt
+				this.culture = {
+					shares_language_trait_group_with_any_primary_culture = prev.owner
+				}
+			}
+			custom_tooltip = {
+				text = aoe_sh_shared_faith_tt
+				this.religion = {
+					shares_heritage_trait_with_state_religion = prev.owner
+				}
+			}
+		}
 	}
 }
 
 state_service_aristo = {
 	pop_criteria = {
-	
+		OR = {
+			pop_has_primary_culture = yes
+			custom_tooltip = {
+				text = aoe_sh_shared_heritage_group_tt
+				this.culture = {
+					shares_heritage_trait_group_with_any_primary_culture = prev.owner
+				}
+			}
+			custom_tooltip = {
+				text = aoe_sh_shared_language_group_tt
+				this.culture = {
+					shares_language_trait_group_with_any_primary_culture = prev.owner
+				}
+			}
+			custom_tooltip = {
+				text = aoe_sh_shared_faith_tt
+				this.religion = {
+					shares_heritage_trait_with_state_religion = prev.owner
+				}
+			}
+		}
 	}
 }

@@ -1,169 +1,208 @@
-﻿# Very high liberalism, e.g. USA
+﻿# Age of Enlightenment starting setups.
+# Each country in common/history/countries/aoe_countries.txt calls one political setup, one
+# economy setup and one church setup, then its own activate_law lines, which win over the setup (last law in a group wins).
+# No setup sets the legislature: each country's own Estate Diet / Separation of Powers /
+# Supreme Legislature line decides, and Estate Diet is the default.
 
-effect_starting_politics_liberal = {
-	activate_law = law_type:law_presidential_republic
-	activate_law = law_type:law_total_separation
-	activate_law = law_type:law_landed_elite
-	activate_law = law_type:law_census_voting
-	activate_law = law_type:law_per_capita_based_taxation
-	activate_law = law_type:law_elected_bureaucrats
-	activate_law = law_type:law_private_schools
-	activate_law = law_type:law_interventionism
-	activate_law = law_type:law_mercantilism
-	activate_law = law_type:law_racial_segregation
-	activate_law = law_type:law_professional_army
-	activate_law = law_type:law_no_migration_controls
-	activate_law = law_type:law_peasant_proprietorship
-	#if = {
-	#	limit = {
-	#		has_law = law_type:law_strat_aristo
-	#	}
-	#	set_social_hierarchy = strat_aristo
-	#}
-}
+#################
+# POLITICAL SETUPS
+#################
 
-effect_starting_politics_conservative = {
+# Absolutist monarchy: the ruler governs through an appointed administration and a centralized court.
+# Given sparingly (France, Sweden).
+effect_starting_politics_absolutist = {
 	activate_law = law_type:law_monarchy
-	if = {
-		limit = {
-			country_is_islamic = yes
-		}
-		activate_law = law_type:law_people_of_the_book
-	}
-	else = {
-		activate_law = law_type:law_sovereign_rel_authority
-	}
-	activate_law = law_type:law_oligarchy
+	activate_law = law_type:law_autocracy
+	activate_law = law_type:law_strat_aristo
 	activate_law = law_type:law_appointed_bureaucrats
-	activate_law = law_type:law_religious_schools
-	activate_law = law_type:law_local_police
-	activate_law = law_type:law_per_capita_based_taxation
-	activate_law = law_type:law_strat_aristo
-	activate_law = law_type:law_interventionism
-	activate_law = law_type:law_mercantilism
-	activate_law = law_type:law_censorship
-	activate_law = law_type:law_migration_controls
-	activate_law = law_type:law_professional_army
-	activate_law = law_type:law_tenant_farmers
-	#if = {
-	#	limit = {
-	#		has_law = law_type:law_strat_aristo
-	#	}
-	#	set_social_hierarchy = strat_aristo
-	#}
+	activate_law = law_type:law_centralized_court
+	activate_law = law_type:law_unified_executive
+	# Taxation (Age of Enlightenment)
+	activate_law = law_type:law_commoners_only_taxation
+	activate_law = law_type:law_medium_land_tax
+	activate_law = law_type:law_medium_consumption_tax
+	activate_law = law_type:law_low_per_capita_tax
+	activate_law = law_type:law_no_guild_tax
+	activate_law = law_type:law_no_income_tax
+	activate_law = law_type:law_lese_majeste
+	activate_law = law_type:law_heavy_mercantilism
+	activate_law = law_type:law_ecclesiastical_universities
+	activate_law = law_type:law_officer_corps_centred
 }
 
-effect_starting_politics_reactionary = {
-	activate_law = law_type:law_monarchy
-	if = {
-		limit = {
-			country_is_islamic = yes
-		}
-		activate_law = law_type:law_people_of_the_book
-	}
-	else = {
-		activate_law = law_type:law_sovereign_rel_authority
-	}
-	activate_law = law_type:law_autocracy
-	activate_law = law_type:law_per_capita_based_taxation
-	activate_law = law_type:law_local_police
-	activate_law = law_type:law_hereditary_bureaucrats
-	activate_law = law_type:law_strat_aristo
-	activate_law = law_type:law_interventionism
-	activate_law = law_type:law_mercantilism
-	activate_law = law_type:law_censorship
-	activate_law = law_type:law_professional_army
-	activate_law = law_type:law_migration_controls
-	activate_law = law_type:law_professional_army
-	activate_law = law_type:law_tenant_farmers
-	activate_law = law_type:law_guild_system
-	#if = {
-	#	limit = {
-	#		has_law = law_type:law_strat_aristo
-	#	}
-	#	set_social_hierarchy = strat_aristo
-	#}
-}
-
+# Traditional monarchy (the default). Decentralized nations get a chiefdom branch.
+# Free speech: Lese-majeste for monarchies, Traditional Ostracism for decentralized nations.
+# Countries on the lowest recognized tech tier keep their own Traditional Ostracism line in history.
 effect_starting_politics_traditional = {
-	if = {
-		limit = {
-			country_is_islamic = yes
-		}
-		activate_law = law_type:law_people_of_the_book
-	}
-	else = {
-		activate_law = law_type:law_sovereign_rel_authority
-	}
 	activate_law = law_type:law_autocracy
-	activate_law = law_type:law_hereditary_bureaucrats
 	activate_law = law_type:law_strat_aristo
-	activate_law = law_type:law_traditionalism
-	activate_law = law_type:law_right_of_assembly
-	activate_law = law_type:law_peasant_levies
-	activate_law = law_type:law_closed_borders
-	activate_law = law_type:law_guild_system
+	activate_law = law_type:law_hereditary_bureaucrats
+	# Taxation (Age of Enlightenment)
+	activate_law = law_type:law_commoners_only_taxation
+	activate_law = law_type:law_low_consumption_tax
+	activate_law = law_type:law_no_per_capita_tax
+	activate_law = law_type:law_no_guild_tax
+	activate_law = law_type:law_no_income_tax
+	activate_law = law_type:law_aristocratic_tutorage
+	activate_law = law_type:law_regimental_proprietor
 	if = {
 		limit = {
 			is_country_type = decentralized
 		}
 		activate_law = law_type:law_chiefdom
-		activate_law = law_type:law_consumption_based_taxation
+		activate_law = law_type:law_no_home_affairs
+		activate_law = law_type:law_outlawed_dissent # Traditional Ostracism
+		activate_law = law_type:law_low_land_tax
 		activate_law = law_type:law_isolationism
-		activate_law = law_type:law_consumption_based_taxation
-		activate_law = law_type:law_right_of_assembly
-		activate_law = law_type:law_serfdom
-		activate_law = law_type:law_closed_borders
 	}
 	else = {
 		activate_law = law_type:law_monarchy
-		activate_law = law_type:law_land_based_taxation
-		activate_law = law_type:law_mercantilism
-		activate_law = law_type:law_land_based_taxation
-		activate_law = law_type:law_serfdom
-		activate_law = law_type:law_right_of_assembly
-		activate_law = law_type:law_closed_borders
+		activate_law = law_type:law_courts_and_sovereign_councils
+		activate_law = law_type:law_lese_majeste
+		activate_law = law_type:law_medium_land_tax
+		activate_law = law_type:law_light_mercantilism
 	}
-	#if = {
-	#	limit = {
-	#		has_law = law_type:law_strat_aristo
-	#	}
-	#	set_social_hierarchy = strat_aristo
-	#}
 }
 
-effect_starting_politics_princely_state = {
+# Parliamentary monarchy: an assembly of estates or a parliament shares power with the crown.
+effect_starting_politics_parliamentary = {
+	activate_law = law_type:law_monarchy
+	activate_law = law_type:law_exclusion_from_public_office
+	activate_law = law_type:law_oligarchy
+	activate_law = law_type:law_strat_aristo
+	activate_law = law_type:law_appointed_bureaucrats
+	activate_law = law_type:law_courts_and_sovereign_councils
+	# Taxation (Age of Enlightenment)
+	activate_law = law_type:law_estate_contributions
+	activate_law = law_type:law_medium_land_tax
+	activate_law = law_type:law_medium_consumption_tax
+	activate_law = law_type:law_low_per_capita_tax
+	activate_law = law_type:law_no_guild_tax
+	activate_law = law_type:law_no_income_tax
+	activate_law = law_type:law_lese_majeste
+	activate_law = law_type:law_light_mercantilism
+	activate_law = law_type:law_ecclesiastical_universities
+	activate_law = law_type:law_regimental_proprietor
+}
+
+# Merchant republic: a city or maritime republic governed by its patrician and merchant councils.
+effect_starting_politics_merchant_republic = {
+	activate_law = law_type:law_presidential_republic
+	activate_law = law_type:law_exclusion_from_public_office
+	activate_law = law_type:law_wealth_voting
+	activate_law = law_type:law_middling_sort_represented
+	activate_law = law_type:law_lifetime_appointed
+	activate_law = law_type:law_courts_and_sovereign_councils
+	# Taxation (Age of Enlightenment)
+	activate_law = law_type:law_estate_contributions
+	activate_law = law_type:law_low_land_tax
+	activate_law = law_type:law_medium_consumption_tax
+	activate_law = law_type:law_low_per_capita_tax
+	activate_law = law_type:law_low_guild_tax
+	activate_law = law_type:law_no_income_tax
+	activate_law = law_type:law_lese_majeste
+	activate_law = law_type:law_light_mercantilism
+	activate_law = law_type:law_state_sponsored_universities
+	activate_law = law_type:law_regimental_proprietor
+}
+
+###############
+# ECONOMY SETUPS
+###############
+# No setup gives Serfdom-Tied Impressment (Mateusz): serf economies start on Land-Tied Impressment.
+# Migration law is set here, not in the political setups. Serf Retrieval comes after Heavy Peasant Burden,
+# which it requires.
+
+# Proto-capitalist: enclosure and tenant farming, weak guilds, exchanges, chartered companies.
+effect_starting_economy_proto_capitalist = {
+	activate_law = law_type:law_tenant_farmers
+	activate_law = law_type:law_free_enterprise
+	activate_law = law_type:law_open_price_signals
+	activate_law = law_type:law_alienable_property
+	activate_law = law_type:law_commercialism
+	activate_law = law_type:law_monopolies_allowed
+	activate_law = law_type:law_recruitment_officers
+	activate_law = law_type:law_open_migration
+}
+
+# Traditional economy (the default): free peasants owing seigneurial dues, guild towns, regulated prices.
+effect_starting_economy_traditional = {
+	activate_law = law_type:law_symbolic_lordship
+	activate_law = law_type:law_feudal_guild_rights
+	activate_law = law_type:law_regulated_prices
+	activate_law = law_type:law_customary_rights
+	activate_law = law_type:law_artisanalism
+	activate_law = law_type:law_monopolies_allowed
+	activate_law = law_type:law_land_tied_impressment
+	activate_law = law_type:law_urban_freedom
+}
+
+# Serf economy: estate farming on bound labour, land held by the nobility.
+effect_starting_economy_serf = {
+	activate_law = law_type:law_heavy_peasant_burden
+	activate_law = law_type:law_feudal_guild_rights
+	activate_law = law_type:law_limited_exchange
+	activate_law = law_type:law_noble_privileges
+	activate_law = law_type:law_agrarianism_investment
+	activate_law = law_type:law_monopolies_allowed
+	activate_law = law_type:law_land_tied_impressment
+	activate_law = law_type:law_serf_retrieval
+}
+
+# Free peasant economy: freeholding peasants with no lords over them.
+effect_starting_economy_free_peasant = {
+	activate_law = law_type:law_peasant_proprietorship
+	activate_law = law_type:law_feudal_guild_rights
+	activate_law = law_type:law_regulated_prices
+	activate_law = law_type:law_customary_rights
+	activate_law = law_type:law_agrarianism_investment
+	activate_law = law_type:law_monopolies_unallowed
+	activate_law = law_type:law_land_tied_impressment
+	activate_law = law_type:law_urban_freedom
+}
+
+# Tribal economy: decentralized nations without market towns or a money economy.
+effect_starting_economy_tribal = {
+	activate_law = law_type:law_symbolic_lordship
+	activate_law = law_type:law_urbanism_repressed
+	activate_law = law_type:law_barter_system
+	activate_law = law_type:law_customary_rights
+	activate_law = law_type:law_agrarianism_investment
+	activate_law = law_type:law_monopolies_unallowed
+	activate_law = law_type:law_land_tied_impressment
+	activate_law = law_type:law_closed_borders
+}
+
+###############
+# CHURCH SETUPS
+###############
+# Each country calls one after its economy setup. Islamic countries also tolerate the People of the Book.
+
+# State Church: the ruler heads the church (the Protestant countries).
+effect_starting_church_state_church = {
+	activate_law = law_type:law_cesaropapism
 	if = {
 		limit = {
 			country_is_islamic = yes
 		}
 		activate_law = law_type:law_people_of_the_book
 	}
-	else = {
-		activate_law = law_type:law_sovereign_rel_authority
-	}
-	activate_law = law_type:law_autocracy
-	activate_law = law_type:law_land_based_taxation
-	activate_law = law_type:law_hereditary_bureaucrats
-	activate_law = law_type:law_strat_aristo
-	activate_law = law_type:law_traditionalism
-	activate_law = law_type:law_right_of_assembly
-	activate_law = law_type:law_professional_army
-	activate_law = law_type:law_migration_controls
-	activate_law = law_type:law_monarchy
-	activate_law = law_type:law_mercantilism
-	activate_law = law_type:law_tenant_farmers
-	activate_law = law_type:law_right_of_assembly
-	activate_law = law_type:law_debt_slavery
-	activate_law = law_type:law_hindu_caste_not_enforced
-	activate_law = law_type:law_guild_system
-	#if = {
-	#	limit = {
-	#		has_law = law_type:law_strat_aristo
-	#	}
-	#	set_social_hierarchy = strat_aristo
-	#}
 }
+
+# Independent Church: the church governs itself under its own hierarchy (everyone else).
+effect_starting_church_independent_church = {
+	activate_law = law_type:law_sovereign_rel_authority
+	if = {
+		limit = {
+			country_is_islamic = yes
+		}
+		activate_law = law_type:law_people_of_the_book
+	}
+}
+
+#################
+# OTHER HELPERS
+#################
 
 effect_SH_strat_aristo = {
 	THIS = {
@@ -180,6 +219,12 @@ effect_SH_state_service_aristo = {
 effect_SH_landed_elite = {
 	THIS = {
 	set_social_hierarchy = landed_elite
+	}
+}
+
+effect_SH_default = {
+	THIS = {
+	set_social_hierarchy = default_social_hierarchy
 	}
 }
 

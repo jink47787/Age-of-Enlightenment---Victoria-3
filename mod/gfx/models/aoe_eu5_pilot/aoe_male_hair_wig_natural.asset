@@ -1,0 +1,122 @@
+# Age of Enlightenment - EU5 clothing pilot
+# The same EU5 long wig, but dyed in the character's own DNA hair colour, like vanilla hair.
+# How: Vic3's hair shader tints by the normal map's blue channel (0 = never tint). EU5 ships that channel empty,
+# so aoe_male_hair_wig_natural_normal.dds is the EU5 normal map with blue set to full on the hair and 0 on the red ribbon.
+# aoe_male_hair_wig_natural_diffuse.dds is the EU5 texture brought to the brightness/tone of vanilla male_hair_european_01,
+# so it takes a hair colour the same way vanilla hair, beards and moustaches do. The ribbon is left untouched.
+
+pdxmesh = {
+	name = "aoe_male_hair_wig_long_natural_mesh"
+	file = "aoe_male_hair_powdered_wig.mesh"
+
+	meshsettings = {
+		name = "male_north_german_hair_powdered_wig_longer_edgeShape"
+		index = 0
+		texture_diffuse = "aoe_male_hair_wig_natural_diffuse.dds"
+		texture_normal = "aoe_male_hair_wig_natural_normal.dds"
+		texture_specular = "aoe_male_hair_wig_properties.dds"
+		shader = "portrait_hair"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+
+	meshsettings = {
+		name = "male_north_german_hair_powdered_wig_longer_ponytailShape"
+		index = 0
+		texture_diffuse = "aoe_male_hair_wig_natural_diffuse.dds"
+		texture_normal = "aoe_male_hair_wig_natural_normal.dds"
+		texture_specular = "aoe_male_hair_wig_properties.dds"
+		shader = "portrait_hair"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+
+	meshsettings = {
+		name = "male_north_german_hair_powdered_wig_ponytail_tieShape"
+		index = 0
+		texture_diffuse = "aoe_male_hair_wig_natural_diffuse.dds"
+		texture_normal = "aoe_male_hair_wig_natural_normal.dds"
+		texture_specular = "aoe_male_hair_wig_properties.dds"
+		shader = "portrait_hair"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+
+	meshsettings = {
+		name = "male_north_german_hair_powdered_wig_ponytail_sidesShape"
+		index = 0
+		texture_diffuse = "aoe_male_hair_wig_natural_diffuse.dds"
+		texture_normal = "aoe_male_hair_wig_natural_normal.dds"
+		texture_specular = "aoe_male_hair_wig_properties.dds"
+		shader = "portrait_hair"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "aoe_male_hair_wig_long_natural_entity"
+	pdxmesh = "aoe_male_hair_wig_long_natural_mesh"
+
+	game_data = {
+		portrait_entity_user_data = {
+			color_mask_remap_interval = {
+				interval = {0.0 1.0}
+			}
+		}
+	}
+}
+
+pdxmesh = {
+	name = "aoe_male_hair_wig_long_natural_no_top_mesh"
+	file = "aoe_male_hair_powdered_wig_no_top.mesh"
+
+	meshsettings = {
+		name = "male_north_german_hair_powdered_wig_longer_edgeShape"
+		index = 0
+		texture_diffuse = "aoe_male_hair_wig_natural_diffuse.dds"
+		texture_normal = "aoe_male_hair_wig_natural_normal.dds"
+		texture_specular = "aoe_male_hair_wig_properties.dds"
+		shader = "portrait_hair"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+
+	meshsettings = {
+		name = "male_north_german_hair_powdered_wig_longer_ponytailShape"
+		index = 0
+		texture_diffuse = "aoe_male_hair_wig_natural_diffuse.dds"
+		texture_normal = "aoe_male_hair_wig_natural_normal.dds"
+		texture_specular = "aoe_male_hair_wig_properties.dds"
+		shader = "portrait_hair"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+
+	meshsettings = {
+		name = "male_north_german_hair_powdered_wig_ponytail_tieShape"
+		index = 0
+		texture_diffuse = "aoe_male_hair_wig_natural_diffuse.dds"
+		texture_normal = "aoe_male_hair_wig_natural_normal.dds"
+		texture_specular = "aoe_male_hair_wig_properties.dds"
+		shader = "portrait_hair"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+
+	meshsettings = {
+		name = "male_north_german_hair_powdered_wig_ponytail_sidesShape"
+		index = 0
+		texture_diffuse = "aoe_male_hair_wig_natural_diffuse.dds"
+		texture_normal = "aoe_male_hair_wig_natural_normal.dds"
+		texture_specular = "aoe_male_hair_wig_properties.dds"
+		shader = "portrait_hair"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "aoe_male_hair_wig_long_natural_no_top_entity"
+	pdxmesh = "aoe_male_hair_wig_long_natural_no_top_mesh"
+
+	game_data = {
+		portrait_entity_user_data = {
+			color_mask_remap_interval = {
+				interval = {0.0 1.0}
+			}
+		}
+	}
+}

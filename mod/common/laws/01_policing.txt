@@ -1,0 +1,3 @@
+﻿# Age of Enlightenment - Policing is folded into Internal Security (common/laws/00_internal_security.txt).
+# This file replaces vanilla's common/laws/01_policing.txt so its laws (No/Local/Dedicated/Militarized Police) no longer load.
+# lawgroup_policing is already commented out in common/law_groups/00_laws.txt.

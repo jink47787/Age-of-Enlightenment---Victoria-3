@@ -1,0 +1,143 @@
+﻿# Age of Enlightenment - EU5 clothing pilot
+
+# Powdered wig. Sets "no_hair" so any vanilla hairstyle on the same character hides itself.
+# Under a hat that sets "cap1" it switches to the no-top version.
+aoe_male_hair_powdered_wig = {
+	set_tags = "no_hair"
+	entity = { required_tags = "cap1"				shared_pose_entity = head		entity = "aoe_male_hair_powdered_wig_no_top_entity" }
+	entity = { required_tags = ""					shared_pose_entity = head		entity = "aoe_male_hair_powdered_wig_entity" }
+}
+
+# The same long wig, dyed in the character's own DNA hair colour (like vanilla hair).
+aoe_male_hair_wig_long_natural = {
+	set_tags = "no_hair"
+	entity = { required_tags = "cap1"				shared_pose_entity = head		entity = "aoe_male_hair_wig_long_natural_no_top_entity" }
+	entity = { required_tags = ""					shared_pose_entity = head		entity = "aoe_male_hair_wig_long_natural_entity" }
+}
+
+# Noble tricorn. Sets "cap1" so hair under it switches to its cap version.
+aoe_male_headgear_tricorn_noble = {
+	set_tags = "cap1"
+	entity = { required_tags = ""					shared_pose_entity = head		entity = "aoe_male_headgear_tricorn_noble_entity" }
+}
+
+# Vanilla moustache male_mustache_european_03 (base game model, coloured by DNA hair colour like any vanilla moustache).
+# Unlike the vanilla accessory it has no "no_beard" entity, and it sets "no_beard" itself,
+# so every vanilla beard and moustache on the same character hides and this one is the only facial hair shown.
+aoe_male_mustache_european_03 = {
+	set_tags = "no_beard"
+	entity = { required_tags = ""					shared_pose_entity = head		entity = "male_mustache_european_03_entity" }
+}
+
+# ---- Frederick test: EU5 late-era clothing, worn over Vic3 legwear ----
+# Late-era three-piece suit (coat, waistcoat, breeches). Shrinks the body under it like vanilla coats.
+aoe_male_clothes_ditto_suit_high = {
+	set_tags = "shrink_arms,shrink_chest,shrink_belly"
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_clothes_ditto_suit_high_entity" }
+}
+
+# Royal ermine mantle
+aoe_male_cape_royal_ermine = {
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_cape_royal_ermine_entity" }
+}
+
+# Late-era sash
+aoe_male_sash_late = {
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_sash_late_entity" }
+}
+
+# ---- Frederick of Brandenburg: the same pieces in fixed colours, plus the coat skirt ----
+aoe_male_clothes_ditto_suit_frederick = {
+	set_tags = "shrink_arms,shrink_chest,shrink_belly"
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_clothes_ditto_suit_frederick_entity" }
+}
+aoe_male_cape_royal_ermine_frederick = {
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_cape_royal_ermine_frederick_entity" }
+}
+aoe_male_sash_frederick = {
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_sash_frederick_entity" }
+}
+# Coat skirt worn under the suit (the EU5 coat stops at the hips)
+aoe_male_coat_skirt_frederick = {
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_coat_skirt_frederick_entity" }
+}
+
+# ---- Charles XII of Sweden: Carolean uniform in fixed colours ----
+# Long coat converted from EU5 (late-era long coat with collar). Shrinks the body under it like vanilla coats.
+aoe_male_clothes_long_coat_charles = {
+	set_tags = "shrink_arms,shrink_chest,shrink_belly"
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_clothes_long_coat_charles_entity" }
+}
+# Coat skirt below the long coat, cut from the vanilla Tocqueville coat
+aoe_male_coat_skirt_charles = {
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_coat_skirt_charles_entity" }
+}
+# Broad sword belt (vanilla military belt made taller)
+aoe_male_belt_charles = {
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_belt_charles_entity" }
+}
+# Vanilla riding breeches with tall boots (male_legwear_european_military_01) in buff
+aoe_male_legwear_charles = {
+	set_tags = "shrink_legs"
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_legwear_charles_entity" }
+}
+# Vanilla gloves (male_prop_gloves_01) in buff leather
+aoe_male_gloves_charles = {
+	set_tags = "shrink_arms,shrink_chest,shrink_belly"
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_gloves_charles_entity" }
+}
+# Gauntlet cuffs over the coat cuffs, in the same leather as the gloves
+aoe_male_gauntlet_cuffs_charles = {
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_gauntlet_cuffs_charles_entity" }
+}
+
+# ---- European monarchs: EU5 late-era suit and matching coat skirt, seven colourways ----
+aoe_male_clothes_ditto_suit_monarch_1 = {
+	set_tags = "shrink_arms,shrink_chest,shrink_belly"
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_clothes_ditto_suit_monarch_1_entity" }
+}
+aoe_male_coat_skirt_monarch_1 = {
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_coat_skirt_monarch_1_entity" }
+}
+aoe_male_clothes_ditto_suit_monarch_2 = {
+	set_tags = "shrink_arms,shrink_chest,shrink_belly"
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_clothes_ditto_suit_monarch_2_entity" }
+}
+aoe_male_coat_skirt_monarch_2 = {
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_coat_skirt_monarch_2_entity" }
+}
+aoe_male_clothes_ditto_suit_monarch_3 = {
+	set_tags = "shrink_arms,shrink_chest,shrink_belly"
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_clothes_ditto_suit_monarch_3_entity" }
+}
+aoe_male_coat_skirt_monarch_3 = {
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_coat_skirt_monarch_3_entity" }
+}
+aoe_male_clothes_ditto_suit_monarch_4 = {
+	set_tags = "shrink_arms,shrink_chest,shrink_belly"
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_clothes_ditto_suit_monarch_4_entity" }
+}
+aoe_male_coat_skirt_monarch_4 = {
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_coat_skirt_monarch_4_entity" }
+}
+aoe_male_clothes_ditto_suit_monarch_5 = {
+	set_tags = "shrink_arms,shrink_chest,shrink_belly"
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_clothes_ditto_suit_monarch_5_entity" }
+}
+aoe_male_coat_skirt_monarch_5 = {
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_coat_skirt_monarch_5_entity" }
+}
+aoe_male_clothes_ditto_suit_monarch_6 = {
+	set_tags = "shrink_arms,shrink_chest,shrink_belly"
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_clothes_ditto_suit_monarch_6_entity" }
+}
+aoe_male_coat_skirt_monarch_6 = {
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_coat_skirt_monarch_6_entity" }
+}
+aoe_male_clothes_ditto_suit_monarch_7 = {
+	set_tags = "shrink_arms,shrink_chest,shrink_belly"
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_clothes_ditto_suit_monarch_7_entity" }
+}
+aoe_male_coat_skirt_monarch_7 = {
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_coat_skirt_monarch_7_entity" }
+}

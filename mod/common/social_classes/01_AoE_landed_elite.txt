@@ -1,4 +1,4 @@
-bingus = {
+﻿patriciate_class = {
 	social_hierarchy = landed_elite
 	strata = upper
 
@@ -7,40 +7,56 @@ bingus = {
 	}
 }
 
-bangus = {
+moneyed_interest_class = {
+	social_hierarchy = landed_elite
+	strata = upper
+
+	allowed_professions = {
+		capitalists
+	}
+}
+
+learned_professions_class = {
 	social_hierarchy = landed_elite
 	strata = middle
 
 	allowed_professions = {
 		clergymen
+		academics
+		officers
+		bureaucrats
+		engineers
+		clerks
 	}
 }
 
-bongus = {
+middling_sort_class = {
 	social_hierarchy = landed_elite
 	strata = middle
-	
+
 	allowed_professions = {
-		officers
-		academics
-		bureaucrats
-		capitalists
-		engineers
+		farmers
+		shopkeepers
 	}
 }
 
-racial_minorities = {
+labouring_poor_class = {
 	social_hierarchy = landed_elite
 	strata = lower
 
 	allowed_professions = {
-		clerks
 		laborers
 		machinists
 		peasants
-		farmers
-		shopkeepers
-		slaves
 		soldiers
+	}
+}
+
+unfree_class = {
+	social_hierarchy = landed_elite
+	strata = lower
+
+	allowed_professions = {
+		slaves
 	}
 }

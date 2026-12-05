@@ -1,0 +1,7 @@
+﻿l_english:
+ # AoE Internal Security: vanilla keys renamed (see common/laws/00_internal_security.txt). Descriptions are short placeholders.
+ law_no_home_affairs:0 "Decentralized"
+ law_no_home_affairs_desc:0 "Order is kept by local lords and communities. The state takes no part beyond what they ask of it."
+ law_secret_police:0 "Secret Chancellery"
+ law_secret_police_desc:0 "A chancellery answering to the sovereign alone hunts down conspiracies, seditious words and anyone the ruler distrusts."
+ law_national_guard_desc:0 "Citizens enrol in a guard of their own to keep order and defend their homes, at the expense of the officer class and the wealthy."

@@ -1,0 +1,51 @@
+# Age of Enlightenment - EU5 clothing pilot
+# Mesh converted from EU5 male_headwear_german_high_tricorn_hat (re-fitted and re-rigged to the Vic3 hair rig).
+
+pdxmesh = {
+	name = "aoe_male_headgear_tricorn_noble_mesh"
+	file = "aoe_male_headgear_tricorn_noble.mesh"
+
+	meshsettings = {
+		name = "male_headwear_german_high_tricorn_hat_featherShape"
+		index = 0
+		texture_diffuse = "aoe_tricorn_noble_golden_diffuse.dds"
+		texture_normal = "aoe_tricorn_noble_normal.dds"
+		texture_specular = "aoe_tricorn_noble_properties.dds"
+		shader = "portrait_attachment_pattern_alpha_to_coverage"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+
+	meshsettings = {
+		name = "male_headwear_german_high_tricorn_hatShape"
+		index = 0
+		texture_diffuse = "aoe_tricorn_noble_golden_diffuse.dds"
+		texture_normal = "aoe_tricorn_noble_normal.dds"
+		texture_specular = "aoe_tricorn_noble_properties.dds"
+		shader = "portrait_attachment_pattern_alpha_to_coverage"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+
+	meshsettings = {
+		name = "male_headwear_german_high_tricorn_hat_trimShape"
+		index = 0
+		texture_diffuse = "aoe_tricorn_noble_trim_diffuse.dds"
+		texture_normal = "aoe_tricorn_noble_trim_normal.dds"
+		texture_specular = "aoe_tricorn_noble_trim_properties.dds"
+		shader = "portrait_attachment_pattern_alpha_to_coverage"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "aoe_male_headgear_tricorn_noble_entity"
+	pdxmesh = "aoe_male_headgear_tricorn_noble_mesh"
+
+	game_data = {
+		portrait_entity_user_data = {
+			portrait_accessory = {
+				pattern_mask = "gfx/models/aoe_eu5_pilot/aoe_tricorn_noble_masks.dds"
+				variation = "aoe_tricorn_noble_1"
+			}
+		}
+	}
+}

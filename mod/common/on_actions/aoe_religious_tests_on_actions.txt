@@ -1,0 +1,94 @@
+﻿# Religious Tests (see events/aoe_religious_tests.txt)
+# Hooks onto vanilla code on_actions without replacing them (the way _on_actions.md describes).
+
+on_new_interest_group_leader = {
+	on_actions = { aoe_religious_test_ig_leader_on_action }
+}
+
+on_character_recruitment = {
+	on_actions = { aoe_religious_test_recruitment_on_action }
+}
+
+on_commander_promoted = {
+	on_actions = { aoe_religious_test_promotion_on_action }
+}
+
+on_character_creation = {
+	on_actions = { aoe_religious_disability_on_action }
+}
+
+on_half_yearly_pulse_character = {
+	on_actions = { aoe_religious_disability_on_action }
+}
+
+# Root = Character (new IG leader)
+aoe_religious_test_ig_leader_on_action = {
+	trigger = {
+		game_date > 1700.1.2
+		aoe_is_religious_nonconformist = yes
+		owner = { modifier:country_religious_test_ig_leaders_bool = yes }
+		# After an IG's leader was removed by the Test, its next leader is not tested for a year (no removal loops)
+		interest_group ?= { NOT = { has_variable = aoe_religious_test_cooldown } }
+	}
+	effect = {
+		save_scope_as = aoe_rt_character
+		owner = {
+			trigger_event = { id = aoe_religious_tests.1 popup = yes }
+		}
+	}
+}
+
+# Root = Character (newly recruited commander)
+aoe_religious_test_recruitment_on_action = {
+	trigger = {
+		game_date > 1700.1.2
+		OR = {
+			has_role_of_type = general
+			has_role_of_type = admiral
+		}
+		aoe_is_religious_nonconformist = yes
+		owner = { modifier:country_religious_test_commanders_bool = yes }
+	}
+	effect = {
+		save_scope_as = aoe_rt_character
+		owner = {
+			trigger_event = { id = aoe_religious_tests.2 popup = yes }
+		}
+	}
+}
+
+# Root = Character (promoted commander)
+aoe_religious_test_promotion_on_action = {
+	trigger = {
+		aoe_is_religious_nonconformist = yes
+		owner = { modifier:country_religious_test_commanders_bool = yes }
+	}
+	effect = {
+		save_scope_as = aoe_rt_character
+		owner = {
+			trigger_event = { id = aoe_religious_tests.3 popup = yes }
+		}
+	}
+}
+
+# Root = Character: add or remove the Religious Disability as laws and faiths change
+aoe_religious_disability_on_action = {
+	effect = {
+		if = {
+			limit = {
+				aoe_should_have_religious_disability = yes
+				NOT = { has_variable = aoe_religious_disability_var }
+			}
+			add_modifier = { name = aoe_religious_disability }
+			set_variable = aoe_religious_disability_var
+		}
+		else_if = {
+			limit = {
+				has_variable = aoe_religious_disability_var
+				aoe_should_have_religious_disability = no
+			}
+			remove_modifier = aoe_religious_disability
+			remove_variable = aoe_religious_disability_var
+		}
+	}
+}

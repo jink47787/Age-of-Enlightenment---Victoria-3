@@ -1,0 +1,2192 @@
+﻿# Age of Enlightenment - EU5 clothing pilot
+# Every adult male ruler of European heritage gets the EU5 powdered wig and noble tricorn.
+# Monarchs among them (law_monarchy itself, so not colonial administrations) also wear the EU5 late-era suit with a coat skirt,
+# in one of seven colourways picked at random (aoe_pilot_european_monarch_1-7); other rulers keep vanilla clothes.
+# Rulers of theocracies never get the wig or tricorn, so they keep their vanilla clerical look.
+# Everyone else (women, children, non-European rulers, non-rulers, theocratic rulers) falls back to aoe_pilot_nothing (the empty index-0 templates).
+# Peter I of Russia gets his own look instead (dark brown hair, vanilla moustache, wig in his hair colour).
+# Frederick of Brandenburg is the test for EU5 late-era clothing: suit, royal ermine mantle and sash, with the wig and tricorn.
+# Charles XII of Sweden wears the Carolean uniform: EU5 long coat, vanilla breeches, boots and gloves, his own hair, no wig or hat.
+# The file is named zz_ so it loads after the vanilla 01_ groups and its hairstyles/headgear changes win.
+
+aoe_eu5_pilot = {
+	usage = game
+	selection_behavior = weighted_random
+	fallback = aoe_pilot_nothing
+
+	aoe_pilot_nothing = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = aoe_eu5_wigs
+				template = aoe_no_eu5_wig
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_eu5_hats
+				template = aoe_no_eu5_hat
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_mustaches
+				template = aoe_no_mustache
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_eu5_clothes
+				template = aoe_no_eu5_clothes
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_eu5_capes
+				template = aoe_no_eu5_cape
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_eu5_sashes
+				template = aoe_no_eu5_sash
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_coat_skirts
+				template = aoe_no_coat_skirt
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_hairstyles
+				template = aoe_no_hairstyle
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_belts
+				template = aoe_no_belt
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_legwear
+				template = aoe_no_legwear
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_gloves
+				template = aoe_no_gloves
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_gauntlet_cuffs
+				template = aoe_no_gauntlet_cuffs
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+		}
+	}
+
+	aoe_pilot_european_ruler = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = no_hairstyles
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = headgear
+				template = no_headgear
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_eu5_wigs
+				template = aoe_eu5_powdered_wig_long
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_eu5_hats
+				template = aoe_eu5_tricorn_noble
+				range = { 0 1 }
+			}
+			# the pilot genes this look doesn't use, set empty explicitly
+			accessory = {
+				mode = add
+				gene = aoe_mustaches
+				template = aoe_no_mustache
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_eu5_clothes
+				template = aoe_no_eu5_clothes
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_eu5_capes
+				template = aoe_no_eu5_cape
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_eu5_sashes
+				template = aoe_no_eu5_sash
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_coat_skirts
+				template = aoe_no_coat_skirt
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_hairstyles
+				template = aoe_no_hairstyle
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_belts
+				template = aoe_no_belt
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_legwear
+				template = aoe_no_legwear
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_gloves
+				template = aoe_no_gloves
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_gauntlet_cuffs
+				template = aoe_no_gauntlet_cuffs
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				scope:character ?= {
+					is_ruler_of_own_country = yes
+					is_adult = yes
+					is_female = no
+					culture ?= {
+						has_discrimination_trait_group = heritage_group_european
+					}
+				}
+			}
+			modifier = {	# no wigs or hats for theocratic rulers
+				add = -100
+				scope:character ?= {
+					owner ?= { has_law_or_variant = law_type:law_theocracy }
+				}
+			}
+			modifier = {	# monarchs wear the suit: aoe_pilot_european_monarch_1-7
+				add = -100
+				scope:character ?= {
+					owner ?= { has_law = law_type:law_monarchy }
+				}
+			}
+			modifier = {	# Peter has his own entry below
+				add = -100
+				scope:character ?= {
+					is_historical = yes
+					is_ruler_of_own_country = yes
+					owner ?= { c:RUS ?= this }
+				}
+			}
+			modifier = {	# Frederick has his own entry below
+				add = -100
+				scope:character ?= {
+					is_historical = yes
+					is_ruler_of_own_country = yes
+					owner ?= { c:BRN ?= this }
+				}
+			}
+			modifier = {	# Charles XII has his own entry below
+				add = -100
+				scope:character ?= {
+					is_historical = yes
+					is_ruler_of_own_country = yes
+					owner ?= { c:SWE ?= this }
+				}
+			}
+		}
+	}
+
+	# European monarch, colourway 1: olive coat, fawn waistcoat, brocade. Wig and tricorn, EU5 suit and coat skirt; vanilla upper clothing off, vanilla legwear kept.
+	aoe_pilot_european_monarch_1 = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = no_hairstyles
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = headgear
+				template = no_headgear
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = outfits
+				template = no_outfit
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = coats
+				template = no_coat
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = civilian_coats
+				template = no_civilian_coat
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = waistcoats
+				template = no_waistcoat
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = shirt
+				template = no_shirts
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = top_layer
+				template = no_top_layer
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = sashes
+				template = no_sash
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = medals
+				template = no_medals
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = epaulettes
+				template = no_epaulette
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aiguillettes
+				template = no_aiguillettes
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = belts
+				template = no_belt
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = necklaces
+				template = no_necklace
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_eu5_wigs
+				template = aoe_eu5_powdered_wig_long
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_eu5_hats
+				template = aoe_eu5_tricorn_noble
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_mustaches
+				template = aoe_no_mustache
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_eu5_clothes
+				template = aoe_eu5_ditto_suit_monarch_1
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_eu5_capes
+				template = aoe_no_eu5_cape
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_eu5_sashes
+				template = aoe_no_eu5_sash
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_coat_skirts
+				template = aoe_coat_skirt_monarch_1
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_hairstyles
+				template = aoe_no_hairstyle
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_belts
+				template = aoe_no_belt
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_legwear
+				template = aoe_no_legwear
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_gloves
+				template = aoe_no_gloves
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_gauntlet_cuffs
+				template = aoe_no_gauntlet_cuffs
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				scope:character ?= {
+					is_ruler_of_own_country = yes
+					is_adult = yes
+					is_female = no
+					culture ?= {
+						has_discrimination_trait_group = heritage_group_european
+					}
+					owner ?= { has_law = law_type:law_monarchy }
+				}
+			}
+			modifier = {	# never for theocratic rulers
+				add = -100
+				scope:character ?= {
+					owner ?= { has_law_or_variant = law_type:law_theocracy }
+				}
+			}
+			modifier = {	# Peter has his own entry below
+				add = -100
+				scope:character ?= {
+					is_historical = yes
+					is_ruler_of_own_country = yes
+					owner ?= { c:RUS ?= this }
+				}
+			}
+			modifier = {	# Frederick has his own entry below
+				add = -100
+				scope:character ?= {
+					is_historical = yes
+					is_ruler_of_own_country = yes
+					owner ?= { c:BRN ?= this }
+				}
+			}
+			modifier = {	# Charles XII has his own entry below
+				add = -100
+				scope:character ?= {
+					is_historical = yes
+					is_ruler_of_own_country = yes
+					owner ?= { c:SWE ?= this }
+				}
+			}
+		}
+	}
+
+	# European monarch, colourway 2: brown coat, pale buff waistcoat, brocade. Wig and tricorn, EU5 suit and coat skirt; vanilla upper clothing off, vanilla legwear kept.
+	aoe_pilot_european_monarch_2 = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = no_hairstyles
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = headgear
+				template = no_headgear
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = outfits
+				template = no_outfit
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = coats
+				template = no_coat
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = civilian_coats
+				template = no_civilian_coat
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = waistcoats
+				template = no_waistcoat
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = shirt
+				template = no_shirts
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = top_layer
+				template = no_top_layer
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = sashes
+				template = no_sash
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = medals
+				template = no_medals
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = epaulettes
+				template = no_epaulette
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aiguillettes
+				template = no_aiguillettes
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = belts
+				template = no_belt
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = necklaces
+				template = no_necklace
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_eu5_wigs
+				template = aoe_eu5_powdered_wig_long
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_eu5_hats
+				template = aoe_eu5_tricorn_noble
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_mustaches
+				template = aoe_no_mustache
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_eu5_clothes
+				template = aoe_eu5_ditto_suit_monarch_2
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_eu5_capes
+				template = aoe_no_eu5_cape
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_eu5_sashes
+				template = aoe_no_eu5_sash
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_coat_skirts
+				template = aoe_coat_skirt_monarch_2
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_hairstyles
+				template = aoe_no_hairstyle
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_belts
+				template = aoe_no_belt
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_legwear
+				template = aoe_no_legwear
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_gloves
+				template = aoe_no_gloves
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_gauntlet_cuffs
+				template = aoe_no_gauntlet_cuffs
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				scope:character ?= {
+					is_ruler_of_own_country = yes
+					is_adult = yes
+					is_female = no
+					culture ?= {
+						has_discrimination_trait_group = heritage_group_european
+					}
+					owner ?= { has_law = law_type:law_monarchy }
+				}
+			}
+			modifier = {	# never for theocratic rulers
+				add = -100
+				scope:character ?= {
+					owner ?= { has_law_or_variant = law_type:law_theocracy }
+				}
+			}
+			modifier = {	# Peter has his own entry below
+				add = -100
+				scope:character ?= {
+					is_historical = yes
+					is_ruler_of_own_country = yes
+					owner ?= { c:RUS ?= this }
+				}
+			}
+			modifier = {	# Frederick has his own entry below
+				add = -100
+				scope:character ?= {
+					is_historical = yes
+					is_ruler_of_own_country = yes
+					owner ?= { c:BRN ?= this }
+				}
+			}
+			modifier = {	# Charles XII has his own entry below
+				add = -100
+				scope:character ?= {
+					is_historical = yes
+					is_ruler_of_own_country = yes
+					owner ?= { c:SWE ?= this }
+				}
+			}
+		}
+	}
+
+	# European monarch, colourway 3: plum, brocade. Wig and tricorn, EU5 suit and coat skirt; vanilla upper clothing off, vanilla legwear kept.
+	aoe_pilot_european_monarch_3 = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = no_hairstyles
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = headgear
+				template = no_headgear
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = outfits
+				template = no_outfit
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = coats
+				template = no_coat
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = civilian_coats
+				template = no_civilian_coat
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = waistcoats
+				template = no_waistcoat
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = shirt
+				template = no_shirts
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = top_layer
+				template = no_top_layer
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = sashes
+				template = no_sash
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = medals
+				template = no_medals
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = epaulettes
+				template = no_epaulette
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aiguillettes
+				template = no_aiguillettes
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = belts
+				template = no_belt
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = necklaces
+				template = no_necklace
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_eu5_wigs
+				template = aoe_eu5_powdered_wig_long
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_eu5_hats
+				template = aoe_eu5_tricorn_noble
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_mustaches
+				template = aoe_no_mustache
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_eu5_clothes
+				template = aoe_eu5_ditto_suit_monarch_3
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_eu5_capes
+				template = aoe_no_eu5_cape
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_eu5_sashes
+				template = aoe_no_eu5_sash
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_coat_skirts
+				template = aoe_coat_skirt_monarch_3
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_hairstyles
+				template = aoe_no_hairstyle
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_belts
+				template = aoe_no_belt
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_legwear
+				template = aoe_no_legwear
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_gloves
+				template = aoe_no_gloves
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_gauntlet_cuffs
+				template = aoe_no_gauntlet_cuffs
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				scope:character ?= {
+					is_ruler_of_own_country = yes
+					is_adult = yes
+					is_female = no
+					culture ?= {
+						has_discrimination_trait_group = heritage_group_european
+					}
+					owner ?= { has_law = law_type:law_monarchy }
+				}
+			}
+			modifier = {	# never for theocratic rulers
+				add = -100
+				scope:character ?= {
+					owner ?= { has_law_or_variant = law_type:law_theocracy }
+				}
+			}
+			modifier = {	# Peter has his own entry below
+				add = -100
+				scope:character ?= {
+					is_historical = yes
+					is_ruler_of_own_country = yes
+					owner ?= { c:RUS ?= this }
+				}
+			}
+			modifier = {	# Frederick has his own entry below
+				add = -100
+				scope:character ?= {
+					is_historical = yes
+					is_ruler_of_own_country = yes
+					owner ?= { c:BRN ?= this }
+				}
+			}
+			modifier = {	# Charles XII has his own entry below
+				add = -100
+				scope:character ?= {
+					is_historical = yes
+					is_ruler_of_own_country = yes
+					owner ?= { c:SWE ?= this }
+				}
+			}
+		}
+	}
+
+	# European monarch, colourway 4: green coat, olive waistcoat, plain silk. Wig and tricorn, EU5 suit and coat skirt; vanilla upper clothing off, vanilla legwear kept.
+	aoe_pilot_european_monarch_4 = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = no_hairstyles
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = headgear
+				template = no_headgear
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = outfits
+				template = no_outfit
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = coats
+				template = no_coat
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = civilian_coats
+				template = no_civilian_coat
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = waistcoats
+				template = no_waistcoat
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = shirt
+				template = no_shirts
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = top_layer
+				template = no_top_layer
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = sashes
+				template = no_sash
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = medals
+				template = no_medals
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = epaulettes
+				template = no_epaulette
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aiguillettes
+				template = no_aiguillettes
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = belts
+				template = no_belt
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = necklaces
+				template = no_necklace
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_eu5_wigs
+				template = aoe_eu5_powdered_wig_long
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_eu5_hats
+				template = aoe_eu5_tricorn_noble
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_mustaches
+				template = aoe_no_mustache
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_eu5_clothes
+				template = aoe_eu5_ditto_suit_monarch_4
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_eu5_capes
+				template = aoe_no_eu5_cape
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_eu5_sashes
+				template = aoe_no_eu5_sash
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_coat_skirts
+				template = aoe_coat_skirt_monarch_4
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_hairstyles
+				template = aoe_no_hairstyle
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_belts
+				template = aoe_no_belt
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_legwear
+				template = aoe_no_legwear
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_gloves
+				template = aoe_no_gloves
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_gauntlet_cuffs
+				template = aoe_no_gauntlet_cuffs
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				scope:character ?= {
+					is_ruler_of_own_country = yes
+					is_adult = yes
+					is_female = no
+					culture ?= {
+						has_discrimination_trait_group = heritage_group_european
+					}
+					owner ?= { has_law = law_type:law_monarchy }
+				}
+			}
+			modifier = {	# never for theocratic rulers
+				add = -100
+				scope:character ?= {
+					owner ?= { has_law_or_variant = law_type:law_theocracy }
+				}
+			}
+			modifier = {	# Peter has his own entry below
+				add = -100
+				scope:character ?= {
+					is_historical = yes
+					is_ruler_of_own_country = yes
+					owner ?= { c:RUS ?= this }
+				}
+			}
+			modifier = {	# Frederick has his own entry below
+				add = -100
+				scope:character ?= {
+					is_historical = yes
+					is_ruler_of_own_country = yes
+					owner ?= { c:BRN ?= this }
+				}
+			}
+			modifier = {	# Charles XII has his own entry below
+				add = -100
+				scope:character ?= {
+					is_historical = yes
+					is_ruler_of_own_country = yes
+					owner ?= { c:SWE ?= this }
+				}
+			}
+		}
+	}
+
+	# European monarch, colourway 5: blue-grey, plain silk. Wig and tricorn, EU5 suit and coat skirt; vanilla upper clothing off, vanilla legwear kept.
+	aoe_pilot_european_monarch_5 = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = no_hairstyles
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = headgear
+				template = no_headgear
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = outfits
+				template = no_outfit
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = coats
+				template = no_coat
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = civilian_coats
+				template = no_civilian_coat
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = waistcoats
+				template = no_waistcoat
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = shirt
+				template = no_shirts
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = top_layer
+				template = no_top_layer
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = sashes
+				template = no_sash
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = medals
+				template = no_medals
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = epaulettes
+				template = no_epaulette
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aiguillettes
+				template = no_aiguillettes
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = belts
+				template = no_belt
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = necklaces
+				template = no_necklace
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_eu5_wigs
+				template = aoe_eu5_powdered_wig_long
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_eu5_hats
+				template = aoe_eu5_tricorn_noble
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_mustaches
+				template = aoe_no_mustache
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_eu5_clothes
+				template = aoe_eu5_ditto_suit_monarch_5
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_eu5_capes
+				template = aoe_no_eu5_cape
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_eu5_sashes
+				template = aoe_no_eu5_sash
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_coat_skirts
+				template = aoe_coat_skirt_monarch_5
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_hairstyles
+				template = aoe_no_hairstyle
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_belts
+				template = aoe_no_belt
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_legwear
+				template = aoe_no_legwear
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_gloves
+				template = aoe_no_gloves
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_gauntlet_cuffs
+				template = aoe_no_gauntlet_cuffs
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				scope:character ?= {
+					is_ruler_of_own_country = yes
+					is_adult = yes
+					is_female = no
+					culture ?= {
+						has_discrimination_trait_group = heritage_group_european
+					}
+					owner ?= { has_law = law_type:law_monarchy }
+				}
+			}
+			modifier = {	# never for theocratic rulers
+				add = -100
+				scope:character ?= {
+					owner ?= { has_law_or_variant = law_type:law_theocracy }
+				}
+			}
+			modifier = {	# Peter has his own entry below
+				add = -100
+				scope:character ?= {
+					is_historical = yes
+					is_ruler_of_own_country = yes
+					owner ?= { c:RUS ?= this }
+				}
+			}
+			modifier = {	# Frederick has his own entry below
+				add = -100
+				scope:character ?= {
+					is_historical = yes
+					is_ruler_of_own_country = yes
+					owner ?= { c:BRN ?= this }
+				}
+			}
+			modifier = {	# Charles XII has his own entry below
+				add = -100
+				scope:character ?= {
+					is_historical = yes
+					is_ruler_of_own_country = yes
+					owner ?= { c:SWE ?= this }
+				}
+			}
+		}
+	}
+
+	# European monarch, colourway 6: charcoal, brocade. Wig and tricorn, EU5 suit and coat skirt; vanilla upper clothing off, vanilla legwear kept.
+	aoe_pilot_european_monarch_6 = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = no_hairstyles
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = headgear
+				template = no_headgear
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = outfits
+				template = no_outfit
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = coats
+				template = no_coat
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = civilian_coats
+				template = no_civilian_coat
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = waistcoats
+				template = no_waistcoat
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = shirt
+				template = no_shirts
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = top_layer
+				template = no_top_layer
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = sashes
+				template = no_sash
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = medals
+				template = no_medals
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = epaulettes
+				template = no_epaulette
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aiguillettes
+				template = no_aiguillettes
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = belts
+				template = no_belt
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = necklaces
+				template = no_necklace
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_eu5_wigs
+				template = aoe_eu5_powdered_wig_long
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_eu5_hats
+				template = aoe_eu5_tricorn_noble
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_mustaches
+				template = aoe_no_mustache
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_eu5_clothes
+				template = aoe_eu5_ditto_suit_monarch_6
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_eu5_capes
+				template = aoe_no_eu5_cape
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_eu5_sashes
+				template = aoe_no_eu5_sash
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_coat_skirts
+				template = aoe_coat_skirt_monarch_6
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_hairstyles
+				template = aoe_no_hairstyle
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_belts
+				template = aoe_no_belt
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_legwear
+				template = aoe_no_legwear
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_gloves
+				template = aoe_no_gloves
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_gauntlet_cuffs
+				template = aoe_no_gauntlet_cuffs
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				scope:character ?= {
+					is_ruler_of_own_country = yes
+					is_adult = yes
+					is_female = no
+					culture ?= {
+						has_discrimination_trait_group = heritage_group_european
+					}
+					owner ?= { has_law = law_type:law_monarchy }
+				}
+			}
+			modifier = {	# never for theocratic rulers
+				add = -100
+				scope:character ?= {
+					owner ?= { has_law_or_variant = law_type:law_theocracy }
+				}
+			}
+			modifier = {	# Peter has his own entry below
+				add = -100
+				scope:character ?= {
+					is_historical = yes
+					is_ruler_of_own_country = yes
+					owner ?= { c:RUS ?= this }
+				}
+			}
+			modifier = {	# Frederick has his own entry below
+				add = -100
+				scope:character ?= {
+					is_historical = yes
+					is_ruler_of_own_country = yes
+					owner ?= { c:BRN ?= this }
+				}
+			}
+			modifier = {	# Charles XII has his own entry below
+				add = -100
+				scope:character ?= {
+					is_historical = yes
+					is_ruler_of_own_country = yes
+					owner ?= { c:SWE ?= this }
+				}
+			}
+		}
+	}
+
+	# European monarch, colourway 7: dark blue coat, slate-blue waistcoat, plain silk. Wig and tricorn, EU5 suit and coat skirt; vanilla upper clothing off, vanilla legwear kept.
+	aoe_pilot_european_monarch_7 = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = no_hairstyles
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = headgear
+				template = no_headgear
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = outfits
+				template = no_outfit
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = coats
+				template = no_coat
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = civilian_coats
+				template = no_civilian_coat
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = waistcoats
+				template = no_waistcoat
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = shirt
+				template = no_shirts
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = top_layer
+				template = no_top_layer
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = sashes
+				template = no_sash
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = medals
+				template = no_medals
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = epaulettes
+				template = no_epaulette
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aiguillettes
+				template = no_aiguillettes
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = belts
+				template = no_belt
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = necklaces
+				template = no_necklace
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_eu5_wigs
+				template = aoe_eu5_powdered_wig_long
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_eu5_hats
+				template = aoe_eu5_tricorn_noble
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_mustaches
+				template = aoe_no_mustache
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_eu5_clothes
+				template = aoe_eu5_ditto_suit_monarch_7
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_eu5_capes
+				template = aoe_no_eu5_cape
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_eu5_sashes
+				template = aoe_no_eu5_sash
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_coat_skirts
+				template = aoe_coat_skirt_monarch_7
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_hairstyles
+				template = aoe_no_hairstyle
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_belts
+				template = aoe_no_belt
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_legwear
+				template = aoe_no_legwear
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_gloves
+				template = aoe_no_gloves
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_gauntlet_cuffs
+				template = aoe_no_gauntlet_cuffs
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				scope:character ?= {
+					is_ruler_of_own_country = yes
+					is_adult = yes
+					is_female = no
+					culture ?= {
+						has_discrimination_trait_group = heritage_group_european
+					}
+					owner ?= { has_law = law_type:law_monarchy }
+				}
+			}
+			modifier = {	# never for theocratic rulers
+				add = -100
+				scope:character ?= {
+					owner ?= { has_law_or_variant = law_type:law_theocracy }
+				}
+			}
+			modifier = {	# Peter has his own entry below
+				add = -100
+				scope:character ?= {
+					is_historical = yes
+					is_ruler_of_own_country = yes
+					owner ?= { c:RUS ?= this }
+				}
+			}
+			modifier = {	# Frederick has his own entry below
+				add = -100
+				scope:character ?= {
+					is_historical = yes
+					is_ruler_of_own_country = yes
+					owner ?= { c:BRN ?= this }
+				}
+			}
+			modifier = {	# Charles XII has his own entry below
+				add = -100
+				scope:character ?= {
+					is_historical = yes
+					is_ruler_of_own_country = yes
+					owner ?= { c:SWE ?= this }
+				}
+			}
+		}
+	}
+
+	# Peter I of Russia: dark brown hair (DNA hair colour, so eyebrows follow too),
+	# vanilla moustache male_mustache_european_03 and the long wig in his own hair colour, under the noble tricorn.
+	# All three take the same hair colour through Vic3's own hair shader, so they match.
+	aoe_pilot_peter_romanov = {
+		dna_modifiers = {
+			color = {
+				mode = replace
+				gene = hair_color
+				x = 0.35	# position on gfx/portraits/hair_palette.dds: brown hue
+				y = 0.75	# dark end of the brown range (Slavic ethnicities roll y 0.6-0.8)
+			}
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = no_hairstyles
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = headgear
+				template = no_headgear
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = beards
+				template = no_beard
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = mustaches
+				template = no_mustache
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_eu5_wigs
+				template = aoe_eu5_wig_long_natural
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_eu5_hats
+				template = aoe_eu5_tricorn_noble
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_mustaches
+				template = aoe_mustache_european_03
+				range = { 0 1 }
+			}
+			# the pilot genes this look doesn't use, set empty explicitly
+			accessory = {
+				mode = add
+				gene = aoe_eu5_clothes
+				template = aoe_no_eu5_clothes
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_eu5_capes
+				template = aoe_no_eu5_cape
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_eu5_sashes
+				template = aoe_no_eu5_sash
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_coat_skirts
+				template = aoe_no_coat_skirt
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_hairstyles
+				template = aoe_no_hairstyle
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_belts
+				template = aoe_no_belt
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_legwear
+				template = aoe_no_legwear
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_gloves
+				template = aoe_no_gloves
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_gauntlet_cuffs
+				template = aoe_no_gauntlet_cuffs
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				scope:character ?= {
+					is_historical = yes
+					is_ruler_of_own_country = yes
+					owner ?= { c:RUS ?= this }
+				}
+			}
+			modifier = {	# no wigs or hats for theocratic rulers
+				add = -100
+				scope:character ?= {
+					owner ?= { has_law_or_variant = law_type:law_theocracy }
+				}
+			}
+		}
+	}
+
+	# Frederick of Brandenburg (later Frederick I, King in Prussia): test of EU5 late-era clothing.
+	# EU5 late-era suit, royal ermine mantle and sash, with the EU5 powdered wig and noble tricorn,
+	# in fixed colours from his coronation portrait, and a knee-length coat skirt cut from a vanilla Vic3 coat.
+	# Every Vic3 upper-body clothing gene is emptied so nothing shows through; his Vic3 legwear is kept,
+	# since EU5 portraits stop at the waist and have no legs.
+	aoe_pilot_frederick_brandenburg = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = no_hairstyles
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = headgear
+				template = no_headgear
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = outfits
+				template = no_outfit
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = coats
+				template = no_coat
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = civilian_coats
+				template = no_civilian_coat
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = waistcoats
+				template = no_waistcoat
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = shirt
+				template = no_shirts
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = top_layer
+				template = no_top_layer
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = sashes
+				template = no_sash
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = medals
+				template = no_medals
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = epaulettes
+				template = no_epaulette
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aiguillettes
+				template = no_aiguillettes
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = belts
+				template = no_belt
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = necklaces
+				template = no_necklace
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_eu5_wigs
+				template = aoe_eu5_powdered_wig_long
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_eu5_hats
+				template = aoe_eu5_tricorn_noble
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_eu5_clothes
+				template = aoe_eu5_ditto_suit_frederick
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_eu5_capes
+				template = aoe_eu5_cape_royal_ermine_frederick
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_eu5_sashes
+				template = aoe_eu5_sash_frederick
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_coat_skirts
+				template = aoe_coat_skirt_frederick
+				range = { 0 1 }
+			}
+			# the pilot genes this look doesn't use, set empty explicitly
+			accessory = {
+				mode = add
+				gene = aoe_mustaches
+				template = aoe_no_mustache
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_hairstyles
+				template = aoe_no_hairstyle
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_belts
+				template = aoe_no_belt
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_legwear
+				template = aoe_no_legwear
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_gloves
+				template = aoe_no_gloves
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_gauntlet_cuffs
+				template = aoe_no_gauntlet_cuffs
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				scope:character ?= {
+					is_historical = yes
+					is_ruler_of_own_country = yes
+					owner ?= { c:BRN ?= this }
+				}
+			}
+		}
+	}
+
+	# Charles XII of Sweden: the Carolean uniform of David von Krafft's portrait.
+	# Light brown hair of his own (vanilla hairstyle male_hair_european_01 in his DNA hair colour), clean-shaven, no wig or hat.
+	# Dark blue long coat converted from EU5 with a black neck stock, coat skirt to the knee, broad buff sword belt,
+	# buff elk-leather breeches and tall black boots (vanilla), buff gloves (vanilla) with gauntlet cuffs over the coat cuffs.
+	# Every vanilla clothing gene is emptied so nothing else shows.
+	aoe_pilot_charles_xii = {
+		dna_modifiers = {
+			color = {
+				mode = replace
+				gene = hair_color
+				x = 0.30	# position on gfx/portraits/hair_palette.dds: light ash brown
+				y = 0.42
+			}
+			accessory = {	# replace, not add: add leaves the hairstyle stored in his DNA, which doubled european_01
+				mode = replace
+				gene = hairstyles
+				template = no_hairstyles
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = headgear
+				template = no_headgear
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = beards
+				template = no_beard
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = mustaches
+				template = no_mustache
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = outfits
+				template = no_outfit
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = coats
+				template = no_coat
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = civilian_coats
+				template = no_civilian_coat
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = waistcoats
+				template = no_waistcoat
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = shirt
+				template = no_shirts
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = top_layer
+				template = no_top_layer
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = sashes
+				template = no_sash
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = medals
+				template = no_medals
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = epaulettes
+				template = no_epaulette
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aiguillettes
+				template = no_aiguillettes
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = belts
+				template = no_belt
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = necklaces
+				template = no_necklace
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = legwear
+				template = no_legwear
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_eu5_wigs
+				template = aoe_no_eu5_wig
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_eu5_hats
+				template = aoe_no_eu5_hat
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_mustaches
+				template = aoe_no_mustache
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_eu5_clothes
+				template = aoe_eu5_long_coat_charles
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_eu5_capes
+				template = aoe_no_eu5_cape
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_eu5_sashes
+				template = aoe_no_eu5_sash
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_coat_skirts
+				template = aoe_coat_skirt_charles
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_hairstyles
+				template = aoe_hair_european_01
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_belts
+				template = aoe_belt_charles
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_legwear
+				template = aoe_legwear_charles
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_gloves
+				template = aoe_gloves_charles
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_gauntlet_cuffs
+				template = aoe_gauntlet_cuffs_charles
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				scope:character ?= {
+					is_historical = yes
+					is_ruler_of_own_country = yes
+					owner ?= { c:SWE ?= this }
+				}
+			}
+		}
+	}
+}

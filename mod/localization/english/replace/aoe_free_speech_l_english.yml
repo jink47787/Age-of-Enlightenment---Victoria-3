@@ -1,0 +1,9 @@
+﻿l_english:
+ # AoE free speech laws: vanilla keys renamed (see common/laws/02_free_speech.txt). Descriptions are short placeholders.
+ law_outlawed_dissent:0 "Traditional Ostracism"
+ law_outlawed_dissent_desc:0 "No law guards opinion, but the church and the community shun those who speak against the faith and the established order."
+ law_censorship:0 "Censorship Regime"
+ law_censorship_desc:0 "Presses are licensed and every book and pamphlet must pass the royal censors before it is printed."
+ law_protected_speech:0 "Free Speech"
+ law_protected_speech_desc:0 "Subjects may speak and print their opinions freely, answerable only for libel."
+ law_lese_majeste_desc:0 "Insulting the sovereign or the dignity of the crown is a crime punished by the courts."

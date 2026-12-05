@@ -316,7 +316,6 @@ Types BasicFrontendTypes
 	type clickable_aoe_version_number = button_group {
 		name = "aoe_version"
 
-		onclick = "Buss"
 		tooltip = "aoe_credits"
 
 		textbox = {

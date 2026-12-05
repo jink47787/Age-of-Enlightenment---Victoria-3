@@ -31,6 +31,8 @@ pm_officer_corps_administered = {
 
 	unlocking_laws = {
 		law_officer_corps_centred
+		law_regimental_administration
+		law_division_corps_system
 	}
 	
 	building_modifiers = {
@@ -55,7 +57,7 @@ pm_state_administered = {
 	}
 	
 	unlocking_laws = {
-		law_officer_corps_centred
+		law_division_corps_system
 		law_regimental_administration
 	}
 
@@ -81,8 +83,6 @@ pm_nco_incorporation_adm = {
 	}
 	
 	unlocking_laws = {
-		law_officer_corps_centred
-		law_regimental_administration
 		law_division_corps_system
 	}
 
@@ -99,3 +99,134 @@ pm_nco_incorporation_adm = {
 	}
 }
 
+############ CONSCRIPTION CENTER: RECRUITMENT (pmg_aoe_recruitment)
+# One method per Conscription Model law; the default needs no law. Icons are placeholder copies of the barracks icons.
+
+pm_aoe_customary_muster = {
+	texture = "gfx/interface/icons/production_method_icons/aoe_customary_muster.dds"
+	is_default = yes
+
+	profession_ratio = {
+		soldiers = 97
+		officers = 3
+	}
+}
+
+pm_aoe_recruiting_parties = {
+	texture = "gfx/interface/icons/production_method_icons/aoe_recruiting_parties.dds"
+
+	profession_ratio = {
+		soldiers = 97
+		officers = 3
+	}
+
+	unlocking_laws = {
+		law_recruitment_officers
+	}
+
+	building_modifiers = {
+		unscaled = {
+			building_training_rate_mult = -0.25
+		}
+	}
+
+	state_modifiers = {
+		level_scaled = {
+			state_pop_support_movement_radical_mult = -0.001
+		}
+	}
+}
+
+pm_aoe_parish_quotas = {
+	texture = "gfx/interface/icons/production_method_icons/aoe_parish_quotas.dds"
+
+	profession_ratio = {
+		soldiers = 96
+		officers = 4
+	}
+
+	unlocking_laws = {
+		law_land_tied_impressment
+	}
+
+	building_modifiers = {
+		unscaled = {
+			building_training_rate_mult = 0.15
+		}
+	}
+
+	state_modifiers = {
+		level_scaled = {
+			state_pop_support_movement_radical_mult = 0.001
+		}
+	}
+}
+
+pm_aoe_rote_crofters = {
+	texture = "gfx/interface/icons/production_method_icons/aoe_rote_crofters.dds"
+
+	profession_ratio = {
+		soldiers = 95
+		officers = 5
+	}
+
+	unlocking_laws = {
+		law_allotment_system
+	}
+
+	building_modifiers = {
+		unscaled = {
+			building_training_rate_mult = 0.5
+		}
+	}
+}
+
+pm_aoe_mass_requisition = {
+	texture = "gfx/interface/icons/production_method_icons/aoe_mass_requisition.dds"
+
+	profession_ratio = {
+		soldiers = 98
+		officers = 2
+	}
+
+	unlocking_laws = {
+		law_levee_en_masse
+	}
+
+	building_modifiers = {
+		unscaled = {
+			building_training_rate_mult = 0.5
+		}
+	}
+
+	state_modifiers = {
+		level_scaled = {
+			state_pop_support_movement_radical_mult = 0.002
+		}
+	}
+}
+
+pm_aoe_lords_selection = {
+	texture = "gfx/interface/icons/production_method_icons/aoe_lords_selection.dds"
+
+	profession_ratio = {
+		soldiers = 95
+		officers = 5
+	}
+
+	unlocking_laws = {
+		law_serfdom_tied_impressment
+	}
+
+	building_modifiers = {
+		unscaled = {
+			building_training_rate_mult = 0.25
+		}
+	}
+
+	state_modifiers = {
+		level_scaled = {
+			state_pop_support_movement_land_reform_mult = 0.002
+		}
+	}
+}

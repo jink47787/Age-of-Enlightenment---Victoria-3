@@ -1,4 +1,4 @@
-types ingame_menu_logo {
+﻿types ingame_menu_logo {
 	type v3_logo_animation = container {
 		### letters
 		container = {
@@ -70,14 +70,77 @@ types ingame_menu_logo {
 		}
 	}
 	
+	### AoE title on the country intro panel (ingame_hud.gui, 800x180 panel)
+	### Same pieces as v3_logo_animation, moved up 30 px to fit the panel.
+	### Fades in after the panel has slid in; triggers are fired by vanilla ingame_hud.gui.
 	type v3_logo_animation_game_start = container {
-		### letters
-		container = {
+		widget = {
+			size = { 800 180 }
 			parentanchor = center
-			
-			
+			alpha = 0
+
+			state = {
+				name = game_start_menu_logo_v_start
+				delay = 0.4
+				duration = 0.4
+				using = Animation_Curve_EaseOut
+				alpha = 1
+			}
+			state = {
+				name = game_start_menu_animation_reset
+				alpha = 0
+			}
+
+			widget = {
+				size = { 130 80 }
+				position = { -3 -40 }
+				parentanchor = center
+				icon = {
+					texture = "gfx/interface/illustrations/frontend/menu_logo_age.png"
+					size = { 100% 100% }
+				}
+			}
+
+			widget = {
+				size = { 27 30 }
+				position = { 2 5 }
+				parentanchor = center
+				icon = {
+					texture = "gfx/interface/illustrations/frontend/menu_logo_of.png"
+					size = { 100% 100% }
+				}
+			}
+
+			widget = {
+				size = { 400 80 }
+				position = { -3 40 }
+				parentanchor = center
+				icon = {
+					texture = "gfx/interface/illustrations/frontend/menu_logo_enlightenment.png"
+					size = { 100% 100% }
+				}
+			}
+
+			widget = {
+				size = { 170 15 }
+				position = { 100 4 }
+				parentanchor = center
+				icon = {
+					texture = "gfx/interface/illustrations/frontend/line.png"
+					size = { 100% 100% }
+				}
+			}
+
+			widget = {
+				size = { 170 15 }
+				position = { -103 4 }
+				parentanchor = center
+				icon = {
+					texture = "gfx/interface/illustrations/frontend/line.png"
+					size = { 100% 100% }
+				}
+			}
 		}
-		
 	}
 }
 

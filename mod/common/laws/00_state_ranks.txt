@@ -5,6 +5,20 @@
 
 	progressiveness = -100
 
+	modifier = {
+		country_bonded_class_acceptance_max_add = 19
+		country_tax_paying_estates_class_acceptance_max_add = 39
+		country_rank_and_file_class_acceptance_max_add = 39
+		country_burgher_estate_class_acceptance_min_add = 40
+		country_burgher_estate_class_acceptance_max_add = 59
+		country_civil_service_class_acceptance_min_add = 60
+		country_civil_service_class_acceptance_max_add = 79
+		country_military_service_class_acceptance_min_add = 60
+		country_military_service_class_acceptance_max_add = 79
+		country_state_clergy_class_acceptance_min_add = 60
+		country_titled_nobility_class_acceptance_min_add = 80
+	}
+
 
 	# AI shouldn't try to abolish institutions
 	ai_will_do = {
@@ -22,7 +36,16 @@ law_loose_state_hierarchy = {
 	progressiveness = 0
 	
 	modifier = {
-	
+		country_bonded_class_acceptance_max_add = 19
+		country_tax_paying_estates_class_acceptance_max_add = 59
+		country_rank_and_file_class_acceptance_min_add = 60
+		country_burgher_estate_class_acceptance_min_add = 40
+		country_burgher_estate_class_acceptance_max_add = 79
+		country_civil_service_class_acceptance_min_add = 40
+		country_civil_service_class_acceptance_max_add = 79
+		country_military_service_class_acceptance_min_add = 80
+		country_state_clergy_class_acceptance_min_add = 80
+		country_titled_nobility_class_acceptance_min_add = 80
 	}
 
 }
@@ -35,7 +58,12 @@ law_very_loose_state_hierarchy = {
 	progressiveness = 25
 
 	modifier = {
-		
+		country_bonded_class_acceptance_max_add = 19
+		country_burgher_estate_class_acceptance_min_add = 60
+		country_civil_service_class_acceptance_min_add = 80
+		country_military_service_class_acceptance_min_add = 60
+		country_state_clergy_class_acceptance_min_add = 80
+		country_titled_nobility_class_acceptance_min_add = 80
 	}
 
 }

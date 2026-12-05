@@ -32,13 +32,13 @@ RULERS = {
     "FRA": ruler("Louis XIV", "de Bourbon", "1638.9.5", "imperious", ideology="ideology_legitimist"),
     "GBR": ruler("William III", "of Orange", "1650.11.14", "reserved", culture="dutch"),
     "NET": ruler("Anthonie", "Heinsius", "1641.11.23", "tactful basic_diplomat"),   # grand pensionary
-    "SPA": ruler("Carlos II", "de Austria", "1661.11.6", "compliant sickly"),
+    "SPA": ruler("Carlos II", "von Habsburg", "1661.11.6", "compliant sickly"),
     "ARN": ruler("Georg", "von Hessen-Darmstadt", "1669.4.25", "brave", culture="north_german",
                  interest_group="ig_armed_forces", ideology="ideology_royalist"),   # viceroy of Catalonia
     "POR": ruler("Pedro II", "de Bragança", "1648.4.26", "cautious"),
     "DNN": ruler("Frederik IV", "af Oldenburg", "1671.10.11", "romantic"),
     "HOL": ruler("Friedrich IV", "von Holstein-Gottorp", "1671.10.18", "brave"),
-    "SWE": ruler("Karl XII", "av Pfalz-Zweibrücken", "1682.6.17", "brave"),
+    "SWE": ruler("Karl XII", "von Wittelsbach", "1682.6.17", "brave"),
     "RUS": ruler("Pyotr I", "Romanov", "1672.6.9", "innovative"),
     "PLC": ruler("August II", "Wettin", "1670.5.12", "hedonist", culture="north_german"),   # and SAX
     "BRN": ruler("Friedrich III", "von Hohenzollern", "1657.7.11", "ambitious"),          # and PRU

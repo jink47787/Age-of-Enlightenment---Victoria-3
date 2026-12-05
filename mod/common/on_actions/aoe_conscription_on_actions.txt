@@ -1,0 +1,42 @@
+﻿# Conscription Model: Serfdom-tied Impressment needs Heavy Peasant Burden.
+# When any law becomes active (enacted, imposed or set by script) and the country has Serfdom-tied Impressment
+# without Heavy Peasant Burden, it is switched to Land-tied Impressment.
+# Migration: Serf Retrieval needs Heavy Peasant Burden too; without it the country is switched to Urban Freedom.
+# Hooks onto vanilla's on_law_activated without replacing it.
+
+on_law_activated = {
+	on_actions = {
+		aoe_serfdom_impressment_check_on_action
+		aoe_serf_retrieval_check_on_action
+	}
+}
+
+# Root = the Law that was activated
+aoe_serfdom_impressment_check_on_action = {
+	trigger = {
+		owner ?= {
+			has_law = law_type:law_serfdom_tied_impressment
+			NOT = { has_law = law_type:law_heavy_peasant_burden }
+		}
+	}
+	effect = {
+		owner = {
+			activate_law = law_type:law_land_tied_impressment
+		}
+	}
+}
+
+# Root = the Law that was activated
+aoe_serf_retrieval_check_on_action = {
+	trigger = {
+		owner ?= {
+			has_law = law_type:law_serf_retrieval
+			NOT = { has_law = law_type:law_heavy_peasant_burden }
+		}
+	}
+	effect = {
+		owner = {
+			activate_law = law_type:law_urban_freedom
+		}
+	}
+}

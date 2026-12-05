@@ -1,0 +1,17 @@
+﻿# AoE: show only the mod's own loading screens (gfx/loadingscreens/victoria3_load_0-9.dds).
+# Every DLC loading screen is removed with weight = 0, written with its full dlc/ path (the short gfx/ path does not work).
+# New DLCs add new screens: list them here too.
+release_order_exponent = 0
+
+entry = { texture = "dlc/dlc004_voice_of_the_people/gfx/loadingscreens/votp_victoria3_load_1.dds" weight = 0 }
+entry = { texture = "dlc/dlc004_voice_of_the_people/gfx/loadingscreens/votp_victoria3_load_2.dds" weight = 0 }
+entry = { texture = "dlc/dlc007_ap1/gfx/loadingscreens/ap1_victoria3_load_1.dds" weight = 0 }
+entry = { texture = "dlc/dlc007_ap1/gfx/loadingscreens/ap1_victoria3_load_2.dds" weight = 0 }
+entry = { texture = "dlc/dlc008_rp1/gfx/loadingscreens/rp1_victoria3_load_1.dds" weight = 0 }
+entry = { texture = "dlc/dlc010_ep1/gfx/loadingscreens/ep1_victoria3_load_1.dds" weight = 0 }
+entry = { texture = "dlc/dlc010_ep1/gfx/loadingscreens/ep1_victoria3_load_2.dds" weight = 0 }
+entry = { texture = "dlc/dlc013_mp1/gfx/loadingscreens/mp1_victoria3_load_1.dds" weight = 0 }
+entry = { texture = "dlc/dlc016_ip4/gfx/loadingscreens/ip4_victoria3_load_1.dds" weight = 0 }
+entry = { texture = "dlc/dlc016_ip4/gfx/loadingscreens/ip4_victoria3_load_2.dds" weight = 0 }
+entry = { texture = "dlc/dlc019_ip5/gfx/loadingscreens/ip5_victoria3_load_1.dds" weight = 0 }
+entry = { texture = "dlc/dlc019_ip5/gfx/loadingscreens/ip5_victoria3_load_2.dds" weight = 0 }

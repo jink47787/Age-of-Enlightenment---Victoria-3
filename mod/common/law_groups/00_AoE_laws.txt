@@ -8,5 +8,5 @@ INJECT:lawgroup_diplomatic_corps = {
 	base_enactment_days = 200
 	enactment_approval_mult = 2.0
 	ideological_opinion_impact = 2.0
-	affected_by_regime_change = yes
+	regime_change_min_progressiveness_difference = 25
 }

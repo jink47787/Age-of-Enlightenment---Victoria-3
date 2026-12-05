@@ -1,6 +1,15 @@
 ﻿# group = this is the law_group a law belongs to
 # icon = graphical icon shown in-game
 # modifier = {} modifier on country for having adopted this law
+#
+# Age of Enlightenment free speech laws, in display order:
+#   1. Traditional Ostracism  (law_outlawed_dissent, renamed in localization/english/replace)
+#   2. Lese-majeste           (law_lese_majeste)
+#   3. Censorship Regime      (law_censorship, renamed)
+#   4. Free Speech            (law_protected_speech, renamed)
+# Vanilla keys are kept so vanilla ideologies, AI and events still recognise the laws.
+# Right of Assembly stays defined (vanilla scripts refer to it) but is hidden.
+# Tech requirements are unchanged for now.
 
 law_outlawed_dissent = {
 	group = lawgroup_free_speech
@@ -9,12 +18,9 @@ law_outlawed_dissent = {
 	progressiveness = -50
 
 	modifier = {
-		country_authority_add = 200
-		country_bolster_attraction_factor = 0.5
-		country_suppression_attraction_factor = -0.5
+		country_authority_add = 50
 		country_tech_spread_mult = -0.15
-		country_leverage_resistance_mult = 0.5
-		country_support_separatism_resistance_mult = 0.5
+		interest_group_ig_devout_pol_str_mult = 0.15
 	}
 
 	unlocking_technologies = {
@@ -35,15 +41,13 @@ law_lese_majeste = {
 	group = lawgroup_free_speech
 	icon = "gfx/interface/icons/law_icons/lese_majeste.dds"
 
-	progressiveness = 0
+	progressiveness = -25
 
 	modifier = {
-		country_authority_add = 100
-		country_bolster_attraction_factor = 0.4
-		country_suppression_attraction_factor = -0.4
+		country_authority_add = 150
 		country_tech_spread_mult = -0.10
+		country_legitimacy_headofstate_add = 10
 		country_leverage_resistance_mult = 0.25
-		country_support_separatism_resistance_mult = 0.25
 	}
 
 	unlocking_technologies = {
@@ -67,39 +71,17 @@ law_censorship = {
 	progressiveness = 0
 
 	modifier = {
-		country_authority_add = 100
-		country_bolster_attraction_factor = 0.4
-		country_suppression_attraction_factor = -0.4
+		country_authority_add = 200
+		country_bolster_attraction_factor = 0.5
+		country_suppression_attraction_factor = -0.5
 		country_tech_spread_mult = -0.10
-		country_leverage_resistance_mult = 0.25
-		country_support_separatism_resistance_mult = 0.25
+		country_leverage_resistance_mult = 0.5
+		country_support_separatism_resistance_mult = 0.5
+		state_bureaucracy_population_base_cost_factor_mult = 0.05
 	}
 
 	unlocking_technologies = {
 		law_enforcement
-	}
-
-	ai_enact_weight_modifier = { #Petitions
-		value = 0
-
-		if = {
-			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
-			add = 750
-		}
-	}
-}
-
-law_right_of_assembly = {
-	group = lawgroup_free_speech
-	icon = "gfx/interface/icons/law_icons/right_of_assembly.dds"
-
-	progressiveness = 50
-
-	modifier = {
-		country_authority_add = 50
-		country_bolster_attraction_factor = 0.3
-		country_suppression_attraction_factor = -0.3
-		country_support_separatism_resistance_mult = -0.1
 	}
 
 	ai_enact_weight_modifier = { #Petitions
@@ -126,6 +108,7 @@ law_protected_speech = {
 		country_tech_spread_mult = 0.25
 		country_leverage_resistance_mult = -0.25
 		country_support_separatism_resistance_mult = -0.25
+		interest_group_ig_intelligentsia_pol_str_mult = 0.15
 	}
 
 	on_activate = {
@@ -150,5 +133,24 @@ law_protected_speech = {
 			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
 			add = 750
 		}
+	}
+}
+
+# Hidden: not part of AoE's free speech laws. Kept defined because vanilla scripts refer to it.
+law_right_of_assembly = {
+	group = lawgroup_free_speech
+	icon = "gfx/interface/icons/law_icons/right_of_assembly.dds"
+
+	progressiveness = 50
+
+	is_visible = {
+		always = no
+	}
+
+	modifier = {
+		country_authority_add = 50
+		country_bolster_attraction_factor = 0.3
+		country_suppression_attraction_factor = -0.3
+		country_support_separatism_resistance_mult = -0.1
 	}
 }

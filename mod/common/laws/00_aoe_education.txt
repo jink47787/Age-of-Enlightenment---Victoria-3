@@ -1,0 +1,288 @@
+﻿# Age of Enlightenment Schooling laws (law group lawgroup_education_system, shown as "Schooling"), in order:
+#   Aristocratic Tutorage, Ecclesiastically-Run Universities, State-Sponsored Universities, National Curriculum.
+# Each is a variant of one vanilla education law (parent = ...), so it inherits that law's ideological
+# stances and counts as that law in vanilla scripts (has_law_or_variant). The vanilla laws are hidden in
+# 99_aoe_education_hidden.txt. Laws 2-4 run the Schooling institution (vanilla institution_schools);
+# Aristocratic Tutorage has no institution.
+# The file name starts with 00_ so these list before vanilla's laws.
+
+# No institution: education only for nobles, who hire tutors
+law_aristocratic_tutorage = {
+	group = lawgroup_education_system
+	parent = law_no_schools # inherits ideological stances from No Schools
+
+	icon = "gfx/interface/icons/law_icons/no_schools.dds"
+
+	progressiveness = -25
+
+	disallowing_laws = {
+		law_compulsory_primary_school
+	}
+
+	# Noble classes of AoE's three social hierarchies
+	modifier = {
+		country_greater_nobility_class_education_access_add = 20	# Stratified Aristocracy
+		country_petty_nobility_class_education_access_add = 20	# Stratified Aristocracy
+		country_titled_nobility_class_education_access_add = 20	# State Service Aristocracy
+		country_patriciate_class_education_access_add = 20		# Landed Elite
+	}
+
+	can_enact = {
+		custom_tooltip = {
+			modifier:country_disallow_law_no_schools_bool = no
+			text = disallow_law_no_schools_tt
+		}
+	}
+
+	# AI will never abolish the Schooling institution (as vanilla No Schools)
+	ai_will_do = {
+		has_journal_entry = je_tp_tsar_gendarme_of_europe
+	}
+
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+	}
+}
+
+# Cheapest institution, lowest level cap; conversion and clergy power
+law_ecclesiastical_universities = {
+	group = lawgroup_education_system
+	parent = law_religious_schools # inherits ideological stances from Religious Schools
+
+	icon = "gfx/interface/icons/law_icons/church_run_uni.dds"
+
+	progressiveness = 0
+
+	unlocking_technologies = {
+		rationalism
+	}
+
+	disallowing_laws = {
+		law_total_separation
+		law_state_atheism
+	}
+
+	modifier = {
+		country_institution_cost_institution_schools_mult = -0.25
+	}
+
+	institution = institution_schools
+	institution_modifier = {
+		state_education_access_add = 0.1
+		state_conversion_mult = 0.2
+		country_clergymen_pol_str_add = 5
+	}
+
+	can_impose = {
+		OR = {
+			AND = {
+				is_in_same_power_bloc = scope:target_country
+				AND = {
+					modifier:country_can_impose_same_lawgroup_education_system_in_power_bloc_bool = yes
+					has_law = scope:law
+				}
+			}
+			can_impose_law_default = yes
+		}
+	}
+
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+
+		if = {
+			limit = {
+				has_law_or_variant = law_type:law_no_schools
+			}
+			add = 500
+		}
+	}
+
+	ai_impose_chance = {
+		value = 0
+
+		if = {
+			limit = {
+				has_law = law_type:law_ecclesiastical_universities
+				power_bloc ?= { has_principle_group = principle_group:principle_group_advanced_research }
+			}
+			add = base_impose_law_weight
+		}
+
+		if = {
+			limit = {
+				has_law = law_type:law_ecclesiastical_universities
+				scope:target_country = {
+					has_law_or_variant = law_type:law_no_schools
+				}
+				power_bloc ?= { has_principle_group = principle_group:principle_group_advanced_research }
+			}
+			add = 10
+		}
+	}
+}
+
+# Research; education mostly for the wealthy
+law_state_sponsored_universities = {
+	group = lawgroup_education_system
+	parent = law_private_schools # inherits ideological stances from Private Schools
+
+	icon = "gfx/interface/icons/law_icons/state_funded_uni.dds"
+
+	progressiveness = 25
+
+	unlocking_technologies = {
+		academia
+	}
+
+	modifier = {
+		country_institution_schools_max_investment_add = 1
+	}
+
+	institution = institution_schools
+	institution_modifier = {
+		state_education_access_wealth_add = 0.005
+		country_tech_research_speed_mult = 0.02
+		interest_group_ig_intelligentsia_pol_str_mult = 0.05
+	}
+
+	can_impose = {
+		OR = {
+			AND = {
+				is_in_same_power_bloc = scope:target_country
+				AND = {
+					modifier:country_can_impose_same_lawgroup_education_system_in_power_bloc_bool = yes
+					has_law = scope:law
+				}
+			}
+			can_impose_law_default = yes
+		}
+	}
+
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+
+		if = {
+			limit = {
+				has_law_or_variant = law_type:law_no_schools
+			}
+			add = 500
+		}
+	}
+
+	ai_impose_chance = {
+		value = 0
+
+		if = {
+			limit = {
+				has_law = law_type:law_state_sponsored_universities
+				power_bloc ?= { has_principle_group = principle_group:principle_group_advanced_research }
+			}
+			add = base_impose_law_weight
+		}
+
+		if = {
+			limit = {
+				has_law = law_type:law_state_sponsored_universities
+				scope:target_country = {
+					has_law_or_variant = law_type:law_no_schools
+				}
+				power_bloc ?= { has_principle_group = principle_group:principle_group_advanced_research }
+			}
+			add = 10
+		}
+	}
+}
+
+# Mass literacy and assimilation; most expensive, highest level cap
+law_national_curriculum = {
+	group = lawgroup_education_system
+	parent = law_public_schools # inherits ideological stances from Public Schools
+
+	icon = "gfx/interface/icons/law_icons/national_curriculum.dds"
+
+	progressiveness = 50
+
+	unlocking_technologies = {
+		empiricism
+	}
+
+	modifier = {
+		country_institution_cost_institution_schools_mult = 0.25
+		country_institution_schools_max_investment_add = 3
+	}
+
+	institution = institution_schools
+	institution_modifier = {
+		state_education_access_add = 0.125
+		state_assimilation_mult = 0.125
+		state_literacy_growth_add = 0.0001
+		country_education_fervor_add = 5
+	}
+
+	can_impose = {
+		OR = {
+			AND = {
+				is_in_same_power_bloc = scope:target_country
+				AND = {
+					modifier:country_can_impose_same_lawgroup_education_system_in_power_bloc_bool = yes
+					has_law = scope:law
+				}
+			}
+			can_impose_law_default = yes
+		}
+	}
+
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+
+		if = {
+			limit = {
+				has_law_or_variant = law_type:law_no_schools
+			}
+			add = 500
+		}
+	}
+
+	ai_impose_chance = {
+		value = 0
+
+		if = {
+			limit = {
+				has_law = law_type:law_national_curriculum
+				power_bloc ?= { has_principle_group = principle_group:principle_group_advanced_research }
+			}
+			add = base_impose_law_weight
+		}
+
+		if = {
+			limit = {
+				has_law = law_type:law_national_curriculum
+				scope:target_country = {
+					has_law_or_variant = law_type:law_no_schools
+				}
+				power_bloc ?= { has_principle_group = principle_group:principle_group_advanced_research }
+			}
+			add = 10
+		}
+	}
+}

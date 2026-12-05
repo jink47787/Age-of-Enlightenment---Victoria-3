@@ -1,10 +1,10 @@
-﻿law_no_land_tax = {
+﻿# Land Tax. Always available (Commoners Only and up). Rates follow vanilla's very low / medium / very high land tax.
+law_no_land_tax = {
 	group = lawgroup_land_tax
 
 	icon = "gfx/interface/icons/law_icons/no_land_based_taxation.dds"
 
 	progressiveness = -100
-
 
 	# AI shouldn't try to abolish institutions
 	ai_will_do = {
@@ -19,26 +19,26 @@ law_low_land_tax = {
 
 	progressiveness = -100
 
+	modifier = {
+		tax_land_add = 0.40
+	}
 
 	# AI shouldn't try to abolish institutions
 	ai_will_do = {
 		always = no
 	}
-
 }
 
-law_medium_land_tax  = {
+law_medium_land_tax = {
 	group = lawgroup_land_tax
 
 	icon = "gfx/interface/icons/law_icons/land_based_taxation.dds"
 
-
 	progressiveness = 0
-	
-	modifier = {
-	
-	}
 
+	modifier = {
+		tax_land_add = 0.70
+	}
 }
 
 law_high_land_tax = {
@@ -49,7 +49,6 @@ law_high_land_tax = {
 	progressiveness = 25
 
 	modifier = {
-		
+		tax_land_add = 1.00
 	}
-
 }

@@ -1,0 +1,57 @@
+﻿# Age of Enlightenment - one concept per Local Government decree.
+# Used as links in the Local Government law tooltips ([concept_aoe_decree_...]); hovering shows the decree's effects.
+# concept_aoe_governor_law and the three governor concepts below are the other links in the same tooltips.
+# Names and texts: localization/english/aoe_local_government_l_english.yml. Keep the effects in step with
+# common/decrees/aoe_local_government_decrees.txt.
+
+concept_aoe_decree_confirm_local_privileges = {
+	texture = "gfx/interface/icons/decree/aoe_decree_confirm_local_privileges.dds"
+	shown_in_encyclopedia = no
+}
+
+concept_aoe_decree_dispatch_intendant = {
+	texture = "gfx/interface/icons/decree/aoe_decree_dispatch_intendant.dds"
+	shown_in_encyclopedia = no
+}
+
+concept_aoe_decree_municipal_charter = {
+	texture = "gfx/interface/icons/decree/aoe_decree_municipal_charter.dds"
+	shown_in_encyclopedia = no
+}
+
+concept_aoe_decree_central_commissioners = {
+	texture = "gfx/interface/icons/decree/aoe_decree_central_commissioners.dds"
+	shown_in_encyclopedia = no
+}
+
+concept_aoe_decree_citizen_militia = {
+	texture = "gfx/interface/icons/decree/aoe_decree_citizen_militia.dds"
+	shown_in_encyclopedia = no
+}
+
+concept_aoe_governor_law = {
+	texture = "gfx/interface/icons/law_icons/appointed_bureaucrats.dds"
+	shown_in_encyclopedia = no
+}
+
+concept_aoe_appointed_governors = {
+	texture = "gfx/interface/icons/law_icons/appointed_bureaucrats.dds"
+	shown_in_encyclopedia = no
+}
+
+concept_aoe_elected_governors = {
+	texture = "gfx/interface/icons/law_icons/elected_bureaucrats.dds"
+	shown_in_encyclopedia = no
+}
+
+concept_aoe_hereditary_lifetime_governors = {
+	texture = "gfx/interface/icons/law_icons/hereditary_bureaucrats.dds"
+	shown_in_encyclopedia = no
+}
+
+# Conscription Model decree (Recruitment Officers). Name and text: localization/english/aoe_conscription_l_english.yml.
+# Keep the effects in step with common/decrees/aoe_conscription_decrees.txt.
+concept_aoe_decree_recruiting_parties = {
+	texture = "gfx/interface/icons/decree/aoe_decree_recruiting_parties.dds"
+	shown_in_encyclopedia = no
+}

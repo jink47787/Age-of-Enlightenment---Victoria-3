@@ -1,0 +1,28 @@
+﻿# Age of Enlightenment - one concept per tax law group.
+# Used as links in the Taxation law tooltips ([concept_aoe_lawgroup_...]); hovering shows the tax and its rates.
+# Names and texts: localization/english/aoe_laws_l_english.yml. Keep the rates in step with common/laws/01_lawgroup_*_tax.txt.
+
+concept_aoe_lawgroup_land_tax = {
+	texture = "gfx/interface/icons/law_icons/land_based_taxation.dds"
+	shown_in_encyclopedia = no
+}
+
+concept_aoe_lawgroup_consumption_tax = {
+	texture = "gfx/interface/icons/law_icons/consumption_based_taxation.dds"
+	shown_in_encyclopedia = no
+}
+
+concept_aoe_lawgroup_per_capita_tax = {
+	texture = "gfx/interface/icons/law_icons/per_capita_based_taxation.dds"
+	shown_in_encyclopedia = no
+}
+
+concept_aoe_lawgroup_guild_tax = {
+	texture = "gfx/interface/icons/law_icons/proportional_taxation.dds"
+	shown_in_encyclopedia = no
+}
+
+concept_aoe_lawgroup_income_tax = {
+	texture = "gfx/interface/icons/law_icons/graduated_taxation.dds"
+	shown_in_encyclopedia = no
+}

@@ -1,0 +1,62 @@
+# Age of Enlightenment - EU5 clothing pilot
+# Mesh converted from EU5 male_german_hair_powd_wig_long_ponytail (re-fitted and re-rigged to the Vic3 hair rig).
+# color_mask_remap_interval {0.0 0.0} = keep the texture's own (powdered) colour instead of the character's DNA hair colour,
+# the same setting vanilla uses for male_hair_historical_king_william_01.
+
+pdxmesh = {
+	name = "aoe_male_hair_powdered_wig_mesh"
+	file = "aoe_male_hair_powdered_wig.mesh"
+
+	meshsettings = {
+		name = "male_north_german_hair_powdered_wig_longer_edgeShape"
+		index = 0
+		texture_diffuse = "aoe_male_hair_wig_diffuse.dds"
+		texture_normal = "aoe_male_hair_wig_normal.dds"
+		texture_specular = "aoe_male_hair_wig_properties.dds"
+		shader = "portrait_hair"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+
+	meshsettings = {
+		name = "male_north_german_hair_powdered_wig_longer_ponytailShape"
+		index = 0
+		texture_diffuse = "aoe_male_hair_wig_diffuse.dds"
+		texture_normal = "aoe_male_hair_wig_normal.dds"
+		texture_specular = "aoe_male_hair_wig_properties.dds"
+		shader = "portrait_hair"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+
+	meshsettings = {
+		name = "male_north_german_hair_powdered_wig_ponytail_tieShape"
+		index = 0
+		texture_diffuse = "aoe_male_hair_wig_diffuse.dds"
+		texture_normal = "aoe_male_hair_wig_normal.dds"
+		texture_specular = "aoe_male_hair_wig_properties.dds"
+		shader = "portrait_hair"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+
+	meshsettings = {
+		name = "male_north_german_hair_powdered_wig_ponytail_sidesShape"
+		index = 0
+		texture_diffuse = "aoe_male_hair_wig_diffuse.dds"
+		texture_normal = "aoe_male_hair_wig_normal.dds"
+		texture_specular = "aoe_male_hair_wig_properties.dds"
+		shader = "portrait_hair"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "aoe_male_hair_powdered_wig_entity"
+	pdxmesh = "aoe_male_hair_powdered_wig_mesh"
+
+	game_data = {
+		portrait_entity_user_data = {
+			color_mask_remap_interval = {
+				interval = {0.0 0.0}
+			}
+		}
+	}
+}

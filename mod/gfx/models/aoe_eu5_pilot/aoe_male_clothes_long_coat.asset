@@ -1,0 +1,46 @@
+# Age of Enlightenment - EU5 clothing pilot: Charles XII of Sweden (Carolean uniform, after David von Krafft's portrait)
+# Mesh converted from EU5 male_ger_cloth_long_coat_collar_late_age (late-era plain long coat with collar) with tools convert_eu5_body_item.py,
+# then pushed clear of the Vic3 body on every body shape (face_clearance) and over the riding breeches.
+
+pdxmesh = {
+	name = "aoe_male_clothes_long_coat_mesh"
+	file = "aoe_male_clothes_long_coat.mesh"
+
+	blend_shape = { id = "aoe_male_clothes_long_coat_bs_fat"		type = "aoe_male_clothes_long_coat_bs_fat.mesh" }
+	blend_shape = { id = "aoe_male_clothes_long_coat_bs_gaunt"		type = "aoe_male_clothes_long_coat_bs_gaunt.mesh" }
+	blend_shape = { id = "aoe_male_clothes_long_coat_bs_infant"		type = "aoe_male_clothes_long_coat_bs_infant.mesh" }
+	blend_shape = { id = "aoe_male_clothes_long_coat_bs_old"		type = "aoe_male_clothes_long_coat_bs_old.mesh" }
+	blend_shape = { id = "aoe_male_clothes_long_coat_bs_thick"		type = "aoe_male_clothes_long_coat_bs_thick.mesh" }
+	blend_shape = { id = "aoe_male_clothes_long_coat_bs_thin"		type = "aoe_male_clothes_long_coat_bs_thin.mesh" }
+
+	meshsettings = {
+		name = "male_ger_cloth_long_coat_collar_late_ageShape"
+		index = 0
+		texture_diffuse = "aoe_long_coat_diffuse.dds"
+		texture_normal = "aoe_long_coat_normal.dds"
+		texture_specular = "aoe_long_coat_properties.dds"
+		shader = "portrait_attachment_pattern"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "aoe_male_clothes_long_coat_charles_entity"
+	pdxmesh = "aoe_male_clothes_long_coat_mesh"
+
+	attribute = { name = "body_bs_fat"		blend_shape = "aoe_male_clothes_long_coat_bs_fat" }
+	attribute = { name = "body_bs_gaunt"		blend_shape = "aoe_male_clothes_long_coat_bs_gaunt" }
+	attribute = { name = "body_bs_infant"		blend_shape = "aoe_male_clothes_long_coat_bs_infant" }
+	attribute = { name = "body_bs_old"		blend_shape = "aoe_male_clothes_long_coat_bs_old" }
+	attribute = { name = "body_bs_thick"		blend_shape = "aoe_male_clothes_long_coat_bs_thick" }
+	attribute = { name = "body_bs_thin"		blend_shape = "aoe_male_clothes_long_coat_bs_thin" }
+
+	game_data = {
+		portrait_entity_user_data = {
+			portrait_accessory = {
+				pattern_mask = "gfx/models/aoe_eu5_pilot/aoe_long_coat_masks.dds"
+				variation = "aoe_charles_coat"
+			}
+		}
+	}
+}

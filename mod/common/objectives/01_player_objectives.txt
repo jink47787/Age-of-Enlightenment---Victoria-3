@@ -33,7 +33,7 @@ objective_western_europe = {
 	enabled_background = "gfx/interface/icons/objectives/obj_aoe_western_europe.dds"
 	icon = "gfx/interface/icons/objectives/aoe_western_europe_icon.dds"
 
-	recommended_tags = { SPA FRA GBR NET AUS }
+	recommended_tags = { SPA FRA ENG NET AUS }
 
 	objective_subgoals = {
 

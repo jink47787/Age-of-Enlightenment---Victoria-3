@@ -681,7 +681,7 @@
 			traits = { brave }
 		}
 	}
-	c:GBR ?= {
+	c:ENG ?= {
 		create_character = {
 			first_name = aoe_ruler_GBR_first
 			last_name = aoe_ruler_GBR_last

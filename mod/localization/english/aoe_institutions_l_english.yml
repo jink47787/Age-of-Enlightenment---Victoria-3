@@ -9,4 +9,10 @@
   country_institution_army_model_max_investment_add_desc: "Max $institution_army_model$ [concept_institution] Investment"
   country_institution_cost_institution_army_model_mult: "@bur![Nbsp][concept_bureaucracy] Cost of [GetInstitutionType('institution_army_model').GetName]"
   country_institution_cost_institution_army_model_mult_desc: "@bur![Nbsp][concept_bureaucracy] Cost of [GetInstitutionType('institution_army_model').GetName]"
+
+  institution_foreign_affairs: "Foreign Affairs"
+  country_institution_foreign_affairs_max_investment_add: "Max $institution_foreign_affairs$ [concept_institution] Investment"
+  country_institution_foreign_affairs_max_investment_add_desc: "Max $institution_foreign_affairs$ [concept_institution] Investment"
+  country_institution_cost_institution_foreign_affairs_mult: "@bur![Nbsp][concept_bureaucracy] Cost of [GetInstitutionType('institution_foreign_affairs').GetName]"
+  country_institution_cost_institution_foreign_affairs_mult_desc: "@bur![Nbsp][concept_bureaucracy] Cost of [GetInstitutionType('institution_foreign_affairs').GetName]"
  

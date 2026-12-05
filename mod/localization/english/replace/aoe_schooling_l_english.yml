@@ -1,0 +1,4 @@
+﻿l_english:
+ # AoE: the education law group and its institution are both called "Schooling" (laws in common/laws/00_aoe_education.txt).
+ lawgroup_education_system:0 "Schooling"
+ institution_schools:0 "Schooling"

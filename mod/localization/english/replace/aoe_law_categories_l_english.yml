@@ -1,3 +1,7 @@
 ﻿l_english:
  # Fourth law tab (law_group_category = other), named as in HMPS
  OTHER:0 "Institutional Framework"
+ # Third law tab (law_group_category = human_rights)
+ HUMAN_RIGHTS:0 "Society"
+ # Law variants (laws with a parent, e.g. Heavy Mercantilism) show their name only, without " (Parent)" after it
+ DATA_LAW_PARENT_NAME_SUFFIX:0 ""

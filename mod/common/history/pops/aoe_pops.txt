@@ -1018,7 +1018,7 @@
 		}
 	}
 	s:STATE_CARIBBEAN_ISLANDS = {
-		region_state:GBR = {
+		region_state:ENG = {
 			create_pop = { pop_type = slaves culture = afro_caribbean religion = protestant size = 32703 }
 			create_pop = { culture = afro_caribbean religion = protestant size = 10692 }
 			create_pop = { culture = british religion = protestant size = 9605 }
@@ -1585,7 +1585,7 @@
 		}
 	}
 	s:STATE_EASTERN_COUNTIES = {
-		region_state:GBR = {
+		region_state:ENG = {
 			create_pop = { culture = british religion = protestant size = 757293 }
 			create_pop = { culture = british religion = catholic size = 3710 }
 		}
@@ -1909,7 +1909,7 @@
 		}
 	}
 	s:STATE_FREETOWN = {
-		region_state:GBR = {
+		region_state:ENG = {
 			create_pop = { culture = western_african religion = sunni size = 324400 }
 			create_pop = { culture = western_african religion = animist size = 56000 }
 			create_pop = { culture = afro_caribbean religion = protestant size = 20000 }
@@ -1945,7 +1945,7 @@
 		}
 	}
 	s:STATE_GAMBIA = {
-		region_state:GBR = {
+		region_state:ENG = {
 			create_pop = { culture = western_african religion = sunni size = 76000 }
 			create_pop = { culture = western_african religion = animist size = 31900 }
 		}
@@ -2040,7 +2040,7 @@
 			create_pop = { culture = western_african religion = animist size = 72609 }
 			create_pop = { pop_type = slaves culture = western_african religion = animist size = 16135 }
 		}
-		region_state:GBR = {
+		region_state:ENG = {
 			create_pop = { culture = western_african religion = animist size = 40000 }
 			create_pop = { pop_type = slaves culture = western_african religion = animist size = 8000 }
 		}
@@ -2139,7 +2139,7 @@
 		}
 	}
 	s:STATE_GUATEMALA = {
-		region_state:GBR = {
+		region_state:ENG = {
 			create_pop = { culture = british religion = protestant size = 200 }
 			create_pop = { culture = afro_caribbean religion = protestant size = 100 }
 		}
@@ -2257,8 +2257,7 @@
 	}
 	s:STATE_HAWAIIAN_ISLANDS = {
 		region_state:HAW = {
-			create_pop = { culture = polynesian religion = protestant size = 228511 }
-			create_pop = { culture = polynesian religion = catholic size = 21044 }
+			create_pop = { culture = polynesian religion = animist size = 249555 }
 		}
 		region_state:N23 = {
 			create_pop = { culture = polynesian religion = animist size = 297 }
@@ -2977,7 +2976,7 @@
 		}
 	}
 	s:STATE_LEINSTER = {
-		region_state:GBR = {
+		region_state:ENG = {
 			create_pop = { culture = irish religion = catholic size = 1008568 }
 			create_pop = { culture = british religion = protestant size = 22664 }
 		}
@@ -2994,7 +2993,7 @@
 			create_pop = { culture = afro_antillean religion = catholic size = 4314 }
 			create_pop = { culture = french religion = catholic size = 2264 }
 		}
-		region_state:GBR = {
+		region_state:ENG = {
 			create_pop = { pop_type = slaves culture = afro_caribbean religion = protestant size = 31785 }
 			create_pop = { culture = afro_caribbean religion = protestant size = 15905 }
 			create_pop = { culture = british religion = protestant size = 12310 }
@@ -3594,7 +3593,7 @@
 		}
 	}
 	s:STATE_MIDLANDS = {
-		region_state:GBR = {
+		region_state:ENG = {
 			create_pop = { culture = british religion = protestant size = 1008868 }
 			create_pop = { culture = welsh religion = protestant size = 10703 }
 			create_pop = { culture = british religion = catholic size = 9260 }
@@ -3784,7 +3783,7 @@
 		}
 	}
 	s:STATE_MUNSTER = {
-		region_state:GBR = {
+		region_state:ENG = {
 			create_pop = { culture = irish religion = catholic size = 749736 }
 			create_pop = { culture = british religion = protestant size = 10024 }
 		}
@@ -3911,7 +3910,7 @@
 		region_state:FCA = {
 			create_pop = { culture = french_canadian religion = catholic size = 400 }
 		}
-		region_state:GBR = {
+		region_state:ENG = {
 			create_pop = { culture = british religion = protestant size = 3000 }
 		}
 		region_state:INU = {
@@ -4164,7 +4163,7 @@
 		}
 	}
 	s:STATE_NORTH_EAST_ENGLAND = {
-		region_state:GBR = {
+		region_state:ENG = {
 			create_pop = { culture = british religion = protestant size = 594425 }
 			create_pop = { culture = british religion = catholic size = 12990 }
 			create_pop = { culture = scottish religion = protestant size = 8549 }
@@ -4181,7 +4180,7 @@
 		}
 	}
 	s:STATE_NORTH_WEST_ENGLAND = {
-		region_state:GBR = {
+		region_state:ENG = {
 			create_pop = { culture = british religion = protestant size = 386717 }
 			create_pop = { culture = irish religion = catholic size = 27861 }
 			create_pop = { culture = british religion = catholic size = 17938 }
@@ -4402,7 +4401,7 @@
 		}
 	}
 	s:STATE_PALEMBANG = {
-		region_state:GBR = {
+		region_state:ENG = {
 			create_pop = { culture = malay religion = sunni size = 64000 }
 			create_pop = { culture = asian_minor religion = animist size = 48000 }
 			create_pop = { culture = sinitic religion = mahayana size = 8000 }
@@ -5212,7 +5211,7 @@
 		region_state:FLK = {
 			create_pop = { culture = patagonian religion = animist size = 200 }
 		}
-		region_state:GBR = {
+		region_state:ENG = {
 			create_pop = { culture = british religion = protestant size = 4000 }
 		}
 		region_state:N22 = {
@@ -5239,7 +5238,7 @@
 		}
 	}
 	s:STATE_SOUTH_EAST_ENGLAND = {
-		region_state:GBR = {
+		region_state:ENG = {
 			create_pop = { culture = british religion = protestant size = 1242284 }
 			create_pop = { culture = british religion = catholic size = 45249 }
 			create_pop = { culture = irish religion = catholic size = 27032 }
@@ -5261,7 +5260,7 @@
 		}
 	}
 	s:STATE_SOUTH_WEST_ENGLAND = {
-		region_state:GBR = {
+		region_state:ENG = {
 			create_pop = { culture = british religion = protestant size = 946394 }
 			create_pop = { culture = welsh religion = catholic size = 25795 }
 			create_pop = { culture = french religion = catholic size = 22281 }
@@ -5715,7 +5714,7 @@
 		}
 	}
 	s:STATE_ULSTER = {
-		region_state:GBR = {
+		region_state:ENG = {
 			create_pop = { culture = irish religion = catholic size = 273632 }
 			create_pop = { culture = scottish religion = protestant size = 247184 }
 			create_pop = { culture = british religion = protestant size = 88192 }
@@ -5950,7 +5949,7 @@
 		}
 	}
 	s:STATE_WALES = {
-		region_state:GBR = {
+		region_state:ENG = {
 			create_pop = { culture = welsh religion = protestant size = 328926 }
 			create_pop = { culture = british religion = protestant size = 40074 }
 		}
@@ -6103,7 +6102,7 @@
 			create_pop = { culture = bengali religion = sunni size = 1310200 }
 			create_pop = { culture = bihari religion = hindu size = 22880 }
 		}
-		region_state:GBR = {
+		region_state:ENG = {
 			create_pop = { culture = bengali religion = hindu size = 54800 }
 			create_pop = { culture = bengali religion = sunni size = 14280 }
 			create_pop = { culture = french religion = catholic size = 11280 }
@@ -6146,7 +6145,7 @@
 			create_pop = { culture = french religion = catholic size = 4000 }
 			create_pop = { culture = afro_antillean religion = catholic size = 1381 }
 		}
-		region_state:GBR = {
+		region_state:ENG = {
 			create_pop = { pop_type = slaves culture = afro_caribbean religion = protestant size = 20000 }
 			create_pop = { culture = afro_caribbean religion = protestant size = 5609 }
 			create_pop = { culture = british religion = protestant size = 2248 }
@@ -6352,7 +6351,7 @@
 		}
 	}
 	s:STATE_YUCATAN = {
-		region_state:GBR = {
+		region_state:ENG = {
 			create_pop = { culture = british religion = protestant size = 250 }
 		}
 		region_state:MAY = {

@@ -10,3 +10,12 @@ REPLACE_OR_CREATE:institution_army_model = {
 		country_military_goods_cost_mult = -0.05			
 	}
 }
+
+institution_foreign_affairs = {
+	icon = "gfx/interface/icons/institution_icons/foreign_affairs.dds"							# placeholder: copy of vanilla home_affairs.dds
+	background_texture = "gfx/interface/illustrations/institutions/foreign_affairs.dds"		# placeholder: copy of vanilla home_affairs.dds
+	modifier = {
+		country_influence_add = 200
+		country_improve_relations_speed_mult = 0.05
+	}
+}

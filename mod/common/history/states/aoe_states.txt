@@ -1008,7 +1008,7 @@
 	}
 	s:STATE_CARIBBEAN_ISLANDS = {
 		create_state = {
-			country = c:GBR
+			country = c:ENG
 			owned_provinces = { x169E2D x1E761E x4EBC79 x535B49 x686279 x7070B8 x72C072 x7A6FA3 xE55147 }
 			state_type = unincorporated
 		}
@@ -1623,7 +1623,7 @@
 	}
 	s:STATE_EASTERN_COUNTIES = {
 		create_state = {
-			country = c:GBR
+			country = c:ENG
 			owned_provinces = { x5024FD x516676 x60A040 x618949 x6D87D7 x73EF57 x8C667B xE02040 xE0A040 }
 		}
 		add_homeland = cu:british
@@ -1978,7 +1978,7 @@
 	}
 	s:STATE_FREETOWN = {
 		create_state = {
-			country = c:GBR
+			country = c:ENG
 			owned_provinces = { x608050 x6216D1 xBBF47C }
 			state_type = unincorporated
 		}
@@ -2019,7 +2019,7 @@
 	}
 	s:STATE_GAMBIA = {
 		create_state = {
-			country = c:GBR
+			country = c:ENG
 			owned_provinces = { x7B561C xD633FE xF8E5E2 }
 			state_type = unincorporated
 		}
@@ -2115,7 +2115,7 @@
 			state_type = unincorporated
 		}
 		create_state = {
-			country = c:GBR
+			country = c:ENG
 			owned_provinces = { x8504E6 }
 			state_type = unincorporated
 		}
@@ -2232,7 +2232,7 @@
 	}
 	s:STATE_GUATEMALA = {
 		create_state = {
-			country = c:GBR
+			country = c:ENG
 			owned_provinces = { x02073E }
 			state_type = unincorporated
 		}
@@ -3100,7 +3100,7 @@
 	}
 	s:STATE_LEINSTER = {
 		create_state = {
-			country = c:GBR
+			country = c:ENG
 			owned_provinces = { x1E9CB2 x2060C0 x20E0C0 x5086D4 x5B3F6F x5DEF58 x60E040 x641238 x656D90 x85F13B x8FA03E xA060C0 xA0E040 xA2A933 xAEAF93 xC7847D xCC3E24 xE5C4FE }
 		}
 		add_homeland = cu:irish
@@ -3119,7 +3119,7 @@
 			state_type = unincorporated
 		}
 		create_state = {
-			country = c:GBR
+			country = c:ENG
 			owned_provinces = { x445B6C }
 			state_type = unincorporated
 		}
@@ -3807,7 +3807,7 @@
 	}
 	s:STATE_MIDLANDS = {
 		create_state = {
-			country = c:GBR
+			country = c:ENG
 			owned_provinces = { x11C2BB x20A0C0 x2482B4 x528DEE x6020C0 x60E080 x99305F xA021B0 xA0A0C0 xA220D6 xE0E080 }
 		}
 		add_homeland = cu:british
@@ -3998,7 +3998,7 @@
 	}
 	s:STATE_MUNSTER = {
 		create_state = {
-			country = c:GBR
+			country = c:ENG
 			owned_provinces = { x02061B x849939 x969279 xA0E0C0 xBDAB32 xD9BB34 xE06040 xECB3A5 xEF3F71 xF53F9B }
 		}
 		add_homeland = cu:irish
@@ -4143,7 +4143,7 @@
 			state_type = unincorporated
 		}
 		create_state = {
-			country = c:GBR
+			country = c:ENG
 			owned_provinces = { x68F55E xD1D79F }
 			state_type = unincorporated
 		}
@@ -4440,7 +4440,7 @@
 	}
 	s:STATE_NORTH_EAST_ENGLAND = {
 		create_state = {
-			country = c:GBR
+			country = c:ENG
 			owned_provinces = { x527116 x5544D0 x606000 x606080 x824DB7 x86B021 xB5BF4E xE06080 xEDC0BA }
 		}
 		add_homeland = cu:british
@@ -4454,7 +4454,7 @@
 	}
 	s:STATE_NORTH_WEST_ENGLAND = {
 		create_state = {
-			country = c:GBR
+			country = c:ENG
 			owned_provinces = { x137263 x410CE6 x60E000 x65617C xA242B2 xE06000 xE0E000 xE74158 }
 		}
 		add_homeland = cu:british
@@ -4695,7 +4695,7 @@
 	}
 	s:STATE_PALEMBANG = {
 		create_state = {
-			country = c:GBR
+			country = c:ENG
 			owned_provinces = { x0D0BEB x174432 x74812B x7945C0 x7FFD6B x847F76 xE49A2F }
 			state_type = unincorporated
 		}
@@ -5604,7 +5604,7 @@
 			owned_provinces = { xB0BDDF xB5100C }
 		}
 		create_state = {
-			country = c:GBR
+			country = c:ENG
 			owned_provinces = { xB5760C }
 			state_type = unincorporated
 		}
@@ -5635,7 +5635,7 @@
 	}
 	s:STATE_SOUTH_EAST_ENGLAND = {
 		create_state = {
-			country = c:GBR
+			country = c:ENG
 			owned_provinces = { x19CECD x39F45B x58D3AE x60E0C0 x625993 x7543C8 x800020 xE060C0 xE0E0C0 }
 		}
 		add_homeland = cu:british
@@ -5653,7 +5653,7 @@
 	}
 	s:STATE_SOUTH_WEST_ENGLAND = {
 		create_state = {
-			country = c:GBR
+			country = c:ENG
 			owned_provinces = { x1E38F8 x225544 x6060C0 x63EF7E x65B395 xA2DD9E xB78E54 xC900EF xE020C0 xE0E040 xEB9862 }
 		}
 		add_homeland = cu:british
@@ -6100,7 +6100,7 @@
 	}
 	s:STATE_ULSTER = {
 		create_state = {
-			country = c:GBR
+			country = c:ENG
 			owned_provinces = { x0A38AF x20E040 x2BE1C8 x688E79 xA06040 xA0C0E0 xAA6FA1 xCFCD2B }
 		}
 		add_homeland = cu:irish
@@ -6348,7 +6348,7 @@
 	}
 	s:STATE_WALES = {
 		create_state = {
-			country = c:GBR
+			country = c:ENG
 			owned_provinces = { x2020C0 x20A040 x633EF5 x70D92B x775D55 xA02040 xA0A040 xA2308A xB7FC74 }
 		}
 		add_homeland = cu:welsh
@@ -6496,7 +6496,7 @@
 			owned_provinces = { x1E0385 x397092 x802A5E x82150A x89538D x89D769 x8F846C xEF5060 }
 		}
 		create_state = {
-			country = c:GBR
+			country = c:ENG
 			owned_provinces = { x8B3163 }
 			state_type = unincorporated
 		}
@@ -6542,7 +6542,7 @@
 			state_type = unincorporated
 		}
 		create_state = {
-			country = c:GBR
+			country = c:ENG
 			owned_provinces = { x335389 x606060 x89334D x89337A }
 			state_type = unincorporated
 		}
@@ -6757,7 +6757,7 @@
 	}
 	s:STATE_YUCATAN = {
 		create_state = {
-			country = c:GBR
+			country = c:ENG
 			owned_provinces = { xA59F7B }
 			state_type = unincorporated
 		}

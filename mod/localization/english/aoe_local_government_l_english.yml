@@ -1,0 +1,41 @@
+﻿l_english:
+ decree_aoe_confirm_local_privileges: "Confirm Local Privileges"
+ decree_aoe_confirm_local_privileges_desc: "The crown confirms the customary rights and tax exemptions of the province's estates, buying their goodwill with revenue."
+ decree_aoe_dispatch_intendant: "Dispatch an Intendant"
+ decree_aoe_dispatch_intendant_desc: "A royal official is sent to run the province's taxes, works and justice in the crown's name."
+ decree_aoe_municipal_charter: "Grant Municipal Charter"
+ decree_aoe_municipal_charter_desc: "The province's towns receive charters to govern their own trade, roads and watch."
+ decree_aoe_central_commissioners: "Central Commissioners"
+ decree_aoe_central_commissioners_desc: "Officials sent from the capital take over the province's records, courts and accounts. Local notables find that their wealth no longer buys them a say."
+ decree_aoe_citizen_militia: "Citizen Militia"
+ decree_aoe_citizen_militia_desc: "The province's propertied citizens arm and drill for its defence, and expect a voice in its affairs in return."
+
+ # Decree concepts (hover text in the Local Government law tooltips)
+ concept_aoe_decree_confirm_local_privileges: "Confirm Local Privileges"
+ concept_aoe_decree_confirm_local_privileges_desc: "The crown confirms the customary rights and tax exemptions of the province's estates, buying their goodwill with revenue.\n\n#P -25%#! Turmoil Effects\n#N -15%#! Tax Collection"
+ concept_aoe_decree_dispatch_intendant: "Dispatch an Intendant"
+ concept_aoe_decree_dispatch_intendant_desc: "A royal official is sent to run the province's taxes, works and justice in the crown's name.\n\n#P +25#! Tax Capacity\n#P -10%#! Tax Waste\n#P +10%#! Construction"
+ concept_aoe_decree_municipal_charter: "Grant Municipal Charter"
+ concept_aoe_decree_municipal_charter_desc: "The province's towns receive charters to govern their own trade, roads and watch.\n\n#P +15%#! Migration Pull\n#P +2#! Infrastructure"
+ concept_aoe_decree_central_commissioners: "Central Commissioners"
+ concept_aoe_decree_central_commissioners_desc: "Officials sent from the capital take over the province's records, courts and accounts. Local notables find that their wealth no longer buys them a say.\n\n#P +15%#! Government Building Throughput\n#P +25%#! Incorporation Speed\n#N -10%#! Political Strength from Wealth"
+ concept_aoe_decree_citizen_militia: "Citizen Militia"
+ concept_aoe_decree_citizen_militia_desc: "The province's propertied citizens arm and drill for its defence, and expect a voice in its affairs in return.\n\n#P +15%#! Conscription Rate\n#P +15%#! Loyalists from Political Movements\n#P +10%#! Political Strength from Wealth"
+
+ concept_aoe_governor_law: "Governor Law"
+ concept_aoe_governor_law_desc: "The State Bureaucracy law, which decides how the governors of your provinces are chosen: by inheritance, for life, by appointment from the capital, or by election.\n\nUnder State Subservient and Self-Governance it decides which [concept_decree] your Local Government law gives. Hereditary, Crownland Diets and Lifetime Governors always give Confirm Local Privileges."
+
+ concept_aoe_appointed_governors: "Appointed Governors"
+ concept_aoe_appointed_governors_desc: "Governors are appointed by the capital and serve at its pleasure.\n\nDecree under each Local Government law:\nLocal Custom: [concept_aoe_decree_confirm_local_privileges]\nState Subservient: [concept_aoe_decree_dispatch_intendant]\nSelf-Governance: [concept_aoe_decree_municipal_charter]"
+ concept_aoe_elected_governors: "Elected Governors"
+ concept_aoe_elected_governors_desc: "Governors are elected by the people of their province.\n\nDecree under each Local Government law:\nLocal Custom: [concept_aoe_decree_confirm_local_privileges]\nState Subservient: [concept_aoe_decree_central_commissioners]\nSelf-Governance: [concept_aoe_decree_citizen_militia]"
+ concept_aoe_hereditary_lifetime_governors: "Hereditary or Lifetime Governors"
+ concept_aoe_hereditary_lifetime_governors_desc: "Governorships pass down in noble families, or are held for life once granted. Includes Crownland Diets.\n\nDecree under each Local Government law:\nLocal Custom: [concept_aoe_decree_confirm_local_privileges]\nState Subservient: [concept_aoe_decree_confirm_local_privileges]\nSelf-Governance: [concept_aoe_decree_confirm_local_privileges]"
+
+ # Local Government law tooltip lines
+ country_aoe_lg_decrees_local_custom_bool: "Unlocks the [concept_aoe_decree_confirm_local_privileges] [concept_decree] under any [concept_aoe_governor_law]"
+ country_aoe_lg_decrees_local_custom_bool_desc: "States can be given this [concept_decree] while this law is in force. Changing the law removes it."
+ country_aoe_lg_decrees_state_subservient_bool: "Unlocks a [concept_decree] depending on the [concept_aoe_governor_law]:\n  [concept_aoe_appointed_governors]: [concept_aoe_decree_dispatch_intendant]\n  [concept_aoe_elected_governors]: [concept_aoe_decree_central_commissioners]\n  [concept_aoe_hereditary_lifetime_governors]: [concept_aoe_decree_confirm_local_privileges]"
+ country_aoe_lg_decrees_state_subservient_bool_desc: "Which [concept_decree] States can be given depends on the State Bureaucracy law. Changing either law removes decrees that no longer apply."
+ country_aoe_lg_decrees_self_governance_bool: "Unlocks a [concept_decree] depending on the [concept_aoe_governor_law]:\n  [concept_aoe_appointed_governors]: [concept_aoe_decree_municipal_charter]\n  [concept_aoe_elected_governors]: [concept_aoe_decree_citizen_militia]\n  [concept_aoe_hereditary_lifetime_governors]: [concept_aoe_decree_confirm_local_privileges]"
+ country_aoe_lg_decrees_self_governance_bool_desc: "Which [concept_decree] States can be given depends on the State Bureaucracy law. Changing either law removes decrees that no longer apply."

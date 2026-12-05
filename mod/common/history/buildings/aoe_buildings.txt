@@ -1188,18 +1188,18 @@
 		}
 	}
 	s:STATE_SOUTH_EAST_ENGLAND = {
-		region_state:GBR = {
+		region_state:ENG = {
 			create_building = {
 				building = "building_government_administration"
 				add_ownership = {
-					country = { country = "c:GBR" levels = 3 }
+					country = { country = "c:ENG" levels = 3 }
 				}
 				reserves = 1
 			}
 			create_building = {
 				building = "building_barrack"
 				add_ownership = {
-					country = { country = "c:GBR" levels = 9 }
+					country = { country = "c:ENG" levels = 9 }
 				}
 				reserves = 1
 			}

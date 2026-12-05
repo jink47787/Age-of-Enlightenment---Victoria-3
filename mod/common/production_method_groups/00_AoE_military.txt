@@ -1,4 +1,4 @@
-pmg_proprietors = {
+﻿pmg_proprietors = {
 	texture = "gfx/interface/icons/generic_icons/mixed_icon_military.dds"
 	ai_selection = most_productive
 
@@ -7,5 +7,19 @@ pmg_proprietors = {
 		pm_officer_corps_administered
 		pm_state_administered
 		pm_nco_incorporation_adm
+	}
+}
+
+pmg_aoe_recruitment = {
+	texture = "gfx/interface/icons/generic_icons/mixed_icon_military.dds"
+	ai_selection = most_productive
+
+	production_methods = {
+		pm_aoe_customary_muster
+		pm_aoe_recruiting_parties
+		pm_aoe_parish_quotas
+		pm_aoe_rote_crofters
+		pm_aoe_mass_requisition
+		pm_aoe_lords_selection
 	}
 }

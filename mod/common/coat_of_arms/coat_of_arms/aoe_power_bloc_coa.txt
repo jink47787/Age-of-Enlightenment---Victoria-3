@@ -1,0 +1,84 @@
+﻿# AoE starting power bloc logos (used via the power_bloc list in template_lists/coa_templates.txt)
+template = {
+    # Svenska Riket: Tre Kronor, gold on blue, crowned, lion supporters
+    aoe_swe_power_bloc_1 = {
+        pattern = "pattern_solid.tga"
+        color1 = { 0.0 0.0 0.0 0.0 }
+
+        # Layer order must match vanilla template_power_bloc_1 (NGraphics::NPowerBlocCoa::PIECE_LAYERS_ORDER).
+
+        colored_emblem = {
+            texture = "pb_shield_pattern_00.dds"
+            color1 = "blue"
+            color2 = "blue"
+            instance = { scale = { 0.72 0.72 } position = { 0.49 0.6 } }
+        }
+
+        textured_emblem = {
+            texture = "pb_top_05.dds"
+            instance = { scale = { 0.7 0.7 } position = { 0.5 0.19 } }
+        }
+
+        textured_emblem = {
+            texture = "pb_frame_00.dds"
+            instance = { scale = { 0.9 0.9 } position = { 0.5 0.6 } }
+        }
+
+        # Three charges, two over one
+        colored_emblem = {
+            texture = "pb_crown_swedish.dds"
+            color1 = "yellow"
+            color2 = "yellow"
+            instance = { scale = { 0.26 0.26 } position = { 0.385 0.46 } }
+            instance = { scale = { 0.26 0.26 } position = { 0.595 0.46 } }
+            instance = { scale = { 0.26 0.26 } position = { 0.49 0.68 } }
+        }
+
+        textured_emblem = {
+            texture = "pb_side_04.dds"
+            instance = { scale = { 0.65 0.65 } position = { 0.155 0.55 } }
+            instance = { scale = { -0.65 0.65 } position = { 0.82 0.55 } }
+        }
+    }
+
+    # Pacte de Famille: France moderne (three gold lilies on blue), crowned, angel supporters as in the Bourbon royal arms
+    aoe_fra_power_bloc_1 = {
+        pattern = "pattern_solid.tga"
+        color1 = { 0.0 0.0 0.0 0.0 }
+
+        # Layer order must match vanilla template_power_bloc_1 (NGraphics::NPowerBlocCoa::PIECE_LAYERS_ORDER).
+
+        colored_emblem = {
+            texture = "pb_shield_pattern_00.dds"
+            color1 = "blue"
+            color2 = "blue"
+            instance = { scale = { 0.72 0.72 } position = { 0.49 0.6 } }
+        }
+
+        textured_emblem = {
+            texture = "pb_top_05.dds"
+            instance = { scale = { 0.7 0.7 } position = { 0.5 0.19 } }
+        }
+
+        textured_emblem = {
+            texture = "pb_frame_00.dds"
+            instance = { scale = { 0.9 0.9 } position = { 0.5 0.6 } }
+        }
+
+        # Three charges, two over one
+        colored_emblem = {
+            texture = "pb_fleur_de_lis.dds"
+            color1 = "yellow"
+            color2 = "yellow"
+            instance = { scale = { 0.26 0.26 } position = { 0.385 0.46 } }
+            instance = { scale = { 0.26 0.26 } position = { 0.595 0.46 } }
+            instance = { scale = { 0.26 0.26 } position = { 0.49 0.68 } }
+        }
+
+        textured_emblem = {
+            texture = "pb_side_05.dds"
+            instance = { scale = { 0.65 0.65 } position = { 0.155 0.55 } }
+            instance = { scale = { -0.65 0.65 } position = { 0.82 0.55 } }
+        }
+    }
+}

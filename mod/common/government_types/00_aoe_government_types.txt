@@ -1,0 +1,655 @@
+﻿# Age of Enlightenment government types.
+# This file loads before vanilla's (00_aoe_ sorts before 01_), and the first valid type wins,
+# so these take precedence wherever their conditions are met.
+# Monarchy kinds come from scripted_triggers/aoe_government_triggers.txt.
+
+########## Commonwealth: Elective Monarchy (law_elective_monarchy)
+# The king reigns for life with no heir; on his death the leader of the interest group with the most
+# clout takes the throne. While the Commonwealth is a personal union subject it shares its overlord's
+# ruler, so the heir is the overlord's and must not be disinherited. The current king stays on a change.
+
+gov_aoe_parliamentary_elective_monarchy = {
+	transfer_of_power = dictatorial
+	new_leader_on_reform_government = no
+	uses_regnal_numbers = yes
+
+	male_ruler = "RULER_TITLE_KING"
+	female_ruler = "RULER_TITLE_QUEEN"
+
+	possible = {
+		has_law = law_type:law_elective_monarchy
+		aoe_parliamentary_monarchy = yes
+	}
+
+	on_government_type_change = {
+		if = {
+			limit = {
+				NOT = { is_subject_type = subject_type_personal_union }
+			}
+			change_to_dictatorial = yes
+		}
+	}
+}
+
+gov_aoe_absolute_elective_monarchy = {
+	transfer_of_power = dictatorial
+	new_leader_on_reform_government = no
+	uses_regnal_numbers = yes
+
+	male_ruler = "RULER_TITLE_KING"
+	female_ruler = "RULER_TITLE_QUEEN"
+
+	possible = {
+		has_law = law_type:law_elective_monarchy
+		aoe_absolutist_monarchy = yes
+	}
+
+	on_government_type_change = {
+		if = {
+			limit = {
+				NOT = { is_subject_type = subject_type_personal_union }
+			}
+			change_to_dictatorial = yes
+		}
+	}
+}
+
+gov_aoe_elective_monarchy = {
+	transfer_of_power = dictatorial
+	new_leader_on_reform_government = no
+	uses_regnal_numbers = yes
+
+	male_ruler = "RULER_TITLE_KING"
+	female_ruler = "RULER_TITLE_QUEEN"
+
+	possible = {
+		has_law = law_type:law_elective_monarchy
+	}
+
+	on_government_type_change = {
+		if = {
+			limit = {
+				NOT = { is_subject_type = subject_type_personal_union }
+			}
+			change_to_dictatorial = yes
+		}
+	}
+}
+
+########## Cossack hosts
+
+# Don Host, Terek Host, Zaporizhia: an Ataman chosen from the leading interest group at each election.
+gov_aoe_cossack_republic = {
+	transfer_of_power = presidential_elective
+
+	male_ruler = "RULER_TITLE_ATAMAN"
+	female_ruler = "RULER_TITLE_ATAMAN"
+
+	possible = {
+		OR = {
+			c:DON ?= this
+			c:TRK ?= this
+			c:ZZH ?= this
+		}
+		OR = {
+			has_law_or_variant = law_type:law_presidential_republic
+			has_law_or_variant = law_type:law_parliamentary_republic
+			has_law = law_type:law_colonial_administration
+		}
+	}
+
+	on_government_type_change = {
+		change_to_presidential_elective = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_presidential_elective = yes
+	}
+}
+
+# Hetmanate: a Hetman for life.
+gov_aoe_hetmanate = {
+	transfer_of_power = dictatorial
+	new_leader_on_reform_government = no
+
+	male_ruler = "RULER_TITLE_HETMAN"
+	female_ruler = "RULER_TITLE_HETMAN"
+
+	possible = {
+		c:HET ?= this
+		OR = {
+			has_law_or_variant = law_type:law_presidential_republic
+			has_law_or_variant = law_type:law_parliamentary_republic
+			has_law = law_type:law_colonial_administration
+		}
+	}
+
+	on_government_type_change = {
+		change_to_dictatorial = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_dictatorial = yes
+	}
+}
+
+########## Mughal provinces
+
+# Subah: any Mughal subject on Colonial Administration, run by an appointed Subahdar.
+gov_aoe_subah = {
+	transfer_of_power = dictatorial
+	new_leader_on_reform_government = no
+
+	male_ruler = "RULER_TITLE_SUBAHDAR"
+	female_ruler = "RULER_TITLE_SUBAHDAR"
+
+	possible = {
+		has_law = law_type:law_colonial_administration
+		exists = c:MUG
+		is_subject_of = c:MUG
+	}
+
+	on_government_type_change = {
+		change_to_dictatorial = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_dictatorial = yes
+	}
+}
+
+########## Austria: the Habsburg Monarchy
+
+# Monarchy names, but the Habsburg ruler is titled Emperor (Holy Roman Emperor) and the heir Archduke.
+gov_aoe_absolute_austrian_monarchy = {
+	transfer_of_power = hereditary
+
+	male_ruler = "RULER_TITLE_EMPEROR"
+	female_ruler = "RULER_TITLE_EMPRESS"
+
+	male_heir = "RULER_TITLE_ARCHDUKE"
+	female_heir = "RULER_TITLE_ARCHDESS"
+
+	possible = {
+		has_law = law_type:law_monarchy
+		c:AUS ?= this
+		aoe_absolutist_monarchy = yes
+		NOT = { is_subject_type = subject_type_crown_land }
+		has_gov_regency = no
+	}
+
+	on_government_type_change = {
+		change_to_hereditary = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_hereditary = yes
+	}
+}
+
+gov_aoe_parliamentary_austrian_monarchy = {
+	transfer_of_power = hereditary
+
+	male_ruler = "RULER_TITLE_EMPEROR"
+	female_ruler = "RULER_TITLE_EMPRESS"
+
+	male_heir = "RULER_TITLE_ARCHDUKE"
+	female_heir = "RULER_TITLE_ARCHDESS"
+
+	possible = {
+		has_law = law_type:law_monarchy
+		c:AUS ?= this
+		aoe_parliamentary_monarchy = yes
+		NOT = { is_subject_type = subject_type_crown_land }
+		has_gov_regency = no
+	}
+
+	on_government_type_change = {
+		change_to_hereditary = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_hereditary = yes
+	}
+}
+
+gov_aoe_austrian_monarchy = {
+	transfer_of_power = hereditary
+
+	male_ruler = "RULER_TITLE_EMPEROR"
+	female_ruler = "RULER_TITLE_EMPRESS"
+
+	male_heir = "RULER_TITLE_ARCHDUKE"
+	female_heir = "RULER_TITLE_ARCHDESS"
+
+	possible = {
+		has_law = law_type:law_monarchy
+		c:AUS ?= this
+		NOT = { is_subject_type = subject_type_crown_land }
+		has_gov_regency = no
+	}
+
+	on_government_type_change = {
+		change_to_hereditary = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_hereditary = yes
+	}
+}
+
+########## Saxony while it holds the Commonwealth in personal union
+
+# The Commonwealth shares Saxony's ruler, whose title comes from Saxony's government type.
+# Saxony stays a Duchy, but its ruler is titled King while the union lasts (as Augustus II was).
+# Must stay above the German duchy types below.
+gov_aoe_absolute_saxon_royal_duchy = {
+	transfer_of_power = hereditary
+
+	male_ruler = "RULER_TITLE_KING"
+	female_ruler = "RULER_TITLE_QUEEN"
+
+	male_heir = "RULER_TITLE_PRINCE"
+	female_heir = "RULER_TITLE_PRINCESS"
+
+	possible = {
+		has_law = law_type:law_monarchy
+		c:SAX ?= this
+		c:PLC ?= {
+			is_subject_of = ROOT
+			is_subject_type = subject_type_personal_union
+		}
+		aoe_absolutist_monarchy = yes
+		NOT = { is_subject_type = subject_type_crown_land }
+		has_gov_regency = no
+	}
+
+	on_government_type_change = {
+		change_to_hereditary = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_hereditary = yes
+	}
+}
+
+gov_aoe_parliamentary_saxon_royal_duchy = {
+	transfer_of_power = hereditary
+
+	male_ruler = "RULER_TITLE_KING"
+	female_ruler = "RULER_TITLE_QUEEN"
+
+	male_heir = "RULER_TITLE_PRINCE"
+	female_heir = "RULER_TITLE_PRINCESS"
+
+	possible = {
+		has_law = law_type:law_monarchy
+		c:SAX ?= this
+		c:PLC ?= {
+			is_subject_of = ROOT
+			is_subject_type = subject_type_personal_union
+		}
+		aoe_parliamentary_monarchy = yes
+		NOT = { is_subject_type = subject_type_crown_land }
+		has_gov_regency = no
+	}
+
+	on_government_type_change = {
+		change_to_hereditary = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_hereditary = yes
+	}
+}
+
+gov_aoe_saxon_royal_duchy = {
+	transfer_of_power = hereditary
+
+	male_ruler = "RULER_TITLE_KING"
+	female_ruler = "RULER_TITLE_QUEEN"
+
+	male_heir = "RULER_TITLE_PRINCE"
+	female_heir = "RULER_TITLE_PRINCESS"
+
+	possible = {
+		has_law = law_type:law_monarchy
+		c:SAX ?= this
+		c:PLC ?= {
+			is_subject_of = ROOT
+			is_subject_type = subject_type_personal_union
+		}
+		NOT = { is_subject_type = subject_type_crown_land }
+		has_gov_regency = no
+	}
+
+	on_government_type_change = {
+		change_to_hereditary = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_hereditary = yes
+	}
+}
+
+########## German princes shown as duchies whatever their tier
+
+# Brandenburg and Saxony (kingdom tier) and Bavaria and the Palatinate (grand principality tier)
+# would otherwise show as kingdoms or grand duchies. Same three kinds as the tier monarchies.
+gov_aoe_absolute_german_duchy = {
+	transfer_of_power = hereditary
+
+	male_ruler = "RULER_TITLE_DUKE"
+	female_ruler = "RULER_TITLE_DUCHESS"
+
+	male_heir = "" # Empty on purpose, as vanilla duchies
+	female_heir = "" # Empty on purpose
+
+	possible = {
+		has_law = law_type:law_monarchy
+		OR = {
+			c:BRN ?= this
+			c:SAX ?= this
+			c:BAV ?= this
+			c:PAL ?= this
+		}
+		aoe_absolutist_monarchy = yes
+		NOT = { is_subject_type = subject_type_crown_land }
+		has_gov_regency = no
+	}
+
+	on_government_type_change = {
+		change_to_hereditary = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_hereditary = yes
+	}
+}
+
+gov_aoe_parliamentary_german_duchy = {
+	transfer_of_power = hereditary
+
+	male_ruler = "RULER_TITLE_DUKE"
+	female_ruler = "RULER_TITLE_DUCHESS"
+
+	male_heir = "" # Empty on purpose, as vanilla duchies
+	female_heir = "" # Empty on purpose
+
+	possible = {
+		has_law = law_type:law_monarchy
+		OR = {
+			c:BRN ?= this
+			c:SAX ?= this
+			c:BAV ?= this
+			c:PAL ?= this
+		}
+		aoe_parliamentary_monarchy = yes
+		NOT = { is_subject_type = subject_type_crown_land }
+		has_gov_regency = no
+	}
+
+	on_government_type_change = {
+		change_to_hereditary = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_hereditary = yes
+	}
+}
+
+gov_aoe_german_duchy = {
+	transfer_of_power = hereditary
+
+	male_ruler = "RULER_TITLE_DUKE"
+	female_ruler = "RULER_TITLE_DUCHESS"
+
+	male_heir = "" # Empty on purpose, as vanilla duchies
+	female_heir = "" # Empty on purpose
+
+	possible = {
+		has_law = law_type:law_monarchy
+		OR = {
+			c:BRN ?= this
+			c:SAX ?= this
+			c:BAV ?= this
+			c:PAL ?= this
+		}
+		NOT = { is_subject_type = subject_type_crown_land }
+		has_gov_regency = no
+	}
+
+	on_government_type_change = {
+		change_to_hereditary = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_hereditary = yes
+	}
+}
+
+########## Ecclesiastical principalities of the Empire
+
+# Prince-Bishoprics: the bishop (archbishop, abbot) chosen by the cathedral chapter rules as a prince for life.
+gov_aoe_prince_bishopric = {
+	transfer_of_power = dictatorial
+	new_leader_on_reform_government = no
+
+	male_ruler = "RULER_TITLE_PRINCE_BISHOP"
+	female_ruler = "RULER_TITLE_PRINCE_BISHOP"
+
+	possible = {
+		has_law_or_variant = law_type:law_theocracy
+		OR = {
+			c:KOL ?= this # Cologne
+			c:MNZ ?= this # Mainz
+			c:TRR ?= this # Trier
+			c:SAL ?= this # Salzburg
+			c:LIG ?= this # Liege
+			c:MUN ?= this # Munster
+			c:WUL ?= this # Wurzburg
+			c:FUL ?= this # Fulda
+		}
+	}
+
+	on_government_type_change = {
+		change_to_dictatorial = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_dictatorial = yes
+	}
+}
+
+# Malta: the Knights Hospitaller, ruled by a Grand Master elected for life.
+gov_aoe_order_of_saint_john = {
+	transfer_of_power = dictatorial
+	new_leader_on_reform_government = no
+
+	male_ruler = "RULER_TITLE_GRAND_MASTER"
+	female_ruler = "RULER_TITLE_GRAND_MASTER"
+
+	possible = {
+		has_law_or_variant = law_type:law_theocracy
+		c:MLT ?= this
+	}
+
+	on_government_type_change = {
+		change_to_dictatorial = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_dictatorial = yes
+	}
+}
+
+########## Old republics
+# Names stay the same under either republic law. Transfer of power follows the start laws:
+# elected rulers where the country has a voting franchise, rule for life under an oligarchy (Lucca).
+
+# Venice and Genoa: the Most Serene Republics, headed by an elected Doge.
+gov_aoe_serene_republic = {
+	transfer_of_power = parliamentary_elective
+	new_leader_on_reform_government = yes
+
+	male_ruler = "RULER_TITLE_DOGE"
+	female_ruler = "RULER_TITLE_DOGE"
+
+	possible = {
+		OR = {
+			c:VEN ?= this
+			c:GEN ?= this
+		}
+		OR = {
+			has_law_or_variant = law_type:law_parliamentary_republic
+			has_law_or_variant = law_type:law_presidential_republic
+		}
+	}
+
+	on_government_type_change = {
+		change_to_parliamentary_elective = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_parliamentary_elective = yes
+	}
+}
+
+# Ragusa: the Great Council elects a Rector.
+gov_aoe_ragusan_republic = {
+	transfer_of_power = parliamentary_elective
+	new_leader_on_reform_government = yes
+
+	male_ruler = "RULER_TITLE_RECTOR"
+	female_ruler = "RULER_TITLE_RECTOR"
+
+	possible = {
+		c:DLM ?= this
+		OR = {
+			has_law_or_variant = law_type:law_parliamentary_republic
+			has_law_or_variant = law_type:law_presidential_republic
+		}
+	}
+
+	on_government_type_change = {
+		change_to_parliamentary_elective = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_parliamentary_elective = yes
+	}
+}
+
+# Lucca: a closed patriciate headed by the Gonfaloniere.
+gov_aoe_lucchese_republic = {
+	transfer_of_power = dictatorial
+	new_leader_on_reform_government = no
+
+	male_ruler = "RULER_TITLE_GONFALONIERE"
+	female_ruler = "RULER_TITLE_GONFALONIERE"
+
+	possible = {
+		c:LUC ?= this
+		OR = {
+			has_law_or_variant = law_type:law_parliamentary_republic
+			has_law_or_variant = law_type:law_presidential_republic
+		}
+	}
+
+	on_government_type_change = {
+		change_to_dictatorial = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_dictatorial = yes
+	}
+}
+
+# Free Imperial Cities: a council and its Burgomaster. Two types with the same name,
+# one per republic law, so the transfer of power matches the law.
+gov_aoe_free_imperial_city = {
+	transfer_of_power = parliamentary_elective
+	new_leader_on_reform_government = yes
+
+	male_ruler = "RULER_TITLE_BURGOMASTER"
+	female_ruler = "RULER_TITLE_BURGOMASTER"
+
+	possible = {
+		OR = {
+			c:HAM ?= this # Hamburg
+			c:LUB ?= this # Lubeck
+			c:FRM ?= this # Frankfurt
+			c:ACH ?= this # Aachen
+			c:DOR ?= this # Dortmund
+			c:AUG ?= this # Augsburg
+			c:NUR ?= this # Nuremberg
+			c:ULM ?= this # Ulm
+		}
+		has_law_or_variant = law_type:law_parliamentary_republic
+	}
+
+	on_government_type_change = {
+		change_to_parliamentary_elective = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_parliamentary_elective = yes
+	}
+}
+
+gov_aoe_free_imperial_city_presidential = {
+	transfer_of_power = presidential_elective
+
+	male_ruler = "RULER_TITLE_BURGOMASTER"
+	female_ruler = "RULER_TITLE_BURGOMASTER"
+
+	possible = {
+		OR = {
+			c:HAM ?= this # Hamburg
+			c:LUB ?= this # Lubeck
+			c:FRM ?= this # Frankfurt
+			c:ACH ?= this # Aachen
+			c:DOR ?= this # Dortmund
+			c:AUG ?= this # Augsburg
+			c:NUR ?= this # Nuremberg
+			c:ULM ?= this # Ulm
+		}
+		has_law_or_variant = law_type:law_presidential_republic
+	}
+
+	on_government_type_change = {
+		change_to_presidential_elective = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_presidential_elective = yes
+	}
+}
+
+# Switzerland: the cantons meet in the Diet, chaired by the Burgomaster of Zurich.
+gov_aoe_swiss_confederation = {
+	transfer_of_power = parliamentary_elective
+	new_leader_on_reform_government = yes
+
+	male_ruler = "RULER_TITLE_BURGOMASTER"
+	female_ruler = "RULER_TITLE_BURGOMASTER"
+
+	possible = {
+		c:SWI ?= this
+		OR = {
+			has_law_or_variant = law_type:law_parliamentary_republic
+			has_law_or_variant = law_type:law_presidential_republic
+		}
+	}
+
+	on_government_type_change = {
+		change_to_parliamentary_elective = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_parliamentary_elective = yes
+	}
+}
+
+# The Netherlands: the Dutch Republic keeps the Monarchy law so the House of Orange can hold it
+# in personal union with England. While the union lasts the ruler is the overlord's (shown as King).
+gov_aoe_dutch_republic = {
+	transfer_of_power = hereditary
+
+	male_ruler = "RULER_TITLE_STADTHOLDER"
+	female_ruler = "RULER_TITLE_STADTHOLDER"
+
+	possible = {
+		has_law = law_type:law_monarchy
+		c:NET ?= this
+		NOT = { is_subject_type = subject_type_crown_land }
+		has_gov_regency = no
+	}
+
+	on_government_type_change = {
+		change_to_hereditary = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_hereditary = yes
+	}
+}

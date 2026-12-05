@@ -1,0 +1,141 @@
+﻿# Age of Enlightenment - Local Government decrees.
+# Only the Local Government law gives a decree; which one depends on the State Bureaucracy (governor) law:
+#
+#                      Hereditary / Lifetime      Appointed                  Elected
+#   Local Custom       Confirm Local Privileges   Confirm Local Privileges   Confirm Local Privileges
+#   State Subservient  Confirm Local Privileges   Dispatch an Intendant      Central Commissioners
+#   Self-Governance    Confirm Local Privileges   Grant Municipal Charter    Citizen Militia
+#
+# (Crownland Diets, Austria's version of Hereditary Governors, counts as Hereditary.)
+# unlocking_laws = the Local Government law(s); country_trigger adds the governor law, and also hides the decree
+# from countries that can't use it. When either law changes, the game drops decrees that are no longer valid.
+# The tooltip lines on the Local Government laws (country_aoe_lg_decrees_*_bool) link to one concept per decree
+# (common/game_concepts/aoe_decree_concepts.txt); the concept's hover text lists the effects by hand,
+# so keep it in step with the modifiers here (localization/english/aoe_local_government_l_english.yml).
+# The icons are placeholders: renamed copies of vanilla decree icons, to repaint.
+
+decree_aoe_confirm_local_privileges = {
+	texture = "gfx/interface/icons/decree/aoe_decree_confirm_local_privileges.dds"	# copy of vanilla decree_emergency_relief.dds
+	unlocking_laws = {
+		law_lg_local_custom
+		law_lg_state_subserviant
+		law_lg_self_governence
+	}
+	# Local Custom under any governor law, or any Local Government law under Hereditary, Crownland Diets or Lifetime Governors
+	country_trigger = {
+		OR = {
+			has_law = law_type:law_lg_local_custom
+			has_law = law_type:law_hereditary_bureaucrats
+			has_law = law_type:law_crownland_diets
+			has_law = law_type:law_lifetime_appointed
+		}
+	}
+	modifier = {
+		state_turmoil_effects_mult = -0.25
+		state_tax_collection_mult = -0.15
+	}
+	cost = 50
+
+	ai_weight = {
+		value = 0
+		if = {
+			limit = { turmoil >= 0.25 }
+			add = 100
+		}
+		if = {
+			limit = { turmoil >= 0.5 }
+			add = 100
+		}
+	}
+}
+
+decree_aoe_dispatch_intendant = {
+	texture = "gfx/interface/icons/decree/aoe_decree_dispatch_intendant.dds"	# copy of vanilla decree_road_maintenance.dds
+	unlocking_laws = {
+		law_lg_state_subserviant
+	}
+	# State Subservient + Appointed Governors
+	country_trigger = {
+		has_law = law_type:law_lg_state_subserviant
+		has_law = law_type:law_appointed_bureaucrats
+	}
+	modifier = {
+		state_tax_capacity_add = 25
+		state_tax_waste_add = -0.10
+		state_construction_mult = 0.10
+	}
+	cost = 100
+
+	ai_weight = {
+		value = 50
+	}
+}
+
+decree_aoe_municipal_charter = {
+	texture = "gfx/interface/icons/decree/aoe_decree_municipal_charter.dds"	# copy of vanilla decree_greener_grass_campaign.dds
+	unlocking_laws = {
+		law_lg_self_governence
+	}
+	# Self-Governance + Appointed Governors
+	country_trigger = {
+		has_law = law_type:law_lg_self_governence
+		has_law = law_type:law_appointed_bureaucrats
+	}
+	modifier = {
+		state_migration_pull_mult = 0.15
+		state_infrastructure_add = 2
+	}
+	cost = 75
+
+	ai_weight = {
+		value = 40
+	}
+}
+
+decree_aoe_central_commissioners = {
+	texture = "gfx/interface/icons/decree/aoe_decree_central_commissioners.dds"	# copy of vanilla decree_promote_national_values.dds
+	unlocking_laws = {
+		law_lg_state_subserviant
+	}
+	# State Subservient + Elected Governors
+	country_trigger = {
+		has_law = law_type:law_lg_state_subserviant
+		has_law = law_type:law_elected_bureaucrats
+	}
+	modifier = {
+		building_group_bg_government_throughput_add = 0.15
+		state_incorporation_speed_mult = 0.25
+		state_political_strength_from_wealth_mult = -0.10
+	}
+	cost = 100
+
+	ai_weight = {
+		value = 25
+		if = {
+			limit = { is_incorporated = no }
+			add = 75
+		}
+	}
+}
+
+decree_aoe_citizen_militia = {
+	texture = "gfx/interface/icons/decree/aoe_decree_citizen_militia.dds"	# copy of vanilla decree_enlistment_efforts.dds
+	unlocking_laws = {
+		law_lg_self_governence
+	}
+	# Self-Governance + Elected Governors
+	country_trigger = {
+		has_law = law_type:law_lg_self_governence
+		has_law = law_type:law_elected_bureaucrats
+	}
+	modifier = {
+		state_conscription_rate_mult = 0.15
+		state_loyalists_from_political_movements_mult = 0.15
+		state_political_strength_from_wealth_mult = 0.10
+	}
+	cost = 50
+
+	ai_weight = {
+		value = 30
+	}
+}

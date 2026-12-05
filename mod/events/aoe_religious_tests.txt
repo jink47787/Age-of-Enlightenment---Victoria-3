@@ -1,0 +1,260 @@
+﻿# Religious Tests: set off by common/on_actions/aoe_religious_tests_on_actions.txt
+# Which laws apply is read from the country_religious_test_* modifiers in common/laws/00_rel_minorities.txt
+
+namespace = aoe_religious_tests
+
+aoe_religious_tests.1 = { # Non-conforming character became an Interest Group leader
+	type = country_event
+	placement = ROOT
+
+	title = aoe_religious_tests.1.t
+	desc = aoe_religious_tests.1.d
+	flavor = aoe_religious_tests.1.f
+
+	gui_window = event_window_1char_tabloid
+
+	left_icon = scope:aoe_rt_character
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/misc/1Character_Banner"
+
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = {
+		exists = scope:aoe_rt_character
+	}
+
+	immediate = {
+		scope:aoe_rt_character = {
+			set_temporary_event_immortality = { DURATION = 3 }
+		}
+	}
+
+	cancellation_trigger = {
+		NOT = { exists = scope:aoe_rt_character }
+	}
+
+	option = { # Demand conformity
+		name = aoe_religious_tests.conform
+		scope:aoe_rt_character = {
+			change_character_religion = root.religion
+			add_modifier = {
+				name = aoe_occasional_conformist
+				days = 1825
+			}
+			if = {
+				limit = { has_variable = aoe_religious_disability_var }
+				remove_modifier = aoe_religious_disability
+				remove_variable = aoe_religious_disability_var
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = { # Enforce the Test
+		name = aoe_religious_tests.1.enforce
+		default_option = yes
+		scope:aoe_rt_character = {
+			interest_group ?= {
+				set_variable = {
+					name = aoe_religious_test_cooldown
+					days = 365
+				}
+			}
+			remove_as_interest_group_leader = yes
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+
+	option = { # Grant a dispensation (not under Persecution)
+		name = aoe_religious_tests.dispensation
+		trigger = {
+			NOT = { modifier:country_religious_test_no_dispensation_bool = yes }
+		}
+		add_modifier = {
+			name = aoe_religious_dispensation
+			days = 1825
+		}
+		ai_chance = {
+			base = 20
+		}
+	}
+
+	after = {
+		revoke_temporary_event_immortality = { CHARACTER = scope:aoe_rt_character }
+	}
+}
+
+aoe_religious_tests.2 = { # Non-conforming commander recruited
+	type = country_event
+	placement = ROOT
+
+	title = aoe_religious_tests.2.t
+	desc = aoe_religious_tests.2.d
+	flavor = aoe_religious_tests.2.f
+
+	gui_window = event_window_1char_tabloid
+
+	left_icon = scope:aoe_rt_character
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/misc/1Character_Banner"
+
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = {
+		exists = scope:aoe_rt_character
+	}
+
+	immediate = {
+		scope:aoe_rt_character = {
+			set_temporary_event_immortality = { DURATION = 3 }
+		}
+	}
+
+	cancellation_trigger = {
+		NOT = { exists = scope:aoe_rt_character }
+	}
+
+	option = { # Demand conformity
+		name = aoe_religious_tests.conform
+		scope:aoe_rt_character = {
+			change_character_religion = root.religion
+			add_modifier = {
+				name = aoe_occasional_conformist
+				days = 1825
+			}
+			if = {
+				limit = { has_variable = aoe_religious_disability_var }
+				remove_modifier = aoe_religious_disability
+				remove_variable = aoe_religious_disability_var
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = { # Enforce the Test
+		name = aoe_religious_tests.2.enforce
+		default_option = yes
+		hidden_effect = {
+			scope:aoe_rt_character = {
+				revoke_temporary_event_immortality = { CHARACTER = scope:aoe_rt_character }
+				retire_character = yes
+			}
+		}
+		custom_tooltip = aoe_religious_tests.2.enforce.tt
+		ai_chance = {
+			base = 30
+		}
+	}
+
+	option = { # Grant a dispensation (not under Persecution)
+		name = aoe_religious_tests.dispensation
+		trigger = {
+			NOT = { modifier:country_religious_test_no_dispensation_bool = yes }
+		}
+		add_modifier = {
+			name = aoe_religious_dispensation
+			days = 1825
+		}
+		ai_chance = {
+			base = 20
+		}
+	}
+
+	after = {
+		revoke_temporary_event_immortality = { CHARACTER = scope:aoe_rt_character }
+	}
+}
+
+aoe_religious_tests.3 = { # Non-conforming commander promoted
+	type = country_event
+	placement = ROOT
+
+	title = aoe_religious_tests.3.t
+	desc = aoe_religious_tests.3.d
+	flavor = aoe_religious_tests.3.f
+
+	gui_window = event_window_1char_tabloid
+
+	left_icon = scope:aoe_rt_character
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/misc/1Character_Banner"
+
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = {
+		exists = scope:aoe_rt_character
+	}
+
+	immediate = {
+		scope:aoe_rt_character = {
+			set_temporary_event_immortality = { DURATION = 3 }
+		}
+	}
+
+	cancellation_trigger = {
+		NOT = { exists = scope:aoe_rt_character }
+	}
+
+	option = { # Demand conformity
+		name = aoe_religious_tests.conform
+		scope:aoe_rt_character = {
+			change_character_religion = root.religion
+			add_modifier = {
+				name = aoe_occasional_conformist
+				days = 1825
+			}
+			if = {
+				limit = { has_variable = aoe_religious_disability_var }
+				remove_modifier = aoe_religious_disability
+				remove_variable = aoe_religious_disability_var
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = { # Enforce the Test
+		name = aoe_religious_tests.3.enforce
+		default_option = yes
+		scope:aoe_rt_character = {
+			add_commander_rank = -1
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+
+	option = { # Grant a dispensation (not under Persecution)
+		name = aoe_religious_tests.dispensation
+		trigger = {
+			NOT = { modifier:country_religious_test_no_dispensation_bool = yes }
+		}
+		add_modifier = {
+			name = aoe_religious_dispensation
+			days = 1825
+		}
+		ai_chance = {
+			base = 20
+		}
+	}
+
+	after = {
+		revoke_temporary_event_immortality = { CHARACTER = scope:aoe_rt_character }
+	}
+}
