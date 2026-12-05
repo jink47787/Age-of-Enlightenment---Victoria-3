@@ -1,0 +1,7 @@
+shortcutbindings = {
+    close_window = "ESCAPE"
+	screenshot = "F11"
+	screenshot_map = "shift+F11"
+	center_capital = "HOME"
+	focus_search = "ctrl+F"
+}
