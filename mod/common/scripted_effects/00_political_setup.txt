@@ -140,7 +140,7 @@ effect_starting_economy_traditional = {
 # Serf economy: estate farming on bound labour, land held by the nobility.
 effect_starting_economy_serf = {
 	activate_law = law_type:law_heavy_peasant_burden
-	activate_law = law_type:law_feudal_guild_rights
+	activate_law = law_type:law_urbanism_repressed
 	activate_law = law_type:law_limited_exchange
 	activate_law = law_type:law_noble_privileges
 	activate_law = law_type:law_agrarianism_investment
