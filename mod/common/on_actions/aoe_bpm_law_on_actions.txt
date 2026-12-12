@@ -1,0 +1,103 @@
+﻿# On-actions for the AoE port of Better Politics Mod 3.0's law voting (from BPM common/on_actions/BPM_law_enactment_on_actions.txt).
+# Effects are in common/scripted_effects/aoe_bpm_law_effects.txt. Only countries led by a player hold votes.
+# Vanilla on-actions are extended through on_actions lists, except on_law_checkpoint_success: its own effect moves the law to the
+# next phase, which a lost vote has to stop. Like BPM, this file replaces that effect. Countries led by the AI keep vanilla's
+# version of it, so compare it with common/on_actions/00_code_on_actions.txt on each new game version (last checked: 1.15).
+
+# Root = Country
+on_law_checkpoint_success = {
+	effect = {
+		if = {
+			limit = {
+				is_player = yes
+				enacting_any_law = yes
+			}
+			aoe_bpm_law_player_checkpoint_success = yes
+		}
+		else = {
+			# Vanilla 1.15
+			add_enactment_phase = 1
+			if = {
+				limit = {
+					enacting_any_law = yes
+				}
+				trigger_event = { id = law_notification.4 days = 0 }
+			}
+		}
+	}
+}
+
+# Root = Country
+on_law_enactment_started = {
+	on_actions = {
+		aoe_bpm_on_law_enactment_started
+	}
+}
+
+aoe_bpm_on_law_enactment_started = {
+	effect = {
+		if = {
+			limit = {
+				is_player = yes
+				enacting_any_law = yes
+			}
+			aoe_bpm_law_start_voting = yes
+		}
+	}
+}
+
+# Root = Country
+on_law_checkpoint_advance = {
+	on_actions = {
+		aoe_bpm_on_law_votes_refresh
+	}
+}
+
+# Root = Country
+on_law_checkpoint_debate = {
+	on_actions = {
+		aoe_bpm_on_law_votes_refresh
+	}
+}
+
+# Root = Country
+on_law_checkpoint_stall = {
+	on_actions = {
+		aoe_bpm_on_law_votes_refresh
+	}
+}
+
+# Root = Country
+on_monthly_pulse_country = {
+	on_actions = {
+		aoe_bpm_on_law_votes_refresh
+	}
+}
+
+aoe_bpm_on_law_votes_refresh = {
+	effect = {
+		if = {
+			limit = {
+				is_player = yes
+				enacting_any_law = yes
+			}
+			aoe_bpm_law_refresh_votes = yes
+		}
+	}
+}
+
+# Root = Country
+on_law_enactment_ended = {
+	on_actions = {
+		aoe_bpm_on_law_enactment_ended
+	}
+}
+
+aoe_bpm_on_law_enactment_ended = {
+	effect = {
+		if = {
+			limit = { has_variable = bpm_law_sway_maneuvers }
+			aoe_bpm_law_end_voting = yes
+		}
+	}
+}

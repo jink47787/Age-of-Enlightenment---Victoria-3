@@ -1,0 +1,16 @@
+﻿# Modifier types from Better Politics Mod 3.0 (common/modifier_type_definitions/BPM_functional_modifiers.txt) used by the law
+# sways of the AoE port. Read by bpm_promise_sway_gui (common/scripted_guis/aoe_bpm_law_sway_guis.txt).
+
+# No interest group accepts a promised law
+country_bpm_can_not_promise_laws_bool = {
+	script_only = yes
+	color = bad
+	boolean = yes
+}
+
+# This interest group does not accept a promised law
+interest_group_bpm_can_not_promise_laws_to_bool = {
+	script_only = yes
+	color = bad
+	boolean = yes
+}

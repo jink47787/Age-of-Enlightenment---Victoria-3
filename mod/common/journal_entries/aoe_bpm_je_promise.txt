@@ -1,0 +1,125 @@
+﻿# The law promised to an interest group as a sway, from Better Politics Mod 3.0 (common/journal_entries/BPM_je_promise.txt).
+# Added by the event bpm_law_promise.1. Effects are in common/scripted_effects/aoe_bpm_law_promise_effects.txt.
+# Change from BPM: written in the game's current format (outcome blocks).
+# Country variable bpm_promise_desired_law = the promised law. Interest group variable bpm_law_sway_promise_proposed = it was
+# promised to them.
+
+je_bpm_government_promise_law = {
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	group = je_group_internal_affairs
+
+	activation_description = {
+		always = yes
+	}
+
+	immediate = {
+		var:bpm_promise_desired_law ?= {
+			save_scope_as = government_promise_law
+		}
+		random_interest_group = {
+			limit = {
+				has_variable = bpm_law_sway_promise_proposed
+			}
+			save_scope_as = government_promise_ig
+		}
+	}
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = je_bpm_government_promise_status
+			}
+		}
+	}
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			exists = scope:government_promise_law
+			has_law = scope:government_promise_law.type
+		}
+		effect = {
+			scope:government_promise_ig ?= {
+				add_modifier = {
+					name = bpm_followed_through_with_promised_content_ig
+					days = short_modifier_time
+				}
+			}
+			add_modifier = {
+				name = bpm_followed_through_with_promise
+				days = short_modifier_time
+			}
+			aoe_bpm_law_clear_promise = yes
+		}
+	}
+
+	# The group changed its mind
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = {
+			OR = {
+				NOT = { exists = scope:government_promise_law }
+				NOT = { exists = scope:government_promise_ig }
+				scope:government_promise_ig ?= {
+					law_stance = {
+						law = scope:government_promise_law.type
+						value < approve
+					}
+				}
+			}
+		}
+		effect = {
+			aoe_bpm_law_clear_promise = yes
+		}
+	}
+
+	outcome = {
+		header = JOURNAL_ENTRY_TIMEOUT
+		effect_header = JOURNAL_ENTRY_ON_TIMEOUT
+		flags = { timeout }
+		conclusion_desc = JOURNAL_ENTRY_TIMEOUT_CONCLUSION_DESC
+		effect = {
+			# Half or a third as angry when the promised law is at its second or third phase by now
+			scope:government_promise_ig ?= {
+				add_modifier = {
+					name = bpm_went_back_on_promise_angry_ig
+					months = 24
+					is_decaying = yes
+					multiplier = {
+						value = 1
+						if = {
+							limit = { is_powerful = yes }
+							value = 1.5
+						}
+						if = {
+							limit = {
+								owner = { is_enacting_law = scope:government_promise_law.type }
+							}
+							divide = {
+								value = 1
+								add = owner.enactment_phase
+							}
+						}
+					}
+				}
+			}
+			add_modifier = {
+				name = bpm_went_back_on_promise
+				months = 24
+				is_decaying = yes
+			}
+			aoe_bpm_law_clear_promise = yes
+		}
+	}
+
+	timeout = 1825 # 5 years
+
+	weight = 1000
+
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}

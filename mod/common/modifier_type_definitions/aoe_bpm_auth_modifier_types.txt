@@ -5,6 +5,7 @@
 
 # Authority for each point of bureaucracy produced
 country_bpm_auth_authority_per_bureaucracy_add = {
+	script_only = yes
 	decimals = 2
 	color = good
 	game_data = {
@@ -14,6 +15,7 @@ country_bpm_auth_authority_per_bureaucracy_add = {
 
 # Authority for each battalion in the army
 country_bpm_auth_authority_per_army_size_add = {
+	script_only = yes
 	decimals = 2
 	color = good
 	game_data = {
@@ -24,6 +26,7 @@ country_bpm_auth_authority_per_army_size_add = {
 # STATE CAPACITY ---------------------------------
 
 country_bpm_auth_state_capacity_target_add = {
+	script_only = yes
 	decimals = 0
 	color = good
 	game_data = {
@@ -33,6 +36,7 @@ country_bpm_auth_state_capacity_target_add = {
 
 # For decrees: changes the target of the country that owns the state
 state_bpm_auth_state_capacity_target_add = {
+	script_only = yes
 	decimals = 0
 	color = good
 	game_data = {
@@ -42,6 +46,7 @@ state_bpm_auth_state_capacity_target_add = {
 
 # Points a month
 country_bpm_auth_state_capacity_trend_add = {
+	script_only = yes
 	decimals = 1
 	color = neutral
 	game_data = {
@@ -50,6 +55,7 @@ country_bpm_auth_state_capacity_trend_add = {
 }
 
 country_bpm_auth_state_capacity_trend_positive_mult = {
+	script_only = yes
 	decimals = 0
 	color = good
 	percent = yes
@@ -60,6 +66,7 @@ country_bpm_auth_state_capacity_trend_positive_mult = {
 
 # Points lost for every 1% of the population that is radical
 country_bpm_auth_state_capacity_loss_from_radicals_add = {
+	script_only = yes
 	decimals = 2
 	color = bad
 	game_data = {
@@ -69,6 +76,7 @@ country_bpm_auth_state_capacity_loss_from_radicals_add = {
 
 # Points lost while the interest group is unhappy
 country_bpm_auth_state_capacity_loss_from_aristocrat_ig = {
+	script_only = yes
 	decimals = 0
 	color = bad
 	game_data = {
@@ -77,6 +85,7 @@ country_bpm_auth_state_capacity_loss_from_aristocrat_ig = {
 }
 
 country_bpm_auth_state_capacity_loss_from_bureaucratic_ig = {
+	script_only = yes
 	decimals = 0
 	color = bad
 	game_data = {
@@ -85,6 +94,7 @@ country_bpm_auth_state_capacity_loss_from_bureaucratic_ig = {
 }
 
 country_bpm_auth_state_capacity_loss_from_military_ig = {
+	script_only = yes
 	decimals = 0
 	color = bad
 	game_data = {

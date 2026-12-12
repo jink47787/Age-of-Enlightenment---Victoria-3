@@ -57,10 +57,12 @@
  country_bpm_auth_authority_per_army_size_add_desc:0 "How much @aut![Nbsp][concept_authority] we get for each [concept_battalion] in our army. The first [GetPlayer.MakeScope.ScriptValue('bpm_auth_full_army_size')|v0] count in full, everything above that for a quarter. Updated every month."
 
  # Alerts
+ bpm_low_state_capacity_alert_setting_name:0 "Fragile $concept_bpm_state_capacity$"
  alert_bpm_low_state_capacity_alert_name:0 "Fragile $concept_bpm_state_capacity$"
  alert_bpm_low_state_capacity_alert_desc:0 "Our [concept_bpm_state_capacity] has fallen to [GetPlayer.MakeScope.ScriptValue('bpm_state_capacity')|v0]. Below #v 50#!, [Concept('concept_political_movement', 'Political Movements')] create more [Concept('concept_radical', 'Radicals')] and [concept_bpm_state_capacity] recovers more slowly."
  alert_bpm_low_state_capacity_alert_hint:0 "Remove [Concept('concept_decree', 'Decrees')], win back unhappy [Concept('concept_interest_group', 'Interest Groups')] that our [Concept('concept_law', 'Laws')] depend on, and reduce the number of [Concept('concept_radical', 'Radicals')]. The Institutions tab of the Politics Panel shows what lowers it."
  alert_bpm_low_state_capacity_alert_action:0 "Politics Panel"
+ bpm_very_low_state_capacity_alert_setting_name:0 "Collapsed $concept_bpm_state_capacity$"
  alert_bpm_very_low_state_capacity_alert_name:0 "Collapsed $concept_bpm_state_capacity$"
  alert_bpm_very_low_state_capacity_alert_desc:0 "Our [concept_bpm_state_capacity] has fallen to [GetPlayer.MakeScope.ScriptValue('bpm_state_capacity')|v0]. [Concept('concept_political_movement', 'Political Movements')] now create far more [Concept('concept_radical', 'Radicals')], and [concept_bpm_state_capacity] barely recovers."
  alert_bpm_very_low_state_capacity_alert_hint:0 "$alert_bpm_low_state_capacity_alert_hint$"

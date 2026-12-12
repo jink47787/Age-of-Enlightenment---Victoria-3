@@ -2,6 +2,7 @@
 # AoE port of the Politics panel. Political Rigidity: common/script_values/aoe_bpm_political_stability_values.txt.
 
 country_rigidity_baseline_add = {
+	script_only = yes
 	decimals = 1
 	color = neutral
 	game_data = {
@@ -10,6 +11,7 @@ country_rigidity_baseline_add = {
 }
 
 country_rigidity_baseline_mult = {
+	script_only = yes
 	decimals = 0
 	color = neutral
 	percent = yes
@@ -19,6 +21,7 @@ country_rigidity_baseline_mult = {
 }
 
 country_rigidity_rate_add = {
+	script_only = yes
 	decimals = 2
 	color = neutral
 	game_data = {
@@ -27,6 +30,7 @@ country_rigidity_rate_add = {
 }
 
 country_rigidity_rate_mult = {
+	script_only = yes
 	decimals = 0
 	percent = yes
 	color = neutral
@@ -36,6 +40,7 @@ country_rigidity_rate_mult = {
 }
 
 country_bpm_low_rigidity_no_econ_debuff = {
+	script_only = yes
 	color = good
 	boolean = yes
 }

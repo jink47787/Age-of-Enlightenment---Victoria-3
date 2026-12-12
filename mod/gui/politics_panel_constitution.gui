@@ -6,7 +6,7 @@
 #  - The Foundation Laws row shows AoE's governance principles, executive structure and legislative power. They are power_structure
 #    laws in AoE, so they are hidden from the Power Structure column (bpm_foundation_law_check_gui, common/scripted_guis/aoe_bpm_laws_gui.txt).
 #  - BPM's Repeatable Laws column is replaced by AoE's Institutional Framework laws (law_group_category = other, header key OTHER).
-#  - The banner leaves out BPM's legislative vote (added with law voting) and the Foundation row leaves out BPM's constitutional
+#  - The vote in the banner is bpm_legislative_vote (gui/aoe_bpm_law_voting_types.gui). The Foundation row leaves out BPM's constitutional
 #    drafting button (added with codification). The banner's cancel button uses vanilla 1.15's confirmation and tooltip.
 
 types politics_panel_types
@@ -527,10 +527,7 @@ types politics_panel_types
 					}
 				}
 
-				# BPM's legislative vote (yea/nay bar, ruler acceptance, sways) goes here when law voting is added.
-				widget = {
-					layoutpolicy_horizontal = expanding
-				}
+				bpm_legislative_vote = {}
 
 				hbox = {
 					layoutpolicy_horizontal = preferred

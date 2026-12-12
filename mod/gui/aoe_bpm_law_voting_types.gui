@@ -1,0 +1,858 @@
+﻿# Law voting in the Politics panel, from Better Politics Mod 3.0 (GitHub branch 3.0-dev: gui/BPM_politics_panel_constitution.gui and
+# gui/BPM_politics_panel_types.gui).
+# - bpm_legislative_vote: the projected vote, in the banner of the Laws tab (gui/politics_panel_constitution.gui).
+# - aoe_bpm_ig_law_vote_row, bpm_law_sway_menu: Law Vote and Sways of an interest group, in the Government tab.
+# - aoe_bpm_parties_and_ig_list_details, aoe_bpm_ig_item_details: copies of vanilla 1.15's parties_and_ig_list_details and
+#   ig_item_details (gui/politics_panel_types.gui) with that row and menu added. They have names of their own, so every other
+#   vanilla list stays as it is. Re-apply on top of each new vanilla version. Used by gui/politics_panel_reform_government.gui.
+# Scripted GUIs: common/scripted_guis/aoe_bpm_law_sway_guis.txt. Values: common/script_values/aoe_bpm_law_values.txt.
+# Text: localization/english/aoe_bpm_law_l_english.yml.
+# Changes from BPM: the vote bar takes the room there is (BPM: 900 wide), and the tooltip of a sway says why it cannot be used.
+
+types aoe_bpm_law_voting_types
+{
+	### THE VOTE (Laws tab)
+	type bpm_legislative_vote = vbox {
+		layoutpolicy_horizontal = expanding
+		layoutpolicy_vertical = expanding
+
+		textbox = {
+			layoutpolicy_horizontal = expanding
+			size = { 0 22 }
+			align = hcenter|nobaseline
+			text = "bpm_legislative_vote_title"
+			elide = right
+		}
+
+		### Yea / bar / Nay
+		hbox = {
+			layoutpolicy_horizontal = expanding
+			layoutpolicy_vertical = preferred
+			spacing = 10
+
+			textbox = {
+				size = { 65 40 }
+				multiline = yes
+				align = center|nobaseline
+				text = "bpm_law_yea_votes"
+				tooltip = "bpm_law_voting_tooltip"
+			}
+
+			battle_progressbar = {
+				name = "bpm_law_voting"
+				layoutpolicy_horizontal = expanding
+				size = { 0 25 }
+				tooltip = "bpm_law_voting_tooltip"
+
+				blockoverride "fire_vfx" {}
+
+				blockoverride "values" {
+					value = "[GetPlayer.MakeScope.ScriptValue('bpm_law_enactment_yea_votes_cached_value')]"
+					min = 0
+					max = 1
+				}
+
+				blockoverride "progress_icon" {
+					texture = "gfx/interface/icons/generic_icons/transparent.dds"
+				}
+			}
+
+			textbox = {
+				size = { 65 40 }
+				multiline = yes
+				align = center|nobaseline
+				text = "bpm_law_nay_votes"
+				tooltip = "bpm_law_voting_tooltip"
+			}
+		}
+
+		### What happens at the last phase
+		hbox = {
+			layoutpolicy_horizontal = expanding
+			layoutpolicy_vertical = preferred
+			spacing = 10
+
+			textbox = {
+				layoutpolicy_horizontal = expanding
+				size = { 0 25 }
+				align = left|nobaseline
+				text = "bpm_law_voting_final_phase_info"
+				fontsize_min = 12
+				elide = right
+			}
+
+			textbox = {
+				layoutpolicy_horizontal = expanding
+				layoutstretchfactor_horizontal = 2
+				size = { 0 25 }
+				align = hcenter|nobaseline
+				text = "bpm_law_voting_final_phase_legislation_info"
+				tooltip = "bpm_law_voting_requirement_info"
+				fontsize_min = 12
+				elide = right
+			}
+
+			textbox = {
+				layoutpolicy_horizontal = expanding
+				layoutstretchfactor_horizontal = 2
+				size = { 0 25 }
+				align = right|nobaseline
+				text = "bpm_law_voting_final_phase_ruler_info"
+				tooltip = "bpm_law_voting_veto_tooltip"
+				fontsize_min = 12
+				elide = right
+			}
+		}
+
+		### Sway points and Enactment Chance
+		hbox = {
+			layoutpolicy_horizontal = expanding
+			layoutpolicy_vertical = preferred
+			margin = { 10 3 }
+			spacing = 10
+
+			background = {
+				using = entry_bg_simple
+			}
+
+			textbox = {
+				layoutpolicy_horizontal = expanding
+				size = { 0 25 }
+				align = left|nobaseline
+				text = "bpm_law_voting_phase_sways_info"
+				fontsize_min = 12
+				elide = right
+			}
+
+			textbox = {
+				layoutpolicy_horizontal = expanding
+				size = { 0 25 }
+				align = right|nobaseline
+				text = "bpm_law_vote_enactment_contribution_info"
+				fontsize_min = 12
+				elide = right
+			}
+		}
+
+		expand = {}
+	}
+
+	### LAW VOTE OF AN INTEREST GROUP (Government tab)
+	type aoe_bpm_ig_law_vote_row = hbox {
+		visible = "[And(InterestGroup.GetCountry.IsEnactingLaw, Not(InterestGroup.IsMarginal))]"
+		layoutpolicy_horizontal = expanding
+		layoutpolicy_vertical = preferred
+		margin = { 20 0 }
+		margin_bottom = 8
+		spacing = 5
+
+		hbox = {
+			layoutpolicy_horizontal = preferred
+			layoutpolicy_vertical = preferred
+			spacing = 5
+			tooltip = "bpm_ig_law_support_tooltip"
+
+			textbox = {
+				autoresize = yes
+				align = left|nobaseline
+				text = "bpm_law_support_label"
+			}
+
+			icon = {
+				visible = "[GreaterThan_CFixedPoint(InterestGroup.MakeScope.ScriptValue('bpm_ig_law_support_total_value'), '(CFixedPoint)0')]"
+				texture = "gfx/interface/icons/generic_icons/approval_icon.dds"
+				size = { 24 24 }
+			}
+
+			icon = {
+				visible = "[LessThanOrEqualTo_CFixedPoint(InterestGroup.MakeScope.ScriptValue('bpm_ig_law_support_total_value'), '(CFixedPoint)0')]"
+				texture = "gfx/interface/icons/generic_icons/disapproval_icon.dds"
+				size = { 24 24 }
+			}
+
+			textbox = {
+				autoresize = yes
+				align = left|nobaseline
+				raw_text = "#v ([InterestGroup.MakeScope.ScriptValue('bpm_ig_law_support_total_value')|=+0])#!"
+			}
+		}
+
+		expand = {}
+
+		button = {
+			using = default_button
+			size = { 90 28 }
+			tooltip = "bpm_show_hide_law_sways_tooltip"
+			onclick = "[GetVariableSystem.Toggle(Concatenate('show_law_sways_', InterestGroup.GetNameNoFormatting))]"
+
+			hbox = {
+				parentanchor = center
+
+				icon = {
+					visible = "[Not(GetVariableSystem.Exists(Concatenate('show_law_sways_', InterestGroup.GetNameNoFormatting)))]"
+					texture = "gfx/interface/buttons/button_icons/plus.dds"
+					size = { 23 23 }
+				}
+
+				icon = {
+					visible = "[GetVariableSystem.Exists(Concatenate('show_law_sways_', InterestGroup.GetNameNoFormatting))]"
+					texture = "gfx/interface/buttons/button_icons/minus.dds"
+					size = { 23 23 }
+				}
+
+				textbox = {
+					autoresize = yes
+					align = left|nobaseline
+					text = "bpm_button_sways"
+					margin_right = 5
+				}
+			}
+		}
+	}
+
+	### SWAYS OF AN INTEREST GROUP (Government tab)
+	type bpm_law_sway_menu_item = button_standard_list {
+		layoutpolicy_horizontal = expanding
+		size = { 0 36 }
+
+		block "sway_datacontext" {
+			datacontext = "[GetScriptedGui('bpm_assert_authority_sway_gui')]"
+		}
+		visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(InterestGroup.MakeScope).End)]"
+		enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(InterestGroup.MakeScope).End)]"
+		onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(InterestGroup.MakeScope).End)]"
+		tooltip = "aoe_bpm_law_sway_item_tooltip"
+
+		hbox = {
+			size = { 100% 100% }
+			margin = { 10 0 }
+			spacing = 5
+
+			icon = {
+				texture = "gfx/interface/icons/generic_icons/approval_icon.dds"
+				size = { 24 24 }
+			}
+
+			textbox = {
+				size = { 35 25 }
+				align = left|nobaseline
+				block "sway_effect" {
+					text = "bpm_law_sway_assert_authority_effect"
+				}
+			}
+
+			textbox = {
+				layoutpolicy_horizontal = expanding
+				size = { 0 25 }
+				align = left|nobaseline
+				block "sway_name" {
+					text = "bpm_law_sway_assert_authority"
+				}
+				fontsize_min = 12
+				elide = right
+			}
+
+			textbox = {
+				layoutpolicy_horizontal = expanding
+				size = { 0 25 }
+				align = right|nobaseline
+				block "sway_cost" {
+					text = "bpm_law_sway_assert_authority_cost"
+				}
+				fontsize_min = 12
+				elide = right
+			}
+		}
+	}
+
+	type bpm_law_sway_menu = vbox {
+		visible = "[And(And(InterestGroup.GetCountry.IsEnactingLaw, Not(InterestGroup.IsMarginal)), GetVariableSystem.Exists(Concatenate('show_law_sways_', InterestGroup.GetNameNoFormatting)))]"
+		layoutpolicy_horizontal = expanding
+		layoutpolicy_vertical = preferred
+		margin = { 20 0 }
+		margin_bottom = 8
+		spacing = 2
+
+		hbox = {
+			layoutpolicy_horizontal = expanding
+			layoutpolicy_vertical = preferred
+
+			textbox = {
+				autoresize = yes
+				align = left|nobaseline
+				text = "bpm_law_support_sway_label"
+			}
+
+			expand = {}
+
+			textbox = {
+				autoresize = yes
+				align = right|nobaseline
+				text = "bpm_law_support_sway_maneuvers"
+			}
+		}
+
+		bpm_law_sway_menu_item = {
+			blockoverride "sway_datacontext" { datacontext = "[GetScriptedGui('bpm_assert_authority_sway_gui')]" }
+			blockoverride "sway_effect" { text = "bpm_law_sway_assert_authority_effect" }
+			blockoverride "sway_name" { text = "bpm_law_sway_assert_authority" }
+			blockoverride "sway_cost" { text = "bpm_law_sway_assert_authority_cost" }
+		}
+
+		bpm_law_sway_menu_item = {
+			blockoverride "sway_datacontext" { datacontext = "[GetScriptedGui('bpm_redeem_favors_sway_gui')]" }
+			blockoverride "sway_effect" { text = "bpm_law_sway_redeem_favors_effect" }
+			blockoverride "sway_name" { text = "bpm_law_sway_redeem_favors" }
+			blockoverride "sway_cost" { text = "bpm_law_sway_redeem_favors_cost" }
+		}
+
+		bpm_law_sway_menu_item = {
+			blockoverride "sway_datacontext" { datacontext = "[GetScriptedGui('bpm_blackmail_leader_sway_gui')]" }
+			blockoverride "sway_effect" { text = "bpm_law_sway_blackmail_leader_effect" }
+			blockoverride "sway_name" { text = "bpm_law_sway_blackmail_leader" }
+			blockoverride "sway_cost" { text = "bpm_law_sway_blackmail_leader_cost" }
+		}
+
+		bpm_law_sway_menu_item = {
+			blockoverride "sway_datacontext" { datacontext = "[GetScriptedGui('bpm_entrench_privileges_sway_gui')]" }
+			blockoverride "sway_effect" { text = "bpm_law_sway_entrench_privileges_effect" }
+			blockoverride "sway_name" { text = "bpm_law_sway_entrench_privileges" }
+			blockoverride "sway_cost" { text = "bpm_law_sway_entrench_privileges_cost" }
+		}
+
+		bpm_law_sway_menu_item = {
+			blockoverride "sway_datacontext" { datacontext = "[GetScriptedGui('bpm_public_debate_sway_gui')]" }
+			blockoverride "sway_effect" { text = "bpm_law_sway_public_debate_effect" }
+			blockoverride "sway_name" { text = "bpm_law_sway_public_debate" }
+			blockoverride "sway_cost" { text = "bpm_law_sway_public_debate_cost" }
+		}
+
+		bpm_law_sway_menu_item = {
+			blockoverride "sway_datacontext" { datacontext = "[GetScriptedGui('bpm_tax_break_rich_sway_gui')]" }
+			blockoverride "sway_effect" { text = "bpm_law_sway_tax_break_rich_effect" }
+			blockoverride "sway_name" { text = "bpm_law_sway_tax_break_rich" }
+			blockoverride "sway_cost" { text = "bpm_law_sway_tax_break_rich_cost" }
+		}
+
+		bpm_law_sway_menu_item = {
+			blockoverride "sway_datacontext" { datacontext = "[GetScriptedGui('bpm_tax_break_middle_sway_gui')]" }
+			blockoverride "sway_effect" { text = "bpm_law_sway_tax_break_middle_effect" }
+			blockoverride "sway_name" { text = "bpm_law_sway_tax_break_middle" }
+			blockoverride "sway_cost" { text = "bpm_law_sway_tax_break_middle_cost" }
+		}
+
+		bpm_law_sway_menu_item = {
+			blockoverride "sway_datacontext" { datacontext = "[GetScriptedGui('bpm_tax_break_poor_sway_gui')]" }
+			blockoverride "sway_effect" { text = "bpm_law_sway_tax_break_poor_effect" }
+			blockoverride "sway_name" { text = "bpm_law_sway_tax_break_poor" }
+			blockoverride "sway_cost" { text = "bpm_law_sway_tax_break_poor_cost" }
+		}
+
+		bpm_law_sway_menu_item = {
+			blockoverride "sway_datacontext" { datacontext = "[GetScriptedGui('bpm_tax_break_peasant_sway_gui')]" }
+			blockoverride "sway_effect" { text = "bpm_law_sway_tax_break_peasant_effect" }
+			blockoverride "sway_name" { text = "bpm_law_sway_tax_break_peasant" }
+			blockoverride "sway_cost" { text = "bpm_law_sway_tax_break_peasant_cost" }
+		}
+
+		bpm_law_sway_menu_item = {
+			blockoverride "sway_datacontext" { datacontext = "[GetScriptedGui('bpm_construction_racket_sway_gui')]" }
+			blockoverride "sway_effect" { text = "bpm_law_sway_construction_racket_effect" }
+			blockoverride "sway_name" { text = "bpm_law_sway_construction_racket" }
+			blockoverride "sway_cost" { text = "bpm_law_sway_construction_racket_cost" }
+		}
+
+		bpm_law_sway_menu_item = {
+			blockoverride "sway_datacontext" { datacontext = "[GetScriptedGui('bpm_promise_sway_gui')]" }
+			blockoverride "sway_effect" { text = "bpm_law_sway_promise_effect" }
+			blockoverride "sway_name" { text = "bpm_law_sway_promise" }
+			blockoverride "sway_cost" { text = "bpm_law_sway_promise_cost" }
+		}
+	}
+
+	### VANILLA LISTS WITH THE LAW VOTE
+	type aoe_bpm_parties_and_ig_list_details = vbox {
+		layoutpolicy_horizontal = expanding
+		layoutpolicy_vertical = preferred
+		name = "tutorial_highlight_interest_group"
+		margin_top = 5
+		spacing = 30
+
+		### PARTIES
+		vbox = {
+			layoutpolicy_horizontal = expanding
+			layoutpolicy_vertical = preferred
+			block "datamodel" {}
+			spacing = 15
+
+			item = {
+				hbox = {
+					visible = "[Not(IsDataModelEmpty(Party.GetMembers))]"
+					layoutpolicy_horizontal = expanding
+					layoutpolicy_vertical = preferred
+
+					background = {
+						using = simple_frame
+					}
+
+					block "move_to_government_button_party" {
+						button_icon_move_left = {
+							enabled = "[Party.CanJoinGovernment]"
+							visible = "[GetVariableSystem.Exists('reform_government')]"
+							layoutpolicy_vertical = expanding
+							size = { 35 0 }
+							onclick = "[ReformGovernment.StageParty(Party.AccessSelf)]"
+							tooltip = "[Party.GetCanJoinGovernmentDesc]"
+
+							blockoverride "icon_size" {
+								size = { 35 90 }
+							}
+						}
+					}
+
+					vbox = {
+						layoutpolicy_horizontal = expanding
+						layoutpolicy_vertical = preferred
+
+						# party header
+						hbox = {
+							layoutpolicy_horizontal = expanding
+							layoutpolicy_vertical = preferred
+							spacing = 5
+							margin = { 10 0 }
+
+							background = {
+								texture = "gfx/interface/tooltip/tooltip_title_bg.dds"
+								color = "[Party.GetColor]"
+								alpha = 0.5
+								mirror = horizontal
+
+								modify_texture = {
+									using = texture_velvet
+								}
+							}
+
+							textbox = {
+								layoutpolicy_horizontal = expanding
+								size = { 0 40 }
+								raw_text = "#v [Party.GetName]#!"
+								align = right|nobaseline
+								block "highlight_name" {}
+								elide = right
+								using = fontsize_large
+							}
+							icon = {
+								texture = "[Party.GetIcon]"
+								size = { 35 35 }
+							}
+						}
+
+						# igs inside the party
+						vbox = {
+							layoutpolicy_horizontal = expanding
+							layoutpolicy_vertical = preferred
+							datamodel = "[Party.GetMembers]"
+
+							item = {
+								aoe_bpm_ig_item_details = {
+									blockoverride "move_to_government_button" {}
+									blockoverride "move_to_opposition_button" {}
+								}
+							}
+						}
+					}
+
+					block "move_to_opposition_button_party" {
+						button_icon_move_right = {
+							visible = "[GetVariableSystem.Exists('reform_government')]"
+							layoutpolicy_vertical = expanding
+							size = { 35 0 }
+							onclick = "[ReformGovernment.UnstageParty(Party.AccessSelf)]"
+
+							blockoverride "icon_size" {
+								size = { 35 90 }
+							}
+						}
+					}
+				}
+			}
+		}
+
+		### IGs without parties
+		vbox = {
+			layoutpolicy_horizontal = expanding
+			layoutpolicy_vertical = preferred
+			block "datamodel_independent_igs" {}
+
+			item = {
+				aoe_bpm_ig_item_details = {}
+			}
+		}
+
+		block "marginal_igs" {
+			### MARGINAL IGs
+			section_header_button = {
+				name = "tutorial_highlight_marginalized_title"
+				visible = "[Not(IsDataModelEmpty(AccessPlayer.AccessMarginalInterestGroups))]"
+
+				blockoverride "layout" {
+					size = { 0 38 }
+					layoutpolicy_horizontal = expanding
+				}
+				blockoverride "left_text" {
+					text = "MARGINAL_TITLE_ACCORDION"
+				}
+
+				blockoverride "onclick" {
+					onclick = "[GetVariableSystem.Toggle('marginalized_igs_expanded')]"
+				}
+
+				blockoverride "onclick_showmore" {
+					visible = "[Not(GetVariableSystem.Exists('marginalized_igs_expanded'))]"
+				}
+
+				blockoverride "onclick_showless" {
+					visible = "[GetVariableSystem.Exists('marginalized_igs_expanded')]"
+				}
+			}
+
+			vbox = {
+				layoutpolicy_horizontal = expanding
+				layoutpolicy_vertical = preferred
+				visible = "[GetVariableSystem.Exists('marginalized_igs_expanded')]"
+				datamodel = "[AccessPlayer.AccessMarginalInterestGroups]"
+
+				item = {
+					aoe_bpm_ig_item_details = {}
+				}
+			}
+		}
+
+		expand = {}
+	}
+
+	type aoe_bpm_ig_item_details = vbox {
+		layoutpolicy_horizontal = expanding
+		layoutpolicy_vertical = preferred
+
+		background = {
+			texture = "gfx/interface/tooltip/tooltip_title_bg.dds"
+			color = "[InterestGroup.GetColor]"
+			alpha = 0.2
+
+			modify_texture = {
+				using = texture_velvet
+			}
+		}
+
+		divider_clean = {
+			size = { 0 2 }
+			layoutpolicy_horizontal = expanding
+		}
+
+		hbox = {
+			layoutpolicy_horizontal = expanding
+			layoutpolicy_vertical = preferred
+
+			block "move_to_government_button" {
+				button_icon_move_left = {
+					visible = "[GetVariableSystem.Exists('reform_government')]"
+					layoutpolicy_vertical = expanding
+					size = { 35 0 }
+					onclick = "[ReformGovernment.StageInterestGroup(InterestGroup.AccessSelf)]"
+					enabled = "[Not(InterestGroup.IsInsurrectionary)]"
+					tooltip = "[AddLocalizationIf(InterestGroup.IsInsurrectionary, 'REFORM_GOVERNMENT_MOVE_TO_GOVERNMENT_BUTTON_TOOLTIP')]"
+
+					blockoverride "icon_size" {
+						size = { 35 90 }
+					}
+				}
+			}
+
+			# AoE: vanilla's row, with the law vote and the sways below it
+			vbox = {
+				layoutpolicy_horizontal = expanding
+				layoutpolicy_vertical = preferred
+
+				hbox = {
+					layoutpolicy_horizontal = expanding
+					layoutpolicy_vertical = preferred
+					margin_bottom = 10
+
+					widget = { size = { 15 15 }}
+
+					### IG BUTTON
+					ig_button = {
+						block "ig_button_size" {
+							size = { 60 60 }
+						}
+						using = tooltip_ws
+						blockoverride "in_government_icon" {}
+					}
+
+					### CENTER INFO
+					vbox = {
+						layoutpolicy_horizontal = preferred
+						layoutpolicy_vertical = preferred
+						margin = { 10 0 }
+
+						### HEADER ( icons / name / clout )
+						hbox = {
+							layoutpolicy_horizontal = preferred
+							layoutpolicy_vertical = preferred
+							spacing = 5
+							margin = { 0 5 }
+
+							background = {
+								using = dark_area
+
+								modify_texture = {
+									texture = "gfx/interface/masks/fade_horizontal_center.dds"
+									spriteType = Corneredstretched
+									spriteborder = { 0 0 }
+									blend_mode = alphamultiply
+								}
+							}
+
+							### LEADING IG
+							icon = {
+								texture = "gfx/interface/icons/generic_icons/leading_interest_group_icon.dds"
+								size = { 35 35 }
+								visible = "[InterestGroup.IsLeadingGovernment]"
+								tooltip = "LEADING_IG"
+							}
+							### REVOLUTION
+							icon = {
+								visible = "[InterestGroup.IsInsurrectionary]"
+								size = { 35 35 }
+								texture = "gfx/interface/icons/politics_icons/radicalized.dds"
+								tooltip = "RADICAL_IG_TOOLTIP"
+							}
+
+							icon = {
+								visible = "[InterestGroup.IsInsurrectionary]"
+								size = { 35 35 }
+								texture = "gfx/interface/icons/politics_icons/revolution.dds"
+								tooltip = "REVOLUTION_IG_TOOLTIP"
+							}
+
+							### NAME
+							textbox = {
+								#layoutpolicy_horizontal = expanding
+								size = { 0 30 }
+								raw_text = "#v [InterestGroup.GetNameNoFormatting]#!"
+								align = left|nobaseline
+								autoresize = yes
+								using = fontsize_large
+								block "highlight_name" {}
+								elide = right
+							}
+
+							button_icon_goto = {
+								size = { 25 25 }
+								onclick = "[InformationPanelBar.OpenInterestGroupPanel(InterestGroup.AccessSelf)]"
+								tooltip = "GO_TO_BUTTON_INTEREST_GROUP"
+								block "goto_visibility" {}
+							}
+
+							expand = {}
+
+							### CLOUT
+							vbox = {
+								layoutpolicy_vertical = preferred
+								spacing = 4
+								using = clout_tooltip_with_graph
+
+								textbox = {
+									layoutpolicy_horizontal = preferred
+									size = { 0 20 }
+									align = right|nobaseline
+									margin_right = 2
+									text = "[InterestGroup.GetClout|%1]"
+									default_format = "#variable"
+									using = fontsize_large
+								}
+
+								bar_horizontal = {
+									size = { 150 10 }
+
+									blockoverride "values" {
+										min = 0
+										max = "[AccessPlayer.GetMaxCloutOrPopulationPercentage]"
+										value = "[FixedPointToFloat(InterestGroup.GetClout)]"
+										invertprogress = yes
+									}
+									blockoverride "marker_widgetanchor" {
+										widgetanchor = left
+										mirror = horizontal
+									}
+									blockoverride "color" {
+										color = "[InterestGroup.GetColor]"
+									}
+								}
+							}
+
+							icon = {
+								visible = "[InterestGroup.GetParty.IsValid]"
+								texture = "[InterestGroup.GetParty.GetIcon]"
+								size = { 30 30 }
+								tooltip = "[InterestGroup.GetPartyAffiliationTooltip]"
+							}
+
+							icon = {
+								visible = "[Not(InterestGroup.GetParty.IsValid)]"
+								texture = "gfx/interface/icons/generic_icons/undecided_icon.dds"
+								size = { 30 30 }
+								tooltip = "[InterestGroup.GetPartyAffiliationTooltip]"
+							}
+						}
+
+						### BOTTOM PART
+						hbox = {
+							layoutpolicy_horizontal = preferred
+							layoutpolicy_vertical = preferred
+							margin_top = 10
+
+							fixedgridbox = {
+								name = "traits_box"
+								flipdirection = yes
+								datamodel = "[InterestGroup.AccessTraits]"
+								addcolumn = 38
+								addrow = 40
+
+								item = {
+									widget = {
+										size = { 36 40 }
+										icon = {
+											parentanchor = center
+											texture = "[InterestGroupTrait.GetTexture]"
+											enabled = "[InterestGroupTrait.IsEnabled(InterestGroup.Self)]"
+											tooltipwidget = {
+												FancyTooltip_InterestGroupTrait = {}
+											}
+											using = tooltip_ne
+											size = { 33 44 }
+											alpha = "[TransparentIfFalse(InterestGroupTrait.IsEnabled(InterestGroup.Self))]"
+										}
+									}
+								}
+							}
+
+							textbox = {
+								layoutpolicy_horizontal = expanding
+								align = left|nobaseline
+								margin_left = 10
+								size = { 0 25 }
+								elide = right
+								raw_text = "[InterestGroup.GetApprovalRating] #bold ([InterestGroup.GetApprovalValue|=+])#!"
+								tooltip = "IG_APPROVAL_BREAKDOWN"
+								using = tooltip_ne
+							}
+
+							### IDEOLOGIES
+							dynamicgridbox = {
+								flipdirection = yes
+								name = "ideologies_box"
+								datamodel = "[InterestGroup.AccessIntrinsicIdeologies]"
+
+								item = {
+									widget = {
+										size = { 37 35 }
+
+										icon = {
+											size = { 35 35 }
+											using = tooltip_ne
+											texture = "[Ideology.GetTexture]"
+
+											tooltipwidget = {
+												FancyTooltip_Ideology = {}
+											}
+										}
+									}
+								}
+							}
+						}
+
+						hbox = {
+							margin_top = 10
+							layoutpolicy_horizontal = expanding
+
+							expand = {}
+
+							textbox = {
+								visible = "[Not(StringIsEmpty(InterestGroup.GetWillJoinPartyDesc))]"
+								layoutpolicy_horizontal = expanding
+								size = { 0 30 }
+								text = "WILL_JOIN_PARTY"
+								using = tooltip_se
+								fontsize_min = 14
+								elide = right
+								tooltip = "[InterestGroup.GetWillJoinPartyTooltip]"
+							}
+
+							hbox = {
+								visible = "[Not(IsDataModelEmpty(InterestGroup.GetAgitators))]"
+								layoutpolicy_horizontal = expanding
+								maximumsize = { 80 -1 }
+
+								expand = {}
+
+								dynamicgridbox = {
+									flipdirection = yes
+									datamodel = "[InterestGroup.GetAgitators]"
+
+									item = {
+										character_portrait_small = {}
+									}
+								}
+							}
+						}
+					}
+
+					### LEADER
+					widget = {
+						size = { 90 90 }
+
+						character_portrait_medium = {
+							datacontext = "[InterestGroup.AccessLeader]"
+							parentanchor = vcenter
+							using = tooltip_ne
+							blockoverride "show_hat" {}
+							blockoverride "highlight" {}
+							blockoverride "ig_button" {}
+						}
+
+						icon = {
+							size = { 35 35 }
+							datacontext = "[InterestGroup.AccessLeader.GetIdeology]"
+							parentanchor = bottom|right
+							texture = "[Ideology.GetTexture]"
+
+							tooltipwidget = {
+								FancyTooltip_Ideology = {}
+							}
+						}
+					}
+
+					widget = { size = { 15 15 }}
+				}
+
+				aoe_bpm_ig_law_vote_row = {}
+				bpm_law_sway_menu = {}
+			}
+
+			block "move_to_opposition_button" {
+				button_icon_move_right = {
+					visible = "[GetVariableSystem.Exists('reform_government')]"
+					layoutpolicy_vertical = expanding
+					size = { 35 0 }
+					onclick = "[ReformGovernment.UnstageInterestGroup(InterestGroup.AccessSelf)]"
+
+					blockoverride "icon_size" {
+						size = { 35 90 }
+					}
+				}
+			}
+		}
+	}
+}

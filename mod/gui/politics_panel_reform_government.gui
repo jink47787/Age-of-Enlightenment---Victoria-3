@@ -1,6 +1,7 @@
 ﻿# AoE: vanilla 1.15 Government tab plus the head of government from Better Politics Mod 3.0. Changes are marked "AoE".
 # Scripted GUIs: common/scripted_guis/aoe_bpm_government_gui.txt. Text: localization/english/aoe_bpm_government_l_english.yml.
 # Vanilla's Reform Government button stays until the cabinet replaces it.
+# AoE: the interest group lists show each group's Law Vote and Sways (gui/aoe_bpm_law_voting_types.gui).
 types politics_panel_types
 {
 	type politics_panel_government = vbox {
@@ -1088,7 +1089,7 @@ types politics_panel_types
 			}
 
 			### IG LIST
-			parties_and_ig_list_details = {
+			aoe_bpm_parties_and_ig_list_details = {
 				name = "tutorial_highlight_all_government_interest_groups"
 
 				blockoverride "datamodel" {
@@ -1217,7 +1218,7 @@ types politics_panel_types
 			}
 
 			### IG LIST
-			parties_and_ig_list_details = {
+			aoe_bpm_parties_and_ig_list_details = {
 				name = "tutorial_highlight_all_opposition_interest_groups"
 
 				blockoverride "datamodel" {

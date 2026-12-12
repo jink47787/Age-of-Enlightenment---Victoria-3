@@ -1,0 +1,691 @@
+﻿# AoE port of Better Politics Mod 3.0's law voting and sway values (common/script_values/bpm_law_enactment_values.txt and
+# bpm_sways.txt). Stances and votes are stored by common/scripted_effects/aoe_bpm_law_effects.txt.
+# Changes from BPM:
+# - Movement activism is tested from the highest tier down (in BPM the x3 and x5 tiers could never apply).
+# - A promised law gives its +50 support (in BPM the modifier was left out of the total).
+# - One value for whoever decides, the ruler or the head of government. The regency branches are gone (the game's own regents stay).
+# - A successful negotiation (the game's own) counts as a better stance, see aoe_bpm_law_store_ig_stances.
+# - Left out: constitutional laws, votes of no confidence, repealing amendments, and sways that need BPM's cabinet or institutions.
+
+### SWAY POINTS ---------------------------------
+
+bpm_law_sways_per_phase_value = {
+	value = 30
+}
+
+# Scope: country
+bpm_law_sway_maneuvers_value = {
+	value = 0
+	if = {
+		limit = { has_variable = bpm_law_sway_maneuvers }
+		add = var:bpm_law_sway_maneuvers
+	}
+}
+
+# Scope: interest group. 1 point per 1% Clout.
+bpm_law_enactment_sway_cost = {
+	value = ig_clout
+	multiply = 100
+	ceiling = yes
+	max = 100
+	min = 1
+}
+
+### SWAY EFFECTS ---------------------------------
+
+bpm_law_sway_assert_authority_effect_value = {
+	value = 5
+}
+bpm_law_sway_redeem_favors_effect_value = {
+	value = 5
+}
+bpm_law_sway_blackmail_leader_effect_value = {
+	value = 10
+}
+bpm_law_sway_entrench_privileges_effect_value = {
+	value = 5
+}
+bpm_law_sway_public_debate_effect_value = {
+	value = 5
+}
+bpm_law_sway_tax_break_effect_value = {
+	value = 10
+}
+bpm_law_sway_construction_racket_effect_value = {
+	value = 10
+}
+bpm_law_sway_promise_effect_value = {
+	value = 30
+}
+
+# State Capacity lost by asserting authority
+aoe_bpm_law_sway_assert_authority_cost_value = {
+	value = 20
+}
+
+# Scope: interest group
+bpm_law_enactment_sway_modifiers_value = {
+	value = 0
+	if = {
+		limit = { has_variable = bpm_assert_authority_sway_used }
+		add = {
+			value = bpm_law_sway_assert_authority_effect_value
+			desc = "bpm_law_sway_assert_authority_used"
+		}
+	}
+	if = {
+		limit = { has_variable = bpm_redeem_favors_sway_used }
+		add = {
+			value = bpm_law_sway_redeem_favors_effect_value
+			desc = "bpm_law_sway_redeem_favors_used"
+		}
+	}
+	if = {
+		limit = { has_variable = bpm_blackmail_leader_sway_used }
+		add = {
+			value = bpm_law_sway_blackmail_leader_effect_value
+			desc = "bpm_law_sway_blackmail_leader_used"
+		}
+	}
+	if = {
+		limit = { has_variable = bpm_entrench_privileges_sway_used }
+		add = {
+			value = bpm_law_sway_entrench_privileges_effect_value
+			desc = "bpm_law_sway_entrench_privileges_used"
+		}
+	}
+	if = {
+		limit = { has_variable = bpm_public_debate_sway_used }
+		add = {
+			value = bpm_law_sway_public_debate_effect_value
+			desc = "bpm_law_sway_public_debate_used"
+		}
+	}
+	if = {
+		limit = { has_variable = bpm_tax_break_rich_sway_used }
+		add = {
+			value = bpm_law_sway_tax_break_effect_value
+			desc = "bpm_law_sway_tax_break_rich_used"
+		}
+	}
+	if = {
+		limit = { has_variable = bpm_tax_break_middle_sway_used }
+		add = {
+			value = bpm_law_sway_tax_break_effect_value
+			desc = "bpm_law_sway_tax_break_middle_used"
+		}
+	}
+	if = {
+		limit = { has_variable = bpm_tax_break_poor_sway_used }
+		add = {
+			value = bpm_law_sway_tax_break_effect_value
+			desc = "bpm_law_sway_tax_break_poor_used"
+		}
+	}
+	if = {
+		limit = { has_variable = bpm_tax_break_peasant_sway_used }
+		add = {
+			value = bpm_law_sway_tax_break_effect_value
+			desc = "bpm_law_sway_tax_break_peasant_used"
+		}
+	}
+	if = {
+		limit = { has_variable = bpm_construction_racket_sway_used }
+		add = {
+			value = bpm_law_sway_construction_racket_effect_value
+			desc = "bpm_law_sway_construction_racket_used"
+		}
+	}
+	if = {
+		limit = { has_variable = bpm_law_sway_promise_made }
+		add = {
+			value = bpm_law_sway_promise_effect_value
+			desc = "bpm_law_sway_promise_used"
+		}
+	}
+}
+
+### POLITICAL MOVEMENTS ---------------------------------
+
+# Scope: country. Pressure from every movement that wants the law being enacted.
+bpm_law_enactment_movement_pressure = {
+	value = 0
+	every_political_movement = {
+		limit = { bpm_movement_supports_enacting_current_law = yes }
+		add = bpm_law_enactment_movement_pressure_value
+	}
+	round = yes
+}
+
+# Scope: political movement
+bpm_adjusted_movement_radicalism = {
+	value = political_movement_radicalism
+	if = {
+		limit = {
+			law_stance = {
+				law = owner.currently_enacting_law.type
+				value = strongly_approve
+			}
+		}
+		add = 0.4
+	}
+	else_if = {
+		limit = {
+			law_stance = {
+				law = owner.currently_enacting_law.type
+				value = approve
+			}
+		}
+		add = 0.2
+	}
+}
+
+# Scope: political movement
+bpm_law_enactment_movement_pressure_value = {
+	value = {
+		value = political_movement_support
+		multiply = 100
+		desc = "bpm_from_movement_support"
+	}
+	if = {
+		limit = { bpm_adjusted_movement_radicalism > define:NPolitics|RADICALISM_MILITANT_THRESHOLD }
+		multiply = {
+			value = 5
+			desc = "bpm_from_movement_activism"
+		}
+	}
+	else_if = {
+		limit = { bpm_adjusted_movement_radicalism > define:NPolitics|RADICALISM_PROTESTING_THRESHOLD }
+		multiply = {
+			value = 3
+			desc = "bpm_from_movement_activism"
+		}
+	}
+	else_if = {
+		limit = { bpm_adjusted_movement_radicalism > define:NPolitics|RADICALISM_AGITATING_THRESHOLD }
+		multiply = {
+			value = 2
+			desc = "bpm_from_movement_activism"
+		}
+	}
+	round = yes
+}
+
+### INTEREST GROUP SUPPORT ---------------------------------
+
+# Scope: interest group. Above 0 votes Yea, otherwise Nay.
+bpm_ig_law_support_total_value = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = bpm_ig_enacting_law_change_steps
+			owner = { enacting_any_law = yes }
+		}
+
+		# The law itself: 10 x steps squared + 10, so +-20, 50, 100 or 170 for 1 to 4 steps better or worse than the current law
+		if = {
+			limit = { NOT = { var:bpm_ig_enacting_law_change_steps = 0 } }
+			add = {
+				value = var:bpm_ig_enacting_law_change_steps
+				multiply = var:bpm_ig_enacting_law_change_steps
+				multiply = 10
+				add = 10
+				if = {
+					limit = { var:bpm_ig_enacting_law_change_steps < 0 }
+					multiply = -1
+				}
+				desc = "bpm_ig_law_support_enacting_law"
+			}
+		}
+
+		# Would rather have another law from the same group
+		if = {
+			limit = {
+				var:bpm_ig_enacting_law_change_steps >= 0
+				has_variable = bpm_ig_preferred_over_enacting_law_change_steps
+				var:bpm_ig_preferred_over_enacting_law_change_steps > 0
+			}
+			subtract = {
+				value = ig_clout
+				multiply = ig_clout
+				multiply = 500
+				multiply = var:bpm_ig_preferred_over_enacting_law_change_steps
+				desc = "bpm_ig_law_support_dislikes_compromise"
+			}
+		}
+
+		# Party whip: the strongest group in the party, weighed by how much stronger it is
+		if = {
+			limit = {
+				var:bpm_most_powerful_ig ?= {
+					has_variable = bpm_ig_enacting_law_change_steps
+					ig_clout > prev.ig_clout
+				}
+			}
+			add = {
+				value = var:bpm_most_powerful_ig.ig_clout
+				subtract = ig_clout
+				divide = var:bpm_most_powerful_ig.ig_clout
+				multiply = var:bpm_most_powerful_ig.var:bpm_ig_enacting_law_change_steps
+				multiply = 10
+				desc = "bpm_ig_law_support_from_party_whip"
+			}
+		}
+
+		# The ruler's wishes
+		if = {
+			limit = {
+				owner.ruler ?= { has_variable = bpm_ig_enacting_law_change_steps }
+				ig_approval > 0
+				owner = {
+					OR = {
+						has_law_or_variant = law_type:law_autocracy
+						has_law_or_variant = law_type:law_presidential_republic
+						has_law_or_variant = law_type:law_monarchy
+					}
+				}
+			}
+			add = {
+				value = owner.ruler.var:bpm_ig_enacting_law_change_steps
+				if = {
+					limit = {
+						owner = { has_law_or_variant = law_type:law_autocracy }
+					}
+					multiply = 10
+				}
+				else = {
+					multiply = 2
+				}
+				multiply = {
+					value = ig_approval
+					divide = 5
+					min = 0
+					max = 1
+				}
+				desc = "bpm_ig_law_support_from_ruler"
+			}
+		}
+
+		# Movements and revolutions
+		add = {
+			value = owner.bpm_law_enactment_movement_pressure
+			desc = "bpm_ig_law_support_from_movement"
+		}
+		if = {
+			limit = {
+				owner = { has_variable = bpm_law_enactment_desired_by_revolution }
+			}
+			add = {
+				value = 10
+				desc = "bpm_ig_law_support_from_insurrection_threat"
+			}
+		}
+		if = {
+			limit = {
+				is_insurrectionary = yes
+				# The revolution is about something else
+				NOT = {
+					owner = { has_variable = bpm_law_enactment_desired_by_revolution }
+				}
+			}
+			add = {
+				value = -999
+				desc = "bpm_ig_law_support_from_insurrectionary"
+			}
+		}
+
+		# A government petition for this law
+		if = {
+			limit = {
+				var:bpm_ig_enacting_law_change_steps > 0
+				owner = {
+					has_journal_entry = je_government_petition
+					has_variable = desired_law_var
+					var:desired_law_var.type = currently_enacting_law.type
+				}
+			}
+			add = {
+				value = 20
+				desc = "bpm_ig_law_support_from_petition"
+			}
+		}
+
+		# This law was promised to this group
+		if = {
+			limit = {
+				has_variable = bpm_law_sway_promise_proposed
+				owner = {
+					has_variable = bpm_promise_desired_law
+					var:bpm_promise_desired_law.type = currently_enacting_law.type
+				}
+			}
+			add = {
+				value = 50
+				desc = "bpm_ig_was_promised_law"
+			}
+		}
+
+		# Political Rigidity
+		if = {
+			limit = {
+				owner = {
+					has_variable = bpm_political_stability
+					var:bpm_political_stability > 50
+				}
+			}
+			add = {
+				value = owner.var:bpm_political_stability
+				multiply = -0.1
+				desc = "bpm_ig_law_support_from_stability"
+			}
+		}
+
+		# Low Approval
+		if = {
+			limit = {
+				ig_approval < -10
+				NOR = {
+					has_variable = bpm_blackmail_leader_sway_used
+					has_variable = bpm_redeem_favors_sway_used
+				}
+				law_stance = {
+					law = owner.currently_enacting_law.type
+					value < strongly_approve
+				}
+			}
+			add = {
+				value = -100
+				desc = "bpm_ig_law_support_from_very_low_approval"
+			}
+		}
+		else_if = {
+			limit = {
+				ig_approval < 0
+				NOR = {
+					has_variable = bpm_blackmail_leader_sway_used
+					has_variable = bpm_redeem_favors_sway_used
+				}
+				law_stance = {
+					law = owner.currently_enacting_law.type
+					value < approve
+				}
+			}
+			add = {
+				value = ig_approval
+				desc = "bpm_ig_law_support_from_low_approval"
+			}
+		}
+
+		add = bpm_law_enactment_sway_modifiers_value
+	}
+	min = -999
+	max = 999
+}
+
+### THE VOTE ---------------------------------
+# Scope: country. Votes are counted by Clout among the groups that are not marginalized.
+
+bpm_law_enactment_vote_threshold = {
+	value = 0.5
+}
+
+bpm_law_enactment_non_marginal_votes = {
+	value = 0
+	every_interest_group = {
+		limit = { aoe_bpm_ig_can_vote = yes }
+		add = ig_clout
+	}
+	min = 0.001 # never divide by zero
+}
+
+bpm_law_enactment_yea_votes = {
+	value = 0
+	every_interest_group = {
+		limit = {
+			aoe_bpm_ig_can_vote = yes
+			bpm_ig_law_support_total_value > 0
+		}
+		add = ig_clout
+	}
+	divide = bpm_law_enactment_non_marginal_votes
+}
+
+bpm_law_enactment_nay_votes = {
+	value = 0
+	every_interest_group = {
+		limit = {
+			aoe_bpm_ig_can_vote = yes
+			bpm_ig_law_support_total_value <= 0
+		}
+		add = ig_clout
+	}
+	divide = bpm_law_enactment_non_marginal_votes
+}
+
+bpm_law_enactment_yea_votes_cached_value = {
+	value = 0
+	if = {
+		limit = { has_variable = bpm_law_enactment_yea_votes_cached }
+		add = var:bpm_law_enactment_yea_votes_cached
+	}
+}
+
+bpm_law_enactment_nay_votes_cached_value = {
+	value = 0
+	if = {
+		limit = { has_variable = bpm_law_enactment_nay_votes_cached }
+		add = var:bpm_law_enactment_nay_votes_cached
+	}
+}
+
+# Enactment Chance granted by the projected vote
+bpm_law_vote_enactment_contribution_value = {
+	value = 0
+	if = {
+		limit = { has_variable = bpm_law_vote_enactment_contribution_var }
+		add = var:bpm_law_vote_enactment_contribution_var
+	}
+}
+
+### WHOEVER DECIDES ---------------------------------
+
+# Scope: country. Law Support of the ruler or head of government (var:aoe_bpm_law_executive). Above 0 they may sign the law.
+bpm_law_enactment_executive_approval = {
+	value = 0
+
+	# The vote
+	if = {
+		limit = { aoe_bpm_law_vote_blocks_law = yes }
+		add = {
+			value = -999
+			desc = "bpm_ruler_law_support_from_legislative_vote_fail"
+		}
+	}
+	else_if = {
+		limit = { has_law = law_type:law_head_of_state_appointed }
+		add = {
+			value = bpm_law_enactment_yea_votes_cached_value
+			multiply = 10
+			desc = "bpm_ruler_law_support_from_vote_appointed_by_hos"
+		}
+	}
+	else = {
+		add = {
+			value = bpm_law_enactment_yea_votes_cached_value
+			multiply = 20
+			desc = "bpm_ruler_law_support_from_vote"
+		}
+	}
+
+	if = {
+		limit = {
+			var:aoe_bpm_law_executive ?= { has_variable = bpm_ig_enacting_law_change_steps }
+		}
+		# Their own view: 8 per step, or 4 when they also listen to a head of government
+		add = {
+			value = var:aoe_bpm_law_executive.var:bpm_ig_enacting_law_change_steps
+			if = {
+				limit = { aoe_bpm_law_ruler_takes_advice = yes }
+				multiply = 4
+			}
+			else = {
+				multiply = 8
+			}
+			desc = "bpm_ig_law_support_from_ruler_ideology"
+		}
+
+		# Stubborn characters, when they dislike the law
+		if = {
+			limit = {
+				var:aoe_bpm_law_executive = { var:bpm_ig_enacting_law_change_steps < 0 }
+			}
+			if = {
+				limit = { var:aoe_bpm_law_executive = { has_trait = persistent } }
+				add = {
+					value = -5
+					desc = "bpm_ruler_law_support_from_trait_persistent"
+				}
+			}
+			else_if = {
+				limit = { var:aoe_bpm_law_executive = { has_trait = arrogant } }
+				add = {
+					value = -10
+					desc = "bpm_ruler_law_support_from_trait_arrogant"
+				}
+			}
+			else_if = {
+				limit = { var:aoe_bpm_law_executive = { has_trait = imposing } }
+				add = {
+					value = -10
+					desc = "bpm_ruler_law_support_from_trait_imposing"
+				}
+			}
+			else_if = {
+				limit = { var:aoe_bpm_law_executive = { has_trait = imperious } }
+				add = {
+					value = -15
+					desc = "bpm_ruler_law_support_from_trait_imperious"
+				}
+			}
+		}
+
+		# Accommodating characters
+		if = {
+			limit = { var:aoe_bpm_law_executive = { has_trait = tactful } }
+			add = {
+				value = 5
+				desc = "bpm_ruler_law_support_from_trait_tactful"
+			}
+		}
+		else_if = {
+			limit = { var:aoe_bpm_law_executive = { has_trait = honorable } }
+			add = {
+				value = 10
+				desc = "bpm_ruler_law_support_from_trait_honorable"
+			}
+		}
+
+		# Young and old rulers are easier to persuade, unless they are elected
+		if = {
+			limit = {
+				aoe_bpm_law_hog_decides = no
+				OR = {
+					bpm_country_is_republic = no
+					country_has_voting_franchise = no
+				}
+			}
+			if = {
+				limit = { var:aoe_bpm_law_executive.age <= 12 }
+				add = {
+					value = 32
+					desc = "bpm_ruler_law_support_from_young"
+				}
+			}
+			else_if = {
+				limit = { var:aoe_bpm_law_executive.age <= 15 }
+				add = {
+					value = 12
+					subtract = var:aoe_bpm_law_executive.age
+					multiply = 8
+					add = 32
+					desc = "bpm_ruler_law_support_from_young"
+				}
+			}
+			else_if = {
+				limit = { var:aoe_bpm_law_executive.age >= 67 }
+				add = {
+					value = var:aoe_bpm_law_executive.age
+					subtract = 66
+					multiply = 2
+					max = 40
+					desc = "bpm_ruler_law_support_from_old"
+				}
+			}
+		}
+	}
+
+	# The head of government's advice: 4 per step
+	if = {
+		limit = {
+			aoe_bpm_law_ruler_takes_advice = yes
+			var:bpm_headofgov ?= { has_variable = bpm_ig_enacting_law_change_steps }
+		}
+		add = {
+			value = var:bpm_headofgov.var:bpm_ig_enacting_law_change_steps
+			multiply = 4
+			desc = "bpm_ruler_law_support_from_hog_opinion"
+		}
+	}
+
+	# Laws that take power away from them
+	if = {
+		limit = {
+			enacting_any_law = yes
+			OR = {
+				has_law = law_type:law_advisory_body
+				has_law = law_type:law_diet
+			}
+			OR = {
+				is_enacting_law = law_type:law_seperation_of_powers
+				is_enacting_law = law_type:law_supreme_legislature
+			}
+		}
+		add = {
+			value = -24
+			desc = "bpm_ruler_reluctant_to_relinquish_power"
+		}
+	}
+	if = {
+		limit = {
+			enacting_any_law = yes
+			OR = {
+				has_law = law_type:law_unified_executive
+				has_law = law_type:law_head_of_state_appointed
+			}
+			OR = {
+				is_enacting_law = law_type:law_appointed_on_advice
+				is_enacting_law = law_type:law_ceremonial_monarch
+			}
+		}
+		add = {
+			value = -24
+			desc = "bpm_ruler_reluctant_to_relinquish_power"
+		}
+	}
+
+	# Movements and revolutions
+	if = {
+		limit = { enacting_any_law = yes }
+		add = {
+			value = bpm_law_enactment_movement_pressure
+			desc = "bpm_ig_law_support_from_movement"
+		}
+	}
+	if = {
+		limit = { has_variable = bpm_law_enactment_desired_by_revolution }
+		add = {
+			value = 15
+			desc = "bpm_ruler_law_support_from_insurrection"
+		}
+	}
+}

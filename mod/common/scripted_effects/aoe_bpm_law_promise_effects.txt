@@ -1,0 +1,21 @@
+﻿# Promising a law to an interest group (events/aoe_bpm_law_events.txt and common/journal_entries/aoe_bpm_je_promise.txt).
+
+# Scope: country. Needs var:bpm_promise_desired_law and scope:bpm_government_promise_ig.
+aoe_bpm_law_make_promise = {
+	scope:bpm_government_promise_ig ?= {
+		remove_variable = aoe_bpm_promise_pending
+		set_variable = bpm_law_sway_promise_proposed
+		aoe_bpm_law_use_sway = { SWAY = bpm_law_sway_promise_made }
+	}
+}
+
+# Scope: country. The promise is kept, broken or no longer wanted.
+aoe_bpm_law_clear_promise = {
+	hidden_effect = {
+		every_interest_group = {
+			limit = { has_variable = bpm_law_sway_promise_proposed }
+			remove_variable = bpm_law_sway_promise_proposed
+		}
+		remove_variable = bpm_promise_desired_law
+	}
+}

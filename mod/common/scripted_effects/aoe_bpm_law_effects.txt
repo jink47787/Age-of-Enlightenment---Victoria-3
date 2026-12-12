@@ -1,0 +1,405 @@
+﻿# AoE port of Better Politics Mod 3.0's law voting effects (common/scripted_effects/bpm_law_enactment_effects.txt).
+# Called from common/on_actions/aoe_bpm_law_on_actions.txt and common/scripted_guis/aoe_bpm_law_sway_guis.txt.
+# Values are in common/script_values/aoe_bpm_law_values.txt, triggers in common/scripted_triggers/aoe_bpm_law_triggers.txt.
+# Changes from BPM:
+# - Stances use owner instead of root, so they can also be refreshed from a scripted GUI.
+# - The stance on the current law is read straight from the law group (BPM searched all active laws).
+# - The party whip is cleared first, so it no longer sticks after a party is gone.
+# - Votes are also refreshed once a month (BPM: only at checkpoints and after a sway).
+# - Everything is cleaned up when enactment ends (BPM: when the next one starts).
+# - A character without an opinion of their own takes over their interest group's, once, when stances are stored.
+
+### STANCES ---------------------------------
+
+# Scope: interest group or character. Stores the stance on $LAW$ in $VAR$: 2, 1, 0, -1 or -2.
+aoe_bpm_law_store_stance = {
+	set_variable = { name = $VAR$ value = 0 }
+	if = {
+		limit = {
+			law_stance = {
+				law = $LAW$
+				value = strongly_approve
+			}
+		}
+		set_variable = { name = $VAR$ value = 2 }
+	}
+	else_if = {
+		limit = {
+			law_stance = {
+				law = $LAW$
+				value = approve
+			}
+		}
+		set_variable = { name = $VAR$ value = 1 }
+	}
+	else_if = {
+		limit = {
+			law_stance = {
+				law = $LAW$
+				value = disapprove
+			}
+		}
+		set_variable = { name = $VAR$ value = -1 }
+	}
+	else_if = {
+		limit = {
+			law_stance = {
+				law = $LAW$
+				value = strongly_disapprove
+			}
+		}
+		set_variable = { name = $VAR$ value = -2 }
+	}
+}
+
+# Scope: interest group or character. How many steps better (or worse) the new law is than the current one.
+aoe_bpm_law_store_change_steps = {
+	aoe_bpm_law_store_stance = {
+		VAR = bpm_ig_enacting_law_stance
+		LAW = owner.currently_enacting_law.type
+	}
+	aoe_bpm_law_store_stance = {
+		VAR = bpm_ig_current_law_stance
+		LAW = owner.currently_enacting_law.currently_active_law_in_group.type
+	}
+	set_variable = {
+		name = bpm_ig_enacting_law_change_steps
+		value = {
+			value = var:bpm_ig_enacting_law_stance
+			subtract = var:bpm_ig_current_law_stance
+		}
+	}
+}
+
+# Scope: interest group
+aoe_bpm_law_store_ig_stances = {
+	aoe_bpm_law_store_change_steps = yes
+
+	# The game's own negotiation improves the stance on enacting the law. Count that in the vote too.
+	if = {
+		limit = {
+			var:bpm_ig_enacting_law_change_steps < 1
+			law_enactment_stance = {
+				law = owner.currently_enacting_law.type
+				value > neutral
+			}
+		}
+		set_variable = { name = bpm_ig_enacting_law_change_steps value = 1 }
+	}
+	else_if = {
+		limit = {
+			var:bpm_ig_enacting_law_change_steps < 0
+			law_enactment_stance = {
+				law = owner.currently_enacting_law.type
+				value = neutral
+			}
+		}
+		set_variable = { name = bpm_ig_enacting_law_change_steps value = 0 }
+	}
+
+	# The law this group would rather have from the same law group
+	remove_variable = bpm_preferred_law
+	remove_variable = bpm_ig_preferred_over_enacting_law_change_steps
+	save_scope_as = aoe_bpm_law_stance_ig
+	ordered_preferred_law = {
+		limit = {
+			can_be_enacted = yes
+			this.type = {
+				save_temporary_scope_as = aoe_bpm_preferred_law_type
+			}
+			scope:aoe_bpm_preferred_law_type = {
+				is_same_law_group_as = scope:aoe_bpm_enacting_law.type
+			}
+		}
+		min = 0
+		max = 1
+		check_range_bounds = no
+		save_scope_as = aoe_bpm_preferred_law
+		scope:aoe_bpm_law_stance_ig = {
+			set_variable = {
+				name = bpm_preferred_law
+				value = scope:aoe_bpm_preferred_law
+			}
+		}
+	}
+	if = {
+		limit = { has_variable = bpm_preferred_law }
+		aoe_bpm_law_store_stance = {
+			VAR = bpm_ig_preferred_law_stance
+			LAW = var:bpm_preferred_law.type
+		}
+		set_variable = {
+			name = bpm_ig_preferred_over_enacting_law_change_steps
+			value = {
+				value = var:bpm_ig_preferred_law_stance
+				subtract = var:bpm_ig_enacting_law_stance
+			}
+		}
+	}
+}
+
+# Scope: character
+aoe_bpm_law_store_character_stances = {
+	aoe_bpm_law_store_change_steps = yes
+	if = {
+		limit = {
+			var:bpm_ig_enacting_law_change_steps = 0
+			interest_group ?= { has_variable = bpm_ig_enacting_law_change_steps }
+		}
+		set_variable = {
+			name = bpm_ig_enacting_law_change_steps
+			value = interest_group.var:bpm_ig_enacting_law_change_steps
+		}
+	}
+}
+
+# Scope: country. Whoever signs or rejects the law, kept in var:aoe_bpm_law_executive.
+aoe_bpm_law_set_executive = {
+	remove_variable = aoe_bpm_law_executive
+	if = {
+		limit = { aoe_bpm_law_acting_hog_decides = yes }
+		set_variable = { name = aoe_bpm_law_executive value = var:bpm_acting_hog }
+	}
+	else_if = {
+		limit = { aoe_bpm_law_hog_decides = yes }
+		set_variable = { name = aoe_bpm_law_executive value = var:bpm_headofgov }
+	}
+	else_if = {
+		limit = { exists = ruler }
+		set_variable = { name = aoe_bpm_law_executive value = ruler }
+	}
+}
+
+# Scope: country. Stores what everyone thinks of the law being enacted.
+bpm_set_all_igs_law_support_cached_vars = {
+	currently_enacting_law = {
+		save_scope_as = aoe_bpm_enacting_law
+	}
+
+	every_interest_group = {
+		aoe_bpm_law_store_ig_stances = yes
+		remove_variable = bpm_most_powerful_ig
+	}
+
+	# Party whips
+	every_active_party = {
+		ordered_member = {
+			order_by = ig_clout
+			min = 0
+			max = 1
+			check_range_bounds = no
+			save_scope_as = aoe_bpm_party_whip
+		}
+		every_member = {
+			set_variable = { name = bpm_most_powerful_ig value = scope:aoe_bpm_party_whip }
+		}
+	}
+
+	ruler ?= { aoe_bpm_law_store_character_stances = yes }
+	aoe_bpm_law_set_executive = yes
+	if = {
+		limit = { aoe_bpm_law_hog_decides = yes }
+		var:aoe_bpm_law_executive ?= { aoe_bpm_law_store_character_stances = yes }
+	}
+	else_if = {
+		limit = { aoe_bpm_law_ruler_takes_advice = yes }
+		var:bpm_headofgov ?= { aoe_bpm_law_store_character_stances = yes }
+	}
+
+	# A revolution that wants this law
+	if = {
+		limit = {
+			any_political_movement = {
+				is_revolutionary = yes
+				law_stance = {
+					law = owner.currently_enacting_law.type
+					value > approve
+				}
+			}
+		}
+		set_variable = bpm_law_enactment_desired_by_revolution
+	}
+	else = {
+		remove_variable = bpm_law_enactment_desired_by_revolution
+	}
+}
+
+### VOTES ---------------------------------
+
+# Scope: country. Counts the projected vote and turns it into Enactment Chance.
+bpm_update_law_enactment_variables_modifiers = {
+	set_variable = { name = bpm_law_enactment_yea_votes_cached value = bpm_law_enactment_yea_votes }
+	set_variable = { name = bpm_law_enactment_nay_votes_cached value = bpm_law_enactment_nay_votes }
+
+	if = {
+		limit = { has_variable = bpm_law_vote_enactment_contribution_var }
+		remove_enactment_modifier = bpm_law_enactment_success_vote_contribution
+		remove_variable = bpm_law_vote_enactment_contribution_var
+	}
+	# At the last phase the vote itself decides, see aoe_bpm_law_guarantee_final_vote
+	if = {
+		limit = { enactment_phase < 2 }
+		add_enactment_modifier = {
+			name = bpm_law_enactment_success_vote_contribution
+			multiplier = var:bpm_law_enactment_yea_votes_cached
+		}
+		set_variable = {
+			name = bpm_law_vote_enactment_contribution_var
+			value = {
+				value = var:bpm_law_enactment_yea_votes_cached
+				multiply = 0.5 # the modifier's country_law_enactment_success_add
+			}
+		}
+	}
+}
+
+# Scope: country. At the last phase the next checkpoint always succeeds, so the law always comes to a vote.
+aoe_bpm_law_guarantee_final_vote = {
+	if = {
+		limit = {
+			enactment_phase >= 2
+			enactment_chance < 1
+		}
+		add_enactment_modifier = { name = bpm_law_voting_guarantee_success }
+	}
+}
+
+# Scope: country, led by a player and enacting a law
+aoe_bpm_law_refresh_votes = {
+	if = {
+		limit = { NOT = { has_variable = bpm_law_sway_maneuvers } }
+		set_variable = { name = bpm_law_sway_maneuvers value = bpm_law_sways_per_phase_value }
+	}
+	bpm_set_all_igs_law_support_cached_vars = yes
+	bpm_update_law_enactment_variables_modifiers = yes
+	aoe_bpm_law_guarantee_final_vote = yes
+}
+
+# Scope: country, led by a player and enacting a law. A checkpoint succeeded.
+aoe_bpm_law_player_checkpoint_success = {
+	aoe_bpm_law_refresh_votes = yes
+	change_variable = { name = bpm_law_sway_maneuvers add = bpm_law_sways_per_phase_value }
+
+	if = {
+		limit = { enactment_phase < 2 }
+		if = {
+			limit = { enactment_phase = 1 }
+			add_enactment_modifier = { name = bpm_law_voting_guarantee_success }
+		}
+		add_enactment_phase = 1
+		trigger_event = { id = law_notification.4 days = 0 }
+	}
+	# Not while an event about this law is still waiting for an answer
+	else_if = {
+		limit = { NOT = { has_modifier = bpm_block_law_cancel } }
+		aoe_bpm_law_final_vote = yes
+	}
+}
+
+# Scope: country, led by a player and at the last phase of enacting a law
+aoe_bpm_law_final_vote = {
+	if = {
+		limit = { bpm_law_enactment_ruler_must_accept = yes }
+		add_enactment_phase = 1
+	}
+	else_if = {
+		limit = { aoe_bpm_law_vote_passes = yes }
+		trigger_event = { id = bpm_law_veto.1 popup = yes }
+	}
+	else_if = {
+		# The Estate Diet objects, but the ruler wants the law
+		limit = {
+			aoe_bpm_law_diet_only_advises = yes
+			bpm_law_enactment_executive_approval > 0
+		}
+		trigger_event = { id = bpm_law_veto.2 popup = yes }
+	}
+	else = {
+		aoe_bpm_law_add_setback = yes
+	}
+}
+
+# Scope: country. A lost vote or a law sent back. The last setback ends the enactment.
+aoe_bpm_law_add_setback = {
+	if = {
+		limit = { enactment_setback_count < max_setbacks_minus_one }
+		currently_enacting_law = { save_scope_as = current_law_scope }
+		post_notification = law_notification_setback
+		add_enactment_setback = 1
+	}
+	else = {
+		trigger_event = { id = unable_to_enact.2 popup = yes }
+	}
+}
+
+### SWAYS ---------------------------------
+
+# Scope: interest group. $SWAY$ is the variable that marks the sway as used for this law.
+aoe_bpm_law_use_sway = {
+	set_variable = $SWAY$
+	bpm_subtract_from_law_sways = yes
+	owner = { bpm_update_law_enactment_variables_modifiers = yes }
+}
+
+# Scope: interest group
+bpm_subtract_from_law_sways = {
+	save_scope_as = aoe_bpm_swayed_ig
+	owner = {
+		change_variable = {
+			name = bpm_law_sway_maneuvers
+			subtract = scope:aoe_bpm_swayed_ig.bpm_law_enactment_sway_cost
+		}
+		clamp_variable = { name = bpm_law_sway_maneuvers min = 0 max = 1000 }
+	}
+}
+
+# Scope: country
+bpm_clear_law_sway_vars = {
+	every_interest_group = {
+		remove_variable = bpm_assert_authority_sway_used
+		remove_variable = bpm_redeem_favors_sway_used
+		remove_variable = bpm_blackmail_leader_sway_used
+		remove_variable = bpm_entrench_privileges_sway_used
+		remove_variable = bpm_public_debate_sway_used
+		remove_variable = bpm_tax_break_rich_sway_used
+		remove_variable = bpm_tax_break_middle_sway_used
+		remove_variable = bpm_tax_break_poor_sway_used
+		remove_variable = bpm_tax_break_peasant_sway_used
+		remove_variable = bpm_construction_racket_sway_used
+		remove_variable = bpm_law_sway_promise_made
+		remove_variable = aoe_bpm_promise_pending
+	}
+}
+
+### START AND END ---------------------------------
+
+# Scope: country, led by a player
+aoe_bpm_law_start_voting = {
+	bpm_clear_law_sway_vars = yes
+	set_variable = { name = bpm_law_sway_maneuvers value = bpm_law_sways_per_phase_value }
+	aoe_bpm_law_refresh_votes = yes
+}
+
+# Scope: country. Enactment ended for any reason.
+aoe_bpm_law_end_voting = {
+	bpm_clear_law_sway_vars = yes
+	every_interest_group = {
+		remove_variable = bpm_ig_enacting_law_stance
+		remove_variable = bpm_ig_current_law_stance
+		remove_variable = bpm_ig_enacting_law_change_steps
+		remove_variable = bpm_ig_preferred_law_stance
+		remove_variable = bpm_ig_preferred_over_enacting_law_change_steps
+		remove_variable = bpm_preferred_law
+		remove_variable = bpm_most_powerful_ig
+	}
+	remove_variable = bpm_law_sway_maneuvers
+	remove_variable = bpm_law_enactment_yea_votes_cached
+	remove_variable = bpm_law_enactment_nay_votes_cached
+	remove_variable = bpm_law_vote_enactment_contribution_var
+	remove_variable = bpm_law_enactment_desired_by_revolution
+	remove_variable = aoe_bpm_law_executive
+	if = {
+		limit = { has_modifier = bpm_block_law_cancel }
+		remove_modifier = bpm_block_law_cancel
+	}
+}

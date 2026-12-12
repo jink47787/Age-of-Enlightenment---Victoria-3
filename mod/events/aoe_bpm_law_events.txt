@@ -1,0 +1,286 @@
+﻿# Law voting events from Better Politics Mod 3.0 (events/bpm_law_enactment.txt and
+# events/_agitators_events/bpm_provisional_government_events.txt). Text is in localization/english/aoe_bpm_law_l_english.yml.
+# Changes from BPM: bpm_law_veto.2 is new (the Estate Diet), and bpm_law_promise.1 picks the two laws a group wants most (BPM
+# kept the last ones of a range).
+
+namespace = bpm_law_veto
+namespace = bpm_law_promise
+
+# The legislature passed the law, and the ruler or head of government may sign it or not.
+# Fired by aoe_bpm_law_player_checkpoint_success.
+bpm_law_veto.1 = {
+	type = country_event
+	placement = root
+
+	title = bpm_law_veto.1.t
+	desc = bpm_law_veto.1.d
+	flavor = bpm_law_veto.1.f
+
+	category = enactment
+
+	gui_window = event_window_1char_tabloid
+
+	left_icon = scope:executive
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/misc/2Characters"
+
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = {
+		# Triggered by aoe_bpm_law_player_checkpoint_success
+	}
+
+	cancellation_trigger = {
+		NOT = { currently_enacting_law = scope:current_law_scope }
+	}
+
+	immediate = {
+		currently_enacting_law = {
+			save_scope_as = current_law_scope
+		}
+		var:aoe_bpm_law_executive ?= {
+			save_scope_as = executive
+		}
+		add_modifier = {
+			name = bpm_block_law_cancel
+			months = 3 # as long as the event
+		}
+	}
+
+	# Sign it
+	option = {
+		name = bpm_law_veto.1.a
+		default_option = yes
+		trigger = {
+			bpm_law_enactment_executive_approval > 0
+		}
+		hidden_effect = {
+			remove_modifier = bpm_block_law_cancel
+		}
+		add_enactment_phase = 1
+	}
+
+	# Send it back to the legislature
+	option = {
+		name = bpm_law_veto.1.b
+		default_option = yes
+		trigger = {
+			bpm_law_enactment_executive_approval <= 0
+			enactment_setback_count < max_setbacks_minus_one
+		}
+		hidden_effect = {
+			remove_modifier = bpm_block_law_cancel
+		}
+		add_enactment_setback = 1
+	}
+
+	# Veto it for good
+	option = {
+		name = bpm_law_veto.1.c
+		trigger = {
+			bpm_law_enactment_executive_approval <= 0
+		}
+		hidden_effect = {
+			remove_modifier = bpm_block_law_cancel
+		}
+		every_interest_group = {
+			limit = {
+				aoe_bpm_ig_can_vote = yes
+				bpm_ig_law_support_total_value > 0
+			}
+			root = {
+				add_radicals = {
+					value = very_large_radicals
+					interest_group = prev
+				}
+			}
+		}
+		scope:executive ?= {
+			add_modifier = {
+				name = corrupted_by_power
+				months = 48
+				is_decaying = yes
+			}
+		}
+		trigger_event = { id = unable_to_enact.2 popup = yes }
+	}
+}
+
+# The Estate Diet voted against a law that is not a tax, and the ruler wants it anyway.
+bpm_law_veto.2 = {
+	type = country_event
+	placement = root
+
+	title = bpm_law_veto.2.t
+	desc = bpm_law_veto.2.d
+	flavor = bpm_law_veto.2.f
+
+	category = enactment
+
+	gui_window = event_window_1char_tabloid
+
+	left_icon = scope:executive
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/misc/2Characters"
+
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = {
+		# Triggered by aoe_bpm_law_player_checkpoint_success
+	}
+
+	cancellation_trigger = {
+		NOT = { currently_enacting_law = scope:current_law_scope }
+	}
+
+	immediate = {
+		currently_enacting_law = {
+			save_scope_as = current_law_scope
+		}
+		var:aoe_bpm_law_executive ?= {
+			save_scope_as = executive
+		}
+		add_modifier = {
+			name = bpm_block_law_cancel
+			months = 3 # as long as the event
+		}
+	}
+
+	# Enact it over the Diet's head
+	option = {
+		name = bpm_law_veto.2.a
+		hidden_effect = {
+			remove_modifier = bpm_block_law_cancel
+		}
+		every_interest_group = {
+			limit = {
+				aoe_bpm_ig_can_vote = yes
+				bpm_ig_law_support_total_value <= 0
+			}
+			root = {
+				add_radicals = {
+					value = medium_radicals
+					interest_group = prev
+				}
+			}
+		}
+		add_enactment_phase = 1
+	}
+
+	# Heed the estates
+	option = {
+		name = bpm_law_veto.2.b
+		default_option = yes
+		hidden_effect = {
+			remove_modifier = bpm_block_law_cancel
+		}
+		aoe_bpm_law_add_setback = yes
+	}
+}
+
+# Promise to pass a law for an interest group. Fired by bpm_promise_sway_gui.
+bpm_law_promise.1 = {
+	type = country_event
+	placement = root
+
+	title = bpm_law_promise.1.t
+	desc = bpm_law_promise.1.d
+	flavor = bpm_law_promise.1.f
+
+	event_image = {
+		video = "europenorthamerica_capitalists_meeting"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = {
+		# Triggered by bpm_promise_sway_gui
+	}
+
+	cancellation_trigger = {
+		NOT = { currently_enacting_law = scope:bpm_currently_enacting_law }
+	}
+
+	immediate = {
+		currently_enacting_law = {
+			save_scope_as = bpm_currently_enacting_law
+		}
+		random_interest_group = {
+			limit = {
+				has_variable = aoe_bpm_promise_pending
+			}
+			save_scope_as = bpm_government_promise_ig
+			ordered_preferred_law = {
+				limit = {
+					bpm_ig_law_can_be_promised = yes
+				}
+				min = 0
+				max = 1
+				check_range_bounds = no
+				save_scope_as = bpm_government_promise_law_one
+			}
+			ordered_preferred_law = {
+				limit = {
+					bpm_ig_law_can_be_promised = yes
+					NOT = { scope:bpm_government_promise_law_one ?= this }
+				}
+				min = 0
+				max = 1
+				check_range_bounds = no
+				save_scope_as = bpm_government_promise_law_two
+			}
+		}
+	}
+
+	option = {
+		name = bpm_law_promise.1.a
+		trigger = {
+			exists = scope:bpm_government_promise_law_one
+		}
+		custom_tooltip = bpm_government_promise_law_tt
+		hidden_effect = {
+			set_variable = { name = bpm_promise_desired_law value = scope:bpm_government_promise_law_one }
+			aoe_bpm_law_make_promise = yes
+		}
+		add_journal_entry = {
+			type = je_bpm_government_promise_law
+		}
+	}
+
+	option = {
+		name = bpm_law_promise.1.b
+		trigger = {
+			exists = scope:bpm_government_promise_law_two
+		}
+		custom_tooltip = bpm_government_promise_law_tt_two
+		hidden_effect = {
+			set_variable = { name = bpm_promise_desired_law value = scope:bpm_government_promise_law_two }
+			aoe_bpm_law_make_promise = yes
+		}
+		add_journal_entry = {
+			type = je_bpm_government_promise_law
+		}
+	}
+
+	option = {
+		name = bpm_law_promise.1.c
+		default_option = yes
+		custom_tooltip = bpm_government_promise_law_tt_cancel
+		hidden_effect = {
+			scope:bpm_government_promise_ig ?= {
+				remove_variable = aoe_bpm_promise_pending
+			}
+			set_variable = { name = bpm_cannot_promise_a_law months = 6 }
+		}
+	}
+}

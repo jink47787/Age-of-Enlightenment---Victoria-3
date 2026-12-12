@@ -1,0 +1,279 @@
+﻿# Law sways from Better Politics Mod 3.0 (common/scripted_guis/bpm_law_sway_guis.txt), used by the Sways menu of each interest
+# group in the Government tab (gui/aoe_bpm_law_voting_types.gui).
+# A sway costs 1 point per 1% of the group's Clout and can be used once per law and group. Support is added by
+# bpm_law_enactment_sway_modifiers_value (common/script_values/aoe_bpm_law_values.txt).
+# Changes from BPM:
+# - Asserting authority costs State Capacity (AoE has no 500 Authority threshold).
+# - Tax breaks are offered when the country really levies that tax, at least as much as the break takes away. In BPM they
+#   looked at BPM's taxation laws, and the dividends one needed two taxation laws at once.
+# - The public debate is for groups outside the government (BPM: groups that are not "institutional", which AoE lacks).
+# - Left out: sways that cut institutions (they come with the Institutions tab), a seat in the cabinet (comes with the cabinet),
+#   prepared concessions, strongarming, and the negotiated amendment (the game's own negotiation offers amendments, and counts
+#   in the vote).
+
+bpm_assert_authority_sway_gui = {
+	scope = interest_group
+	is_shown = {
+		aoe_bpm_law_sway_possible = yes
+		NOT = { has_variable = bpm_assert_authority_sway_used }
+	}
+	is_valid = {
+		aoe_bpm_law_can_afford_sway = yes
+		custom_tooltip = {
+			text = aoe_bpm_law_sway_enough_state_capacity_tt
+			owner = {
+				has_variable = bpm_state_capacity
+				var:bpm_state_capacity >= aoe_bpm_law_sway_assert_authority_cost_value
+			}
+		}
+	}
+	effect = {
+		owner = { bpm_auth_lose_state_capacity = { AMOUNT = aoe_bpm_law_sway_assert_authority_cost_value } }
+		aoe_bpm_law_use_sway = { SWAY = bpm_assert_authority_sway_used }
+	}
+}
+
+bpm_redeem_favors_sway_gui = {
+	scope = interest_group
+	is_shown = {
+		aoe_bpm_law_sway_possible = yes
+		NOT = { has_variable = bpm_redeem_favors_sway_used }
+		ig_approval > 0
+	}
+	is_valid = {
+		aoe_bpm_law_can_afford_sway = yes
+	}
+	effect = {
+		aoe_bpm_law_use_sway = { SWAY = bpm_redeem_favors_sway_used }
+		add_modifier = {
+			name = bpm_law_sway_redeem_favors_used
+			days = normal_modifier_time
+		}
+	}
+}
+
+bpm_blackmail_leader_sway_gui = {
+	scope = interest_group
+	is_shown = {
+		aoe_bpm_law_sway_possible = yes
+		NOT = { has_variable = bpm_blackmail_leader_sway_used }
+		ig_approval > -10
+		leader ?= {
+			OR = {
+				has_trait = cruel
+				has_trait = hedonist
+				has_trait = wrathful
+				has_trait = bandit
+				has_trait = pillager
+				has_trait = war_criminal
+				has_trait = romantic
+				has_trait = alcoholic
+				has_trait = opium_addiction
+				has_trait = cocaine_addiction
+				has_trait = grifter
+				has_trait = senile
+				has_trait = psychological_affliction
+				has_trait = expensive_tastes
+			}
+		}
+	}
+	is_valid = {
+		aoe_bpm_law_can_afford_sway = yes
+	}
+	effect = {
+		aoe_bpm_law_use_sway = { SWAY = bpm_blackmail_leader_sway_used }
+		add_modifier = {
+			name = bpm_law_sway_blackmail_leader_used
+			days = normal_modifier_time
+		}
+	}
+}
+
+bpm_entrench_privileges_sway_gui = {
+	scope = interest_group
+	is_shown = {
+		aoe_bpm_law_sway_possible = yes
+		NOT = { has_variable = bpm_entrench_privileges_sway_used }
+		owner = {
+			has_variable = bpm_political_stability
+			var:bpm_political_stability >= 50
+			var:bpm_political_stability < 100
+		}
+	}
+	is_valid = {
+		aoe_bpm_law_can_afford_sway = yes
+	}
+	effect = {
+		owner = {
+			change_variable = { name = bpm_political_stability add = 4 }
+			clamp_variable = { name = bpm_political_stability min = 0 max = 100 }
+		}
+		aoe_bpm_law_use_sway = { SWAY = bpm_entrench_privileges_sway_used }
+	}
+}
+
+bpm_public_debate_sway_gui = {
+	scope = interest_group
+	is_shown = {
+		aoe_bpm_law_sway_possible = yes
+		NOT = { has_variable = bpm_public_debate_sway_used }
+		is_in_government = no
+		owner = {
+			has_variable = bpm_political_stability
+			var:bpm_political_stability < 50
+			var:bpm_political_stability > 0
+		}
+	}
+	is_valid = {
+		aoe_bpm_law_can_afford_sway = yes
+	}
+	effect = {
+		owner = {
+			change_variable = { name = bpm_political_stability subtract = 2 }
+			clamp_variable = { name = bpm_political_stability min = 0 max = 100 }
+		}
+		aoe_bpm_law_use_sway = { SWAY = bpm_public_debate_sway_used }
+	}
+}
+
+bpm_tax_break_rich_sway_gui = {
+	scope = interest_group
+	is_shown = {
+		aoe_bpm_law_sway_possible = yes
+		NOT = { has_variable = bpm_tax_break_rich_sway_used }
+		aoe_bpm_ig_is_upper_class = yes
+		owner.modifier:tax_dividends_add >= 0.04
+	}
+	is_valid = {
+		aoe_bpm_law_can_afford_sway = yes
+	}
+	effect = {
+		owner = {
+			add_modifier = {
+				name = bpm_law_sway_tax_break_rich_used
+				days = normal_modifier_time
+			}
+		}
+		aoe_bpm_law_use_sway = { SWAY = bpm_tax_break_rich_sway_used }
+	}
+}
+
+bpm_tax_break_middle_sway_gui = {
+	scope = interest_group
+	is_shown = {
+		aoe_bpm_law_sway_possible = yes
+		NOT = { has_variable = bpm_tax_break_middle_sway_used }
+		OR = {
+			aoe_bpm_ig_is_upper_class = yes
+			aoe_bpm_ig_is_middle_class = yes
+		}
+		owner.modifier:tax_income_add >= 0.02
+	}
+	is_valid = {
+		aoe_bpm_law_can_afford_sway = yes
+	}
+	effect = {
+		owner = {
+			add_modifier = {
+				name = bpm_law_sway_tax_break_middle_used
+				days = normal_modifier_time
+			}
+		}
+		aoe_bpm_law_use_sway = { SWAY = bpm_tax_break_middle_sway_used }
+	}
+}
+
+bpm_tax_break_poor_sway_gui = {
+	scope = interest_group
+	is_shown = {
+		aoe_bpm_law_sway_possible = yes
+		NOT = { has_variable = bpm_tax_break_poor_sway_used }
+		is_interest_group_type = ig_trade_unions
+		owner.modifier:tax_per_capita_add >= 0.04
+	}
+	is_valid = {
+		aoe_bpm_law_can_afford_sway = yes
+	}
+	effect = {
+		owner = {
+			add_modifier = {
+				name = bpm_law_sway_tax_break_poor_used
+				days = normal_modifier_time
+			}
+		}
+		aoe_bpm_law_use_sway = { SWAY = bpm_tax_break_poor_sway_used }
+	}
+}
+
+bpm_tax_break_peasant_sway_gui = {
+	scope = interest_group
+	is_shown = {
+		aoe_bpm_law_sway_possible = yes
+		NOT = { has_variable = bpm_tax_break_peasant_sway_used }
+		is_interest_group_type = ig_rural_folk
+		owner.modifier:tax_land_add >= 0.04
+	}
+	is_valid = {
+		aoe_bpm_law_can_afford_sway = yes
+	}
+	effect = {
+		owner = {
+			add_modifier = {
+				name = bpm_law_sway_tax_break_peasant_used
+				days = normal_modifier_time
+			}
+		}
+		aoe_bpm_law_use_sway = { SWAY = bpm_tax_break_peasant_sway_used }
+	}
+}
+
+bpm_construction_racket_sway_gui = {
+	scope = interest_group
+	is_shown = {
+		aoe_bpm_law_sway_possible = yes
+		NOT = { has_variable = bpm_construction_racket_sway_used }
+		aoe_bpm_ig_wants_building_contracts = yes
+	}
+	is_valid = {
+		aoe_bpm_law_can_afford_sway = yes
+	}
+	effect = {
+		owner = {
+			add_modifier = {
+				name = bpm_law_sway_construction_racket_used
+				days = normal_modifier_time
+			}
+		}
+		aoe_bpm_law_use_sway = { SWAY = bpm_construction_racket_sway_used }
+	}
+}
+
+# One promise at a time. The points are paid when the promise is made (bpm_law_promise.1).
+bpm_promise_sway_gui = {
+	scope = interest_group
+	is_shown = {
+		aoe_bpm_law_sway_possible = yes
+		modifier:interest_group_bpm_can_not_promise_laws_to_bool = no
+		owner = {
+			modifier:country_bpm_can_not_promise_laws_bool = no
+			NOR = {
+				has_variable = bpm_cannot_promise_a_law
+				has_variable = bpm_promise_desired_law
+				any_interest_group = {
+					has_variable = aoe_bpm_promise_pending
+				}
+			}
+		}
+		bpm_ig_wants_promise = yes
+	}
+	is_valid = {
+		aoe_bpm_law_can_afford_sway = yes
+	}
+	effect = {
+		# Cleared by the event. The time limit only matters if the event is lost.
+		set_variable = { name = aoe_bpm_promise_pending months = 6 }
+		owner = {
+			trigger_event = { id = bpm_law_promise.1 popup = yes }
+		}
+	}
+}

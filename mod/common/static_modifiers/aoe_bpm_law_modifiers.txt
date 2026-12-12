@@ -1,0 +1,83 @@
+﻿# AoE port of Better Politics Mod 3.0's law voting and sway modifiers (common/static_modifiers/BPM_law_enactment_modifiers.txt and
+# zz_BPM_modifiers.txt). Numbers are BPM's. Text is in localization/english/aoe_bpm_law_l_english.yml.
+
+### VOTING ---------------------------------
+
+# On the law: the last phase always ends in a vote
+bpm_law_voting_guarantee_success = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	country_law_enactment_success_add = 100
+}
+
+# On the law: multiplied by the share of Yea votes
+bpm_law_enactment_success_vote_contribution = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	country_law_enactment_success_add = 0.5
+}
+
+# While a veto event waits for an answer
+bpm_block_law_cancel = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_cannot_cancel_law_enactment_bool = yes
+}
+
+### WHAT SWAYS COST ---------------------------------
+
+bpm_law_sway_redeem_favors_used = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	interest_group_approval_add = -5
+}
+
+bpm_law_sway_blackmail_leader_used = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	interest_group_approval_add = -5
+}
+
+bpm_law_sway_tax_break_rich_used = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	tax_dividends_add = -0.04
+}
+
+bpm_law_sway_tax_break_middle_used = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	tax_income_add = -0.02
+}
+
+bpm_law_sway_tax_break_poor_used = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	tax_per_capita_add = -0.04
+}
+
+bpm_law_sway_tax_break_peasant_used = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	tax_land_add = -0.04
+}
+
+bpm_law_sway_construction_racket_used = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	state_construction_mult = -0.04
+}
+
+### PROMISED LAWS ---------------------------------
+
+bpm_went_back_on_promise = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	country_legitimacy_base_add = -35
+	country_bpm_can_not_promise_laws_bool = yes
+}
+
+bpm_went_back_on_promise_angry_ig = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	interest_group_approval_add = -15
+	interest_group_bpm_can_not_promise_laws_to_bool = yes
+}
+
+bpm_followed_through_with_promise = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_legitimacy_base_add = 5
+}
+
+bpm_followed_through_with_promised_content_ig = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	interest_group_approval_add = 5
+}
