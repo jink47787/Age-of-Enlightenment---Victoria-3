@@ -1,0 +1,113 @@
+﻿l_english:
+ # Politics panel text from Better Politics Mod 3.0 (3.0-dev branch), used by gui/politics_panel_constitution.gui
+ FOUNDATION_LAWS:0 "Foundation Laws"
+ bpm_current_reform_title:0 "$LAW_FROM_TO$"
+ bpm_next_checkpoint_text:0 "Next checkpoint: #tooltippable #tooltip:[Law.GetTooltipTag],LAW_NEXT_CHECKPOINT_TIME_FACTORS_TOOLTIP #v [Law.GetCheckpointEndDateString]#!#!#!"
+
+ # POLITICAL RIGIDITY
+ # From BPM 3.0 localization/english/BPM_political_stability_l_english.yml, BPM_script_values_l_english.yml and BPM_modifiers_l_english.yml.
+ # Changes from BPM: dropped the Institutional/Ideological Interest Group and repressive-law text (not in AoE); the band list
+ # matches the modifiers (Dynamic gives pop political strength, Unstable also speeds enactment, radicals come from political
+ # movements); target and rate tooltips list what the script values really use; GetPlayer instead of Country for modifier
+ # lookups; the #tooltippable format and the add_huge notification tooltip are fixed.
+
+ concept_bpm_political_stability:0 "Political Rigidity"
+ concept_bpm_political_stability_desc:0 "$concept_bpm_political_stability$ represents the level of dynamism or stagnation of political forces in your country. Each month it moves towards a target, which is lowered by [Concept('concept_war', 'Wars')], brewing or ongoing [Concept('concept_revolution', 'Revolutions')], [Concept('concept_election', 'Elections')], [Concept('concept_radical', 'Radicals')] and insurrectionary [Concept('concept_interest_group', 'Interest Groups')].\n\n$bpm_political_stability_bands$"
+ bpm_political_stability_bands:0 "@warning! $bpm_political_stability$ gives scaling bonuses and penalties:\n  Above #v 66%#! ([Concept('concept_bpm_politically_stagnant', 'Stagnant')]):\n    @arrow_down! Enactment Success Chance, Speed\n  #v 33% - 66%#! ([Concept('concept_bpm_politically_dynamic', 'Dynamic')]):\n    @arrow_up! Pop Political Strength\n  Below #v 33%#! ([Concept('concept_bpm_politically_unstable', 'Unstable')]):\n    @arrow_up! Enactment Speed, Pop Political Strength, Radicals from Political Movements;\n    @arrow_down! Building Throughput, Construction Efficiency"
+
+ bpm_political_stability_baseline_value_tt:0 "\n[GetPlayer.MakeScope.GetScriptValueDesc('bpm_political_stability_baseline_target')]$bpm_rigidity_baseline_value_add_modifier$$bpm_rigidity_baseline_value_mult_modifier$\n"
+ bpm_rigidity_baseline_value_add_modifier:0 "[AddTextIf(Not(EqualTo_string('', GetPlayer.GetModifier.GetDescFor('country_rigidity_baseline_add'))), Concatenate('\n', GetPlayer.GetModifier.GetDescFor('country_rigidity_baseline_add')))]"
+ bpm_rigidity_baseline_value_mult_modifier:0 "[AddTextIf(Not(EqualTo_string('', GetPlayer.GetModifier.GetDescFor('country_rigidity_baseline_mult'))), Concatenate('\n', GetPlayer.GetModifier.GetDescFor('country_rigidity_baseline_mult')))]"
+
+ bpm_political_stability_rate_value_tt:0 "\n[GetPlayer.MakeScope.GetScriptValueDesc('bpm_political_stability_rate')]$bpm_rigidity_rate_value_add_modifier$$bpm_rigidity_rate_value_mult_modifier$"
+ bpm_rigidity_rate_value_add_modifier:0 "[AddTextIf(Not(EqualTo_string('', GetPlayer.GetModifier.GetDescFor('country_rigidity_rate_add'))), Concatenate('\n', GetPlayer.GetModifier.GetDescFor('country_rigidity_rate_add')))]"
+ bpm_rigidity_rate_value_mult_modifier:0 "[AddTextIf(Not(EqualTo_string('', GetPlayer.GetModifier.GetDescFor('country_rigidity_rate_mult'))), Concatenate('\n', GetPlayer.GetModifier.GetDescFor('country_rigidity_rate_mult')))]"
+
+ concept_bpm_politically_unstable:0 "Politically Unstable"
+ concept_bpm_politically_unstable_desc:0 "Countries become Politically Unstable when their $concept_bpm_political_stability$ goes below 33%. The effects of instability can scale up to:\n[GetStaticModifier('bpm_stability_unstable').GetDesc]"
+ concept_bpm_politically_dynamic:0 "Politically Dynamic"
+ concept_bpm_politically_dynamic_desc:0 "Countries are Politically Dynamic while they keep their $concept_bpm_political_stability$ between 33% and 66%. This state of affairs is generally preferable to the more radical alternatives. The effects of dynamism can scale up to:\n[GetStaticModifier('bpm_stability_dynamic').GetDesc]"
+ concept_bpm_politically_stagnant:0 "Politically Stagnant"
+ concept_bpm_politically_stagnant_desc:0 "Countries become Politically Stagnant when their $concept_bpm_political_stability$ goes above 66%. The effects of stagnation can scale up to:\n[GetStaticModifier('bpm_stability_stagnant').GetDesc]"
+
+ bpm_political_stability_tooltip:0 "#header $bpm_political_stability$#!: [GetPlayer.MakeScope.ScriptValue('bpm_political_stability')|v]\n$TOOLTIP_DELIMITER$\nTrending towards target #tooltippable #tooltip:[GetPlayer.GetTooltipTag],bpm_political_stability_baseline_tooltip [GetPlayer.MakeScope.ScriptValue('bpm_political_stability_baseline_target')|v]#!#! due to:#indent_newline:4 $bpm_political_stability_baseline_value_tt$#!\nAt monthly rate #tooltippable #tooltip:[GetPlayer.GetTooltipTag],bpm_political_stability_rate_tooltip [GetPlayer.MakeScope.ScriptValue('bpm_political_stability_rate_signed')|+=]#!#! due to:#indent_newline:4 $bpm_political_stability_rate_value_tt$#!\n\nThe target is lowered by [Concept('concept_war', 'Wars')], brewing or ongoing [Concept('concept_revolution', 'Revolutions')], [Concept('concept_election', 'Elections')], [Concept('concept_radical', 'Radicals')] and insurrectionary [Concept('concept_interest_group', 'Interest Groups')], among other things.\n\n$bpm_political_stability_bands$"
+
+ bpm_political_stability_baseline_tooltip:0 "This target is lowered by [Concept('concept_war', 'Wars')], brewing or ongoing [Concept('concept_revolution', 'Revolutions')], ongoing [Concept('concept_election', 'Elections')], the share of [Concept('concept_radical', 'Radicals')] among our pops and the [concept_clout] of insurrectionary [Concept('concept_interest_group', 'Interest Groups')].$bpm_political_stability_baseline_value_tt$"
+ bpm_political_stability_rate_tooltip:0 "The rate at which [Concept('concept_bpm_political_stability', '$concept_bpm_political_stability$')] approaches the target is usually slow; brewing or ongoing [Concept('concept_revolution', 'Revolutions')], [Concept('concept_war', 'Wars')] or very low [Concept('concept_legitimacy', 'Legitimacy')] speed this rate up.$bpm_political_stability_rate_value_tt$"
+
+ # Effect tooltips
+ bpm_remove_political_stability_huge:0 "Our [Concept('concept_bpm_political_stability', 'Political Rigidity')] will decrease by #v 50#!"
+ bpm_remove_political_stability_big:0 "Our [Concept('concept_bpm_political_stability', 'Political Rigidity')] will decrease by #v 20#!"
+ bpm_remove_political_stability_normal:0 "Our [Concept('concept_bpm_political_stability', 'Political Rigidity')] will decrease by #v 10#!"
+ bpm_remove_political_stability_small:0 "Our [Concept('concept_bpm_political_stability', 'Political Rigidity')] will decrease by #v 5#!"
+ bpm_remove_political_stability_tiny:0 "Our [Concept('concept_bpm_political_stability', 'Political Rigidity')] will decrease by #v 1#!"
+ bpm_add_political_stability_huge:0 "Our [Concept('concept_bpm_political_stability', 'Political Rigidity')] will increase by #v 50#!"
+ bpm_add_political_stability_big:0 "Our [Concept('concept_bpm_political_stability', 'Political Rigidity')] will increase by #v 20#!"
+ bpm_add_political_stability_normal:0 "Our [Concept('concept_bpm_political_stability', 'Political Rigidity')] will increase by #v 10#!"
+ bpm_add_political_stability_small:0 "Our [Concept('concept_bpm_political_stability', 'Political Rigidity')] will increase by #v 5#!"
+ bpm_add_political_stability_tiny:0 "Our [Concept('concept_bpm_political_stability', 'Political Rigidity')] will increase by #v 1#!"
+
+ # Notifications
+ notification_bpm_remove_political_stability_huge_name:0 "Our [Concept('concept_bpm_political_stability', 'Political Rigidity')] decreased by 50."
+ notification_bpm_remove_political_stability_huge_desc:0 "As a result of recent events, our [Concept('concept_bpm_political_stability', 'Political Rigidity')] decreased dramatically."
+ notification_bpm_remove_political_stability_huge_tooltip:0 "#header $notification_bpm_remove_political_stability_huge_name$#!\n$TOOLTIP_DELIMITER$\n$notification_bpm_remove_political_stability_huge_desc$"
+ notification_bpm_remove_political_stability_big_name:0 "Our [Concept('concept_bpm_political_stability', 'Political Rigidity')] decreased by 20."
+ notification_bpm_remove_political_stability_big_desc:0 "As a result of recent events, our [Concept('concept_bpm_political_stability', 'Political Rigidity')] decreased dramatically."
+ notification_bpm_remove_political_stability_big_tooltip:0 "#header $notification_bpm_remove_political_stability_big_name$#!\n$TOOLTIP_DELIMITER$\n$notification_bpm_remove_political_stability_big_desc$"
+ notification_bpm_remove_political_stability_normal_name:0 "Our [Concept('concept_bpm_political_stability', 'Political Rigidity')] decreased by 10."
+ notification_bpm_remove_political_stability_normal_desc:0 "As a result of recent events, our [Concept('concept_bpm_political_stability', 'Political Rigidity')] decreased somewhat."
+ notification_bpm_remove_political_stability_normal_tooltip:0 "#header $notification_bpm_remove_political_stability_normal_name$#!\n$TOOLTIP_DELIMITER$\n$notification_bpm_remove_political_stability_normal_desc$"
+ notification_bpm_remove_political_stability_small_name:0 "Our [Concept('concept_bpm_political_stability', 'Political Rigidity')] decreased by 5."
+ notification_bpm_remove_political_stability_small_desc:0 "As a result of recent events, our [Concept('concept_bpm_political_stability', 'Political Rigidity')] decreased a little."
+ notification_bpm_remove_political_stability_small_tooltip:0 "#header $notification_bpm_remove_political_stability_small_name$#!\n$TOOLTIP_DELIMITER$\n$notification_bpm_remove_political_stability_small_desc$"
+ notification_bpm_remove_political_stability_tiny_name:0 "Our [Concept('concept_bpm_political_stability', 'Political Rigidity')] decreased by 1."
+ notification_bpm_remove_political_stability_tiny_desc:0 "As a result of recent events, our [Concept('concept_bpm_political_stability', 'Political Rigidity')] decreased a tiny amount."
+ notification_bpm_remove_political_stability_tiny_tooltip:0 "#header $notification_bpm_remove_political_stability_tiny_name$#!\n$TOOLTIP_DELIMITER$\n$notification_bpm_remove_political_stability_tiny_desc$"
+ notification_bpm_add_political_stability_huge_name:0 "Our [Concept('concept_bpm_political_stability', 'Political Rigidity')] increased by 50."
+ notification_bpm_add_political_stability_huge_desc:0 "As a result of recent events, our [Concept('concept_bpm_political_stability', 'Political Rigidity')] increased dramatically."
+ notification_bpm_add_political_stability_huge_tooltip:0 "#header $notification_bpm_add_political_stability_huge_name$#!\n$TOOLTIP_DELIMITER$\n$notification_bpm_add_political_stability_huge_desc$"
+ notification_bpm_add_political_stability_big_name:0 "Our [Concept('concept_bpm_political_stability', 'Political Rigidity')] increased by 20."
+ notification_bpm_add_political_stability_big_desc:0 "As a result of recent events, our [Concept('concept_bpm_political_stability', 'Political Rigidity')] increased dramatically."
+ notification_bpm_add_political_stability_big_tooltip:0 "#header $notification_bpm_add_political_stability_big_name$#!\n$TOOLTIP_DELIMITER$\n$notification_bpm_add_political_stability_big_desc$"
+ notification_bpm_add_political_stability_normal_name:0 "Our [Concept('concept_bpm_political_stability', 'Political Rigidity')] increased by 10."
+ notification_bpm_add_political_stability_normal_desc:0 "As a result of recent events, our [Concept('concept_bpm_political_stability', 'Political Rigidity')] increased somewhat."
+ notification_bpm_add_political_stability_normal_tooltip:0 "#header $notification_bpm_add_political_stability_normal_name$#!\n$TOOLTIP_DELIMITER$\n$notification_bpm_add_political_stability_normal_desc$"
+ notification_bpm_add_political_stability_small_name:0 "Our [Concept('concept_bpm_political_stability', 'Political Rigidity')] increased by 5."
+ notification_bpm_add_political_stability_small_desc:0 "As a result of recent events, our [Concept('concept_bpm_political_stability', 'Political Rigidity')] increased a little."
+ notification_bpm_add_political_stability_small_tooltip:0 "#header $notification_bpm_add_political_stability_small_name$#!\n$TOOLTIP_DELIMITER$\n$notification_bpm_add_political_stability_small_desc$"
+ notification_bpm_add_political_stability_tiny_name:0 "Our [Concept('concept_bpm_political_stability', 'Political Rigidity')] increased by 1."
+ notification_bpm_add_political_stability_tiny_desc:0 "As a result of recent events, our [Concept('concept_bpm_political_stability', 'Political Rigidity')] increased a tiny amount."
+ notification_bpm_add_political_stability_tiny_tooltip:0 "#header $notification_bpm_add_political_stability_tiny_name$#!\n$TOOLTIP_DELIMITER$\n$notification_bpm_add_political_stability_tiny_desc$"
+
+ # Static modifier names
+ bpm_political_stability:0 "[Concept('concept_bpm_political_stability', '$concept_bpm_political_stability$')]"
+ bpm_stability_unstable:0 "[Concept('concept_bpm_politically_unstable', 'Unstable')] $concept_bpm_political_stability$"
+ bpm_stability_unstable_buffed:0 "[Concept('concept_bpm_politically_unstable', 'Unstable')] $concept_bpm_political_stability$"
+ bpm_stability_stagnant:0 "[Concept('concept_bpm_politically_stagnant', 'Stagnant')] $concept_bpm_political_stability$"
+ bpm_stability_stagnant_ai:0 "$bpm_stability_stagnant$"
+ bpm_stability_dynamic:0 "[Concept('concept_bpm_politically_dynamic', 'Dynamic')] $concept_bpm_political_stability$"
+
+ # Modifier types
+ country_rigidity_baseline_add:0 "Target $bpm_political_stability$"
+ country_rigidity_baseline_add_desc:0 "An increase or decrease in the target that [Concept('concept_bpm_political_stability', 'Political Rigidity')] approaches in our country."
+ country_rigidity_baseline_mult:0 "Target $bpm_political_stability$"
+ country_rigidity_baseline_mult_desc:0 "An increase or decrease in the target that [Concept('concept_bpm_political_stability', 'Political Rigidity')] approaches in our country."
+ country_rigidity_rate_add:0 "[Concept('concept_bpm_political_stability', 'Rigidity')] Change Rate"
+ country_rigidity_rate_add_desc:0 "An increase or decrease in the [Concept('concept_bpm_political_stability', 'Political Rigidity')] change rate in our country."
+ country_rigidity_rate_mult:0 "[Concept('concept_bpm_political_stability', 'Rigidity')] Change Rate"
+ country_rigidity_rate_mult_desc:0 "An increase or decrease in the [Concept('concept_bpm_political_stability', 'Political Rigidity')] change rate in our country."
+ country_bpm_low_rigidity_no_econ_debuff:0 "No Economic Penalties from low [concept_bpm_political_stability]"
+ country_bpm_low_rigidity_no_econ_debuff_desc:0 "Having low [concept_bpm_political_stability] will not impact [Concept('concept_construction', 'Construction')] and [Concept('concept_throughput', 'Throughput')]"
+
+ # Script value breakdown lines
+ BPM_VALUE_BASE:0 "Base value"
+ BPM_VALUE_FROM_RADICALS:0 "[Concept('concept_radical', 'Radicals')]"
+ BPM_VALUE_FROM_WAR_HIGH_SUPPORT:0 "High [Concept('concept_war_support', 'War Support')]"
+ BPM_VALUE_FROM_WAR_MEDIUM_SUPPORT:0 "Medium [Concept('concept_war_support', 'War Support')]"
+ BPM_VALUE_FROM_WAR_LOW_SUPPORT:0 "Low [Concept('concept_war_support', 'War Support')]"
+ BPM_VALUE_FROM_WAR_VERY_LOW_SUPPORT:0 "Very Low [Concept('concept_war_support', 'War Support')]"
+ BPM_VALUE_FROM_REVOLUTION:0 "Ongoing [Concept('concept_revolution', 'Revolution')]"
+ BPM_VALUE_FROM_INSURRECTION:0 "Brewing [Concept('concept_revolution', 'Revolution')]"
+ BPM_VALUE_FROM_INSURRECTION_CLOUT:0 "Insurrectionary [concept_interest_group] [concept_clout]"
+ BPM_VALUE_FROM_ELECTION:0 "Ongoing [Concept('concept_election', 'Election')]"
+ BPM_VALUE_FROM_VERY_LOW_LEGITIMACY:0 "Very low (below 10) [Concept('concept_legitimacy', 'Legitimacy')]"

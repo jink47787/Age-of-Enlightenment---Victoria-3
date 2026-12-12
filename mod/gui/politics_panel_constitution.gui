@@ -1,0 +1,678 @@
+﻿# AoE: replaces vanilla 1.15 politics_panel_constitution.gui (the Laws tab of the Politics panel). Re-apply on top of each new vanilla version.
+# Layout from Better Politics Mod 3.0 (GitHub branch 3.0-dev: gui/BPM_politics_panel_constitution.gui and gui/BPM_politics_panel_types.gui).
+# Kept from vanilla 1.15: law_enactment_progress and law_icon (unchanged), the law search bar, search highlighting and the Law.AppliesTo check.
+# From BPM 3.0: the current-reform banner, the Foundation Laws row and the compact law entries (bpm_active_law, bpm_laws_list).
+# AoE changes:
+#  - The Foundation Laws row shows AoE's governance principles, executive structure and legislative power. They are power_structure
+#    laws in AoE, so they are hidden from the Power Structure column (bpm_foundation_law_check_gui, common/scripted_guis/aoe_bpm_laws_gui.txt).
+#  - BPM's Repeatable Laws column is replaced by AoE's Institutional Framework laws (law_group_category = other, header key OTHER).
+#  - The banner leaves out BPM's legislative vote (added with law voting) and the Foundation row leaves out BPM's constitutional
+#    drafting button (added with codification). The banner's cancel button uses vanilla 1.15's confirmation and tooltip.
+
+types politics_panel_types
+{
+	type law_enactment_progress = widget {
+		size = { 100 100 }
+		tooltip = "[GetPlayer.GetLawEnactmentProgressDesc]"
+
+		icon = {
+			size = { 100% 100% }
+			texture = "gfx/interface/backgrounds/round_frame_dec.dds"
+		}
+		round_progress_default = {
+			visible = "[GetPlayer.HasProgressingLawEnactment]"
+			size = { 80% 80% }
+			parentanchor = center
+			datacontext = "[GetPlayer.GetLawBeingEnacted]"
+			value = "[FixedPointToFloat(GetPlayer.GetLawEnactmentProgress)]"
+		}
+
+		round_progress_bad = {
+			visible = "[Not(GetPlayer.HasProgressingLawEnactment)]"
+			size = { 80% 80% }
+			parentanchor = center
+			datacontext = "[GetPlayer.GetLawBeingEnacted]"
+			value = "[FixedPointToFloat(GetPlayer.GetLawEnactmentProgress)]"
+		}
+
+		law_icon = {
+			alpha = "[TransparentIfTrue(Not(GetPlayer.HasProgressingLawEnactment))]"
+			size = { 60% 60% }
+			parentanchor = center
+		}
+
+		paused_icon_bad = {
+			visible = "[Not(GetPlayer.HasProgressingLawEnactment)]"
+			blockoverride "paused_icon_bad_size" {
+	            size = { 10 10 }
+	        }
+		}
+
+	}
+
+	type law_icon = widget {
+		size = { 90 90 }
+
+		icon = {
+			size = { 90% 90% }
+			parentanchor = center
+			texture = "[Law.GetTexture]"
+		}
+
+		icon = {
+			size = { 40% 40% }
+			parentanchor = bottom|right
+			texture = "gfx/interface/icons/institution_icons/institution_icon_bg.dds"
+			visible = "[Law.HasInstitution]"
+
+			icon = {
+				parentanchor = vcenter|hcenter
+				size = { 85% 85% }
+				texture = "[Law.GetInstitutionType.GetIcon]"
+				tooltip = "[Law.GetInstitutionTooltip]"
+			}
+		}
+
+	}
+
+	### ACTIVE LAW ENTRY (BPM 3.0's active_law)
+	type bpm_active_law = vbox {
+		layoutpolicy_horizontal = preferred
+		layoutpolicy_vertical = expanding
+		using = tooltip_ws
+
+		tooltipwidget = {
+			FancyTooltip_Law = {}
+		}
+
+		widget = {
+			layoutpolicy_horizontal = preferred
+			layoutpolicy_vertical = fixed
+			size = { 0 75 }
+
+			button = {
+				using = default_button
+				size = { 100% 100% }
+				onclick = "[InformationPanelBar.OpenChangeLaw(Law.GetGroup)]"
+			}
+
+			hbox = {
+				layoutpolicy_horizontal = preferred
+				layoutpolicy_vertical = expanding
+				margin = { 5 0 }
+				margin_right = 15
+
+				law_icon = {
+					size = { 72 72 }
+				}
+
+				vbox = {
+					layoutpolicy_horizontal = preferred
+					layoutpolicy_vertical = expanding
+					margin = { 5 7 }
+
+					textbox = {
+						layoutpolicy_horizontal = preferred
+						raw_text = "#yellow [Law.GetGroupName]#!"
+						align = left|nobaseline
+						size = { 0 20 }
+						elide = right
+					}
+
+					textbox = {
+						layoutpolicy_horizontal = preferred
+						text = "LAW"
+						default_format = "#variable"
+						align = left|nobaseline
+						size = { 0 20 }
+						using = fontsize_xl
+						elide = right
+						margin_bottom = 5
+					}
+
+					textbox = {
+						visible = "[Not(IsDataModelEmpty(Law.GetAllAmendments))]"
+						layoutpolicy_horizontal = preferred
+						align = nobaseline
+						size = { 0 30 }
+						elide = right
+						margin_bottom = 5
+						using = tooltip_se
+						text = "ACTIVE_LAW_AMENDMENTS_TEXT"
+
+						tooltipwidget = {
+							RegularTooltip_AmendmentsList = {}
+						}
+					}
+
+					widget = {
+						layoutpolicy_horizontal = expanding
+						layoutpolicy_vertical = expanding
+					}
+				}
+
+				law_changable_widget = {}
+			}
+		}
+	}
+
+	### LAW COLUMN (BPM 3.0's laws_list, plus vanilla 1.15's search highlight and Law.AppliesTo check)
+	type bpm_laws_list = vbox {
+		layoutpolicy_horizontal = preferred
+		layoutpolicy_vertical = preferred
+		layoutstretchfactor_horizontal = 1
+
+		using = entry_bg_fancy
+
+		widget = {
+			layoutpolicy_horizontal = preferred
+			tooltip = "ACTIVE_LAWS_DESC"
+			size = { 0 38 }
+
+			background = {
+				using = default_header_bg
+				using = frame_small_mask_top
+			}
+
+			textbox = {
+				block "header" {
+					raw_text = "INSERT_HEADER"
+				}
+				size = { 100% 100% }
+				align = center|nobaseline
+				using = fontsize_large
+				default_format = "#title"
+				elide = right
+			}
+		}
+
+		vbox = {
+			layoutpolicy_horizontal = preferred
+			layoutpolicy_vertical = preferred
+			block "law_datamodel" {
+			}
+
+			item = {
+				vbox = {
+					block "law_item_visibility" {}
+					margin = { 10 2 }
+					layoutpolicy_horizontal = preferred
+					layoutpolicy_vertical = expanding
+					widgetid = "[Law.GetGroup.GetKey]"
+
+					### HIGHLIGHTED BY LAWS SEARCH
+					background = {
+						visible = "[Law.GetGroup.IsHighlightedBySearch]"
+						using = highlighted_square_selection
+						margin = { -7 3 }
+					}
+
+					background = {
+						visible = "[Law.IsBeingEnacted]"
+						using = highlighted_square_selection
+						margin = { -7 0 }
+						margin_top = 0
+					}
+
+					bpm_active_law = {
+						visible = "[And(Not(Law.IsBeingEnacted), Law.AppliesTo(GetPlayer.Self))]"
+					}
+
+					enacting_law = {
+						visible = "[Law.IsBeingEnacted]"
+					}
+				}
+			}
+		}
+		widget = {
+			layoutpolicy_horizontal = preferred
+			layoutpolicy_vertical = expanding
+		}
+	}
+
+	### FOUNDATION LAWS ROW
+	type bpm_foundations_law_list = vbox {
+		layoutpolicy_horizontal = preferred
+		layoutstretchfactor_horizontal = 1
+
+		using = entry_bg_fancy
+
+		widget = {
+			layoutpolicy_horizontal = preferred
+			tooltip = "ACTIVE_LAWS_DESC"
+			size = { 0 38 }
+
+			background = {
+				using = default_header_bg
+				using = frame_small_mask_top
+			}
+
+			textbox = {
+				text = "FOUNDATION_LAWS"
+				size = { 100% 100% }
+				align = center|nobaseline
+				using = fontsize_large
+				default_format = "#title"
+				elide = right
+			}
+		}
+
+		hbox = {
+			layoutpolicy_horizontal = preferred
+			layoutpolicy_vertical = preferred
+			margin_top = 0
+			margin_bottom = 8
+			margin_left = 10
+			margin_right = 5
+			datamodel = "[AccessPlayer.AccessActivePowerStructureLaws]"
+
+			item = {
+				hbox = {
+					visible = "[And(GetScriptedGui('bpm_foundation_law_check_gui').IsShown( GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('law_type', Law.GetLawType.MakeScope).End ), And(Not(Law.IsBeingEnacted), Law.AppliesTo(GetPlayer.Self)))]"
+					margin = { 10 3 }
+					layoutpolicy_horizontal = preferred
+					layoutpolicy_vertical = fixed
+
+					vbox = {
+						layoutpolicy_horizontal = preferred
+						layoutpolicy_vertical = expanding
+
+						background = {
+							using = highlighted_square_selection
+						}
+
+						bpm_active_law = {}
+					}
+
+					### HIGHLIGHTED BY LAWS SEARCH
+					background = {
+						visible = "[Law.GetGroup.IsHighlightedBySearch]"
+						using = highlighted_square_selection
+						margin = { -7 3 }
+					}
+
+					background = {
+						using = highlighted_square_selection
+						margin = { -7 0 }
+						margin_top = 0
+					}
+				}
+			}
+		}
+	}
+
+	### CURRENT REFORM BANNER (shown while a law is being enacted)
+	type bpm_law_enactment_banner = widget {
+		layoutpolicy_horizontal = expanding
+		datacontext = "[GetPlayer.GetLawBeingEnacted]"
+		visible = "[Law.IsBeingEnacted]"
+		size = { 0 200 }
+
+		vbox = {
+			layoutpolicy_horizontal = expanding
+			layoutpolicy_vertical = expanding
+
+			using = entry_bg_fancy
+
+			widget = {
+				layoutpolicy_horizontal = expanding
+				size = { 0 50 }
+
+				background = {
+					using = default_header_bg
+					using = frame_small_mask_top
+				}
+
+				vbox = {
+					layoutpolicy_horizontal = expanding
+					layoutpolicy_vertical = preferred
+					margin = { 30 0 }
+
+					textbox = {
+						layoutpolicy_horizontal = expanding
+						size = { 0 18 }
+						text = "bpm_current_reform_title"
+						align = center|nobaseline
+						elide = right
+						default_format = "#title"
+						using = fontsize_large
+					}
+				}
+			}
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				layoutpolicy_vertical = preferred
+				margin = { 30 0 }
+				margin_top = 5
+				margin_bottom = 10
+				spacing = 30
+
+				hbox = {
+					spacing = 20
+					margin = { 30 0 }
+
+					background = {
+						using = entry_bg_simple
+					}
+
+					vbox = {
+						widget = {
+							size = { 90 90 }
+							law_enactment_progress = {
+								size = { 100 100 }
+								parentanchor = center
+							}
+						}
+						button = {
+							visible = "[Law.IsBeingEnacted]"
+							size = { 100 30 }
+							text = "CANCEL"
+							enabled = "[IsValid( Law.StopEnacting )]"
+							onclick = "[PopupManager.AskConfirmation( Law.StopEnacting )]"
+							using = default_button_action
+
+							tooltipwidget = {
+								RegularTooltip_CancelLawEnactment = {}
+							}
+						}
+					}
+					# Successes & Setbacks
+					vbox = {
+						layoutpolicy_horizontal = preferred
+						layoutpolicy_vertical = expanding
+						margin = { 0 10 }
+						spacing = 3
+						tooltip = "[GetPlayer.GetLawEnactmentProgressDesc]"
+						visible = "[GreaterThan_int32(GetPlayer.GetMaxLawEnactmentSetbacks, '(int32)0')]"
+
+						hbox = {
+							layoutpolicy_horizontal = preferred
+							layoutpolicy_vertical = expanding
+
+							widget = {
+								layoutpolicy_horizontal = expanding
+							}
+
+							textbox = {
+								autoresize = yes
+								align = center|nobaseline
+								text = "LAW_ENACTMENT_SETBACKS_LABEL"
+								fontsize_min = 14
+								elide = right
+							}
+
+							#Setback 1
+							enactment_setback = {
+								visible = "[GreaterThanOrEqualTo_int32(GetPlayer.GetMaxLawEnactmentSetbacks, '(int32)1')]"
+
+								blockoverride "has_setback_visibility" {
+									visible = "[GreaterThanOrEqualTo_int32(Law.GetEnactmentSetbackCount, '(int32)1')]"
+								}
+							}
+
+							#Setback 2
+							enactment_setback = {
+								visible = "[GreaterThanOrEqualTo_int32(GetPlayer.GetMaxLawEnactmentSetbacks, '(int32)1')]"
+
+								blockoverride "has_setback_visibility" {
+									visible = "[GreaterThanOrEqualTo_int32(Law.GetEnactmentSetbackCount, '(int32)2')]"
+								}
+							}
+
+							#Setback 3
+							enactment_setback = {
+								visible = "[GreaterThanOrEqualTo_int32(GetPlayer.GetMaxLawEnactmentSetbacks, '(int32)1')]"
+
+								blockoverride "has_setback_visibility" {
+									visible = "[GreaterThanOrEqualTo_int32(Law.GetEnactmentSetbackCount, '(int32)3')]"
+								}
+							}
+
+							widget = {
+								layoutpolicy_horizontal = expanding
+							}
+						}
+
+						#Phase 0
+						enactment_phase = {
+							blockoverride "max_width" {}
+
+							blockoverride "active_size" {
+								layoutpolicy_horizontal = expanding
+								size = { 0 35 }
+							}
+
+							blockoverride "past_size" {
+								layoutpolicy_horizontal = expanding
+								size = { 0 25 }
+							}
+
+							blockoverride "not_reached_size" {
+								layoutpolicy_horizontal = expanding
+								size = { 0 25 }
+							}
+						}
+
+						#Phase 1
+						enactment_phase = {
+							blockoverride "max_width" {}
+
+							blockoverride "current_phase_visibility" {
+								visible = "[EqualTo_int32(Law.GetEnactmentPhase, '(int32)1')]"
+							}
+
+							blockoverride "past_phase_visibility" {
+								visible = "[GreaterThan_int32(Law.GetEnactmentPhase, '(int32)1')]"
+							}
+
+							blockoverride "not_reached_phase_visibility" {
+								visible = "[LessThan_int32(Law.GetEnactmentPhase, '(int32)1')]"
+							}
+
+							blockoverride "phase_name" {
+								text = "[Law.GetCountry.GetCustom('enactment_phase_1')]"
+							}
+
+							blockoverride "active_size" {
+								layoutpolicy_horizontal = expanding
+								size = { 0 35 }
+							}
+
+							blockoverride "past_size" {
+								layoutpolicy_horizontal = expanding
+								size = { 0 25 }
+							}
+
+							blockoverride "not_reached_size" {
+								layoutpolicy_horizontal = expanding
+								size = { 0 25 }
+							}
+						}
+
+						#Phase 2
+						enactment_phase = {
+							blockoverride "max_width" {}
+
+							blockoverride "current_phase_visibility" {
+								visible = "[EqualTo_int32(Law.GetEnactmentPhase, '(int32)2')]"
+							}
+
+							blockoverride "past_phase_visibility" {
+								visible = "[GreaterThan_int32(Law.GetEnactmentPhase, '(int32)2')]"
+							}
+
+							blockoverride "not_reached_phase_visibility" {
+								visible = "[LessThan_int32(Law.GetEnactmentPhase, '(int32)2')]"
+							}
+
+							blockoverride "phase_name" {
+								text = "[Law.GetCountry.GetCustom('enactment_phase_2')]"
+							}
+
+							blockoverride "active_size" {
+								layoutpolicy_horizontal = expanding
+								size = { 0 35 }
+							}
+
+							blockoverride "past_size" {
+								layoutpolicy_horizontal = expanding
+								size = { 0 25 }
+							}
+
+							blockoverride "not_reached_size" {
+								layoutpolicy_horizontal = expanding
+								size = { 0 25 }
+							}
+						}
+					}
+				}
+
+				# BPM's legislative vote (yea/nay bar, ruler acceptance, sways) goes here when law voting is added.
+				widget = {
+					layoutpolicy_horizontal = expanding
+				}
+
+				hbox = {
+					layoutpolicy_horizontal = preferred
+					layoutpolicy_vertical = preferred
+					margin = { 20 10 }
+
+					background = {
+						using = entry_bg_simple
+					}
+
+					### INFO
+					vbox = {
+						layoutpolicy_horizontal = preferred
+						layoutpolicy_vertical = preferred
+						spacing = 5
+
+						textbox = {
+							layoutpolicy_horizontal = preferred
+							size = { 0 20 }
+							text = "bpm_next_checkpoint_text"
+							align = left|nobaseline
+							elide = right
+						}
+
+						hbox = {
+							layoutpolicy_horizontal = preferred
+							vbox = {
+								textbox = {
+									layoutpolicy_horizontal = preferred
+									minimumsize = { 130 25 }
+									text = "OUTCOME_SUCCESS"
+									align = left|nobaseline
+									elide = right
+									alpha = "[TransparentIfFalse(GreaterThan_CFixedPoint(Law.GetCheckpointSuccessChance, '(CFixedPoint)0'))]"
+								}
+							}
+							vbox = {
+								textbox = {
+									layoutpolicy_horizontal = preferred
+									minimumsize = { 130 25 }
+									text = "OUTCOME_ADVANCE"
+									align = left|nobaseline
+									elide = right
+									alpha = "[TransparentIfFalse(GreaterThan_CFixedPoint(Law.GetCheckpointAdvanceChance, '(CFixedPoint)0'))]"
+								}
+								textbox = {
+									layoutpolicy_horizontal = preferred
+									minimumsize = { 130 25 }
+									text = "OUTCOME_DEBATE"
+									align = left|nobaseline
+									elide = right
+									alpha = "[TransparentIfFalse(GreaterThan_CFixedPoint(Law.GetCheckpointDebateChance, '(CFixedPoint)0'))]"
+								}
+								textbox = {
+									layoutpolicy_horizontal = preferred
+									minimumsize = { 130 25 }
+									text = "OUTCOME_STALL"
+									align = left|nobaseline
+									elide = right
+									alpha = "[TransparentIfFalse(GreaterThan_CFixedPoint(Law.GetCheckpointStallChance, '(CFixedPoint)0'))]"
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	### LAWS TAB
+	type politics_panel_laws_content = vbox {
+		margin = { 10 5 }
+		spacing = 5
+
+		### SEARCH (vanilla 1.15)
+		search_bar = {
+			datacontext = "[PoliticsPanel.GetSearchBar]"
+		}
+
+		### CURRENT REFORM
+		bpm_law_enactment_banner = {}
+
+		### FOUNDATION LAWS
+		bpm_foundations_law_list = {}
+
+		### LISTS OF LAWS
+		hbox = {
+			datacontext = "[GetPlayer]"
+			spacing = 5
+			layoutpolicy_horizontal = preferred
+			layoutpolicy_vertical = preferred
+
+			### POWER STRUCTURE (without the foundation laws, which have their own row)
+			bpm_laws_list = {
+				blockoverride "header" {
+					text = "POWER_STRUCTURE"
+				}
+				blockoverride "law_datamodel" {
+					datamodel = "[AccessPlayer.AccessActivePowerStructureLaws]"
+				}
+				blockoverride "law_item_visibility" {
+					visible = "[Not(GetScriptedGui('bpm_foundation_law_check_gui').IsShown( GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('law_type', Law.GetLawType.MakeScope).End ))]"
+				}
+			}
+
+			### ECONOMY
+			bpm_laws_list = {
+				blockoverride "header" {
+					text = "ECONOMY"
+				}
+				blockoverride "law_datamodel" {
+					datamodel = "[AccessPlayer.AccessActiveEconomyLaws]"
+				}
+			}
+
+			### HUMAN RIGHTS
+			bpm_laws_list = {
+				blockoverride "header" {
+					text = "HUMAN_RIGHTS"
+				}
+				blockoverride "law_datamodel" {
+					datamodel = "[AccessPlayer.AccessActiveHumanRightsLaws]"
+				}
+			}
+
+			vertical_divider_full = {
+				visible = "[Not(IsDataModelEmpty(AccessPlayer.AccessActiveOtherLaws))]"
+				blockoverride "size" {
+					layoutpolicy_vertical = expanding
+				}
+			}
+
+			### INSTITUTIONAL FRAMEWORK (AoE's law_group_category = other; replaces BPM's Repeatable Laws)
+			bpm_laws_list = {
+				visible = "[Not(IsDataModelEmpty(AccessPlayer.AccessActiveOtherLaws))]"
+				blockoverride "header" {
+					text = "OTHER"
+				}
+				blockoverride "law_datamodel" {
+					datamodel = "[AccessPlayer.AccessActiveOtherLaws]"
+				}
+			}
+		}
+	}
+}

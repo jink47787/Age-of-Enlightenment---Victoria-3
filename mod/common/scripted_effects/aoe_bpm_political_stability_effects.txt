@@ -1,0 +1,286 @@
+﻿# AoE port of Better Politics Mod 3.0's Political Rigidity effects (common/scripted_effects/bpm_political_stability_effects.txt,
+# with the trend helper from bpm_journal_effects.txt). Values are in common/script_values/aoe_bpm_political_stability_values.txt,
+# modifiers in common/static_modifiers/aoe_bpm_stability_modifiers.txt.
+# Changes from BPM:
+# - The first-time setup no longer reloads IG membership (BPM's IG membership system is not in AoE).
+# - add_huge, add_big and add_normal now clamp to 0-100 like the other add/remove effects.
+# - The normalize effects are left out (nothing in AoE uses them).
+
+# Monthly update, called from on_monthly_pulse_country (common/on_actions/aoe_bpm_politics_on_actions.txt). Scope: country.
+bpm_update_political_stability = {
+
+	if = {
+		limit = { NOT = { has_variable = bpm_political_stability } }
+		set_variable = { name = bpm_political_stability value = bpm_political_stability_baseline_target }
+	} else = {
+		bpm_handle_baseline_target_trend_script_value = {
+			VARIABLE = bpm_political_stability
+			RATE = bpm_political_stability_rate
+		}
+	}
+
+	clamp_variable = {
+		name = bpm_political_stability
+		min = 0 max = 100
+	}
+
+	# HANDLING STATIC MODIFIERS ---------------------------------
+	remove_modifier = bpm_stability_stagnant
+	remove_modifier = bpm_stability_stagnant_ai
+	remove_modifier = bpm_stability_unstable
+	remove_modifier = bpm_stability_unstable_buffed
+	remove_modifier = bpm_stability_dynamic
+
+	if = {
+		limit = { var:bpm_political_stability > 66 }
+		if = {
+			limit = {
+				OR = {
+					has_game_started = no
+					is_player = yes
+				}
+			}
+			add_modifier = {
+				name = bpm_stability_stagnant
+				multiplier = {
+					add = var:bpm_political_stability
+					divide = 100
+					subtract = 0.66
+					multiply = 3
+					min = 0.0
+					max = 1.0 # (1-0.66)*3 will be 1.02, so we clamp it for nice numbers
+				}
+			}
+		}
+		else = {
+			add_modifier = {
+				name = bpm_stability_stagnant_ai
+				multiplier = {
+					add = var:bpm_political_stability
+					divide = 100
+					subtract = 0.66
+					multiply = 3
+					min = 0.0
+					max = 1.0 # (1-0.66)*3 will be 1.02, so we clamp it for nice numbers
+				}
+			}
+		}
+	} else_if = {
+		limit = { var:bpm_political_stability > 33 }
+		add_modifier = {
+			name = bpm_stability_dynamic
+		}
+	} else_if = {
+		limit = { var:bpm_political_stability >= 0 }
+		add_modifier = {
+			name = bpm_stability_dynamic
+		}
+		if = {
+			limit = { modifier:country_bpm_low_rigidity_no_econ_debuff = no }
+			add_modifier = {
+				name = bpm_stability_unstable
+				multiplier = {
+					add = 33
+					subtract = var:bpm_political_stability
+					divide = 100
+					multiply = 3
+					min = 0.0
+					max = 1.0
+				}
+			}
+		} else = {
+			add_modifier = {
+				name = bpm_stability_unstable_buffed
+				multiplier = {
+					add = 33
+					subtract = var:bpm_political_stability
+					divide = 100
+					multiply = 3
+					min = 0.0
+					max = 1.0
+				}
+			}
+		}
+	}
+}
+
+# Moves the variable $VARIABLE$ towards the script value $VARIABLE$_baseline_target by $RATE$, without overshooting.
+bpm_handle_baseline_target_trend_script_value = {
+	if = {
+		limit = {
+			var:$VARIABLE$ < $VARIABLE$_baseline_target
+		}
+		change_variable = {
+			name = $VARIABLE$
+			add = $RATE$
+		}
+		if = { # We overshot a bit
+			limit = {
+				var:$VARIABLE$ > $VARIABLE$_baseline_target
+			}
+			set_variable = {
+				name = $VARIABLE$
+				value = $VARIABLE$_baseline_target
+			}
+		}
+	} else_if = {
+		limit = {
+			var:$VARIABLE$ > $VARIABLE$_baseline_target
+		}
+		change_variable = {
+			name = $VARIABLE$
+			subtract = $RATE$
+		}
+		if = { # We overshot a bit
+			limit = {
+				var:$VARIABLE$ < $VARIABLE$_baseline_target
+			}
+			set_variable = {
+				name = $VARIABLE$
+				value = $VARIABLE$_baseline_target
+			}
+		}
+	}
+}
+
+# ADD / REMOVE ---------------------------------
+
+bpm_add_political_stability_huge = {
+	custom_tooltip = {
+		text = "bpm_add_political_stability_huge"
+	}
+	hidden_effect = {
+		post_notification = bpm_add_political_stability_huge
+		change_variable = { name = bpm_political_stability add = 50 }
+		clamp_variable = {
+			name = bpm_political_stability
+			min = 0 max = 100
+		}
+	}
+}
+
+bpm_add_political_stability_big = {
+	custom_tooltip = {
+		text = "bpm_add_political_stability_big"
+	}
+	hidden_effect = {
+		post_notification = bpm_add_political_stability_big
+		change_variable = { name = bpm_political_stability add = 20 }
+		clamp_variable = {
+			name = bpm_political_stability
+			min = 0 max = 100
+		}
+	}
+}
+
+bpm_add_political_stability_normal = {
+	custom_tooltip = {
+		text = "bpm_add_political_stability_normal"
+	}
+	hidden_effect = {
+		post_notification = bpm_add_political_stability_normal
+		change_variable = { name = bpm_political_stability add = 10 }
+		clamp_variable = {
+			name = bpm_political_stability
+			min = 0 max = 100
+		}
+	}
+}
+
+bpm_add_political_stability_small = {
+	custom_tooltip = {
+		text = "bpm_add_political_stability_small"
+	}
+	hidden_effect = {
+		post_notification = bpm_add_political_stability_small
+		change_variable = { name = bpm_political_stability add = 5 }
+		clamp_variable = {
+			name = bpm_political_stability
+			min = 0 max = 100
+		}
+	}
+}
+
+bpm_add_political_stability_tiny = {
+	custom_tooltip = {
+		text = "bpm_add_political_stability_tiny"
+	}
+	hidden_effect = {
+		post_notification = bpm_add_political_stability_tiny
+		change_variable = { name = bpm_political_stability add = 1 }
+		clamp_variable = {
+			name = bpm_political_stability
+			min = 0 max = 100
+		}
+	}
+}
+
+bpm_remove_political_stability_huge = {
+	custom_tooltip = {
+		text = "bpm_remove_political_stability_huge"
+	}
+	hidden_effect = {
+		post_notification = bpm_remove_political_stability_huge
+		change_variable = { name = bpm_political_stability subtract = 50 }
+		clamp_variable = {
+			name = bpm_political_stability
+			min = 0 max = 100
+		}
+	}
+}
+
+bpm_remove_political_stability_big = {
+	custom_tooltip = {
+		text = "bpm_remove_political_stability_big"
+	}
+	hidden_effect = {
+		post_notification = bpm_remove_political_stability_big
+		change_variable = { name = bpm_political_stability subtract = 20 }
+		clamp_variable = {
+			name = bpm_political_stability
+			min = 0 max = 100
+		}
+	}
+}
+
+bpm_remove_political_stability_normal = {
+	custom_tooltip = {
+		text = "bpm_remove_political_stability_normal"
+	}
+	hidden_effect = {
+		post_notification = bpm_remove_political_stability_normal
+		change_variable = { name = bpm_political_stability subtract = 10 }
+		clamp_variable = {
+			name = bpm_political_stability
+			min = 0 max = 100
+		}
+	}
+}
+
+bpm_remove_political_stability_small = {
+	custom_tooltip = {
+		text = "bpm_remove_political_stability_small"
+	}
+	hidden_effect = {
+		post_notification = bpm_remove_political_stability_small
+		change_variable = { name = bpm_political_stability subtract = 5 }
+		clamp_variable = {
+			name = bpm_political_stability
+			min = 0 max = 100
+		}
+	}
+}
+
+bpm_remove_political_stability_tiny = {
+	custom_tooltip = {
+		text = "bpm_remove_political_stability_tiny"
+	}
+	hidden_effect = {
+		post_notification = bpm_remove_political_stability_tiny
+		change_variable = { name = bpm_political_stability subtract = 1 }
+		clamp_variable = {
+			name = bpm_political_stability
+			min = 0 max = 100
+		}
+	}
+}

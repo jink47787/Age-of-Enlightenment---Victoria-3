@@ -1,0 +1,57 @@
+﻿# AoE port of Better Politics Mod 3.0's bpm_setup_foundation_laws (common/scripted_effects/bpm_setup_foundation_effects.txt).
+# Sets a country's executive structure law from its government. Called from
+# common/history/global/aoe_bpm_foundation_laws.txt.
+# BPM law -> AoE law:
+#   law_answers_to_legislature -> law_ceremonial_monarch      law_no_separate_hog  -> law_unified_executive
+#   law_appointed_by_hos       -> law_head_of_state_appointed  law_appointed_on_advice: same name.
+# Changes from BPM:
+#   - Governments are checked with has_law_or_variant, so AoE's law_colonial_administration (a variant of law_monarchy) is
+#     handled like a monarchy. BPM's "not colonial administration" check for presidential republics is dropped: in AoE that
+#     law is in the same group, so it can never apply.
+#   - Voting is checked with aoe_country_has_voting_laws (common/scripted_triggers/aoe_bpm_foundation_triggers.txt).
+#   - Left out: BPM's Tokugawa (law_bakufu) case and its je_bpm_constitutional_restrictions journal entry.
+#   - Left out: BPM's legislative power laws. This runs after common/history/countries, so setting them here would overwrite
+#     the start laws chosen there (law_diet for most countries).
+#   - Added: governments BPM leaves unset (chiefdom, theocracy, council republic, corporate state, social monarchy) get a
+#     unified executive.
+bpm_setup_foundation_laws = {
+	if = {
+		limit = {
+			has_law_or_variant = law_type:law_parliamentary_republic
+		}
+		activate_law = law_type:law_ceremonial_monarch
+	}
+	else_if = {
+		limit = {
+			has_law_or_variant = law_type:law_presidential_republic
+		}
+		activate_law = law_type:law_unified_executive
+	}
+	else_if = {
+		limit = {
+			has_law_or_variant = law_type:law_monarchy
+		}
+		if = {
+			limit = {
+				aoe_country_has_voting_laws = yes
+			}
+			activate_law = law_type:law_appointed_on_advice
+		}
+		else = {
+			# Is the administration modernized or does the monarch exercise power directly?
+			# In a more modern country they will exercise power through the prime minister.
+			if = {
+				limit = {
+					has_technology_researched = romanticism
+				}
+				activate_law = law_type:law_head_of_state_appointed
+			}
+			else = {
+				activate_law = law_type:law_unified_executive
+			}
+		}
+	}
+	else = {
+		activate_law = law_type:law_unified_executive
+	}
+}

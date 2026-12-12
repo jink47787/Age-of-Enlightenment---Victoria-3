@@ -1,0 +1,41 @@
+﻿# Modifier types from Better Politics Mod 3.0 (common/modifier_type_definitions/BPM_functional_modifiers.txt) used by the
+# AoE port of the Politics panel. Political Rigidity: common/script_values/aoe_bpm_political_stability_values.txt.
+
+country_rigidity_baseline_add = {
+	decimals = 1
+	color = neutral
+	game_data = {
+		ai_value = 0
+	}
+}
+
+country_rigidity_baseline_mult = {
+	decimals = 0
+	color = neutral
+	percent = yes
+	game_data = {
+		ai_value = 0
+	}
+}
+
+country_rigidity_rate_add = {
+	decimals = 2
+	color = neutral
+	game_data = {
+		ai_value = 0
+	}
+}
+
+country_rigidity_rate_mult = {
+	decimals = 0
+	percent = yes
+	color = neutral
+	game_data = {
+		ai_value = 0
+	}
+}
+
+country_bpm_low_rigidity_no_econ_debuff = {
+	color = good
+	boolean = yes
+}

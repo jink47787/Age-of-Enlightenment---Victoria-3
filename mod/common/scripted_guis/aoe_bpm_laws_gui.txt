@@ -1,0 +1,14 @@
+﻿# AoE port of Better Politics Mod 3.0's bpm_foundation_law_check_gui (common/scripted_guis/bpm_laws_gui.txt).
+# Used by gui/politics_panel_constitution.gui: shown in the Foundation Laws row, hidden from the Power Structure column.
+bpm_foundation_law_check_gui = {
+	scope = country
+	saved_scopes = {
+		law_type
+	}
+
+	is_shown = {
+		scope:law_type = {
+			aoe_law_type_is_foundation = yes
+		}
+	}
+}

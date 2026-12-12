@@ -1,0 +1,7 @@
+﻿# AoE: start-date foundation laws (executive structure and legislative power) for every country, from Better Politics
+# Mod 3.0's country setup. The effect is in common/scripted_effects/aoe_bpm_foundation_effects.txt.
+GLOBAL = {
+	every_country = {
+		bpm_setup_foundation_laws = yes
+	}
+}

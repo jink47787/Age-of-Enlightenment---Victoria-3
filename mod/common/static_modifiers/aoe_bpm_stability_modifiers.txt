@@ -1,0 +1,41 @@
+﻿# AoE port of Better Politics Mod 3.0's Political Rigidity modifiers (common/static_modifiers/zz_BPM_modifiers.txt).
+# Added and scaled each month by bpm_update_political_stability (common/scripted_effects/aoe_bpm_political_stability_effects.txt).
+# Left out from BPM: the labour-consciousness lines (BPM system not in AoE) and the stagnant state-capacity line
+# (comes back with the state-capacity phase).
+
+# Above 66%
+bpm_stability_stagnant = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_law_enactment_speed_mult = -0.5
+	country_law_enactment_success_add = -0.2
+}
+
+# AI doesn't get law enactment success penalty to compensate for not getting the enactment success bonus from votes
+bpm_stability_stagnant_ai = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_law_enactment_speed_mult = -0.5
+}
+
+# 33% - 66%
+bpm_stability_dynamic = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_pop_pol_str_add = 1
+}
+
+# 0% - 33%
+bpm_stability_unstable = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_law_enactment_speed_mult = 0.25
+	state_radicals_from_political_movements_mult = 0.5
+	building_throughput_add = -0.2
+	state_construction_mult = -0.2
+	state_pop_pol_str_add = 2
+}
+
+# 0% - 33%, for countries with country_bpm_low_rigidity_no_econ_debuff
+bpm_stability_unstable_buffed = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_law_enactment_speed_mult = 0.25
+	state_radicals_from_political_movements_mult = 0.5
+	state_pop_pol_str_add = 2
+}

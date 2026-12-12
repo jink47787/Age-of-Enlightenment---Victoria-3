@@ -1,0 +1,86 @@
+﻿# On-actions for the AoE port of Better Politics Mod 3.0's Politics panel (from BPM common/on_actions/BPM_code_on_actions.txt).
+# Vanilla on-actions are only extended through on_actions lists, so their own effects stay untouched.
+# Changes from BPM: BPM hooked the default penalty to on_default; the vanilla on-action is on_country_default.
+
+# POLITICAL RIGIDITY ---------------------------------
+
+# Root = Country
+on_monthly_pulse_country = {
+	on_actions = {
+		aoe_bpm_on_monthly_pulse_country
+	}
+}
+
+aoe_bpm_on_monthly_pulse_country = {
+	effect = {
+		bpm_update_political_stability = yes
+	}
+}
+
+# Root = Country
+on_country_default = {
+	on_actions = {
+		aoe_bpm_on_country_default
+	}
+}
+
+aoe_bpm_on_country_default = {
+	effect = {
+		bpm_remove_political_stability_big = yes
+	}
+}
+
+# Root = Diplomatic Play
+# A war between two powers above insignificant rank rallies every country involved
+on_diplo_play_war_start = {
+	on_actions = {
+		aoe_bpm_on_diplo_play_war_start
+	}
+}
+
+aoe_bpm_on_diplo_play_war_start = {
+	effect = {
+		if = {
+			limit = {
+				war = {
+					attacker_warleader = {
+						country_rank > rank_value:insignificant_power
+					}
+					defender_warleader = {
+						country_rank > rank_value:insignificant_power
+					}
+				}
+			}
+			every_scope_play_involved = {
+				bpm_add_political_stability_big = yes
+			}
+		}
+	}
+}
+
+# Root = Country
+# scope:target = Uprising country
+on_revolution_start = {
+	on_actions = {
+		aoe_bpm_on_revolution_start
+	}
+}
+
+aoe_bpm_on_revolution_start = {
+	effect = {
+		bpm_add_political_stability_big = yes # Crackdowns, most disloyal people left for revolution
+	}
+}
+
+# Root = Country
+on_election_campaign_start = {
+	on_actions = {
+		aoe_bpm_on_election_campaign_start
+	}
+}
+
+aoe_bpm_on_election_campaign_start = {
+	effect = {
+		bpm_remove_political_stability_small = yes
+	}
+}
