@@ -1,0 +1,74 @@
+﻿# Scripted GUIs from Better Politics Mod 3.0 for the Government tab (gui/politics_panel_reform_government.gui).
+# Triggers are in common/scripted_triggers/aoe_bpm_hog_triggers.txt.
+# Exactly one of the three ruler boxes is shown: ruler only, head of government in front, or both side by side.
+
+bpm_ruler_dominant_gui = {
+	scope = country
+	is_shown = {
+		NAND = {
+			aoe_bpm_has_separate_hog = yes
+			OR = {
+				has_law = law_type:law_ceremonial_monarch
+				aoe_bpm_hog_is_appointed = yes
+			}
+		}
+	}
+}
+
+bpm_hog_dominant_gui = {
+	scope = country
+	is_shown = {
+		has_law = law_type:law_ceremonial_monarch
+		aoe_bpm_has_separate_hog = yes
+	}
+}
+
+bpm_ruler_hog_balance_gui = {
+	scope = country
+	is_shown = {
+		aoe_bpm_hog_is_appointed = yes
+		aoe_bpm_has_separate_hog = yes
+	}
+}
+
+# The ruler stands in as head of government.
+aoe_bpm_ruler_interim_gui = {
+	scope = country
+	is_shown = {
+		bpm_ruler_is_acting_as_interim_head_of_government = yes
+	}
+}
+
+# An acting head of government stands in for one who is under age.
+bpm_has_acting_hog_gui = {
+	scope = country
+	is_shown = {
+		bpm_has_acting_hog = yes
+		exists = var:bpm_acting_hog
+	}
+}
+
+# The Call Election button: an election in 3 months, at most once every 3 years.
+bpm_call_election_gui = {
+	scope = country
+	is_valid = {
+		custom_tooltip = {
+			text = aoe_bpm_has_voting_tt
+			country_has_voting_franchise = yes
+		}
+		in_election_campaign = no
+		custom_tooltip = {
+			text = aoe_bpm_no_recent_called_election_tt
+			NOT = { has_variable = bpm_recently_called_election }
+		}
+	}
+	effect = {
+		set_variable = {
+			name = bpm_recently_called_election
+			months = 36
+		}
+		call_election = {
+			months = 3
+		}
+	}
+}

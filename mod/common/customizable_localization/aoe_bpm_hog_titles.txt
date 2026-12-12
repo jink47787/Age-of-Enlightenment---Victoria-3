@@ -1,0 +1,92 @@
+﻿# Titles of the head of government, from Better Politics Mod 3.0
+# (common/customizable_localization/bpm_CAB_titles.txt). Text is in localization/english/aoe_bpm_government_l_english.yml.
+# Changes from BPM: no "owner" in country scope (it never matched), laws are checked directly, Austria counts as German,
+# and the Shogun, Gondar, Belgian, Hungarian, Sokoto and US titles are left out (AoE lacks those last four countries).
+
+# The head of government, "Acting ..." while the ruler stands in, or the ruler's own title.
+bpm_hog_title = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = {
+			bpm_ruler_is_acting_as_interim_head_of_government = yes
+		}
+		localization_key = bpm_hog_title_ruler_interim
+	}
+
+	text = {
+		trigger = {
+			OR = {
+				has_law = law_type:law_ceremonial_monarch
+				aoe_bpm_hog_is_appointed = yes
+			}
+		}
+		localization_key = bpm_hog_title_default_contextless
+	}
+
+	text = {
+		localization_key = bpm_hog_title_ruler
+		fallback = yes
+	}
+}
+
+# What the office is called in this country.
+bpm_hog_title_country_spec = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = {
+			has_law_or_variant = law_type:law_council_republic
+		}
+		localization_key = bpm_hog_title_default_premier
+	}
+
+	text = {
+		trigger = {
+			OR = {
+				country_has_primary_culture = cu:north_german
+				country_has_primary_culture = cu:south_german
+			}
+		}
+		localization_key = bpm_hog_title_default_chancellor
+	}
+
+	text = {
+		trigger = {
+			has_law_or_variant = law_type:law_monarchy
+			OR = {
+				c:TUR ?= this
+				AND = {
+					c:MUG ?= this
+					has_government_type = gov_mughal_empire
+				}
+				AND = {
+					c:PER ?= this
+					country_has_voting_franchise = no
+				}
+			}
+		}
+		localization_key = bpm_hog_title_default_grand_vizier
+	}
+
+	text = {
+		trigger = {
+			has_government_type = gov_princely_state_sultan
+		}
+		localization_key = bpm_hog_title_default_mukhtar
+	}
+
+	text = {
+		trigger = {
+			country_is_taikunate = yes
+		}
+		localization_key = bpm_hog_title_default_taikun
+	}
+
+	text = {
+		localization_key = bpm_hog_title_default_default
+		fallback = yes
+	}
+}

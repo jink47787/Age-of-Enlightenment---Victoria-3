@@ -1,0 +1,73 @@
+﻿l_english:
+ # Head of government text from Better Politics Mod 3.0 (bpm_cab_l_english.yml, BPM_regency_l_english.yml,
+ # BPM_concepts_l_english.yml, BPM_foundation_laws_l_english.yml and BPM_ui_l_english.yml), used by the Government tab.
+ # Changes from BPM: no mention of ministers or vetoes (not in AoE yet), and "their" instead of "his". Keys that start with
+ # aoe_ and BPM_CALL_ELECTION_BUTTON_TOOLTIP are new.
+
+ # CONCEPTS
+ concept_bpm_head_of_government:0 "Head of Government"
+ concept_bpm_head_of_government_possessive:0 "Head of Government’s"
+ concept_bpm_head_of_government_desc:0 "The $concept_bpm_head_of_government$ is the most powerful official in the executive branch of government. In some countries, this is a Prime Minister appointed by a King or President, while in other cases the $concept_bpm_head_of_government$ is the same person as the [concept_head_of_state]."
+ concept_bpm_acting_hog:0 "Acting Head of Government"
+ concept_bpm_acting_hog_possessive:0 "Acting Head of Government’s"
+ concept_bpm_acting_hog_desc:0 "The $concept_bpm_acting_hog$ rules on behalf of the [concept_bpm_head_of_government] while they are under age. For the duration of the [Concept('concept_bpm_head_of_government','$concept_bpm_head_of_government_possessive|q$')] minority, the country has lower [concept_legitimacy] and enacts [Concept('concept_law', 'Laws')] more slowly, and the [concept_interest_group] of the $concept_bpm_acting_hog$ gains [concept_political_strength]."
+
+ # TITLES
+ bpm_hog_title_default_contextless:0 "[Concept('concept_bpm_head_of_government', GetPlayer.GetCustom('bpm_hog_title_country_spec'))]"
+ bpm_hog_title_default:0 "$bpm_character_role_hog$"
+ bpm_hog_title_ruler:0 "[GetPlayer.GetRuler.GetPrimaryRoleTitle]"
+ bpm_hog_title_ruler_interim:0 "Acting $bpm_hog_title_default_contextless$"
+ bpm_hog_title_default_default:0 "Prime Minister"
+ bpm_hog_title_default_premier:0 "Premier"
+ bpm_hog_title_default_chancellor:0 "Chancellor"
+ bpm_hog_title_default_minister_president:0 "Minister-President"
+ bpm_hog_title_default_taikun:0 "Taikun"
+ bpm_hog_title_default_grand_vizier:0 "Grand Vizier"
+ bpm_hog_title_default_mukhtar:0 "Mukhtar"
+ bpm_hog_title_default_speaker_of_the_house:0 "Speaker of the House"
+ bpm_hog_title_default_secretary_of_state:0 "Secretary of State"
+ bpm_hog_title_default_moi:0 "Minister of the Interior"
+
+ # CHARACTER ROLES
+ bpm_character_role_hog:0 "[Concept('concept_bpm_head_of_government', Character.GetCountry.GetCustom('bpm_hog_title_country_spec'))]"
+ bpm_character_role_acting_hog:0 "[Concept('concept_bpm_acting_hog', Concatenate('Acting ', Character.GetCountry.GetCustom('bpm_hog_title_country_spec')))]"
+ bpm_character_role_acting_hog_contextless:0 "[Concept('concept_bpm_acting_hog', Concatenate('Acting ', GetPlayer.GetCustom('bpm_hog_title_country_spec')))]"
+ bpm_character_role_protege:0 "Protégé"
+
+ # APPOINTING AND FIRING
+ bpm_appoint_pm:0 "Appoint as $bpm_hog_title_default$"
+ bpm_fire_pm:0 "Fire the $bpm_hog_title_default$"
+ appoint_as_hog_tt:0 "[SCOPE.sCharacter('char_in_question').GetFullName] will become the $bpm_hog_title_default_contextless$"
+ aoe_bpm_fire_hog_tt:0 "The [concept_head_of_state] will act as $bpm_hog_title_default_contextless$ until someone else is appointed"
+ bpm_ig_same_as_ruler_tt:0 "Is the [Concept('concept_ruler', 'Head of State')]'s [concept_interest_group]"
+
+ # CALL ELECTION
+ BPM_CALL_ELECTION_BUTTON:0 "#bold Call Election#!"
+ BPM_CALL_ELECTION_BUTTON_TOOLTIP:0 "Call an [concept_election] that will be held in #v 3#! months. This can be done once every #v 3#! years.\n\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot(GetPlayer.MakeScope).End )]"
+ aoe_bpm_has_voting_tt:0 "The $lawgroup_distribution_of_power$ law lets part of the population vote"
+ aoe_bpm_no_recent_called_election_tt:0 "Has not called an early [concept_election] in the last #v 3#! years"
+
+ # PROTÉGÉ NOTIFICATION
+ notification_bpm_dictatorial_hog_top_name:0 "New $bpm_hog_title_default_contextless$ Appointed"
+ notification_bpm_dictatorial_hog_top_desc:0 "The $bpm_hog_title_default_contextless$ can no longer serve, and their $bpm_character_role_protege$ has been appointed as the new $bpm_hog_title_default_contextless$."
+ notification_bpm_dictatorial_hog_top_tooltip:0 "$notification_bpm_dictatorial_hog_top_name$"
+
+ # ACTING HEAD OF GOVERNMENT
+ modifier_acting_hog:0 "Acting Head of Government"
+ modifier_acting_hog_landowners:0 "$modifier_acting_hog$"
+ modifier_acting_hog_devout:0 "$modifier_acting_hog$"
+ modifier_acting_hog_petty_bourgeoisie:0 "$modifier_acting_hog$"
+ modifier_acting_hog_industrialists:0 "$modifier_acting_hog$"
+ modifier_acting_hog_trade_unions:0 "$modifier_acting_hog$"
+ modifier_acting_hog_intelligentsia:0 "$modifier_acting_hog$"
+ modifier_acting_hog_armed_forces:0 "$modifier_acting_hog$"
+ modifier_acting_hog_rural_folk:0 "$modifier_acting_hog$"
+
+ hog_regency.1.t:0 "The Child $bpm_hog_title_default_contextless$"
+ hog_regency.1.d:0 "The title of $bpm_hog_title_default_contextless$ has passed to [SCOPE.sCharacter('hog_scope').GetFullName], who has yet to reach the age of majority. The task of selecting an Acting $bpm_hog_title_default_contextless$ has fallen to the sitting government."
+ hog_regency.1.f:0 ""Your task will, foremostly, be to maintain the stability of [ROOT.GetCountry.GetNameNoFormatting] for the span of the $bpm_hog_title_default_contextless$'s minority. We are prepared to assume responsibility for raising the child. You may rest assured that you are not being drafted as a surrogate parent."\n\nThe emissary paused, awaiting the minister's response.\n\n"I understand," came the reply. "On the matter of education, [SCOPE.GetRootScope.GetCountry.GetCustom('country_legislature_name')] is prepared to discharge the necessary sum. What else do you require?""
+ hog_regency.1.a:0 "[SCOPE.sCharacter('acting_hog_scope').GetFullName] shall take on the responsibilities of ruling in the young $bpm_hog_title_default_contextless$'s stead."
+ hog_regency.3.t:0 "The $bpm_hog_title_default_contextless$'s Majority"
+ hog_regency.3.d:0 "[SCOPE.sCharacter('hog_scope').GetFullName] has reached the age of majority, and may now become the $bpm_hog_title_default_contextless$. [SCOPE.sCharacter('acting_hog_scope').GetFullName] will cease to be Acting $bpm_hog_title_default_contextless$."
+ hog_regency.3.f:0 "[SCOPE.sCharacter('acting_hog_scope').GetFullNameNoFormatting] watched as the priest carried out the final anointments. The difference between the $bpm_hog_title_default_contextless$ of today and of yesterday was starker than [SCOPE.sCharacter('acting_hog_scope').GetSheHe] could ever have imagined. [SCOPE.sCharacter('hog_scope').GetSheHe|U] stood taller than before, with a practiced look of determination on [SCOPE.sCharacter('hog_scope').GetHerHis] face. The vestments appeared weightless when placed upon [SCOPE.sCharacter('hog_scope').GetHerHis] shoulders.\n\nThe priest stepped away, and a fanfare played, accompanied by the rumble of cannons from outside the palace walls.\n\n"The things which I have here before promised, I will perform and keep," the $bpm_hog_title_default_contextless$ recited. "So help me [SCOPE.GetRootScope.GetCountry.GetCustom('GetDivinity')].""
+ hog_regency.3.a:0 "Long live the $bpm_hog_title_default_contextless$!"

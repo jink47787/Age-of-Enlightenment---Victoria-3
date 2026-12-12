@@ -1,0 +1,64 @@
+﻿# Acting head of government modifiers from Better Politics Mod 3.0 (common/static_modifiers/BPM_cabinet_modifiers.txt), one
+# for each of the 8 vanilla interest groups. Added by add_acting_hog_modifier (common/scripted_effects/aoe_bpm_hog_effects.txt).
+
+modifier_acting_hog = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	country_legitimacy_base_add = -10
+	country_law_enactment_speed_mult = -0.15
+}
+
+modifier_acting_hog_landowners = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	country_legitimacy_base_add = -10
+	country_law_enactment_speed_mult = -0.15
+	interest_group_ig_landowners_pol_str_mult = 0.25
+}
+
+modifier_acting_hog_devout = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	country_legitimacy_base_add = -10
+	country_law_enactment_speed_mult = -0.15
+	interest_group_ig_devout_pol_str_mult = 0.25
+}
+
+modifier_acting_hog_petty_bourgeoisie = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	country_legitimacy_base_add = -10
+	country_law_enactment_speed_mult = -0.15
+	interest_group_ig_petty_bourgeoisie_pol_str_mult = 0.25
+}
+
+modifier_acting_hog_industrialists = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	country_legitimacy_base_add = -10
+	country_law_enactment_speed_mult = -0.15
+	interest_group_ig_industrialists_pol_str_mult = 0.25
+}
+
+modifier_acting_hog_trade_unions = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	country_legitimacy_base_add = -10
+	country_law_enactment_speed_mult = -0.15
+	interest_group_ig_trade_unions_pol_str_mult = 0.25
+}
+
+modifier_acting_hog_intelligentsia = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	country_legitimacy_base_add = -10
+	country_law_enactment_speed_mult = -0.15
+	interest_group_ig_intelligentsia_pol_str_mult = 0.25
+}
+
+modifier_acting_hog_armed_forces = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	country_legitimacy_base_add = -10
+	country_law_enactment_speed_mult = -0.15
+	interest_group_ig_armed_forces_pol_str_mult = 0.25
+}
+
+modifier_acting_hog_rural_folk = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	country_legitimacy_base_add = -10
+	country_law_enactment_speed_mult = -0.15
+	interest_group_ig_rural_folk_pol_str_mult = 0.25
+}

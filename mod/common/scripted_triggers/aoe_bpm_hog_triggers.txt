@@ -1,0 +1,183 @@
+﻿# AoE port of Better Politics Mod 3.0's head of government triggers (common/scripted_triggers/bpm_CAB_triggers.txt and
+# bpm_crisis_triggers.txt).
+# The head of government is stored on the country in var:bpm_headofgov. It is either the ruler, or another character who
+# then also holds bpm_character_role_hog.
+# Changes from BPM:
+#   - Laws are checked directly instead of through BPM's country_bpm_hog_top_* modifiers.
+#   - BPM's "owner = { }" inside country triggers is gone (a country has no owner, so those checks could never pass).
+#   - Left out of bpm_char_can_be_hog: the cabinet synergy check, the 1836 start-date check and the radical opposition
+#     checks, which need BPM's cabinet and ideologies.
+
+### WHICH KIND OF HEAD OF GOVERNMENT - scope: country
+
+bpm_country_is_republic = {
+	OR = {
+		has_law_or_variant = law_type:law_presidential_republic
+		has_law_or_variant = law_type:law_parliamentary_republic
+		has_law_or_variant = law_type:law_council_republic
+	}
+}
+
+# The head of state is also the head of government.
+bpm_is_hoshog = {
+	OR = {
+		has_law = law_type:law_unified_executive
+		AND = {
+			has_law = law_type:law_head_of_state_appointed
+			bpm_country_is_republic = yes
+		}
+	}
+}
+
+# The monarch picks the head of government freely.
+bpm_is_hosapp = {
+	has_law = law_type:law_head_of_state_appointed
+	bpm_country_is_republic = no
+}
+
+# The head of state names the head of government, freely or on the advice of the legislature.
+aoe_bpm_hog_is_appointed = {
+	OR = {
+		bpm_is_hosapp = yes
+		has_law = law_type:law_appointed_on_advice
+	}
+}
+
+# A head of government for life. An Estate Diet (law_diet) does not count.
+bpm_has_dictatorial_hog = {
+	has_law = law_type:law_ceremonial_monarch
+	has_law = law_type:law_advisory_body
+}
+
+### WHO IS IT - scope: country
+
+# var:bpm_headofgov still points at someone who can hold the office here.
+aoe_bpm_has_valid_hog = {
+	save_temporary_scope_as = aoe_bpm_hog_country
+	var:bpm_headofgov ?= {
+		is_character_alive = yes
+		is_in_exile_pool = no
+		is_in_void = no
+		owner ?= scope:aoe_bpm_hog_country
+		trigger_if = {
+			limit = {
+				is_ruler_of_own_country = yes
+			}
+			# Someone appointed who later came to the throne has to be replaced.
+			NOT = { has_role = bpm_character_role_hog }
+		}
+		trigger_else = {
+			has_role = bpm_character_role_hog
+		}
+	}
+}
+
+# The head of government is someone other than the ruler.
+aoe_bpm_has_separate_hog = {
+	aoe_bpm_has_valid_hog = yes
+	var:bpm_headofgov ?= {
+		is_ruler_of_own_country = no
+	}
+}
+
+# Nobody has been appointed yet, so the ruler does the job.
+bpm_ruler_is_acting_as_interim_head_of_government = {
+	aoe_bpm_hog_is_appointed = yes
+	aoe_bpm_has_separate_hog = no
+}
+
+# var:bpm_hog_heir still points at someone who can succeed the head of government.
+aoe_bpm_has_valid_protege = {
+	save_temporary_scope_as = aoe_bpm_hog_country
+	var:bpm_hog_heir ?= {
+		is_character_alive = yes
+		is_in_exile_pool = no
+		is_in_void = no
+		owner ?= scope:aoe_bpm_hog_country
+		is_ruler_of_own_country = no
+		has_role = bpm_character_role_protege
+	}
+}
+
+# var:bpm_acting_hog still points at someone who can stand in.
+aoe_bpm_has_valid_acting_hog = {
+	save_temporary_scope_as = aoe_bpm_hog_country
+	var:bpm_acting_hog ?= {
+		is_character_alive = yes
+		is_in_exile_pool = no
+		is_in_void = no
+		owner ?= scope:aoe_bpm_hog_country
+		is_ruler_of_own_country = no
+		has_role = bpm_character_role_acting_hog
+	}
+}
+
+# An acting head of government stands in for one who is under age.
+bpm_has_acting_hog = {
+	OR = {
+		has_modifier = modifier_acting_hog
+		has_modifier = modifier_acting_hog_landowners
+		has_modifier = modifier_acting_hog_devout
+		has_modifier = modifier_acting_hog_petty_bourgeoisie
+		has_modifier = modifier_acting_hog_industrialists
+		has_modifier = modifier_acting_hog_trade_unions
+		has_modifier = modifier_acting_hog_intelligentsia
+		has_modifier = modifier_acting_hog_armed_forces
+		has_modifier = modifier_acting_hog_rural_folk
+	}
+}
+
+### INTEREST GROUPS - scope: interest group
+
+bpm_ig_is_marginal = {
+	ig_clout < 0.02
+}
+
+bpm_is_strongest_ig_in_government = {
+	is_in_government = yes
+	is_strongest_ig_in_government = yes
+}
+
+### CANDIDATES - scope: character
+
+bpm_hog_valid_triggers = {
+	hidden_trigger = {
+		exists = owner
+		exists = interest_group
+		is_character_alive = yes
+		is_in_exile_pool = no
+		is_in_void = no
+		is_ruler_of_own_country = no
+		is_heir_of_own_country = no
+		NOR = {
+			has_role = bpm_character_role_protege
+			has_role = bpm_character_role_acting_hog
+		}
+	}
+}
+
+bpm_char_can_be_hog = {
+	bpm_hog_valid_triggers = yes
+	interest_group ?= {
+		bpm_ig_is_marginal = no
+		is_insurrectionary = no
+	}
+	prominence >= 25
+	# Appointed on advice: from the government, or from the ruler's own interest group.
+	trigger_if = {
+		limit = {
+			owner ?= {
+				has_law = law_type:law_appointed_on_advice
+			}
+		}
+		interest_group ?= {
+			OR = {
+				is_in_government = yes
+				custom_tooltip = {
+					text = bpm_ig_same_as_ruler_tt
+					owner.ruler.interest_group ?= this
+				}
+			}
+		}
+	}
+}

@@ -7,3 +7,7 @@ concept_bpm_political_stability = {
 concept_bpm_politically_unstable = {}
 concept_bpm_politically_dynamic = {}
 concept_bpm_politically_stagnant = {}
+
+# Text for these is in localization/english/aoe_bpm_government_l_english.yml.
+concept_bpm_head_of_government = {}
+concept_bpm_acting_hog = {}

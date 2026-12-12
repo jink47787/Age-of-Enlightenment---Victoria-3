@@ -12,6 +12,8 @@
 #   - Left out: BPM's Tokugawa (law_bakufu) case and its je_bpm_constitutional_restrictions journal entry.
 #   - Left out: BPM's legislative power laws. This runs after common/history/countries, so setting them here would overwrite
 #     the start laws chosen there (law_diet for most countries).
+#   - Monarchies without voting keep a unified executive only if their history gives them one, because Autocracy with a unified
+#     executive counts as absolutist (aoe_absolutist_monarchy). BPM decides this with the romanticism technology.
 #   - Added: governments BPM leaves unset (chiefdom, theocracy, council republic, corporate state, social monarchy) get a
 #     unified executive.
 bpm_setup_foundation_laws = {
@@ -37,18 +39,11 @@ bpm_setup_foundation_laws = {
 			}
 			activate_law = law_type:law_appointed_on_advice
 		}
-		else = {
-			# Is the administration modernized or does the monarch exercise power directly?
-			# In a more modern country they will exercise power through the prime minister.
-			if = {
-				limit = {
-					has_technology_researched = romanticism
-				}
-				activate_law = law_type:law_head_of_state_appointed
+		else_if = {
+			limit = {
+				NOT = { has_law = law_type:law_unified_executive }
 			}
-			else = {
-				activate_law = law_type:law_unified_executive
-			}
+			activate_law = law_type:law_head_of_state_appointed
 		}
 	}
 	else = {

@@ -1,0 +1,9 @@
+﻿# Notification from Better Politics Mod 3.0 (common/messages/bpm_cabinet_messages.txt): a protégé has become head of
+# government. Text is in localization/english/aoe_bpm_government_l_english.yml.
+
+bpm_dictatorial_hog_top = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/bureaucracy.dds"
+
+	notification_type = toast
+}

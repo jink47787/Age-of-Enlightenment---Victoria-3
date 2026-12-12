@@ -1,0 +1,112 @@
+﻿# Events from Better Politics Mod 3.0 (events/bpm_hog_regency_events.txt) for a head of government for life (Ceremonial
+# monarch and Advisory Body) who is under age. Effects are in common/scripted_effects/aoe_bpm_hog_effects.txt.
+# Changes from BPM: the cancellation trigger uses NAND (BPM's NOT only passed when both laws were gone), and the event no
+# longer cancels itself because of the modifier it has just added.
+
+namespace = hog_regency
+
+# An acting head of government takes over. Fired by bpm_choose_hog.
+hog_regency.1 = {
+	type = country_event
+	placement = root
+
+	duration = 3
+
+	cooldown = { days = 1 }
+
+	title = hog_regency.1.t
+	desc = hog_regency.1.d
+	flavor = hog_regency.1.f
+
+	event_image = {
+		video = "votp_monarch_holding_court"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	trigger = {
+		bpm_has_dictatorial_hog = yes
+		bpm_has_acting_hog = no
+		var:bpm_headofgov ?= {
+			is_adult = no
+		}
+		any_interest_group = {
+			is_in_government = yes
+		}
+	}
+
+	cancellation_trigger = {
+		OR = {
+			NAND = {
+				has_law = law_type:law_ceremonial_monarch
+				has_law = law_type:law_advisory_body
+			}
+			scope:hog_scope ?= {
+				is_adult = yes
+			}
+		}
+	}
+
+	immediate = {
+		var:bpm_headofgov ?= {
+			save_scope_as = hog_scope
+		}
+		bpm_start_acting_hog = yes
+		var:bpm_acting_hog ?= {
+			save_scope_as = acting_hog_scope
+		}
+	}
+
+	option = {
+		name = hog_regency.1.a
+		default_option = yes
+	}
+}
+
+# The head of government comes of age. Checked every month.
+hog_regency.3 = {
+	type = country_event
+	placement = root
+
+	duration = 3
+
+	title = hog_regency.3.t
+	desc = hog_regency.3.d
+	flavor = hog_regency.3.f
+
+	gui_window = event_window_1char_tabloid
+
+	left_icon = scope:hog_scope
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/misc/2Characters"
+
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	cooldown = { days = 100 }
+
+	trigger = {
+		bpm_has_acting_hog = yes
+		exists = var:bpm_acting_hog
+		var:bpm_headofgov ?= {
+			is_adult = yes
+		}
+	}
+
+	immediate = {
+		var:bpm_acting_hog ?= {
+			save_scope_as = acting_hog_scope
+		}
+		var:bpm_headofgov ?= {
+			save_scope_as = hog_scope
+		}
+		bpm_end_acting_hog = yes
+	}
+
+	option = {
+		name = hog_regency.3.a
+		default_option = yes
+	}
+}

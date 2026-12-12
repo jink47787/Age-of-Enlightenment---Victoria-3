@@ -1,0 +1,525 @@
+﻿# AoE port of Better Politics Mod 3.0's head of government effects (common/scripted_effects/BPM_CAB_effects.txt and
+# bpm_hog_transition_effect.txt). Run from common/on_actions/aoe_bpm_hog_on_actions.txt and from the executive structure
+# laws.
+# Who is head of government (var:bpm_headofgov on the country):
+#   - Unified executive, or Head of State Appointed in a republic: the ruler.
+#   - Ceremonial monarch: the leader of the strongest interest group in government, or someone else from that interest group
+#     if its leader is the ruler. With an Advisory Body they stay for life and are followed by their protégé.
+#   - Head of State Appointed in a monarchy, or Appointed on Advice: whoever was appointed. Until then the ruler stands in.
+# Changes from BPM:
+#   - The holder is only replaced when they can no longer serve, so BPM's "sticky" and "appointed" flags are not needed.
+#   - Every removal clears the variable before the role, so a role's on_career_end never picks a second successor.
+#   - The AI appoints someone (aoe_bpm_ai_appoint_hog); BPM leaves this to its cabinet.
+#   - Left out: the Tokugawa (law_bakufu) branches, the cabinet and the penalty for a ruler who stands in.
+
+### HELPERS
+
+# Scope: country. Takes a role away from everyone in the country.
+aoe_bpm_remove_role = {
+	every_scope_character = {
+		limit = {
+			has_role = $ROLE$
+		}
+		remove_character_role = $ROLE$
+	}
+}
+
+# Scope: country
+bpm_clear_hog = {
+	if = {
+		limit = {
+			has_variable = bpm_headofgov
+		}
+		remove_variable = bpm_headofgov
+	}
+	aoe_bpm_remove_role = { ROLE = bpm_character_role_hog }
+}
+
+# Scope: character
+bpm_make_headofgov = {
+	save_scope_as = aoe_bpm_new_hog
+	owner = {
+		bpm_clear_hog = yes
+		set_variable = {
+			name = bpm_headofgov
+			value = scope:aoe_bpm_new_hog
+		}
+	}
+	add_character_role = bpm_character_role_hog
+}
+
+# Scope: character. Used by the right-click interaction and by the AI.
+bpm_appoint_as_hog = {
+	save_scope_as = char_in_question
+	custom_tooltip = {
+		text = appoint_as_hog_tt
+		bpm_make_headofgov = yes
+	}
+}
+
+### CHOOSING THE HEAD OF GOVERNMENT - scope: country
+
+bpm_choose_hog = {
+	# The protégé takes over from a head of government for life.
+	if = {
+		limit = {
+			bpm_has_dictatorial_hog = yes
+			aoe_bpm_has_valid_hog = no
+			aoe_bpm_has_valid_protege = yes
+		}
+		var:bpm_hog_heir = {
+			save_scope_as = aoe_bpm_hog_successor
+		}
+		remove_variable = bpm_hog_heir
+		aoe_bpm_remove_role = { ROLE = bpm_character_role_protege }
+		scope:aoe_bpm_hog_successor = {
+			bpm_make_headofgov = yes
+		}
+		if = {
+			limit = {
+				bpm_has_acting_hog = yes
+			}
+			bpm_end_acting_hog = yes
+		}
+		post_notification = bpm_dictatorial_hog_top
+		bpm_update_hog_heir = yes
+	}
+	else_if = {
+		limit = {
+			bpm_is_hoshog = yes
+		}
+		aoe_bpm_make_ruler_hog = yes
+	}
+	else_if = {
+		limit = {
+			has_law = law_type:law_ceremonial_monarch
+		}
+		# A head of government for life stays; otherwise follow the strongest interest group in government.
+		if = {
+			limit = {
+				NAND = {
+					bpm_has_dictatorial_hog = yes
+					aoe_bpm_has_separate_hog = yes
+				}
+			}
+			bpm_choose_hog_parlelec = yes
+		}
+	}
+	else_if = {
+		limit = {
+			aoe_bpm_has_valid_hog = no
+		}
+		aoe_bpm_make_ruler_hog = yes
+	}
+
+	# An acting head of government is only needed while a head of government for life is under age.
+	if = {
+		limit = {
+			bpm_has_dictatorial_hog = yes
+			bpm_has_acting_hog = no
+			var:bpm_headofgov ?= {
+				is_adult = no
+			}
+		}
+		trigger_event = {
+			id = hog_regency.1
+			popup = yes
+		}
+	}
+	else_if = {
+		limit = {
+			bpm_has_dictatorial_hog = no
+			bpm_has_acting_hog = yes
+		}
+		bpm_end_acting_hog = yes
+	}
+
+	aoe_bpm_ai_appoint_hog = yes
+}
+
+aoe_bpm_make_ruler_hog = {
+	if = {
+		limit = {
+			exists = ruler
+			NAND = {
+				aoe_bpm_has_valid_hog = yes
+				var:bpm_headofgov ?= {
+					is_ruler_of_own_country = yes
+				}
+			}
+		}
+		bpm_clear_hog = yes
+		set_variable = {
+			name = bpm_headofgov
+			value = ruler
+		}
+	}
+}
+
+# The strongest interest group in government provides the head of government.
+bpm_choose_hog_parlelec = {
+	if = {
+		limit = {
+			any_interest_group = {
+				bpm_is_strongest_ig_in_government = yes
+				exists = leader
+			}
+		}
+		random_interest_group = {
+			limit = {
+				bpm_is_strongest_ig_in_government = yes
+				exists = leader
+			}
+			save_scope_as = aoe_bpm_hog_ig
+		}
+		if = {
+			limit = {
+				scope:aoe_bpm_hog_ig.leader = {
+					is_ruler_of_own_country = yes
+				}
+			}
+			if = {
+				limit = {
+					NAND = {
+						aoe_bpm_has_separate_hog = yes
+						var:bpm_headofgov ?= {
+							interest_group ?= scope:aoe_bpm_hog_ig
+						}
+					}
+				}
+				if = {
+					limit = {
+						scope:aoe_bpm_hog_ig = {
+							var:bpm_attached_hog_non_ruler ?= {
+								bpm_hog_valid_triggers = yes
+								interest_group ?= scope:aoe_bpm_hog_ig
+							}
+						}
+					}
+					scope:aoe_bpm_hog_ig.var:bpm_attached_hog_non_ruler = {
+						bpm_make_headofgov = yes
+					}
+				}
+				else = {
+					create_character = {
+						role = politician
+						interest_group = scope:aoe_bpm_hog_ig
+						save_scope_as = aoe_bpm_created_hog
+					}
+					scope:aoe_bpm_hog_ig = {
+						set_variable = {
+							name = bpm_attached_hog_non_ruler
+							value = scope:aoe_bpm_created_hog
+						}
+					}
+					scope:aoe_bpm_created_hog = {
+						bpm_make_headofgov = yes
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				NAND = {
+					aoe_bpm_has_separate_hog = yes
+					var:bpm_headofgov ?= scope:aoe_bpm_hog_ig.leader
+				}
+			}
+			scope:aoe_bpm_hog_ig.leader = {
+				bpm_make_headofgov = yes
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			aoe_bpm_has_valid_hog = no
+		}
+		bpm_clear_hog = yes
+	}
+}
+
+# The AI appoints the most prominent candidate of the strongest interest group in government. Kept apart so that the
+# cabinet can replace it later.
+aoe_bpm_ai_appoint_hog = {
+	if = {
+		limit = {
+			is_player = no
+			bpm_ruler_is_acting_as_interim_head_of_government = yes
+			any_interest_group = {
+				is_in_government = yes
+				any_scope_character = {
+					bpm_char_can_be_hog = yes
+				}
+			}
+		}
+		ordered_interest_group = {
+			limit = {
+				is_in_government = yes
+				any_scope_character = {
+					bpm_char_can_be_hog = yes
+				}
+			}
+			order_by = ig_clout
+			position = 0
+			ordered_scope_character = {
+				limit = {
+					bpm_char_can_be_hog = yes
+				}
+				order_by = prominence
+				position = 0
+				bpm_appoint_as_hog = yes
+			}
+		}
+	}
+}
+
+# Called when one of the executive structure laws is enacted. Start-date history also activates laws, before the
+# interest groups are ready, so this waits for the game to start.
+bpm_on_executive_law_change = {
+	if = {
+		limit = {
+			has_game_started = yes
+		}
+		bpm_choose_hog = yes
+		bpm_update_hog_heir = yes
+	}
+}
+
+### PROTÉGÉ - only for a head of government for life
+
+# Scope: country
+bpm_update_hog_heir = {
+	if = {
+		limit = {
+			has_variable = bpm_hog_heir
+			OR = {
+				bpm_has_dictatorial_hog = no
+				aoe_bpm_has_valid_protege = no
+			}
+		}
+		remove_variable = bpm_hog_heir
+		aoe_bpm_remove_role = { ROLE = bpm_character_role_protege }
+	}
+	if = {
+		limit = {
+			bpm_has_dictatorial_hog = yes
+			aoe_bpm_has_separate_hog = yes
+			NOT = { has_variable = bpm_hog_heir }
+			exists = var:bpm_headofgov.interest_group
+		}
+		var:bpm_headofgov.interest_group = {
+			save_scope_as = aoe_bpm_protege_ig
+		}
+		create_character = {
+			role = politician
+			age = 23
+			interest_group = scope:aoe_bpm_protege_ig
+			on_created = {
+				bpm_set_character_as_protege = yes
+			}
+		}
+	}
+}
+
+# Scope: character
+bpm_set_character_as_protege = {
+	save_scope_as = aoe_bpm_new_protege
+	owner = {
+		aoe_bpm_remove_role = { ROLE = bpm_character_role_protege }
+		set_variable = {
+			name = bpm_hog_heir
+			value = scope:aoe_bpm_new_protege
+		}
+	}
+	add_character_role = bpm_character_role_protege
+}
+
+### ACTING HEAD OF GOVERNMENT - only while a head of government for life is under age
+
+# Scope: country. Called by hog_regency.1.
+bpm_start_acting_hog = {
+	set_variable = bpm_acting_hog_init
+	bpm_choose_acting_hog = yes
+	remove_variable = bpm_acting_hog_init
+}
+
+# Scope: country. Picks an acting head of government, or a new one if the last can no longer serve.
+bpm_choose_acting_hog = {
+	if = {
+		limit = {
+			OR = {
+				has_variable = bpm_acting_hog_init
+				AND = {
+					bpm_has_acting_hog = yes
+					aoe_bpm_has_valid_acting_hog = no
+				}
+			}
+			any_interest_group = {
+				is_in_government = yes
+			}
+		}
+		if = {
+			limit = {
+				any_interest_group = {
+					is_in_government = yes
+					any_scope_character = {
+						bpm_char_can_be_hog = yes
+						is_adult = yes
+						NOT = { has_role = bpm_character_role_hog }
+					}
+				}
+			}
+			ordered_interest_group = {
+				limit = {
+					is_in_government = yes
+					any_scope_character = {
+						bpm_char_can_be_hog = yes
+						is_adult = yes
+						NOT = { has_role = bpm_character_role_hog }
+					}
+				}
+				order_by = ig_clout
+				position = 0
+				ordered_scope_character = {
+					limit = {
+						bpm_char_can_be_hog = yes
+						is_adult = yes
+						NOT = { has_role = bpm_character_role_hog }
+					}
+					order_by = prominence
+					position = 0
+					bpm_set_character_as_acting_hog = yes
+				}
+			}
+		}
+		else = {
+			ordered_interest_group = {
+				limit = {
+					is_in_government = yes
+				}
+				order_by = ig_clout
+				position = 0
+				save_scope_as = aoe_bpm_acting_ig
+			}
+			create_character = {
+				role = politician
+				age = 23
+				interest_group = scope:aoe_bpm_acting_ig
+				on_created = {
+					bpm_set_character_as_acting_hog = yes
+				}
+			}
+		}
+	}
+}
+
+# Scope: character
+bpm_set_character_as_acting_hog = {
+	save_scope_as = acting_hog_scope
+	owner = {
+		if = {
+			limit = {
+				has_variable = bpm_acting_hog
+			}
+			remove_variable = bpm_acting_hog
+		}
+		aoe_bpm_remove_role = { ROLE = bpm_character_role_acting_hog }
+		set_variable = {
+			name = bpm_acting_hog
+			value = scope:acting_hog_scope
+		}
+		bpm_remove_acting_hog_modifier = yes
+		add_acting_hog_modifier = yes
+	}
+	add_character_role = bpm_character_role_acting_hog
+}
+
+# Scope: country
+bpm_end_acting_hog = {
+	bpm_remove_acting_hog_modifier = yes
+	if = {
+		limit = {
+			has_variable = bpm_acting_hog
+		}
+		remove_variable = bpm_acting_hog
+	}
+	aoe_bpm_remove_role = { ROLE = bpm_character_role_acting_hog }
+}
+
+# Scope: country. Needs scope:acting_hog_scope.
+add_acting_hog_modifier = {
+	if = {
+		limit = {
+			scope:acting_hog_scope ?= { interest_group ?= { is_interest_group_type = ig_landowners } }
+		}
+		add_modifier = { name = modifier_acting_hog_landowners }
+	}
+	else_if = {
+		limit = {
+			scope:acting_hog_scope ?= { interest_group ?= { is_interest_group_type = ig_devout } }
+		}
+		add_modifier = { name = modifier_acting_hog_devout }
+	}
+	else_if = {
+		limit = {
+			scope:acting_hog_scope ?= { interest_group ?= { is_interest_group_type = ig_petty_bourgeoisie } }
+		}
+		add_modifier = { name = modifier_acting_hog_petty_bourgeoisie }
+	}
+	else_if = {
+		limit = {
+			scope:acting_hog_scope ?= { interest_group ?= { is_interest_group_type = ig_industrialists } }
+		}
+		add_modifier = { name = modifier_acting_hog_industrialists }
+	}
+	else_if = {
+		limit = {
+			scope:acting_hog_scope ?= { interest_group ?= { is_interest_group_type = ig_trade_unions } }
+		}
+		add_modifier = { name = modifier_acting_hog_trade_unions }
+	}
+	else_if = {
+		limit = {
+			scope:acting_hog_scope ?= { interest_group ?= { is_interest_group_type = ig_intelligentsia } }
+		}
+		add_modifier = { name = modifier_acting_hog_intelligentsia }
+	}
+	else_if = {
+		limit = {
+			scope:acting_hog_scope ?= { interest_group ?= { is_interest_group_type = ig_armed_forces } }
+		}
+		add_modifier = { name = modifier_acting_hog_armed_forces }
+	}
+	else_if = {
+		limit = {
+			scope:acting_hog_scope ?= { interest_group ?= { is_interest_group_type = ig_rural_folk } }
+		}
+		add_modifier = { name = modifier_acting_hog_rural_folk }
+	}
+	else = {
+		add_modifier = { name = modifier_acting_hog }
+	}
+}
+
+# Scope: country
+aoe_bpm_remove_modifier_if_present = {
+	if = {
+		limit = {
+			has_modifier = $MODIFIER$
+		}
+		remove_modifier = $MODIFIER$
+	}
+}
+
+# Scope: country
+bpm_remove_acting_hog_modifier = {
+	aoe_bpm_remove_modifier_if_present = { MODIFIER = modifier_acting_hog }
+	aoe_bpm_remove_modifier_if_present = { MODIFIER = modifier_acting_hog_landowners }
+	aoe_bpm_remove_modifier_if_present = { MODIFIER = modifier_acting_hog_devout }
+	aoe_bpm_remove_modifier_if_present = { MODIFIER = modifier_acting_hog_petty_bourgeoisie }
+	aoe_bpm_remove_modifier_if_present = { MODIFIER = modifier_acting_hog_industrialists }
+	aoe_bpm_remove_modifier_if_present = { MODIFIER = modifier_acting_hog_trade_unions }
+	aoe_bpm_remove_modifier_if_present = { MODIFIER = modifier_acting_hog_intelligentsia }
+	aoe_bpm_remove_modifier_if_present = { MODIFIER = modifier_acting_hog_armed_forces }
+	aoe_bpm_remove_modifier_if_present = { MODIFIER = modifier_acting_hog_rural_folk }
+}

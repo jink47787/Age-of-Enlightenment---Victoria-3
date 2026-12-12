@@ -1,0 +1,104 @@
+﻿# Character roles from Better Politics Mod 3.0 (common/character_roles/bpm_character_roles.txt).
+# They are only given out by common/scripted_effects/aoe_bpm_hog_effects.txt. When one ends early, on_career_end forgets the
+# holder and the next monthly update picks a successor.
+# Changes from BPM: vanilla icons, and no role is given out automatically (BPM's protégé had auto_assigned = yes).
+
+bpm_character_role_hog = {
+	texture = "gfx/interface/icons/character_role_icons/politician.dds"
+
+	type = politician
+	priority = 95
+
+	auto_assigned = no
+
+	on_career_end = {
+		save_scope_as = aoe_bpm_retiring_hog
+		owner ?= {
+			if = {
+				limit = {
+					var:bpm_headofgov ?= scope:aoe_bpm_retiring_hog
+				}
+				remove_variable = bpm_headofgov
+			}
+		}
+	}
+
+	title_format = from_name
+	title_preposition = "PREP_OF"
+
+	spawn_characters_to_pool = no
+
+	pool_spawn_target_country_wide = {
+		value = 0
+	}
+
+	character_modifier = {
+		character_prominence_add = 80
+	}
+
+	character_background = {
+		texture = "gfx/interface/character_panel/backgrounds/char_role_politician.dds"
+	}
+}
+
+bpm_character_role_acting_hog = {
+	texture = "gfx/interface/icons/character_role_icons/politician.dds"
+
+	priority = 95
+
+	auto_assigned = no
+
+	on_career_end = {
+		save_scope_as = aoe_bpm_retiring_acting_hog
+		owner ?= {
+			if = {
+				limit = {
+					var:bpm_acting_hog ?= scope:aoe_bpm_retiring_acting_hog
+				}
+				remove_variable = bpm_acting_hog
+			}
+		}
+	}
+
+	title_format = from_name
+	title_preposition = "PREP_OF"
+
+	character_modifier = {
+		character_prominence_add = 50
+	}
+
+	character_background = {
+		texture = "gfx/interface/character_panel/backgrounds/char_role_politician.dds"
+	}
+}
+
+bpm_character_role_protege = {
+	texture = "gfx/interface/icons/character_role_icons/heir.dds"
+
+	priority = 79
+
+	auto_assigned = no
+
+	on_career_end = {
+		save_scope_as = aoe_bpm_retiring_protege
+		owner ?= {
+			if = {
+				limit = {
+					var:bpm_hog_heir ?= scope:aoe_bpm_retiring_protege
+				}
+				remove_variable = bpm_hog_heir
+			}
+		}
+	}
+
+	title_format = from_name
+	title_preposition = "PREP_OF"
+
+	character_modifier = {
+		character_prominence_add = 35
+	}
+
+	character_background = {
+		texture = "gfx/interface/character_panel/backgrounds/char_role_politician.dds"
+	}
+}

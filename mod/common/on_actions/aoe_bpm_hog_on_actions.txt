@@ -1,0 +1,87 @@
+﻿# When the head of government is checked again. From Better Politics Mod 3.0 (common/on_actions/BPM_CAB_on_actions.txt and
+# BPM_code_on_actions.txt).
+# Effects are in common/scripted_effects/aoe_bpm_hog_effects.txt.
+
+# Root = Country
+on_monthly_pulse_country = {
+	on_actions = {
+		aoe_bpm_hog_on_monthly_pulse_country
+	}
+}
+
+on_government_reformed = {
+	on_actions = {
+		aoe_bpm_hog_on_government_change
+	}
+}
+
+on_election_campaign_start = {
+	on_actions = {
+		aoe_bpm_hog_on_government_change
+	}
+}
+
+on_election_campaign_end = {
+	on_actions = {
+		aoe_bpm_hog_on_government_change
+	}
+}
+
+# Root = Character
+on_character_death = {
+	on_actions = {
+		aoe_bpm_hog_on_character_death
+	}
+}
+
+aoe_bpm_hog_on_monthly_pulse_country = {
+	effect = {
+		bpm_choose_hog = yes
+		bpm_update_hog_heir = yes
+		bpm_choose_acting_hog = yes
+	}
+	events = {
+		hog_regency.3
+	}
+}
+
+aoe_bpm_hog_on_government_change = {
+	effect = {
+		bpm_choose_hog = yes
+	}
+}
+
+# A protégé takes over at once. Any other successor is picked by the next monthly update, when the game has settled who
+# now leads the interest groups and the country.
+aoe_bpm_hog_on_character_death = {
+	effect = {
+		save_scope_as = aoe_bpm_dead_character
+		owner ?= {
+			if = {
+				limit = {
+					var:bpm_hog_heir ?= scope:aoe_bpm_dead_character
+				}
+				remove_variable = bpm_hog_heir
+			}
+			if = {
+				limit = {
+					var:bpm_acting_hog ?= scope:aoe_bpm_dead_character
+				}
+				remove_variable = bpm_acting_hog
+			}
+			if = {
+				limit = {
+					var:bpm_headofgov ?= scope:aoe_bpm_dead_character
+				}
+				remove_variable = bpm_headofgov
+				if = {
+					limit = {
+						bpm_has_dictatorial_hog = yes
+						aoe_bpm_has_valid_protege = yes
+					}
+					bpm_choose_hog = yes
+				}
+			}
+		}
+	}
+}

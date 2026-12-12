@@ -1,0 +1,55 @@
+﻿# Right-click interactions from Better Politics Mod 3.0 (common/character_interactions/bpm_interactions.txt): appoint and
+# fire the head of government.
+# Changes from BPM: both only work on your own characters (owner ?= scope:actor), firing is not offered on a ruler who is
+# only standing in, and the ruler stands in at once when someone is fired.
+
+bpm_appoint_pm = {
+	icon = "gfx/interface/icons/character_role_icons/politician.dds"
+	clicksound = "event:/SFX/DLC/1.3_ip1/UI/character_invite"
+
+	potential = {
+		owner ?= scope:actor
+		scope:actor = {
+			aoe_bpm_hog_is_appointed = yes
+		}
+		bpm_hog_valid_triggers = yes
+		NOT = { has_role = bpm_character_role_hog }
+	}
+
+	show_requirements = yes
+
+	possible = {
+		bpm_char_can_be_hog = yes
+	}
+
+	effect = {
+		bpm_appoint_as_hog = yes
+	}
+
+	show_confirmation_box = no
+}
+
+bpm_fire_pm = {
+	icon = "gfx/interface/icons/character_role_icons/politician.dds"
+	clicksound = "event:/SFX/DLC/1.3_ip1/UI/character_invite"
+
+	potential = {
+		owner ?= scope:actor
+		scope:actor = {
+			aoe_bpm_hog_is_appointed = yes
+		}
+		has_role = bpm_character_role_hog
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = aoe_bpm_fire_hog_tt
+			scope:actor = {
+				bpm_clear_hog = yes
+				bpm_choose_hog = yes
+			}
+		}
+	}
+
+	show_confirmation_box = no
+}
