@@ -1,0 +1,225 @@
+﻿# AoE port of Better Politics Mod 3.0's State Capacity and Authority values (common/script_values/bpm_auth_values.txt).
+# STATE CAPACITY: the country variable bpm_state_capacity (0-100) moves each month towards bpm_state_capacity_target
+# (common/scripted_effects/aoe_bpm_auth_effects.txt). Shown on the Politics panel's Institutions tab
+# (gui/politics_panel_institutions.gui).
+# AUTHORITY: comes only from the bureaucracy a country produces and from its army. Laws set how much each one gives
+# (country_bpm_auth_authority_per_bureaucracy_add and country_bpm_auth_authority_per_army_size_add).
+# Changes from BPM:
+# - The monthly move stops exactly on the target (BPM compared the capacity with the speed, so it could get stuck).
+# - Decrees lower the target through a state modifier that is summed here (BPM put a country modifier in state decrees).
+# - Authority counts the first part of the bureaucracy and army in full and the rest at a quarter.
+
+# STATE CAPACITY ---------------------------------
+
+# Current State Capacity. The target until the first update sets the variable. Scope: country.
+bpm_state_capacity = {
+	if = {
+		limit = { has_variable = bpm_state_capacity }
+		add = var:bpm_state_capacity
+	}
+	else = {
+		add = bpm_state_capacity_target
+	}
+}
+
+# Target that State Capacity moves towards. Scope: country.
+bpm_state_capacity_target = {
+	add = modifier:country_bpm_auth_state_capacity_target_add
+
+	# RADICALS
+	subtract = {
+		desc = "bpm_state_capacity_target_from_radicals"
+		value = radical_fraction
+		multiply = 100
+		multiply = modifier:country_bpm_auth_state_capacity_loss_from_radicals_add
+	}
+
+	# UNHAPPY INTEREST GROUPS (which ones matter depends on the laws)
+	if = {
+		limit = {
+			modifier:country_bpm_auth_state_capacity_loss_from_aristocrat_ig > 0
+			ig:ig_landowners ?= { ig_approval <= unhappy }
+		}
+		subtract = {
+			desc = "bpm_state_capacity_target_from_aristocrat_unhappy"
+			value = modifier:country_bpm_auth_state_capacity_loss_from_aristocrat_ig
+		}
+	}
+	if = {
+		limit = {
+			modifier:country_bpm_auth_state_capacity_loss_from_bureaucratic_ig > 0
+			ig:ig_petty_bourgeoisie ?= { ig_approval <= unhappy }
+		}
+		subtract = {
+			desc = "bpm_state_capacity_target_from_bureaucratic_unhappy"
+			value = modifier:country_bpm_auth_state_capacity_loss_from_bureaucratic_ig
+		}
+	}
+	if = {
+		limit = {
+			modifier:country_bpm_auth_state_capacity_loss_from_military_ig > 0
+			ig:ig_armed_forces ?= { ig_approval <= unhappy }
+		}
+		subtract = {
+			desc = "bpm_state_capacity_target_from_military_unhappy"
+			value = modifier:country_bpm_auth_state_capacity_loss_from_military_ig
+		}
+	}
+
+	# DECREES
+	if = {
+		limit = { bpm_state_capacity_from_decrees < 0 }
+		add = {
+			desc = "bpm_state_capacity_target_from_decrees"
+			value = bpm_state_capacity_from_decrees
+		}
+	}
+
+	min = 0
+	max = 100
+}
+
+# What the decrees in all of the country's states add up to (negative). Scope: country.
+bpm_state_capacity_from_decrees = {
+	every_scope_state = {
+		add = modifier:state_bpm_auth_state_capacity_target_add
+	}
+}
+
+# The most State Capacity can move in a month, before the recovery modifier. Scope: country.
+bpm_state_capacity_trend = {
+	add = modifier:country_bpm_auth_state_capacity_trend_add
+	min = 0
+}
+
+# The change State Capacity will make this month: negative when falling, 0 on the target. Scope: country.
+bpm_state_capacity_trend_signed = {
+	if = {
+		limit = { bpm_state_capacity > bpm_state_capacity_target }
+		subtract = {
+			value = bpm_state_capacity_trend
+			max = {
+				value = bpm_state_capacity
+				subtract = bpm_state_capacity_target
+			}
+		}
+	}
+	else_if = {
+		limit = { bpm_state_capacity < bpm_state_capacity_target }
+		add = {
+			value = bpm_state_capacity_trend
+			multiply = {
+				value = 1
+				add = modifier:country_bpm_auth_state_capacity_trend_positive_mult
+			}
+			min = 0
+			max = {
+				value = bpm_state_capacity_target
+				subtract = bpm_state_capacity
+			}
+		}
+	}
+}
+
+# How full each quarter of the bar is (0-1), now and at the target. For the GUI.
+bpm_state_capacity_lv1 = {
+	value = bpm_state_capacity
+	divide = 25
+	min = 0
+	max = 1
+}
+bpm_state_capacity_lv2 = {
+	value = bpm_state_capacity
+	subtract = 25
+	divide = 25
+	min = 0
+	max = 1
+}
+bpm_state_capacity_lv3 = {
+	value = bpm_state_capacity
+	subtract = 50
+	divide = 25
+	min = 0
+	max = 1
+}
+bpm_state_capacity_lv4 = {
+	value = bpm_state_capacity
+	subtract = 75
+	divide = 25
+	min = 0
+	max = 1
+}
+bpm_state_capacity_target_lv1 = {
+	value = bpm_state_capacity_target
+	divide = 25
+	min = 0
+	max = 1
+}
+bpm_state_capacity_target_lv2 = {
+	value = bpm_state_capacity_target
+	subtract = 25
+	divide = 25
+	min = 0
+	max = 1
+}
+bpm_state_capacity_target_lv3 = {
+	value = bpm_state_capacity_target
+	subtract = 50
+	divide = 25
+	min = 0
+	max = 1
+}
+bpm_state_capacity_target_lv4 = {
+	value = bpm_state_capacity_target
+	subtract = 75
+	divide = 25
+	min = 0
+	max = 1
+}
+
+# AUTHORITY ---------------------------------
+
+# Bureaucracy and battalions up to these numbers count in full; everything above them counts for a quarter.
+bpm_auth_full_bureaucracy = 200
+bpm_auth_full_army_size = 50
+
+# Scope: country. Every country produces at least its base 100 bureaucracy; the minimum only covers the first day,
+# before the game has worked out what is produced.
+bpm_auth_counted_bureaucracy = {
+	value = produced_bureaucracy
+	min = 100
+	if = {
+		limit = { produced_bureaucracy > bpm_auth_full_bureaucracy }
+		subtract = {
+			value = produced_bureaucracy
+			subtract = bpm_auth_full_bureaucracy
+			multiply = 0.75
+		}
+	}
+}
+
+bpm_auth_counted_army_size = {
+	value = army_size
+	if = {
+		limit = { army_size > bpm_auth_full_army_size }
+		subtract = {
+			value = army_size
+			subtract = bpm_auth_full_army_size
+			multiply = 0.75
+		}
+	}
+}
+
+bpm_auth_authority_from_bureaucracy = {
+	value = bpm_auth_counted_bureaucracy
+	multiply = modifier:country_bpm_auth_authority_per_bureaucracy_add
+	min = 0
+	round = yes
+}
+
+bpm_auth_authority_from_army = {
+	value = bpm_auth_counted_army_size
+	multiply = modifier:country_bpm_auth_authority_per_army_size_add
+	min = 0
+	round = yes
+}

@@ -1,0 +1,97 @@
+﻿# AoE port of Better Politics Mod 3.0's State Capacity and Authority effects (common/scripted_effects/bpm_authority_effects.txt).
+# Values are in common/script_values/aoe_bpm_auth_values.txt, modifiers in common/static_modifiers/aoe_bpm_auth_modifiers.txt.
+# Changes from BPM:
+# - Updated once a month (BPM: once a week through a journal entry).
+# - Below 25 the penalties carry on from where the 25-50 band ends (in BPM they almost vanished just below 25).
+# - Events change bpm_state_capacity itself (BPM's helpers changed a variable nothing reads).
+# - Authority from the army and bureaucracy is refreshed every month (BPM set it once at the start).
+
+# Monthly update, called from common/on_actions/aoe_bpm_politics_on_actions.txt. Scope: country.
+bpm_auth_update_state_capacity = {
+	if = {
+		limit = { NOT = { has_variable = bpm_state_capacity } }
+		set_variable = { name = bpm_state_capacity value = bpm_state_capacity_target }
+	}
+	else = {
+		change_variable = {
+			name = bpm_state_capacity
+			add = bpm_state_capacity_trend_signed
+		}
+	}
+
+	clamp_variable = {
+		name = bpm_state_capacity
+		min = 0 max = 100
+	}
+
+	bpm_auth_update_state_capacity_modifiers = yes
+}
+
+# Penalties for low State Capacity. Scope: country.
+# 50 down to 25: bpm_low_statecap grows from nothing to full. 25 down to 0: bpm_very_low_statecap grows on top of it.
+bpm_auth_update_state_capacity_modifiers = {
+	remove_modifier = bpm_low_statecap
+	remove_modifier = bpm_very_low_statecap
+
+	if = {
+		limit = { var:bpm_state_capacity < 25 }
+		add_modifier = { name = bpm_low_statecap }
+		add_modifier = {
+			name = bpm_very_low_statecap
+			multiplier = {
+				value = 25
+				subtract = var:bpm_state_capacity
+				divide = 25
+			}
+		}
+	}
+	else_if = {
+		limit = { var:bpm_state_capacity < 50 }
+		add_modifier = {
+			name = bpm_low_statecap
+			multiplier = {
+				value = 50
+				subtract = var:bpm_state_capacity
+				divide = 25
+			}
+		}
+	}
+}
+
+# Takes $AMOUNT$ State Capacity away at once. Scope: country.
+bpm_auth_lose_state_capacity = {
+	if = {
+		limit = { NOT = { has_variable = bpm_state_capacity } }
+		set_variable = { name = bpm_state_capacity value = bpm_state_capacity_target }
+	}
+	change_variable = {
+		name = bpm_state_capacity
+		subtract = $AMOUNT$
+	}
+	clamp_variable = {
+		name = bpm_state_capacity
+		min = 0 max = 100
+	}
+	bpm_auth_update_state_capacity_modifiers = yes
+}
+
+# Authority from the bureaucracy produced and from the army, at the rates set by the laws. Scope: country.
+bpm_auth_update_authority = {
+	remove_modifier = bpm_auth_buro_to_auth_modifier
+	remove_modifier = bpm_auth_army_to_auth_modifier
+
+	if = {
+		limit = { bpm_auth_authority_from_bureaucracy > 0 }
+		add_modifier = {
+			name = bpm_auth_buro_to_auth_modifier
+			multiplier = bpm_auth_authority_from_bureaucracy
+		}
+	}
+	if = {
+		limit = { bpm_auth_authority_from_army > 0 }
+		add_modifier = {
+			name = bpm_auth_army_to_auth_modifier
+			multiplier = bpm_auth_authority_from_army
+		}
+	}
+}

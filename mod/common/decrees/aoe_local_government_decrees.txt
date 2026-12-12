@@ -33,6 +33,7 @@ decree_aoe_confirm_local_privileges = {
 	modifier = {
 		state_turmoil_effects_mult = -0.25
 		state_tax_collection_mult = -0.15
+		state_bpm_auth_state_capacity_target_add = -1
 	}
 	cost = 50
 
@@ -63,6 +64,7 @@ decree_aoe_dispatch_intendant = {
 		state_tax_capacity_add = 25
 		state_tax_waste_add = -0.10
 		state_construction_mult = 0.10
+		state_bpm_auth_state_capacity_target_add = -2
 	}
 	cost = 100
 
@@ -84,6 +86,7 @@ decree_aoe_municipal_charter = {
 	modifier = {
 		state_migration_pull_mult = 0.15
 		state_infrastructure_add = 2
+		state_bpm_auth_state_capacity_target_add = -1
 	}
 	cost = 75
 
@@ -106,6 +109,7 @@ decree_aoe_central_commissioners = {
 		building_group_bg_government_throughput_add = 0.15
 		state_incorporation_speed_mult = 0.25
 		state_political_strength_from_wealth_mult = -0.10
+		state_bpm_auth_state_capacity_target_add = -2
 	}
 	cost = 100
 
@@ -132,6 +136,7 @@ decree_aoe_citizen_militia = {
 		state_conscription_rate_mult = 0.15
 		state_loyalists_from_political_movements_mult = 0.15
 		state_political_strength_from_wealth_mult = 0.10
+		state_bpm_auth_state_capacity_target_add = -1
 	}
 	cost = 50
 

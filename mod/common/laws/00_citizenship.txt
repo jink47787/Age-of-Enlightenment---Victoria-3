@@ -44,7 +44,7 @@ law_subjecthood = {
 	}
 
 	modifier = {
-		country_authority_add = 100
+		country_bpm_auth_authority_per_bureaucracy_add = 0.5
 		state_assimilation_mult = -0.25
 		country_support_separatism_resistance_mult = -0.5
 		country_support_separatism_strength_mult = -0.5
@@ -165,7 +165,7 @@ law_strat_aristo = {
 	}
 
 	modifier = {
-		country_authority_add = 100
+		country_bpm_auth_authority_per_bureaucracy_add = 0.5
 		state_assimilation_mult = -0.25
 		country_support_separatism_resistance_mult = -0.5
 		country_support_separatism_strength_mult = -0.5
@@ -286,7 +286,7 @@ law_state_service_aristo = {
 	}
 
 	modifier = {
-		country_authority_add = 100
+		country_bpm_auth_authority_per_bureaucracy_add = 0.5
 		state_assimilation_mult = -0.25
 		country_support_separatism_resistance_mult = -0.5
 		country_support_separatism_strength_mult = -0.5
@@ -410,7 +410,7 @@ law_middling_sort_represented = {
 
 	modifier = {
 		
-		country_authority_add = 100
+		country_bpm_auth_authority_per_bureaucracy_add = 0.5
 		state_assimilation_mult = -0.25
 		country_support_separatism_resistance_mult = -0.5
 		country_support_separatism_strength_mult = -0.5
@@ -528,7 +528,7 @@ law_ethnostate = {
 	}
 
 	modifier = {
-		country_authority_add = 200
+		country_bpm_auth_authority_per_bureaucracy_add = 1
 		country_support_separatism_resistance_mult = -0.5
 		country_support_separatism_strength_mult = 0.5
 
@@ -653,7 +653,7 @@ law_national_supremacy = {
 	}
 
 	modifier = {
-		country_authority_add = 150
+		country_bpm_auth_authority_per_bureaucracy_add = 0.75
 		country_support_separatism_resistance_mult = -0.25
 		country_support_separatism_strength_mult = 0.25
 
@@ -784,7 +784,7 @@ law_racial_segregation = {
 	}
 
 	modifier = {
-		country_authority_add = 100
+		country_bpm_auth_authority_per_bureaucracy_add = 0.5
 
 		#If primary culture, only apply this value
 		country_acceptance_primary_culture_add = 100
@@ -912,7 +912,7 @@ law_cultural_exclusion = {
 	}
 
 	modifier = {
-		country_authority_add = 50
+		country_bpm_auth_authority_per_bureaucracy_add = 0.25
 		country_support_separatism_resistance_mult = 0.25
 		country_support_separatism_strength_mult = -0.25
 

@@ -19,7 +19,8 @@ law_chiefdom = {
 
 	modifier = {
 		country_legitimacy_headofstate_add = 20
-		country_authority_add = 100
+		country_bpm_auth_authority_per_bureaucracy_add = 0.5
+		country_bpm_auth_authority_per_army_size_add = 1
 	}
 
 	ai_enact_weight_modifier = { #Petitions
@@ -75,7 +76,8 @@ law_monarchy = {
 		country_legitimacy_headofstate_add = 20
 		country_legitimacy_ideological_incoherence_mult = 0.1
 		country_aristocrats_pol_str_mult = 0.25
-		country_authority_add = 200
+		country_bpm_auth_authority_per_bureaucracy_add = 1
+		country_bpm_auth_authority_per_army_size_add = 2
 	}
 
 	ai_will_do = {
@@ -315,7 +317,8 @@ law_elective_monarchy = {
 		country_legitimacy_headofstate_add = 10
 		country_legitimacy_ideological_incoherence_mult = 0.1
 		country_aristocrats_pol_str_mult = 0.25
-		country_authority_add = 100
+		country_bpm_auth_authority_per_bureaucracy_add = 0.5
+		country_bpm_auth_authority_per_army_size_add = 1
 	}
 
 	ai_enact_weight_modifier = { #Petitions
@@ -360,7 +363,8 @@ law_colonial_administration = {
 		country_legitimacy_ideological_incoherence_mult = 0.2
 		country_bureaucrats_pol_str_mult = 1
 		country_officers_pol_str_mult = 1
-		country_authority_add = 100
+		country_bpm_auth_authority_per_bureaucracy_add = 0.5
+		country_bpm_auth_authority_per_army_size_add = 1
 	}
 
 	ai_will_do = {
@@ -409,7 +413,8 @@ law_presidential_republic = {
 		country_legitimacy_headofstate_add = 10
 		country_legitimacy_govt_total_votes_add = 10
 		country_legitimacy_ideological_incoherence_mult = 0.2
-		country_authority_add = 100
+		country_bpm_auth_authority_per_bureaucracy_add = 0.5
+		country_bpm_auth_authority_per_army_size_add = 1
 	}
 
 	on_activate = {
@@ -760,7 +765,8 @@ law_theocracy = {
 		country_legitimacy_headofstate_add = 20
 		country_legitimacy_ideological_incoherence_mult = 0.1
 		interest_group_ig_devout_pol_str_mult = 0.25
-		country_authority_add = 200
+		country_bpm_auth_authority_per_bureaucracy_add = 1
+		country_bpm_auth_authority_per_army_size_add = 2
 	}
 
 	ai_will_do = {
@@ -1043,7 +1049,8 @@ law_corporate_state = {
 	modifier = {
 		country_legitimacy_govt_size_add = 2
 		country_legitimacy_ideological_incoherence_mult = -0.25
-		country_authority_add = 100
+		country_bpm_auth_authority_per_bureaucracy_add = 0.5
+		country_bpm_auth_authority_per_army_size_add = 1
 		interest_group_ig_petty_bourgeoisie_pol_str_mult = 0.25
 	}
 
@@ -1126,7 +1133,8 @@ law_social_monarchy = {
 		country_legitimacy_headofstate_add = 10
 		country_legitimacy_govt_size_add = 1
 		country_legitimacy_ideological_incoherence_mult = -0.10
-		country_authority_add = 100
+		country_bpm_auth_authority_per_bureaucracy_add = 0.5
+		country_bpm_auth_authority_per_army_size_add = 1
 		interest_group_ig_petty_bourgeoisie_pol_str_mult = 0.25
 	}
 

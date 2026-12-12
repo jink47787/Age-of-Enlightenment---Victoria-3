@@ -11,3 +11,8 @@ concept_bpm_politically_stagnant = {}
 # Text for these is in localization/english/aoe_bpm_government_l_english.yml.
 concept_bpm_head_of_government = {}
 concept_bpm_acting_hog = {}
+
+# Text for this is in localization/english/aoe_bpm_auth_l_english.yml.
+concept_bpm_state_capacity = {
+	is_loading_tip = yes
+}

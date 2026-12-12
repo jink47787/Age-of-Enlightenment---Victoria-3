@@ -1,0 +1,11 @@
+﻿# Defines for the AoE port of Better Politics Mod 3.0 (common/defines/BPM_defines.txt).
+
+NPolitics = {
+	IG_SUPPRESSION_COST = 300						# The amount of AUT it costs to Suppress a movement (vanilla 200)
+	MOVEMENT_RADICALISM_FROM_SUPPRESSION = 0.25		# Suppressed movements become this much more radical (vanilla 0)
+	MOVEMENT_RADICALISM_FROM_BOLSTERING = -0.1		# Bolstered movements become this much less radical (vanilla 0)
+}
+
+NCharacters = {
+	POPULARITY_AUTHORITY_FACTOR = 0					# Authority comes only from the bureaucracy and the army, not from the ruler's popularity (vanilla 1)
+}

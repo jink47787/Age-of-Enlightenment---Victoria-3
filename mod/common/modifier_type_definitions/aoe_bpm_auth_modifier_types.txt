@@ -1,0 +1,93 @@
+﻿# Modifier types for State Capacity and Authority, from Better Politics Mod 3.0
+# (common/modifier_type_definitions/BPM_auth_modifiers.txt). Used by common/script_values/aoe_bpm_auth_values.txt.
+
+# AUTHORITY ---------------------------------
+
+# Authority for each point of bureaucracy produced
+country_bpm_auth_authority_per_bureaucracy_add = {
+	decimals = 2
+	color = good
+	game_data = {
+		ai_value = 0
+	}
+}
+
+# Authority for each battalion in the army
+country_bpm_auth_authority_per_army_size_add = {
+	decimals = 2
+	color = good
+	game_data = {
+		ai_value = 0
+	}
+}
+
+# STATE CAPACITY ---------------------------------
+
+country_bpm_auth_state_capacity_target_add = {
+	decimals = 0
+	color = good
+	game_data = {
+		ai_value = 0
+	}
+}
+
+# For decrees: changes the target of the country that owns the state
+state_bpm_auth_state_capacity_target_add = {
+	decimals = 0
+	color = good
+	game_data = {
+		ai_value = 0
+	}
+}
+
+# Points a month
+country_bpm_auth_state_capacity_trend_add = {
+	decimals = 1
+	color = neutral
+	game_data = {
+		ai_value = 0
+	}
+}
+
+country_bpm_auth_state_capacity_trend_positive_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+	game_data = {
+		ai_value = 0
+	}
+}
+
+# Points lost for every 1% of the population that is radical
+country_bpm_auth_state_capacity_loss_from_radicals_add = {
+	decimals = 2
+	color = bad
+	game_data = {
+		ai_value = 0
+	}
+}
+
+# Points lost while the interest group is unhappy
+country_bpm_auth_state_capacity_loss_from_aristocrat_ig = {
+	decimals = 0
+	color = bad
+	game_data = {
+		ai_value = 0
+	}
+}
+
+country_bpm_auth_state_capacity_loss_from_bureaucratic_ig = {
+	decimals = 0
+	color = bad
+	game_data = {
+		ai_value = 0
+	}
+}
+
+country_bpm_auth_state_capacity_loss_from_military_ig = {
+	decimals = 0
+	color = bad
+	game_data = {
+		ai_value = 0
+	}
+}

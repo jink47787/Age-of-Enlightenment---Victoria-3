@@ -12,15 +12,15 @@
 
  # Decree concepts (hover text in the Local Government law tooltips)
  concept_aoe_decree_confirm_local_privileges: "Confirm Local Privileges"
- concept_aoe_decree_confirm_local_privileges_desc: "The crown confirms the customary rights and tax exemptions of the province's estates, buying their goodwill with revenue.\n\n#P -25%#! Turmoil Effects\n#N -15%#! Tax Collection"
+ concept_aoe_decree_confirm_local_privileges_desc: "The crown confirms the customary rights and tax exemptions of the province's estates, buying their goodwill with revenue.\n\n#P -25%#! Turmoil Effects\n#N -15%#! Tax Collection\n#N -1#! [concept_bpm_state_capacity] Target"
  concept_aoe_decree_dispatch_intendant: "Dispatch an Intendant"
- concept_aoe_decree_dispatch_intendant_desc: "A royal official is sent to run the province's taxes, works and justice in the crown's name.\n\n#P +25#! Tax Capacity\n#P -10%#! Tax Waste\n#P +10%#! Construction"
+ concept_aoe_decree_dispatch_intendant_desc: "A royal official is sent to run the province's taxes, works and justice in the crown's name.\n\n#P +25#! Tax Capacity\n#P -10%#! Tax Waste\n#P +10%#! Construction\n#N -2#! [concept_bpm_state_capacity] Target"
  concept_aoe_decree_municipal_charter: "Grant Municipal Charter"
- concept_aoe_decree_municipal_charter_desc: "The province's towns receive charters to govern their own trade, roads and watch.\n\n#P +15%#! Migration Pull\n#P +2#! Infrastructure"
+ concept_aoe_decree_municipal_charter_desc: "The province's towns receive charters to govern their own trade, roads and watch.\n\n#P +15%#! Migration Pull\n#P +2#! Infrastructure\n#N -1#! [concept_bpm_state_capacity] Target"
  concept_aoe_decree_central_commissioners: "Central Commissioners"
- concept_aoe_decree_central_commissioners_desc: "Officials sent from the capital take over the province's records, courts and accounts. Local notables find that their wealth no longer buys them a say.\n\n#P +15%#! Government Building Throughput\n#P +25%#! Incorporation Speed\n#N -10%#! Political Strength from Wealth"
+ concept_aoe_decree_central_commissioners_desc: "Officials sent from the capital take over the province's records, courts and accounts. Local notables find that their wealth no longer buys them a say.\n\n#P +15%#! Government Building Throughput\n#P +25%#! Incorporation Speed\n#N -10%#! Political Strength from Wealth\n#N -2#! [concept_bpm_state_capacity] Target"
  concept_aoe_decree_citizen_militia: "Citizen Militia"
- concept_aoe_decree_citizen_militia_desc: "The province's propertied citizens arm and drill for its defence, and expect a voice in its affairs in return.\n\n#P +15%#! Conscription Rate\n#P +15%#! Loyalists from Political Movements\n#P +10%#! Political Strength from Wealth"
+ concept_aoe_decree_citizen_militia_desc: "The province's propertied citizens arm and drill for its defence, and expect a voice in its affairs in return.\n\n#P +15%#! Conscription Rate\n#P +15%#! Loyalists from Political Movements\n#P +10%#! Political Strength from Wealth\n#N -1#! [concept_bpm_state_capacity] Target"
 
  concept_aoe_governor_law: "Governor Law"
  concept_aoe_governor_law_desc: "The State Bureaucracy law, which decides how the governors of your provinces are chosen: by inheritance, for life, by appointment from the capital, or by election.\n\nUnder State Subservient and Self-Governance it decides which [concept_decree] your Local Government law gives. Hereditary, Crownland Diets and Lifetime Governors always give Confirm Local Privileges."

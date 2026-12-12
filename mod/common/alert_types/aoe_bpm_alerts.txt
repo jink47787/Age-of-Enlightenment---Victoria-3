@@ -1,0 +1,28 @@
+﻿# State Capacity alerts, from Better Politics Mod 3.0 (common/alert_types/bpm_alerts.txt), with vanilla icons.
+# Change from BPM: there is also an alert at the worst level.
+
+bpm_low_state_capacity_alert = {
+	script_context = player_country
+	texture = "gfx/interface/icons/alert_icons/low_legitimacy.dds"
+
+	valid = {
+		bpm_low_state_capacity = yes
+	}
+
+	open_panel = politics|institutions
+	type = alert
+	color = yellow
+}
+
+bpm_very_low_state_capacity_alert = {
+	script_context = player_country
+	texture = "gfx/interface/icons/alert_icons/radicalized.dds"
+
+	valid = {
+		bpm_very_low_state_capacity = yes
+	}
+
+	open_panel = politics|institutions
+	type = alert
+	color = red
+}

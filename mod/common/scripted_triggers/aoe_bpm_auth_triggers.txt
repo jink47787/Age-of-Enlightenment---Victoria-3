@@ -1,0 +1,24 @@
+﻿# State Capacity levels, from Better Politics Mod 3.0 (common/scripted_triggers/bpm_authority_triggers.txt). Scope: country.
+# Used by common/alert_types/aoe_bpm_alerts.txt and common/customizable_localization/aoe_bpm_auth_levels.txt.
+
+# 0 - 25: Collapsed
+bpm_very_low_state_capacity = {
+	bpm_state_capacity <= 25
+}
+
+# 25 - 50: Fragile
+bpm_low_state_capacity = {
+	bpm_state_capacity > 25
+	bpm_state_capacity <= 50
+}
+
+# 50 - 75: Strained
+bpm_medium_state_capacity = {
+	bpm_state_capacity > 50
+	bpm_state_capacity <= 75
+}
+
+# 75 - 100: Stable
+bpm_high_state_capacity = {
+	bpm_state_capacity > 75
+}

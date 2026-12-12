@@ -1,0 +1,67 @@
+﻿l_english:
+ # STATE CAPACITY AND AUTHORITY
+ # From Better Politics Mod 3.0 localization/english (BPM_authority_l_english.yml, BPM_modifiers_l_english.yml), rewritten to match
+ # what AoE's version does. Values: common/script_values/aoe_bpm_auth_values.txt. Shown by gui/politics_panel_institutions.gui.
+
+ # Concept
+ concept_bpm_state_capacity:0 "State Capacity"
+ concept_bpm_state_capacity_desc:0 "$concept_bpm_state_capacity$ shows how well your government can still keep control, from #v 0#! to #v 100#!. Each month it moves towards a target. The target is lowered by [Concept('concept_radical', 'Radicals')], by [Concept('concept_decree', 'Decrees')] and by unhappy [Concept('concept_interest_group', 'Interest Groups')] that your [Concept('concept_law', 'Laws')] depend on.\n\n$bpm_state_capacity_bands$"
+ bpm_state_capacity_bands:0 "@warning! Effects:\n  Above #v 50#!: no effect\n  From #v 50#! down to #v 25#!: up to #N +50%#! Radicals from Political Movements and #N -50%#! recovery speed\n  From #v 25#! down to #v 0#!: up to #N +100%#! Radicals from Political Movements and #N -90%#! recovery speed\n\nGoing bankrupt costs #v 20#! points at once."
+
+ # Levels
+ bpm_auth_state_capacity_level_very_low:0 "Collapsed"
+ bpm_auth_state_capacity_level_low:0 "Fragile"
+ bpm_auth_state_capacity_level_medium:0 "Strained"
+ bpm_auth_state_capacity_level_high:0 "Stable"
+
+ # Tooltip on the Institutions tab
+ bpm_state_capacity_tooltip:0 "#header $concept_bpm_state_capacity$#!: [GetPlayer.GetCustom('bpm_auth_state_capacity_level')], [GetPlayer.MakeScope.ScriptValue('bpm_state_capacity')|v1]\n$TOOLTIP_DELIMITER$\nMoving towards [GetPlayer.MakeScope.ScriptValue('bpm_state_capacity_target')|v1] due to:#indent_newline:4 $bpm_state_capacity_target_tt$#!\n\nThis month it changes by [GetPlayer.MakeScope.ScriptValue('bpm_state_capacity_trend_signed')|+=1]. It can move by up to [GetPlayer.MakeScope.ScriptValue('bpm_state_capacity_trend')|v1] a month.$bpm_state_capacity_recovery_tt$\n\n$bpm_state_capacity_bands$"
+ bpm_state_capacity_target_tt:0 "\n[GetPlayer.GetModifier.GetDescFor('country_bpm_auth_state_capacity_target_add')][AddTextIf(Not(StringIsEmpty(GetPlayer.MakeScope.GetScriptValueDesc('bpm_state_capacity_target'))), '\n')][GetPlayer.MakeScope.GetScriptValueDesc('bpm_state_capacity_target')]"
+ bpm_state_capacity_recovery_tt:0 "[AddTextIf(Not(StringIsEmpty(GetPlayer.GetModifier.GetDescFor('country_bpm_auth_state_capacity_trend_positive_mult'))), Concatenate('\n', GetPlayer.GetModifier.GetDescFor('country_bpm_auth_state_capacity_trend_positive_mult')))]"
+
+ # Lines in the target breakdown
+ bpm_state_capacity_target_from_radicals:0 "[Concept('concept_radical', 'Radicals')]"
+ bpm_state_capacity_target_from_decrees:0 "[Concept('concept_decree', 'Decrees')]"
+ bpm_state_capacity_target_from_aristocrat_unhappy:0 "Unhappy [GetInterestGroupVariant('ig_landowners',GetPlayer).GetNameWithCountryVariant]"
+ bpm_state_capacity_target_from_bureaucratic_unhappy:0 "Unhappy [GetInterestGroupVariant('ig_petty_bourgeoisie',GetPlayer).GetNameWithCountryVariant]"
+ bpm_state_capacity_target_from_military_unhappy:0 "Unhappy [GetInterestGroupVariant('ig_armed_forces',GetPlayer).GetNameWithCountryVariant]"
+
+ # Static modifiers
+ bpm_low_statecap:0 "Fragile [concept_bpm_state_capacity]"
+ bpm_very_low_statecap:0 "Collapsed [concept_bpm_state_capacity]"
+ bpm_auth_buro_to_auth_modifier:0 "Authority from Bureaucracy"
+ bpm_auth_army_to_auth_modifier:0 "Authority from Army"
+
+ # Modifier types: State Capacity
+ country_bpm_auth_state_capacity_target_add:0 "[concept_bpm_state_capacity] Target"
+ country_bpm_auth_state_capacity_target_add_desc:0 "The value [concept_bpm_state_capacity] moves towards."
+ state_bpm_auth_state_capacity_target_add:0 "[concept_bpm_state_capacity] Target in our [concept_country]"
+ state_bpm_auth_state_capacity_target_add_desc:0 "The effect this [concept_state] has on the target of our [concept_bpm_state_capacity]."
+ country_bpm_auth_state_capacity_trend_add:0 "Monthly [concept_bpm_state_capacity] Change"
+ country_bpm_auth_state_capacity_trend_add_desc:0 "The most [concept_bpm_state_capacity] can move towards its target in a month."
+ country_bpm_auth_state_capacity_trend_positive_mult:0 "[concept_bpm_state_capacity] Recovery Speed"
+ country_bpm_auth_state_capacity_trend_positive_mult_desc:0 "How fast [concept_bpm_state_capacity] rises when it is below its target."
+ country_bpm_auth_state_capacity_loss_from_radicals_add:0 "[concept_bpm_state_capacity] lost per 1% [Concept('concept_radical', 'Radicals')]"
+ country_bpm_auth_state_capacity_loss_from_radicals_add_desc:0 "How much the target of our [concept_bpm_state_capacity] falls for every 1% of our population that is radical."
+ country_bpm_auth_state_capacity_loss_from_aristocrat_ig:0 "[concept_bpm_state_capacity] lost while the [GetInterestGroupVariant('ig_landowners',GetPlayer).GetNameWithCountryVariant] are unhappy"
+ country_bpm_auth_state_capacity_loss_from_aristocrat_ig_desc:0 "How much the target of our [concept_bpm_state_capacity] falls while this [concept_interest_group] is unhappy."
+ country_bpm_auth_state_capacity_loss_from_bureaucratic_ig:0 "[concept_bpm_state_capacity] lost while the [GetInterestGroupVariant('ig_petty_bourgeoisie',GetPlayer).GetNameWithCountryVariant] are unhappy"
+ country_bpm_auth_state_capacity_loss_from_bureaucratic_ig_desc:0 "How much the target of our [concept_bpm_state_capacity] falls while this [concept_interest_group] is unhappy."
+ country_bpm_auth_state_capacity_loss_from_military_ig:0 "[concept_bpm_state_capacity] lost while the [GetInterestGroupVariant('ig_armed_forces',GetPlayer).GetNameWithCountryVariant] are unhappy"
+ country_bpm_auth_state_capacity_loss_from_military_ig_desc:0 "How much the target of our [concept_bpm_state_capacity] falls while this [concept_interest_group] is unhappy."
+
+ # Modifier types: Authority
+ country_bpm_auth_authority_per_bureaucracy_add:0 "@aut![Nbsp][concept_authority] per @bur![Nbsp][concept_bureaucracy] produced"
+ country_bpm_auth_authority_per_bureaucracy_add_desc:0 "How much @aut![Nbsp][concept_authority] we get for each point of @bur![Nbsp][concept_bureaucracy] we produce, used or not. The first [GetPlayer.MakeScope.ScriptValue('bpm_auth_full_bureaucracy')|v0] count in full, everything above that for a quarter. Updated every month."
+ country_bpm_auth_authority_per_army_size_add:0 "@aut![Nbsp][concept_authority] per [concept_battalion]"
+ country_bpm_auth_authority_per_army_size_add_desc:0 "How much @aut![Nbsp][concept_authority] we get for each [concept_battalion] in our army. The first [GetPlayer.MakeScope.ScriptValue('bpm_auth_full_army_size')|v0] count in full, everything above that for a quarter. Updated every month."
+
+ # Alerts
+ alert_bpm_low_state_capacity_alert_name:0 "Fragile $concept_bpm_state_capacity$"
+ alert_bpm_low_state_capacity_alert_desc:0 "Our [concept_bpm_state_capacity] has fallen to [GetPlayer.MakeScope.ScriptValue('bpm_state_capacity')|v0]. Below #v 50#!, [Concept('concept_political_movement', 'Political Movements')] create more [Concept('concept_radical', 'Radicals')] and [concept_bpm_state_capacity] recovers more slowly."
+ alert_bpm_low_state_capacity_alert_hint:0 "Remove [Concept('concept_decree', 'Decrees')], win back unhappy [Concept('concept_interest_group', 'Interest Groups')] that our [Concept('concept_law', 'Laws')] depend on, and reduce the number of [Concept('concept_radical', 'Radicals')]. The Institutions tab of the Politics Panel shows what lowers it."
+ alert_bpm_low_state_capacity_alert_action:0 "Politics Panel"
+ alert_bpm_very_low_state_capacity_alert_name:0 "Collapsed $concept_bpm_state_capacity$"
+ alert_bpm_very_low_state_capacity_alert_desc:0 "Our [concept_bpm_state_capacity] has fallen to [GetPlayer.MakeScope.ScriptValue('bpm_state_capacity')|v0]. [Concept('concept_political_movement', 'Political Movements')] now create far more [Concept('concept_radical', 'Radicals')], and [concept_bpm_state_capacity] barely recovers."
+ alert_bpm_very_low_state_capacity_alert_hint:0 "$alert_bpm_low_state_capacity_alert_hint$"
+ alert_bpm_very_low_state_capacity_alert_action:0 "Politics Panel"

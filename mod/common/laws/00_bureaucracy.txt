@@ -18,6 +18,7 @@
 	modifier = {
 		state_bureaucracy_population_base_cost_factor_mult = -0.25
 		country_aristocrats_pol_str_mult = 0.25
+		country_bpm_auth_state_capacity_loss_from_aristocrat_ig = 20
 	}
 
 	on_enact = {
@@ -72,6 +73,7 @@ law_crownland_diets = {
 	modifier = {
 		state_bureaucracy_population_base_cost_factor_mult = -0.25
 		country_aristocrats_pol_str_mult = 0.10
+		country_bpm_auth_state_capacity_loss_from_aristocrat_ig = 20
 	}
 
 	on_enact = {
@@ -115,6 +117,7 @@ law_lifetime_appointed = {
 	modifier = {
 		state_bureaucracy_population_base_cost_factor_mult = -0.25
 		country_aristocrats_pol_str_mult = 0.25
+		country_bpm_auth_state_capacity_loss_from_aristocrat_ig = 20
 	}
 
 	on_enact = {
@@ -154,6 +157,7 @@ law_appointed_bureaucrats = {
 	modifier = {
 		country_bureaucrats_pol_str_mult = 0.25
 		state_tax_capacity_mult = 0.25
+		country_bpm_auth_state_capacity_loss_from_bureaucratic_ig = 10
 	}
 
 	on_enact = {
@@ -224,6 +228,7 @@ law_elected_bureaucrats = {
 
 	modifier = {
 		country_bureaucracy_investment_cost_factor_mult = -0.15
+		country_bpm_auth_state_capacity_loss_from_bureaucratic_ig = 5
 	}
 
 	ai_enact_weight_modifier = { #Petitions

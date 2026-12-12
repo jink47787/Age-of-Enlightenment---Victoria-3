@@ -1,0 +1,118 @@
+﻿# State Capacity and Authority modifiers for the AoE port of Better Politics Mod 3.0
+# (BPM common/static_modifiers/zz_BPM_modifiers.txt and BPM_code_static_modifiers.txt).
+
+# AUTHORITY ---------------------------------
+# Both are multiplied by the amounts in common/script_values/aoe_bpm_auth_values.txt every month
+# (bpm_auth_update_authority in common/scripted_effects/aoe_bpm_auth_effects.txt).
+
+bpm_auth_buro_to_auth_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_authority_add = 1
+}
+
+bpm_auth_army_to_auth_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_authority_add = 1
+}
+
+# STATE CAPACITY ---------------------------------
+# Added and scaled each month by bpm_auth_update_state_capacity_modifiers. The two add up below 25.
+
+# 50 down to 25
+bpm_low_statecap = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_bpm_auth_state_capacity_trend_positive_mult = -0.5
+	state_radicals_from_political_movements_mult = 0.5
+}
+
+# 25 down to 0, on top of the one above
+bpm_very_low_statecap = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_bpm_auth_state_capacity_trend_positive_mult = -0.4
+	state_radicals_from_political_movements_mult = 0.5
+}
+
+# BASE VALUES ---------------------------------
+# Copy of vanilla 1.15's base_values (common/static_modifiers/00_code_static_modifiers.txt) without its
+# country_authority_add = 100, plus the Authority rates and State Capacity base values at the end.
+# After a game update, compare it with vanilla's.
+REPLACE:base_values = {
+	country_weekly_innovation_add = 50
+	country_weekly_innovation_max_add = 50
+	country_tech_spread_add = 25
+
+	country_loan_interest_rate_add = 0.2
+
+	country_legitimacy_govt_size_add = 1
+
+	country_bureaucracy_add = 100
+	country_influence_add = 100
+
+	country_secession_progress_add = 0.1
+
+	country_law_enactment_max_setbacks_add = 3
+
+	country_minting_add = 500
+	country_government_dividends_efficiency_add = 0.25
+
+	state_tax_capacity_add = 100
+	state_infrastructure_add = 3
+	state_infrastructure_from_automobiles_consumption_add = 0.25
+
+	state_lower_strata_expected_sol_add = 5
+	state_middle_strata_expected_sol_add = 10
+	state_upper_strata_expected_sol_add = 15
+	state_expected_sol_from_literacy = 5
+
+	state_machinists_investment_pool_contribution_add = 0.10
+	state_farmers_investment_pool_contribution_add = 0.10
+	state_engineers_investment_pool_contribution_add = 0.15
+	state_bureaucrats_investment_pool_contribution_add = 0.15
+	state_shopkeepers_investment_pool_contribution_add = 0.20
+	state_clergymen_investment_pool_contribution_add = 0.20
+	state_aristocrats_investment_pool_contribution_add = 0.20
+	state_capitalists_investment_pool_contribution_add = 0.30
+
+	state_literacy_growth_add = 0.002
+
+	building_economy_of_scale_level_cap_add = 20
+
+	state_market_access_price_impact = 0.75
+
+	country_company_throughput_bonus_add = 0.1
+	country_company_construction_efficiency_bonus_add = 0.3
+
+	country_max_weekly_construction_progress_add = 10
+	country_ship_construction_progress_max_add = 0
+
+	military_formation_organization_gain_add = 1.0 # 100 days to get max organization
+
+	state_urbanization_per_level_add = 100
+
+	unit_experience_gain_add = 0.5
+
+	country_support_separatism_strength_mult = 1.0
+	country_support_separatism_resistance_mult = 1.0
+
+	state_trade_advantage_from_capacity_add = 0.0005
+	state_max_trade_advantage_from_capacity_add = 0.2
+
+	country_party_whip_impact_add = 0.5
+
+	state_blockade_resistance_add = 100
+	state_fortification_bombardment_resistance_add = 100
+
+	state_building_naval_fortification_max_level_add = 5
+
+	country_max_unassigned_generals_add = 3
+	country_max_unassigned_admirals_add = 3
+
+	# AUTHORITY: what every country gets before its laws
+	country_bpm_auth_authority_per_bureaucracy_add = 0.5
+	country_bpm_auth_authority_per_army_size_add = 1
+
+	# STATE CAPACITY
+	country_bpm_auth_state_capacity_target_add = 100
+	country_bpm_auth_state_capacity_trend_add = 4
+	country_bpm_auth_state_capacity_loss_from_radicals_add = 1
+}

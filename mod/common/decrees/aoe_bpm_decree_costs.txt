@@ -1,0 +1,117 @@
+﻿# State Capacity cost of vanilla's decrees, from Better Politics Mod 3.0 (common/decrees/bpm_auth_decrees.txt).
+# Each line is added to vanilla's own modifier. The numbers of all decrees in force are summed in
+# bpm_state_capacity_from_decrees (common/script_values/aoe_bpm_auth_values.txt).
+# AoE's own decrees have the same line in their own files.
+# Change from BPM: a state modifier, because a country modifier has no effect inside a decree.
+
+# 1 POINT ---------------------------------
+
+INJECT:decree_road_maintenance = {
+	modifier = {
+		state_bpm_auth_state_capacity_target_add = -1
+	}
+}
+
+INJECT:decree_emergency_relief = {
+	modifier = {
+		state_bpm_auth_state_capacity_target_add = -1
+	}
+}
+
+INJECT:decree_encourage_manufacturing_industry = {
+	modifier = {
+		state_bpm_auth_state_capacity_target_add = -1
+	}
+}
+
+INJECT:decree_encourage_manufacturing_industry_tsarpoints = {
+	modifier = {
+		state_bpm_auth_state_capacity_target_add = -1
+	}
+}
+
+INJECT:decree_encourage_agricultural_industry = {
+	modifier = {
+		state_bpm_auth_state_capacity_target_add = -1
+	}
+}
+
+INJECT:decree_encourage_agricultural_industry_tsarpoints = {
+	modifier = {
+		state_bpm_auth_state_capacity_target_add = -1
+	}
+}
+
+INJECT:decree_encourage_resource_industry = {
+	modifier = {
+		state_bpm_auth_state_capacity_target_add = -1
+	}
+}
+
+INJECT:decree_encourage_resource_industry_tsarpoints = {
+	modifier = {
+		state_bpm_auth_state_capacity_target_add = -1
+	}
+}
+
+INJECT:decree_greener_grass_campaign = {
+	modifier = {
+		state_bpm_auth_state_capacity_target_add = -1
+	}
+}
+
+INJECT:decree_greener_grass_campaign_tsarpoints = {
+	modifier = {
+		state_bpm_auth_state_capacity_target_add = -1
+	}
+}
+
+INJECT:decree_establish_missions = {
+	modifier = {
+		state_bpm_auth_state_capacity_target_add = -1
+	}
+}
+
+# 2 POINTS ---------------------------------
+
+INJECT:decree_violent_suppression = {
+	modifier = {
+		state_bpm_auth_state_capacity_target_add = -2
+	}
+}
+
+INJECT:decree_promote_social_mobility = {
+	modifier = {
+		state_bpm_auth_state_capacity_target_add = -2
+	}
+}
+
+INJECT:decree_promote_social_mobility_tsarpoints = {
+	modifier = {
+		state_bpm_auth_state_capacity_target_add = -2
+	}
+}
+
+INJECT:decree_promote_national_values = {
+	modifier = {
+		state_bpm_auth_state_capacity_target_add = -2
+	}
+}
+
+INJECT:decree_promote_national_values_tsarpoints = {
+	modifier = {
+		state_bpm_auth_state_capacity_target_add = -2
+	}
+}
+
+INJECT:decree_enlistment_efforts = {
+	modifier = {
+		state_bpm_auth_state_capacity_target_add = -2
+	}
+}
+
+INJECT:decree_enlistment_efforts_tsarpoints = {
+	modifier = {
+		state_bpm_auth_state_capacity_target_add = -2
+	}
+}

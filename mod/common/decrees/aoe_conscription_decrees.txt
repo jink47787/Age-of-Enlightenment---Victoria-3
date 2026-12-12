@@ -19,6 +19,7 @@ decree_aoe_recruiting_parties = {
 		state_conscription_rate_add = 0.075
 		building_training_rate_mult = 0.3
 		state_migration_pull_mult = 0.1
+		state_bpm_auth_state_capacity_target_add = -2
 	}
 	cost = 125
 
