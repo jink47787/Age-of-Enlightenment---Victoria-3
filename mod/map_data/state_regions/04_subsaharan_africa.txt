@@ -77,23 +77,23 @@ STATE_GABON = {
 STATE_BECHUANALAND = {
     id = 151
     subsistence_building = "building_subsistence_farm"
-    provinces = { "x036F2B" "x03B0A7" "x03C203" "x04C5AF" "x054B00" "x05B2DE" "x06D1B1" "x076518" "x0906CA" "x0B6737" "x0CC806" "x0CE0FB" "x0D58B5" "x0DDFB8" "x1109D2" "x128E49" "x14CE63" "x158E45" "x15A746" "x167727" "x1707CC" "x1745CC" "x17960C" "x19247C" "x19C463" "x19C97C" "x1BCFD6" "x1DC5C0" "x1DD5DD" "x20CAA7" "x2121F7" "x223C4F" "x246D93" "x2578E8" "x26D55C" "x26F723" "x2CC006" "x2FE2E3" "x306DC9" "x31A92F" "x32C840" "x38C967" "x3AE92B" "x3C20FD" "x3CE6FF" "x3D4350" "x3D52E8" "x40B84D" "x41C0F0" "x4401C5" "x44CA8D" "x455C0B" "x459352" "x462BFC" "x4AFDFD" "x4C8326" "x4D517F" "x573D63" "x59431C" "x594654" "x5A7E71" "x6001D0" "x60E9CD" "x61DACA" "x642DA4" "x698277" "x6BE9A0" "x6CF2A2" "x700CC8" "x71C0D0" "x73BD7E" "x760E05" "x76FB79" "x773A13" "x78A346" "x798773" "x7D59A8" "x7DB4A4" "x7DE725" "x7FBDCE" "x819206" "x8271F9" "x832BB2" "x83A6B2" "x8491F7" "x858909" "x8B4085" "x8BAD21" "x8BD3D6" "x8C89B3" "x8DD21F" "x8E325C" "x902564" "x911967" "x925066" "x958940" "x967E57" "x987179" "x99DD72" "x9F9C56" "x9FFC78" "xA0EE4B" "xA3BC0B" "xA494F8" "xA522F8" "xA557D2" "xA77BC0" "xA8ACE2" "xA8DF8B" "xAB3B20" "xABB3BC" "xABDEAA" "xB041D0" "xB0FE54" "xB11821" "xB1E75E" "xB38471" "xB6F8AE" "xB71BD8" "xB82E36" "xBD34EB" "xBEEEE8" "xBF4BD6" "xBF54DA" "xC0E1AD" "xC3D77A" "xC4A648" "xC4A7CE" "xC5B1D0" "xC820AA" "xCA6EA0" "xCCEEA1" "xCFE774" "xD043BF" "xD0AEA4" "xD15F17" "xD297E1" "xD552F5" "xD65167" "xD6F5C7" "xD76CB9" "xD8ACEF" "xDAF4AF" "xDB264E" "xDB6DB3" "xDC9F54" "xDE2166" "xDF3B0C" "xDFBC7F" "xE225A2" "xE4925E" "xEA71CE" "xEEF770" "xEF0542" "xF0C0D0" "xF311B5" "xF335C3" "xF4C429" "xF92485" "xF94C98" "xFC89C7" "xFF8C04" "xFFAA21" }
+    provinces = { "x03C203" "x054B00" "x06D1B1" "x0906CA" "x0CE0FB" "x0D58B5" "x0DDFB8" "x1109D2" "x128E49" "x15A746" "x167727" "x1745CC" "x17960C" "x19247C" "x1BCFD6" "x20CAA7" "x2121F7" "x223C4F" "x246D93" "x26D55C" "x26F723" "x2FE2E3" "x306DC9" "x31A92F" "x32C840" "x38C967" "x3AE92B" "x3C20FD" "x3CE6FF" "x3D4350" "x3D52E8" "x4401C5" "x44CA8D" "x459352" "x4AFDFD" "x4C8326" "x4D517F" "x573D63" "x59431C" "x5A7E71" "x6001D0" "x60E9CD" "x698277" "x71C0D0" "x760E05" "x773A13" "x78A346" "x7D59A8" "x7DB4A4" "x7DE725" "x7FBDCE" "x819206" "x832BB2" "x83A6B2" "x858909" "x8B4085" "x8BAD21" "x8DD21F" "x902564" "x958940" "x987179" "x9F9C56" "xA3BC0B" "xA494F8" "xA522F8" "xA77BC0" "xABB3BC" "xABDEAA" "xB041D0" "xB1E75E" "xB6F8AE" "xB71BD8" "xB82E36" "xBEEEE8" "xBF54DA" "xC0E1AD" "xC5B1D0" "xC820AA" "xCA6EA0" "xCCEEA1" "xCFE774" "xD043BF" "xD0AEA4" "xD15F17" "xD552F5" "xD65167" "xD6F5C7" "xD76CB9" "xDAF4AF" "xDB264E" "xDF3B0C" "xDFBC7F" "xEA71CE" "xEEF770" "xEF0542" "xF0C0D0" "xF311B5" "xF92485" "xF94C98" "xFC89C7" "xFF8C04" "xFFAA21" }
     traits = { "state_trait_severe_malaria" }
     city = "x7DB4A4"
     farm = "x4C8326"
     mine = "xA3BC0B"
     wood = "x8BAD21"
-    arable_land = 56
+    arable_land = 34
     arable_resources = { "building_millet_farm" "building_livestock_ranch" }
     capped_resources = {
-        building_coal_mine = 48
-        building_iron_mine = 11
-        building_logging_camp = 6
+        building_coal_mine = 35
+        building_iron_mine = 2
+        building_logging_camp = 4
     }
     resource = {
         type = "building_gold_field"
         depleted_type = building_gold_mine
-        undiscovered_amount = 3
+        undiscovered_amount = 1
     }
 }
 
@@ -485,20 +485,26 @@ STATE_MOGADISHU = {
 STATE_NOMABEB = {
     id = 335
     subsistence_building = "building_subsistence_pasture"
-    provinces = { "x0110CC" "x071B9C" "x078A45" "x14E0BE" "x153812" "x15D768" "x1CB738" "x1FDB07" "x21DD01" "x30C050" "x310FAB" "x3CEB63" "x461811" "x495827" "x509BE4" "x53CC81" "x59895A" "x60F62D" "x6D4B24" "x7543E0" "x75A3C7" "x76EB28" "x7AC60C" "x7B1965" "x8947C8" "x8BFB79" "x8D6395" "x8FA699" "x941F1C" "x945542" "x952547" "x9C401C" "xA4D764" "xA675EF" "xA6837D" "xA7D909" "xAE08D3" "xAF5637" "xB0C0D0" "xB1A012" "xB4D966" "xB66BA7" "xB74897" "xB81EA9" "xBA329D" "xBA68AA" "xBEF6A8" "xBF1B94" "xC80AD0" "xCDCBC6" "xD65EC0" "xDEAA3C" "xE0CFF7" "xE1AA90" "xE1E7FB" "xE4DABE" "xE6D4ED" "xEAB4ED" "xEC2F99" "xEE0812" "xF0C050" "xF47B63" }
+    provinces = { "x0110CC" "x036F2B" "x03B0A7" "x04C5AF" "x05B2DE" "x071B9C" "x076518" "x078A45" "x0B6737" "x0CC806" "x14CE63" "x14E0BE" "x153812" "x158E45" "x15D768" "x1707CC" "x19C463" "x19C97C" "x1CB738" "x1DC5C0" "x1DD5DD" "x1FDB07" "x21DD01" "x2578E8" "x2CC006" "x30C050" "x310FAB" "x3CEB63" "x40B84D" "x41C0F0" "x455C0B" "x461811" "x462BFC" "x495827" "x509BE4" "x53CC81" "x594654" "x59895A" "x60F62D" "x61DACA" "x642DA4" "x6BE9A0" "x6CF2A2" "x6D4B24" "x700CC8" "x73BD7E" "x7543E0" "x75A3C7" "x76EB28" "x76FB79" "x798773" "x7AC60C" "x7B1965" "x8271F9" "x8491F7" "x8947C8" "x8BD3D6" "x8BFB79" "x8C89B3" "x8D6395" "x8E325C" "x8FA699" "x911967" "x925066" "x941F1C" "x945542" "x952547" "x967E57" "x99DD72" "x9C401C" "x9FFC78" "xA0EE4B" "xA4D764" "xA557D2" "xA675EF" "xA6837D" "xA7D909" "xA8ACE2" "xA8DF8B" "xAB3B20" "xAE08D3" "xAF5637" "xB0C0D0" "xB0FE54" "xB11821" "xB1A012" "xB38471" "xB4D966" "xB66BA7" "xB74897" "xB81EA9" "xBA329D" "xBA68AA" "xBD34EB" "xBEF6A8" "xBF1B94" "xBF4BD6" "xC3D77A" "xC4A648" "xC4A7CE" "xC80AD0" "xCDCBC6" "xD297E1" "xD65EC0" "xD8ACEF" "xDB6DB3" "xDC9F54" "xDE2166" "xDEAA3C" "xE0CFF7" "xE1AA90" "xE1E7FB" "xE225A2" "xE4925E" "xE4DABE" "xE6D4ED" "xEAB4ED" "xEC2F99" "xEE0812" "xF0C050" "xF335C3" "xF47B63" "xF4C429" }
     traits = { "state_trait_severe_malaria" }
     city = "x76EB28"
     port = "x495827"
     farm = "xEC2F99"
     mine = "xB0C0D0"
     wood = "xE4DABE"
-    arable_land = 31
-    arable_resources = { "building_livestock_ranch" }
+    arable_land = 53
+    arable_resources = { "building_livestock_ranch" "building_millet_farm" }
     capped_resources = {
-        building_coal_mine = 29
+        building_coal_mine = 42
         building_copper_mine = 8
         building_fishing_wharf = 7
-        building_logging_camp = 5
+        building_iron_mine = 9
+        building_logging_camp = 7
+    }
+    resource = {
+        type = "building_gold_field"
+        depleted_type = building_gold_mine
+        undiscovered_amount = 2
     }
     naval_exit_id = 3104
 }
@@ -580,15 +586,15 @@ STATE_LODWAR = {
     farm = "x787130"
     mine = "x63C8FD"
     wood = "xF6B009"
-    arable_land = 78
+    arable_land = 79
     arable_resources = { "building_millet_farm" "building_livestock_ranch" "building_coffee_plantation" "building_cotton_plantation" "building_dye_plantation" "building_tea_plantation" "building_tobacco_plantation" "building_sugar_plantation" "building_banana_plantation" "building_vineyard" }
     capped_resources = {
         building_coal_mine = 33
-        building_logging_camp = 12
+        building_logging_camp = 13
     }
     resource = {
         type = "building_rubber_plantation"
-        undiscovered_amount = 21
+        undiscovered_amount = 22
     }
 }
 
@@ -901,14 +907,14 @@ STATE_NIGER_DELTA = {
 STATE_BORNU = {
     id = 356
     subsistence_building = "building_subsistence_farm"
-    provinces = { "x02DF23" "x064C0C" "x1110E0" "x117242" "x288367" "x291801" "x44E47D" "x68E691" "x7A78DD" "x8286BF" "x8A30C1" "x91E205" "x95B3FC" "x96E7A9" "x9BD06D" "x9F9745" "xAA28B4" "xAD963A" "xC438ED" "xD090E0" "xD1320A" "xD3869A" "xD79AA9" "xFDEF26" }
+    provinces = { "x02DF23" "x064C0C" "x1110E0" "x117242" "x19A1FF" "x288367" "x291801" "x44E47D" "x68E691" "x7A78DD" "x8286BF" "x8A30C1" "x91E205" "x95B3FC" "x96E7A9" "x9BD06D" "x9F9745" "xAA28B4" "xAD963A" "xC438ED" "xD090E0" "xD1320A" "xD3869A" "xD79AA9" "xFDEF26" }
     impassable = { "x9F9745" }
     traits = { "state_trait_malaria" "state_trait_niger_river" "state_trait_sahel" }
     city = "xAA28B4"
     farm = "x02DF23"
     mine = "x8286BF"
     wood = "xC438ED"
-    arable_land = 29
+    arable_land = 30
     arable_resources = { "building_millet_farm" "building_livestock_ranch" "building_coffee_plantation" "building_cotton_plantation" "building_dye_plantation" "building_tobacco_plantation" "building_sugar_plantation" }
     capped_resources = {
         building_coal_mine = 6
@@ -925,13 +931,13 @@ STATE_BORNU = {
 STATE_EAST_HAUSALAND = {
     id = 357
     subsistence_building = "building_subsistence_farm"
-    provinces = { "x0031D6" "x07034A" "x081330" "x1090E0" "x18BCE8" "x19A1FF" "x1DC6EF" "x3CA7DC" "x3DD80C" "x3DEBFB" "x436974" "x4673BA" "x47577A" "x49D423" "x509060" "x5095EC" "x51D020" "x6848B4" "x773FBF" "x7892A0" "x7AE469" "x803692" "x827ADE" "x858543" "x88CF46" "x8C19CF" "x8E01B6" "x8F3133" "x9090E0" "x933DAA" "x98907F" "xA2698C" "xA41E3B" "xAADBE3" "xABDBF1" "xAEAED9" "xAEED3D" "xB4574B" "xB6B510" "xB7F026" "xB99D24" "xCBCB87" "xD01160" "xE58343" "xE738D0" "xECD153" "xF4C138" "xF6F846" "xF70F67" "xF8AD48" "xFECA58" }
+    provinces = { "x0031D6" "x07034A" "x081330" "x1090E0" "x18BCE8" "x1DC6EF" "x3CA7DC" "x3DD80C" "x3DEBFB" "x436974" "x4673BA" "x47577A" "x49D423" "x509060" "x5095EC" "x51D020" "x6848B4" "x773FBF" "x7892A0" "x7AE469" "x803692" "x827ADE" "x858543" "x88CF46" "x8C19CF" "x8E01B6" "x8F3133" "x9090E0" "x933DAA" "x98907F" "xA2698C" "xA41E3B" "xAADBE3" "xABDBF1" "xAEAED9" "xAEED3D" "xB4574B" "xB6B510" "xB7F026" "xB99D24" "xCBCB87" "xD01160" "xE58343" "xE738D0" "xECD153" "xF4C138" "xF6F846" "xF70F67" "xF8AD48" "xFECA58" }
     traits = { "state_trait_malaria" }
     city = "x51D020"
     farm = "xB99D24"
     mine = "xECD153"
     wood = "x933DAA"
-    arable_land = 173
+    arable_land = 172
     arable_resources = { "building_millet_farm" "building_livestock_ranch" "building_coffee_plantation" "building_cotton_plantation" "building_dye_plantation" "building_tobacco_plantation" "building_sugar_plantation" "building_banana_plantation" }
     capped_resources = {
         building_coal_mine = 67
@@ -1029,21 +1035,21 @@ STATE_BAS_CONGO = {
 STATE_UGANDA = {
     id = 361
     subsistence_building = "building_subsistence_farm"
-    provinces = { "x05C5F1" "x0DF37F" "x17F11F" "x19F762" "x1D33CE" "x1D4C32" "x1DDAD8" "x4086B1" "x42EDCA" "x542630" "x55FC3E" "x5C340A" "x6530A0" "x7183C4" "x7183F2" "x7CE297" "xA09C30" "xA9859E" "xCD8D63" "xCE3CD0" "xD13A93" "xD13D78" "xE0A010" "xE1A791" "xEA2372" "xFB4215" }
+    provinces = { "x05C5F1" "x0DF37F" "x17F11F" "x19F762" "x1D33CE" "x1D4C32" "x1DDAD8" "x42EDCA" "x542630" "x55FC3E" "x5C340A" "x6530A0" "x7183C4" "x7183F2" "x7CE297" "xA09C30" "xA9859E" "xCD8D63" "xCE3CD0" "xD13A93" "xD13D78" "xE0A010" "xE1A791" "xEA2372" "xFB4215" }
     prime_land = { "x17F11F" "x42EDCA" "x55FC3E" "x5C340A" "x6530A0" "x7183C4" "x7183F2" "xA09C30" "xA9859E" "xD13A93" "xEA2372" "xFB4215" }
     traits = { "state_trait_malaria" "state_trait_lake_victoria" }
     city = "x42EDCA"
     farm = "x7183C4"
     mine = "x7CE297"
     wood = "xA09C30"
-    arable_land = 63
+    arable_land = 62
     arable_resources = { "building_millet_farm" "building_livestock_ranch" "building_coffee_plantation" "building_cotton_plantation" "building_dye_plantation" "building_tea_plantation" "building_tobacco_plantation" "building_sugar_plantation" "building_banana_plantation" "building_vineyard" }
     capped_resources = {
-        building_logging_camp = 13
+        building_logging_camp = 12
     }
     resource = {
         type = "building_rubber_plantation"
-        undiscovered_amount = 18
+        undiscovered_amount = 17
     }
 }
 

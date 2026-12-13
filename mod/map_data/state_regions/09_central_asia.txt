@@ -206,13 +206,13 @@ STATE_BUKHARA = {
     farm = "x7A884B"
     mine = "xF5EF8A"
     wood = "xFD2FE1"
-    arable_land = 149
+    arable_land = 148
     arable_resources = { "building_wheat_farm" "building_livestock_ranch" "building_silk_plantation" "building_opium_plantation" "building_cotton_plantation" "building_tea_plantation" }
     capped_resources = {
         building_copper_mine = 1
         building_iron_mine = 11
         building_lead_mine = 11
-        building_logging_camp = 10
+        building_logging_camp = 9
     }
 }
 
@@ -275,7 +275,7 @@ STATE_TURKMENIA = {
 STATE_SAMARA = {
     id = 542
     subsistence_building = "building_subsistence_farm"
-    provinces = { "x00CB99" "x024868" "x02CBC3" "x09A64F" "x0DFFD3" "x10826C" "x115723" "x117254" "x11EA2C" "x133FC5" "x161ACD" "x16B7FE" "x1889E9" "x18A32A" "x194D18" "x1B441A" "x1C1FB7" "x1C9CEB" "x1CF34F" "x1E5008" "x1FDB8B" "x200DF5" "x20D17F" "x219B42" "x2280E9" "x231291" "x250FCA" "x25E850" "x27325A" "x2C4BD2" "x2D0CA0" "x2DD811" "x2E1658" "x323E2B" "x32A08B" "x340E79" "x341DB2" "x346C85" "x35E9F6" "x36696F" "x37A807" "x37CD87" "x389A65" "x3AD809" "x3F987B" "x3F9C38" "x40CEBB" "x40E399" "x4110C0" "x41E1DD" "x41FA73" "x420ECB" "x42401C" "x434D42" "x4394A4" "x44BA57" "x45F63E" "x46471E" "x47E0AE" "x47EC86" "x48D3F2" "x4B8F1F" "x4F79AF" "x51CA06" "x51D935" "x564079" "x56CB77" "x57469E" "x59D2D4" "x5A266D" "x5A8F76" "x5B392A" "x5B6AF2" "x5DC7DF" "x60DFA0" "x629CB4" "x62B005" "x6364BE" "x6453FB" "x658056" "x67C3D6" "x6908A8" "x6E5F2D" "x705C49" "x71BA78" "x73031E" "x756FF5" "x76B781" "x77420F" "x77A67F" "x795854" "x79E5C3" "x7B1203" "x7B9902" "x7C8665" "x7EA5A3" "x7F204D" "x81AABD" "x84C5D0" "x8BB04E" "x90C19D" "x915A42" "x93546F" "x942629" "x942B77" "x95F664" "x96058F" "x96422C" "x96F70A" "x9E26DF" "xA060A0" "xA09A50" "xA0DFA0" "xA0E021" "xA121CB" "xA46A6B" "xA4990C" "xA66FC0" "xA6E140" "xA7620E" "xA7B747" "xA7BD05" "xA84ECC" "xA91E4A" "xA920A8" "xABE726" "xABED3D" "xAC95C4" "xB04FCE" "xB2CEE0" "xB37D6F" "xB42F67" "xB4E168" "xB52DF6" "xB53431" "xB70239" "xB7AA35" "xB7CB0E" "xB808A3" "xB921A7" "xBA1AA8" "xBF7060" "xC158DC" "xC45745" "xC4AD2A" "xC4B284" "xCB291D" "xCB2D15" "xCB5C74" "xCB9D88" "xCE72AB" "xCEF631" "xCF5257" "xCF6246" "xD19BE5" "xD1DF3A" "xD1FB41" "xD38CCF" "xD49810" "xD4F3FD" "xD518C5" "xD914CA" "xD9B952" "xDA0B52" "xDA5316" "xDADB41" "xDCE3DC" "xDEBD6D" "xE0856C" "xE239D3" "xE3D900" "xE41C9D" "xE61F0A" "xE6ED05" "xE733FC" "xE8465C" "xE9FFBB" "xEC07E6" "xEE1033" "xEF14C8" "xEF1983" "xEF4BDA" "xEFFDD6" "xF04309" "xF05B8B" "xF0F779" "xF2637F" "xF413F5" "xF9AEA7" "xFA8D56" "xFC5E47" "xFDDA04" "xFE5E9D" "xFEBB19" }
+    provinces = { "x00CB99" "x024868" "x02CBC3" "x09A64F" "x0DFFD3" "x10826C" "x115723" "x117254" "x11EA2C" "x133FC5" "x161ACD" "x16B7FE" "x1889E9" "x18A32A" "x194D18" "x1B441A" "x1C1FB7" "x1C9CEB" "x1CF34F" "x1E5008" "x1FDB8B" "x200DF5" "x20D17F" "x219B42" "x2280E9" "x231291" "x250FCA" "x25E850" "x27325A" "x2C4BD2" "x2D0CA0" "x2DD811" "x2E1658" "x323E2B" "x32A08B" "x340E79" "x341DB2" "x346C85" "x35E9F6" "x36696F" "x37A807" "x37CD87" "x389A65" "x3AD809" "x3F987B" "x3F9C38" "x40CEBB" "x40E399" "x4110C0" "x41E1DD" "x41FA73" "x420ECB" "x42401C" "x434D42" "x4394A4" "x44BA57" "x45F63E" "x46471E" "x47E0AE" "x47EC86" "x48D3F2" "x4B8F1F" "x4F79AF" "x51CA06" "x51D935" "x564079" "x56CB77" "x57469E" "x59D2D4" "x5A266D" "x5A8F76" "x5B392A" "x5B6AF2" "x5DC7DF" "x60DFA0" "x629CB4" "x62B005" "x6364BE" "x6453FB" "x658056" "x67C3D6" "x6908A8" "x6E5F2D" "x705C49" "x71BA78" "x73031E" "x756FF5" "x76B781" "x77420F" "x77A67F" "x795854" "x79E5C3" "x7B1203" "x7B9902" "x7C8665" "x7EA5A3" "x7F204D" "x81AABD" "x84C5D0" "x8BB04E" "x90C19D" "x915A42" "x93546F" "x942629" "x942B77" "x95F664" "x96058F" "x96422C" "x96F70A" "x9E26DF" "xA060A0" "xA09A50" "xA0DFA0" "xA0E021" "xA121CB" "xA46A6B" "xA4990C" "xA66FC0" "xA6E140" "xA7620E" "xA7B747" "xA7BD05" "xA84ECC" "xA91E4A" "xA920A8" "xABED3D" "xAC95C4" "xB04FCE" "xB2CEE0" "xB37D6F" "xB42F67" "xB4E168" "xB52DF6" "xB53431" "xB70239" "xB7AA35" "xB7CB0E" "xB808A3" "xB921A7" "xBA1AA8" "xBF7060" "xC158DC" "xC45745" "xC4AD2A" "xC4B284" "xCB291D" "xCB2D15" "xCB5C74" "xCB9D88" "xCE72AB" "xCEF631" "xCF5257" "xCF6246" "xD19BE5" "xD1DF3A" "xD1FB41" "xD38CCF" "xD49810" "xD4F3FD" "xD518C5" "xD914CA" "xD9B952" "xDA0B52" "xDA5316" "xDADB41" "xDCE3DC" "xDEBD6D" "xE0856C" "xE239D3" "xE3D900" "xE41C9D" "xE61F0A" "xE6ED05" "xE733FC" "xE8465C" "xE9FFBB" "xEC07E6" "xEE1033" "xEF14C8" "xEF1983" "xEF4BDA" "xEFFDD6" "xF04309" "xF05B8B" "xF0F779" "xF2637F" "xF413F5" "xF9AEA7" "xFA8D56" "xFC5E47" "xFDDA04" "xFE5E9D" "xFEBB19" }
     traits = { "state_trait_volga_river" "state_trait_western_steppe" "state_trait_ural_iron" }
     city = "x25E850"
     farm = "x37CD87"
@@ -299,7 +299,7 @@ STATE_SAMARA = {
     }
     resource = {
         type = "building_oil_rig"
-        undiscovered_amount = 136
+        undiscovered_amount = 135
     }
 }
 

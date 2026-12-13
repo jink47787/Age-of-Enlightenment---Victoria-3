@@ -504,6 +504,17 @@
 			traits = { brave }
 		}
 	}
+	c:DAR ?= {
+		create_character = {
+			first_name = aoe_ruler_DAR_first
+			last_name = aoe_ruler_DAR_last
+			historical = yes
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { ambitious }
+		}
+	}
 	c:DGH ?= {
 		create_character = {
 			first_name = aoe_ruler_DGH_first
@@ -979,6 +990,17 @@
 			interest_group = ig_landowners
 			ideology = ideology_traditionalist
 			traits = { meticulous }
+		}
+	}
+	c:KBO ?= {
+		create_character = {
+			first_name = aoe_ruler_KBO_first
+			last_name = aoe_ruler_KBO_last
+			historical = yes
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { pious }
 		}
 	}
 	c:KED ?= {
@@ -2279,6 +2301,17 @@
 			culture = cu:spanish
 			interest_group = ig_landowners
 			ideology = ideology_moderate
+			traits = { brave }
+		}
+	}
+	c:WAD ?= {
+		create_character = {
+			first_name = aoe_ruler_WAD_first
+			last_name = aoe_ruler_WAD_last
+			historical = yes
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
 			traits = { brave }
 		}
 	}

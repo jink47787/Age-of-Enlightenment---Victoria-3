@@ -316,11 +316,11 @@ STATE_KHIVA = {
     farm = "x5BB27E"
     mine = "xC6FC10"
     wood = "x109507"
-    arable_land = 90
+    arable_land = 91
     arable_resources = { "building_livestock_ranch" "building_wheat_farm" "building_opium_plantation" "building_cotton_plantation" }
     capped_resources = {
         building_iron_mine = 1
-        building_logging_camp = 6
+        building_logging_camp = 7
         building_sulfur_mine = 8
     }
     resource = {
@@ -355,7 +355,7 @@ STATE_URALSK = {
     }
     resource = {
         type = "building_oil_rig"
-        undiscovered_amount = 72
+        undiscovered_amount = 73
     }
 }
 

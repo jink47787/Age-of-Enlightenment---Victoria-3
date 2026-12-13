@@ -191,7 +191,7 @@
 			create_building = {
 				building = "building_barrack"
 				add_ownership = {
-					country = { country = "c:ASM" levels = 2 }
+					country = { country = "c:ASM" levels = 3 }
 				}
 				reserves = 1
 			}
@@ -858,6 +858,24 @@
 				building = "building_barrack"
 				add_ownership = {
 					country = { country = "c:DAH" levels = 1 }
+				}
+				reserves = 1
+			}
+		}
+	}
+	s:STATE_DARFUR = {
+		region_state:DAR = {
+			create_building = {
+				building = "building_government_administration"
+				add_ownership = {
+					country = { country = "c:DAR" levels = 1 }
+				}
+				reserves = 1
+			}
+			create_building = {
+				building = "building_barrack"
+				add_ownership = {
+					country = { country = "c:DAR" levels = 1 }
 				}
 				reserves = 1
 			}
@@ -1686,6 +1704,24 @@
 				building = "building_barrack"
 				add_ownership = {
 					country = { country = "c:KAZ" levels = 1 }
+				}
+				reserves = 1
+			}
+		}
+	}
+	s:STATE_BORNU = {
+		region_state:KBO = {
+			create_building = {
+				building = "building_government_administration"
+				add_ownership = {
+					country = { country = "c:KBO" levels = 1 }
+				}
+				reserves = 1
+			}
+			create_building = {
+				building = "building_barrack"
+				add_ownership = {
+					country = { country = "c:KBO" levels = 1 }
 				}
 				reserves = 1
 			}
@@ -3810,6 +3846,24 @@
 				building = "building_barrack"
 				add_ownership = {
 					country = { country = "c:VOP" levels = 3 }
+				}
+				reserves = 1
+			}
+		}
+	}
+	s:STATE_WADAI = {
+		region_state:WAD = {
+			create_building = {
+				building = "building_government_administration"
+				add_ownership = {
+					country = { country = "c:WAD" levels = 1 }
+				}
+				reserves = 1
+			}
+			create_building = {
+				building = "building_barrack"
+				add_ownership = {
+					country = { country = "c:WAD" levels = 1 }
 				}
 				reserves = 1
 			}

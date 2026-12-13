@@ -73,21 +73,21 @@ arpitan = {
 
 asian_minor = {
 	color = { 99 150 72 }
-	religion = animist
-	heritage = heritage_han
-	language = language_mandarin
+	religion = mahayana
+	heritage = heritage_vietnamese
+	language = language_vietic
 	name_format = last_first
-	obsessions = { opium }
+	obsessions = { }
 	traditions = { tradition_sinosphere }
-	male_common_first_names = { Chen Cheng Deng Dong Gao Hsia Hu Huang Kong Kwong Li Liang Liao Liu Luo Ma Mao Pan Tan Wang Xie Yang Yu Zhang Zhu }
-	female_common_first_names = { Akew Jin Jinhong Junying Qingtang Sanniang Shanziang Shih Taiqing Xiefen Xiugu Xuanjiao Yu Yunmei }
-	noble_last_names = { Cui Li Nie Zhang }
-	common_last_names = { Dong Fang Hu Jiang Jin Lu Ma Peng Qiu Shen Sun Tian Ting Wei Wu Ye Zhao }
+	male_common_first_names = { Bui_An Nguyen Nguyen_Phuoc Noang_Cao Ton_That Tran Truong }
+	female_common_first_names = { Bich Hinh Lien Loan Mai Mai_Loan Thanh Yen }
+	noble_last_names = { Le Ngo_Dinh Pham Truong-Minh Truong }
+	common_last_names = { Buu_Lan Cuong Han Khai Mien_Lam Mien_Trinh Nien Quang Than Trong_Hiep Tuan Vinh_San vinh_Thuy }
 	ethnicities = {
-		1 = asian_east
+		1 = asian
 	}
 	graphics = east_asian
-	seal_and_signature_texture = gfx/interface/diplomatic_treaties/seal_and_signature_cultures/diplomatic_treaties_seal_and_signature_chinese.dds
+	seal_and_signature_texture = gfx/interface/diplomatic_treaties/seal_and_signature_cultures/diplomatic_treaties_seal_and_signature_southeast_asian.dds
 }
 
 banjarnese = {
@@ -126,36 +126,46 @@ bantenese = {
 
 bantoid = {
 	color = { 84 75 240 }
-	religion = animist
-	heritage = heritage_congolese
-	language = language_equatorial_bantu
+	religion = protestant
+	heritage = heritage_british
+	language = language_anglophone
 	traditions = { }
-	male_common_first_names = { Bakar Essomba Fifen Monjou Ndengue Ngapna Ngouhouno Nsangou Ntsama Omgba }
-	female_common_first_names = { Aissa Assiga Djaili Edzimbi Nizpah Soukda }
-	noble_last_names = { a_Doo a_Ewale Atangana Bissogo Dgijama Douala Njoya Sankre }
-	common_last_names = { Atabong Beyala Boum Chinje Fomumbod Fotso Ngatansou Njeuma }
+	obsessions = { tea }
+	male_common_first_names = { Algernon Alexander Adam Andrew Albert Alphonse Arthur Augustus Anthony Archibald Adolphus Abel Alfred Acton Aylmer Ambrose Austen Adrian Alan Arnold Auberon Allen Bruce Benedict Beauchamp Benjamin Byron Bartholomew Barnaby Basil Bertram Bertrand Charles Christopher Cecil Chichester Collingwood Cornelius Caleb Clarence Claude David Daniel Donald Dudley Ebenezer Edward Edmund Edgar Evelyn Egerton Edwin Eustace Eric Francis Frederick Frederic Fairfax George Gregory Garnet Guildford Gathorne Gerard Gipps Granville Geoffrey Gonville Godfrey Harold Henry Hugh Horatio Hedworth Humphrey Harold Harcourt Hedley Herbert Isambard Isaac John James Jacob Jeremy Joseph Julian Josslyn Joshua Kenelm Laurence Leonard Lyon Lionel Lewis Mark Michael Matthew Massey Montague Myles Murrough Maurice Martin Maxwell Nigel Nicholas Nathaniel Neville Oliver Octavius Oscar Oswald Peter Paul Patrick Poulett Philip Percy Richard Robert Roger Rudyard Redvers Rowland Reginald Roundell Rupert Rufus Ross Stephen Simon Spencer Stanley Samuel Stafford Sewallis Sackville Sutherland Theodore Tristan Theobald Thomas Terence Teignmouth Timothy Victor Valentine_2 Winston Walter William Wilfred Watkin Wellwood Weston Wentworth Wilbraham Wyndham Weetman Zachary }
+	female_common_first_names = { Alice Anne Ada Arabella Amelia Adelaide Agnes Alethea Augusta Adela Annot Amabel Barbarina Bertha Beatrice Barbara Catherine Charlotte Constance Clara Caroline Clementina Cecilia Christabel Camilla Christina Dorothea Diana Edith Emma Elizabeth Eleanor Eliza Emmeline Esther Euphemia Ella Frances Flora Florence Favell Felicia Georgia Gertrude Georgiana Geraldine Grace Grisell Hannah Harriette Harriet Henrietta Isabella Ivy Jane Josephine Joanna Julia Jeanette Janet Lucy Lydia Louisa Laura Laetitia Lillian Mary Marianne Mathilde Margaret May Marian Madeleine Menella Mariana Nona Nora Olivia Phoebe Pauline Rachel Rhoda Rosina Rosaline Regina Ruth Sarah Sophia Selina Sibella Susan Theodora Victoria Violet Virginia Wilhelmine }
+	common_last_names = { Allenby Anstruther Abercromby Annesley Assheton Arkwright Acland Armistead Archdale Anderson Akroyd Adair Aytoun Amcotts Allen Amherst Ashton Aytoun Brown Buller Barrie Bright Benyon Brinckman Bathurst Bagwell Brewer Bruce Backhouse Bass Bateson Bowring Bourne Barrington Blennerhassett Bourke Beach Beaumont Brassey Bailey Biddulph Brand Baring Baines Brocklehurst Bentall Bazley Birley Bingham Bolckow Baxter Bagge Barttelot Beevor Barbauld Balfour Baillie Barnard Bayly Beerbohm Bellairs Bewick Bloomfield Blagden Borthwick Booth Bousfield Brightwell Broderip Broughton Budden Burdon Borradaile Buxton Beauclerk Bosanquet Bromhead Brightwen Brander Cory Chard Courtney Coward Cowell Craufurd Cave Collins Cadogan Chambers Conolly Callan Coleridge Cole Carnegie Cholmeley Clive Croft Cowper Cameron Castlerosse Clay Cogan Colthurst Colebrooke Cross Chaplin Cowen Cartwright Cardwell Corrance Cochrane Conroy Cotton Calthorpe Duff Dalrymple Dixon Dalway Dilke Downing Dickson Davison Dalglish Dimsdale Dyott Dowse Dawson Dease Denison Dillwyn Dow Dunnell Despard Day Darter Selkirk Edge Ennis Edwards Eaton Elliot Elcho Eastwick Eddowes Fortescue Finnie Fordyce Feilden Forster Fowler Fagan Fletcher Fellowes Fothergill Fetherstonhaugh Fanshawe Flowerdew Fullteron Fleming Follows Gresley Gooch Grenfell Glass Gilpin Gilbert Grosvenor Goldney Graham Grieve Goschen Gimbert Gardener Grimstead Greenwell Howard Hornby Hick Hughes Hardcastle Hope Hibbert Hoare Hodgson Henderson Hanmer Hughes Hutt Holford Holms Hurst Holmesdale Holt Harris Heygate Hodgkinson Headlam Hutton Haig Illingworth Ivatt Irby Inchbald Ingelow Inglis Jones Johnston Jessel Jardine Jackson Jolliffe Kennard Kavanagh Kekewich Keown Knox Kingscote Knightley Kinnaird Kinglake Kempthorne Lovelace Laird Lambert Lawson Legh Lennox Lowther Lopes Lefroy Lusk Leatham Lowe Leslie Lane Letby Larwood Moore Macfarlane Mellor McClure Muntz Murphy Maguire Matthews Miller Merry Moncreiff Monk Marling Mackintosh McArthur Manners Macfie McLagan Moore McEvoy Mitford McMahon Matheson Moynihan Majendie Mansfield Marindin Markham Maxse McBean McCorrie McDermond McMurdo McWheeney Mouat Northcote North Nicol Norwood Nightall Notcott Newdegate Napier Otway Ogilvy Onslow Ord Owens Primrose Plunket Potter Plimsoll Pakington Pim Pease Playfair Price Pell Pelham Palmer Ponsonby Peppercorn Pennefather Plumptre Pitblado Pardoe Palliser Pardon Rawlinson Robertson Ripley Richards Raikes Rebow Round Reed Ramsden Pennington Ross Rumbold Raines Ramage Ridley Rowlands Russell Reddish Ridding Stephenson Stanhope Seymour Stronge Sullivan Shaftoe Samuelson Shaw Stapleton Sartoris Saunderson Staveley Strutt Sheridan Stacpoole Scargill Salomons Stansfeld Smith Starkie Synan Seely Shirley Sidebottom Scratchley Sargent Shields Shute Sandbach Sellon Squire Snodgrass Stanger Sibthorp Sparks Tite Traill Torrens Tollemache Trehawke Taylor Talbot Tomline Tolman Trevelyan Temple Thornycroft Troubridge Templeton Teesdale Tottenhame Tremayne Titmus Tyldesley Upton Underdown Veitch Vance Verner Vandeleur Vivian Vicars Woollcombe Wedderburn Whitbread Whitmore Willyams Whitworth Waterlow Williamson Wethered Wyllie Wheelhouse Whatman Waterhouse Walsh Winterbotham Weguelin Wedgwood Whitelaw Wheatley Wingate Willan Waugh Wisden Young Younghusband }
+	male_noble_first_names = { }
+	female_noble_first_names = { }
+	noble_last_names = { Agar-Ellis Althorp Baden-Powell Brudenell-Bruce Bolingbroke Bridport Butler-Henderson Bowes-Lyon Bulwer-Lytton Bertie Churchill Cromwell Cavendish Crichton-Stuart Cowell-Stepney Cowper-Temple Crum-Ewing Campbell-Bannerman Cobham Courtenay Caversham Dawson-Damer Dalrymple-Hay Enfield FitzGerald FitzMaurice Ferguson-Davie Falmouth Fane Foley Grey Gordon-Lennox Greville-Nugent Graham-Montgomery Goldsmid Green-Price Gathorne-Hardy Glencorse Hamilton Haviland-Burke Hill-Trevor Hanbury-Tracy Henley Hampden Hume-Campbell Jones-Parry Jervis-White-Jervis Keppel Loyd-Lindsay Leveson-Gower Launceston Lane Maynard Manningham-Buller Meynell-Ingram Montgomery-Cuninghame Mure-Campbell Newport Newark Orr-Ewing Ormsby-Gore Pleydell-Bouverie Pelham-Clinton Prothero Rosebery Ruggles-Brise Ramsay-Gibson-Maitland Rawdon-Hastings Salisbury Salusbury-Trelawny Smith-Barry Selwin-Ibeetson Sclater-Booth Somerset Stopford-Sackville Shaw-Lefevre Spencer-Churchill Thoroton-Hildyard Torrington Trevor Tadcaster Trematon Townsend Walpole Williams-Wynn Wingfield-Baker Wilson-Patten Welby-Gregory Windsor-Clive Wentworth-FitzWilliam Waldegrave Withers-Lancashire }
+	male_regal_first_names = { Alexander Albert Augustus Edward Edmund Frederick George Henry John Leopold Richard Stephen William }
+	female_regal_first_names = { Alexandrina Alice Augusta Beatrice Elizabeth Helena Louise Margaret Maud Mary Sophia Victoria }
+	regal_last_names = { Brydges Brudenell-Bruce Child_Villiers Conroy FitzClarence Rawdon-Hastings Seymour }
+	graphics = european
 	ethnicities = {
-		1 = central_african
+		1 = caucasian
 	}
-	graphics = african
-	seal_and_signature_texture = gfx/interface/diplomatic_treaties/seal_and_signature_cultures/diplomatic_treaties_seal_and_signature_african.dds
 }
 
 bantu = {
 	color = { 128 172 128 }
-	religion = animist
-	heritage = heritage_eastern_bantu
-	language = language_lacustrine_bantu
+	religion = protestant
+	heritage = heritage_british
+	language = language_anglophone
 	traditions = { }
-	male_common_first_names = { Amadi Andikan Aren Bahari Bakari Bash Bayode Bitalo Chane Chata Dakarai Davu Dume Fabunni Gamba Genet Guban Hajari Haruni Ife Ilo Issay Jabari Jabilo Jaguan Kabili Kamwimbile Kasim Khairi Kivoi Makalo Mansa Morathi Musawenkosi Raimi Razi Reth }
-	female_common_first_names = { Jokate Kajala Khalila Wema Yobnesh }
-	noble_last_names = { Kasanda Watuta Zwagendaba }
-	common_last_names = { Bulungute Mkasiwa Mnywasele Msemwa Mudimbe Mwendwa }
+	obsessions = { tea }
+	male_common_first_names = { Algernon Alexander Adam Andrew Albert Alphonse Arthur Augustus Anthony Archibald Adolphus Abel Alfred Acton Aylmer Ambrose Austen Adrian Alan Arnold Auberon Allen Bruce Benedict Beauchamp Benjamin Byron Bartholomew Barnaby Basil Bertram Bertrand Charles Christopher Cecil Chichester Collingwood Cornelius Caleb Clarence Claude David Daniel Donald Dudley Ebenezer Edward Edmund Edgar Evelyn Egerton Edwin Eustace Eric Francis Frederick Frederic Fairfax George Gregory Garnet Guildford Gathorne Gerard Gipps Granville Geoffrey Gonville Godfrey Harold Henry Hugh Horatio Hedworth Humphrey Harold Harcourt Hedley Herbert Isambard Isaac John James Jacob Jeremy Joseph Julian Josslyn Joshua Kenelm Laurence Leonard Lyon Lionel Lewis Mark Michael Matthew Massey Montague Myles Murrough Maurice Martin Maxwell Nigel Nicholas Nathaniel Neville Oliver Octavius Oscar Oswald Peter Paul Patrick Poulett Philip Percy Richard Robert Roger Rudyard Redvers Rowland Reginald Roundell Rupert Rufus Ross Stephen Simon Spencer Stanley Samuel Stafford Sewallis Sackville Sutherland Theodore Tristan Theobald Thomas Terence Teignmouth Timothy Victor Valentine_2 Winston Walter William Wilfred Watkin Wellwood Weston Wentworth Wilbraham Wyndham Weetman Zachary }
+	female_common_first_names = { Alice Anne Ada Arabella Amelia Adelaide Agnes Alethea Augusta Adela Annot Amabel Barbarina Bertha Beatrice Barbara Catherine Charlotte Constance Clara Caroline Clementina Cecilia Christabel Camilla Christina Dorothea Diana Edith Emma Elizabeth Eleanor Eliza Emmeline Esther Euphemia Ella Frances Flora Florence Favell Felicia Georgia Gertrude Georgiana Geraldine Grace Grisell Hannah Harriette Harriet Henrietta Isabella Ivy Jane Josephine Joanna Julia Jeanette Janet Lucy Lydia Louisa Laura Laetitia Lillian Mary Marianne Mathilde Margaret May Marian Madeleine Menella Mariana Nona Nora Olivia Phoebe Pauline Rachel Rhoda Rosina Rosaline Regina Ruth Sarah Sophia Selina Sibella Susan Theodora Victoria Violet Virginia Wilhelmine }
+	common_last_names = { Allenby Anstruther Abercromby Annesley Assheton Arkwright Acland Armistead Archdale Anderson Akroyd Adair Aytoun Amcotts Allen Amherst Ashton Aytoun Brown Buller Barrie Bright Benyon Brinckman Bathurst Bagwell Brewer Bruce Backhouse Bass Bateson Bowring Bourne Barrington Blennerhassett Bourke Beach Beaumont Brassey Bailey Biddulph Brand Baring Baines Brocklehurst Bentall Bazley Birley Bingham Bolckow Baxter Bagge Barttelot Beevor Barbauld Balfour Baillie Barnard Bayly Beerbohm Bellairs Bewick Bloomfield Blagden Borthwick Booth Bousfield Brightwell Broderip Broughton Budden Burdon Borradaile Buxton Beauclerk Bosanquet Bromhead Brightwen Brander Cory Chard Courtney Coward Cowell Craufurd Cave Collins Cadogan Chambers Conolly Callan Coleridge Cole Carnegie Cholmeley Clive Croft Cowper Cameron Castlerosse Clay Cogan Colthurst Colebrooke Cross Chaplin Cowen Cartwright Cardwell Corrance Cochrane Conroy Cotton Calthorpe Duff Dalrymple Dixon Dalway Dilke Downing Dickson Davison Dalglish Dimsdale Dyott Dowse Dawson Dease Denison Dillwyn Dow Dunnell Despard Day Darter Selkirk Edge Ennis Edwards Eaton Elliot Elcho Eastwick Eddowes Fortescue Finnie Fordyce Feilden Forster Fowler Fagan Fletcher Fellowes Fothergill Fetherstonhaugh Fanshawe Flowerdew Fullteron Fleming Follows Gresley Gooch Grenfell Glass Gilpin Gilbert Grosvenor Goldney Graham Grieve Goschen Gimbert Gardener Grimstead Greenwell Howard Hornby Hick Hughes Hardcastle Hope Hibbert Hoare Hodgson Henderson Hanmer Hughes Hutt Holford Holms Hurst Holmesdale Holt Harris Heygate Hodgkinson Headlam Hutton Haig Illingworth Ivatt Irby Inchbald Ingelow Inglis Jones Johnston Jessel Jardine Jackson Jolliffe Kennard Kavanagh Kekewich Keown Knox Kingscote Knightley Kinnaird Kinglake Kempthorne Lovelace Laird Lambert Lawson Legh Lennox Lowther Lopes Lefroy Lusk Leatham Lowe Leslie Lane Letby Larwood Moore Macfarlane Mellor McClure Muntz Murphy Maguire Matthews Miller Merry Moncreiff Monk Marling Mackintosh McArthur Manners Macfie McLagan Moore McEvoy Mitford McMahon Matheson Moynihan Majendie Mansfield Marindin Markham Maxse McBean McCorrie McDermond McMurdo McWheeney Mouat Northcote North Nicol Norwood Nightall Notcott Newdegate Napier Otway Ogilvy Onslow Ord Owens Primrose Plunket Potter Plimsoll Pakington Pim Pease Playfair Price Pell Pelham Palmer Ponsonby Peppercorn Pennefather Plumptre Pitblado Pardoe Palliser Pardon Rawlinson Robertson Ripley Richards Raikes Rebow Round Reed Ramsden Pennington Ross Rumbold Raines Ramage Ridley Rowlands Russell Reddish Ridding Stephenson Stanhope Seymour Stronge Sullivan Shaftoe Samuelson Shaw Stapleton Sartoris Saunderson Staveley Strutt Sheridan Stacpoole Scargill Salomons Stansfeld Smith Starkie Synan Seely Shirley Sidebottom Scratchley Sargent Shields Shute Sandbach Sellon Squire Snodgrass Stanger Sibthorp Sparks Tite Traill Torrens Tollemache Trehawke Taylor Talbot Tomline Tolman Trevelyan Temple Thornycroft Troubridge Templeton Teesdale Tottenhame Tremayne Titmus Tyldesley Upton Underdown Veitch Vance Verner Vandeleur Vivian Vicars Woollcombe Wedderburn Whitbread Whitmore Willyams Whitworth Waterlow Williamson Wethered Wyllie Wheelhouse Whatman Waterhouse Walsh Winterbotham Weguelin Wedgwood Whitelaw Wheatley Wingate Willan Waugh Wisden Young Younghusband }
+	male_noble_first_names = { }
+	female_noble_first_names = { }
+	noble_last_names = { Agar-Ellis Althorp Baden-Powell Brudenell-Bruce Bolingbroke Bridport Butler-Henderson Bowes-Lyon Bulwer-Lytton Bertie Churchill Cromwell Cavendish Crichton-Stuart Cowell-Stepney Cowper-Temple Crum-Ewing Campbell-Bannerman Cobham Courtenay Caversham Dawson-Damer Dalrymple-Hay Enfield FitzGerald FitzMaurice Ferguson-Davie Falmouth Fane Foley Grey Gordon-Lennox Greville-Nugent Graham-Montgomery Goldsmid Green-Price Gathorne-Hardy Glencorse Hamilton Haviland-Burke Hill-Trevor Hanbury-Tracy Henley Hampden Hume-Campbell Jones-Parry Jervis-White-Jervis Keppel Loyd-Lindsay Leveson-Gower Launceston Lane Maynard Manningham-Buller Meynell-Ingram Montgomery-Cuninghame Mure-Campbell Newport Newark Orr-Ewing Ormsby-Gore Pleydell-Bouverie Pelham-Clinton Prothero Rosebery Ruggles-Brise Ramsay-Gibson-Maitland Rawdon-Hastings Salisbury Salusbury-Trelawny Smith-Barry Selwin-Ibeetson Sclater-Booth Somerset Stopford-Sackville Shaw-Lefevre Spencer-Churchill Thoroton-Hildyard Torrington Trevor Tadcaster Trematon Townsend Walpole Williams-Wynn Wingfield-Baker Wilson-Patten Welby-Gregory Windsor-Clive Wentworth-FitzWilliam Waldegrave Withers-Lancashire }
+	male_regal_first_names = { Alexander Albert Augustus Edward Edmund Frederick George Henry John Leopold Richard Stephen William }
+	female_regal_first_names = { Alexandrina Alice Augusta Beatrice Elizabeth Helena Louise Margaret Maud Mary Sophia Victoria }
+	regal_last_names = { Brydges Brudenell-Bruce Child_Villiers Conroy FitzClarence Rawdon-Hastings Seymour }
+	graphics = european
 	ethnicities = {
-		1 = african
+		1 = caucasian
 	}
-	graphics = african
-	seal_and_signature_texture = gfx/interface/diplomatic_treaties/seal_and_signature_cultures/diplomatic_treaties_seal_and_signature_african.dds
 }
 
 beifaren = {
@@ -255,19 +265,19 @@ dakkhani = {
 
 ethiopian = {
 	color = { 201 101 39 }
-	religion = oriental_orthodox
-	heritage = heritage_abyssinian
-	language = language_galla
+	religion = sunni
+	heritage = heritage_somali
+	language = language_somali
 	traditions = { }
-	male_common_first_names = { Ali Aligaz Abubakar Akako Abo Abdinur Ahmad Beka Baso Bagibo Bobo Dawud Dula Firisa Fogi Gugsa Gomol Guya Goobanaa Halimo Jifar Jofir Jimma Jilcha Jubir Jawar Kumsaa Lemma Marye Magal Mohammed Moroda Macha Manno Oncho Rebu Raia Saiyo Sadati Tadesse Umar Wedajo Yimam Yusuf Yilma }
-	female_common_first_names = { Aisha Gumiti Hirut Kefey Limmiti Mare Mariyam Minjo Sapertiti }
-	noble_last_names = { Abajobir Bekere Dinagde Deressa Godana Gomma Gibe Gera Jimmaa Kumsa Mereda Safo Qallu }
-	common_last_names = { Adam Abebe Balbaletti Bekele Buli Bilal Dache Dinagde Enjamo Gemeda Gobena Gutu Hassen_Ali Ibrahim Jillo Kabir Khalid Mohammed Rashid Taqi Usman }
+	male_common_first_names = { Abdi Abdikarim Axmed Aul Aamir Cismaan Cali Cusmaan Cabdulle Cabdiqani Cumar Cawad Cabdi Dalmar Faarax Ismaaciil Ibraahim Labaan Maxamuud Maxamed Muuse Maddar_Xirsi Naleye Nuur_Axmed Roble Shire Taban Xasan Xirsi_Amaan Yuusuf }
+	female_common_first_names = { Anisa Ebla Faduma Hasna Ilhan Jawahir }
+	noble_last_names = { Diiriye Gareen Gobroon Keenadiid Majerteen Sugulle Walashma Warsangali Yabarow }
+	common_last_names = { Adeer Afrah Buqul Dekiye Doreh Dhoobow Gurey Galaal Hirsi Ibrahim Keenadiid Mujahid Qaalib Shixiri Xasan Yabarow }
 	ethnicities = {
 		1 = east_african
 	}
 	graphics = african
-	seal_and_signature_texture = gfx/interface/diplomatic_treaties/seal_and_signature_cultures/diplomatic_treaties_seal_and_signature_african.dds
+	seal_and_signature_texture = gfx/interface/diplomatic_treaties/seal_and_signature_cultures/diplomatic_treaties_seal_and_signature_middle_east.dds
 }
 
 french_australian = {
@@ -425,18 +435,18 @@ khalkha = {
 khoikhoi = {
 	color = { 146 128 172 }
 	religion = animist
-	heritage = heritage_khoisan
-	language = language_khoisan
+	heritage = heritage_east_african
+	language = language_malagasy
 	traditions = { }
-	male_common_first_names = { Aruseb Autshumato Gabeb Gaob Gorakhab Hab Hanab Khaub Khomab Na-khom Nanseb Naresib O-Naib Oasib Tsawub Xamseb }
-	female_common_first_names = { Inaviposa Kamboi Kanuni Krotoa Penehupifo }
-	noble_last_names = { Garoeb Goeseb Guxanus }
-	common_last_names = { Gamab Hamab Hanamab Khaumab Khomaa Manassee Nakhomab O-Naimab Oasmab }
+	male_common_first_names = { Andriamanely Andriantsirotso Lamboina Ndriantompoinairivo Rabiby Radama Rainilaiarivony Ramasoandro Ratsimivila Tonanahary Tsialana Tsimiharo Zafimamy }
+	female_common_first_names = { Binao Ramasindrazana Rasendranoro Raketaka Razafinandriamanitra Ranavalona Tahina }
+	noble_last_names = { Bemihisatra Ramavo Hova }
+	common_last_names = { Andriamahazo Ramanantsoa Ratsimandrava Ratsiraka Tsiranana Razafindramary }
 	ethnicities = {
-		1 = african
+		1 = polynesian
 	}
-	graphics = african
-	seal_and_signature_texture = gfx/interface/diplomatic_treaties/seal_and_signature_cultures/diplomatic_treaties_seal_and_signature_african.dds
+	graphics = polynesian
+	seal_and_signature_texture = gfx/interface/diplomatic_treaties/seal_and_signature_cultures/diplomatic_treaties_seal_and_signature_southeast_asian.dds
 }
 
 khorchin = {
@@ -685,43 +695,43 @@ neo_zelandais = {
 
 nigerian = {
 	color = { 240 75 89 }
-	religion = sunni
-	heritage = heritage_sahelian
-	language = language_hausa
+	religion = protestant
+	heritage = heritage_british
+	language = language_anglophone
 	traditions = { }
-	male_common_first_names = { Alhassan Abdullah Baba Bugaya Daud Kanajeji Kumbari Muhammad Sharif Tsamiya Usman Yaji }
-	female_common_first_names = { Amarya Amina Halima Maryam Safiya }
-	noble_last_names = { Agalawa Dantata }
-	common_last_names = { Abasama Audu Kabe Rumfa Zaki Zamnagawa al-Hajj al-Walid }
+	obsessions = { tea }
+	male_common_first_names = { Algernon Alexander Adam Andrew Albert Alphonse Arthur Augustus Anthony Archibald Adolphus Abel Alfred Acton Aylmer Ambrose Austen Adrian Alan Arnold Auberon Allen Bruce Benedict Beauchamp Benjamin Byron Bartholomew Barnaby Basil Bertram Bertrand Charles Christopher Cecil Chichester Collingwood Cornelius Caleb Clarence Claude David Daniel Donald Dudley Ebenezer Edward Edmund Edgar Evelyn Egerton Edwin Eustace Eric Francis Frederick Frederic Fairfax George Gregory Garnet Guildford Gathorne Gerard Gipps Granville Geoffrey Gonville Godfrey Harold Henry Hugh Horatio Hedworth Humphrey Harold Harcourt Hedley Herbert Isambard Isaac John James Jacob Jeremy Joseph Julian Josslyn Joshua Kenelm Laurence Leonard Lyon Lionel Lewis Mark Michael Matthew Massey Montague Myles Murrough Maurice Martin Maxwell Nigel Nicholas Nathaniel Neville Oliver Octavius Oscar Oswald Peter Paul Patrick Poulett Philip Percy Richard Robert Roger Rudyard Redvers Rowland Reginald Roundell Rupert Rufus Ross Stephen Simon Spencer Stanley Samuel Stafford Sewallis Sackville Sutherland Theodore Tristan Theobald Thomas Terence Teignmouth Timothy Victor Valentine_2 Winston Walter William Wilfred Watkin Wellwood Weston Wentworth Wilbraham Wyndham Weetman Zachary }
+	female_common_first_names = { Alice Anne Ada Arabella Amelia Adelaide Agnes Alethea Augusta Adela Annot Amabel Barbarina Bertha Beatrice Barbara Catherine Charlotte Constance Clara Caroline Clementina Cecilia Christabel Camilla Christina Dorothea Diana Edith Emma Elizabeth Eleanor Eliza Emmeline Esther Euphemia Ella Frances Flora Florence Favell Felicia Georgia Gertrude Georgiana Geraldine Grace Grisell Hannah Harriette Harriet Henrietta Isabella Ivy Jane Josephine Joanna Julia Jeanette Janet Lucy Lydia Louisa Laura Laetitia Lillian Mary Marianne Mathilde Margaret May Marian Madeleine Menella Mariana Nona Nora Olivia Phoebe Pauline Rachel Rhoda Rosina Rosaline Regina Ruth Sarah Sophia Selina Sibella Susan Theodora Victoria Violet Virginia Wilhelmine }
+	common_last_names = { Allenby Anstruther Abercromby Annesley Assheton Arkwright Acland Armistead Archdale Anderson Akroyd Adair Aytoun Amcotts Allen Amherst Ashton Aytoun Brown Buller Barrie Bright Benyon Brinckman Bathurst Bagwell Brewer Bruce Backhouse Bass Bateson Bowring Bourne Barrington Blennerhassett Bourke Beach Beaumont Brassey Bailey Biddulph Brand Baring Baines Brocklehurst Bentall Bazley Birley Bingham Bolckow Baxter Bagge Barttelot Beevor Barbauld Balfour Baillie Barnard Bayly Beerbohm Bellairs Bewick Bloomfield Blagden Borthwick Booth Bousfield Brightwell Broderip Broughton Budden Burdon Borradaile Buxton Beauclerk Bosanquet Bromhead Brightwen Brander Cory Chard Courtney Coward Cowell Craufurd Cave Collins Cadogan Chambers Conolly Callan Coleridge Cole Carnegie Cholmeley Clive Croft Cowper Cameron Castlerosse Clay Cogan Colthurst Colebrooke Cross Chaplin Cowen Cartwright Cardwell Corrance Cochrane Conroy Cotton Calthorpe Duff Dalrymple Dixon Dalway Dilke Downing Dickson Davison Dalglish Dimsdale Dyott Dowse Dawson Dease Denison Dillwyn Dow Dunnell Despard Day Darter Selkirk Edge Ennis Edwards Eaton Elliot Elcho Eastwick Eddowes Fortescue Finnie Fordyce Feilden Forster Fowler Fagan Fletcher Fellowes Fothergill Fetherstonhaugh Fanshawe Flowerdew Fullteron Fleming Follows Gresley Gooch Grenfell Glass Gilpin Gilbert Grosvenor Goldney Graham Grieve Goschen Gimbert Gardener Grimstead Greenwell Howard Hornby Hick Hughes Hardcastle Hope Hibbert Hoare Hodgson Henderson Hanmer Hughes Hutt Holford Holms Hurst Holmesdale Holt Harris Heygate Hodgkinson Headlam Hutton Haig Illingworth Ivatt Irby Inchbald Ingelow Inglis Jones Johnston Jessel Jardine Jackson Jolliffe Kennard Kavanagh Kekewich Keown Knox Kingscote Knightley Kinnaird Kinglake Kempthorne Lovelace Laird Lambert Lawson Legh Lennox Lowther Lopes Lefroy Lusk Leatham Lowe Leslie Lane Letby Larwood Moore Macfarlane Mellor McClure Muntz Murphy Maguire Matthews Miller Merry Moncreiff Monk Marling Mackintosh McArthur Manners Macfie McLagan Moore McEvoy Mitford McMahon Matheson Moynihan Majendie Mansfield Marindin Markham Maxse McBean McCorrie McDermond McMurdo McWheeney Mouat Northcote North Nicol Norwood Nightall Notcott Newdegate Napier Otway Ogilvy Onslow Ord Owens Primrose Plunket Potter Plimsoll Pakington Pim Pease Playfair Price Pell Pelham Palmer Ponsonby Peppercorn Pennefather Plumptre Pitblado Pardoe Palliser Pardon Rawlinson Robertson Ripley Richards Raikes Rebow Round Reed Ramsden Pennington Ross Rumbold Raines Ramage Ridley Rowlands Russell Reddish Ridding Stephenson Stanhope Seymour Stronge Sullivan Shaftoe Samuelson Shaw Stapleton Sartoris Saunderson Staveley Strutt Sheridan Stacpoole Scargill Salomons Stansfeld Smith Starkie Synan Seely Shirley Sidebottom Scratchley Sargent Shields Shute Sandbach Sellon Squire Snodgrass Stanger Sibthorp Sparks Tite Traill Torrens Tollemache Trehawke Taylor Talbot Tomline Tolman Trevelyan Temple Thornycroft Troubridge Templeton Teesdale Tottenhame Tremayne Titmus Tyldesley Upton Underdown Veitch Vance Verner Vandeleur Vivian Vicars Woollcombe Wedderburn Whitbread Whitmore Willyams Whitworth Waterlow Williamson Wethered Wyllie Wheelhouse Whatman Waterhouse Walsh Winterbotham Weguelin Wedgwood Whitelaw Wheatley Wingate Willan Waugh Wisden Young Younghusband }
+	male_noble_first_names = { }
+	female_noble_first_names = { }
+	noble_last_names = { Agar-Ellis Althorp Baden-Powell Brudenell-Bruce Bolingbroke Bridport Butler-Henderson Bowes-Lyon Bulwer-Lytton Bertie Churchill Cromwell Cavendish Crichton-Stuart Cowell-Stepney Cowper-Temple Crum-Ewing Campbell-Bannerman Cobham Courtenay Caversham Dawson-Damer Dalrymple-Hay Enfield FitzGerald FitzMaurice Ferguson-Davie Falmouth Fane Foley Grey Gordon-Lennox Greville-Nugent Graham-Montgomery Goldsmid Green-Price Gathorne-Hardy Glencorse Hamilton Haviland-Burke Hill-Trevor Hanbury-Tracy Henley Hampden Hume-Campbell Jones-Parry Jervis-White-Jervis Keppel Loyd-Lindsay Leveson-Gower Launceston Lane Maynard Manningham-Buller Meynell-Ingram Montgomery-Cuninghame Mure-Campbell Newport Newark Orr-Ewing Ormsby-Gore Pleydell-Bouverie Pelham-Clinton Prothero Rosebery Ruggles-Brise Ramsay-Gibson-Maitland Rawdon-Hastings Salisbury Salusbury-Trelawny Smith-Barry Selwin-Ibeetson Sclater-Booth Somerset Stopford-Sackville Shaw-Lefevre Spencer-Churchill Thoroton-Hildyard Torrington Trevor Tadcaster Trematon Townsend Walpole Williams-Wynn Wingfield-Baker Wilson-Patten Welby-Gregory Windsor-Clive Wentworth-FitzWilliam Waldegrave Withers-Lancashire }
+	male_regal_first_names = { Alexander Albert Augustus Edward Edmund Frederick George Henry John Leopold Richard Stephen William }
+	female_regal_first_names = { Alexandrina Alice Augusta Beatrice Elizabeth Helena Louise Margaret Maud Mary Sophia Victoria }
+	regal_last_names = { Brydges Brudenell-Bruce Child_Villiers Conroy FitzClarence Rawdon-Hastings Seymour }
+	graphics = european
 	ethnicities = {
-		1 = african
+		1 = caucasian
 	}
-	graphics = african
-	seal_and_signature_texture = gfx/interface/diplomatic_treaties/seal_and_signature_cultures/diplomatic_treaties_seal_and_signature_middle_east.dds
 }
 
 oirat = {
 	color = { 200 255 0 }
 	religion = gelugpa
-	heritage = heritage_east_slavic
-	language = language_east_slavic
-	obsessions = { liquor }
-	traditions = { tradition_russosphere }
-	male_common_first_names = { Aleksandr Alexei Andrei Anton Arkady Afanasiy Aron Boris Dmitry Fyodor Gennady Giorgi Grigoriy Gerasim German Gavriil Goratsy Igor Ivan Innokentiy Ilyas Iosif Irakly Ippolit Kirill Konstantin Klementiy Lavr Leonid Lev Maxim Mikhail Matvei Mitrofan Nikita Nikolai Oleg Pavel Pyotr Prokopiy Platon Panteleimon Roman Semyon Sergei Stepan Serafim Timofei Trofim Tikhon Valery Vasily Viktor Vladimir Vladislav Vsevolod Vilgelm Valerian Veniamin Yegor Yevgeny Yuri Yulian Yefim Yakov }
-	female_common_first_names = { Aleksandra Anastasiya Anna Avdotya Antonina Apollinaria Avdotia Daria Elena Elizabeta Evgenia Evlalia Evdokia Galina Irina Kira Klavdiya Khrystyna Lydia Lyobov Lyudmila Maria Natalya Olga Olimpia Sofia Tatiana Varvara Vera Valeriya Xenia Yevgeniya Yelena Yekaterina Yulia Yuliana Zinaida }
-	noble_last_names = { Adlerberg Apraksin Arakcheyev Arseniev Arapov Annenkov Abaza Apukhtin Barclay_de_Tolly Bestuzhev-Ryumin Bulatovich Buturlin Belosselsky-Belozersky Brandt Bobrinsky Balabin Berkhman Bulygin Bobrikov Bibikov Baratynsky Cherkasov Chichagov Chicherin Dolgorukov Demidov Delvig Fikelmon Greig Gruzinsky Golitsyn Gerngross Golovkin Gintsburg Golovin Gurko Glebov Golenishchev-Kutuzov Hoyningen-Huene Hendrikov Herbel Ignatiev Ivelich Kamensky Kelch Kern Kushelev-Bezborodko Kutaisov Kurakin Keller de_Kash Kamensky Kazakov Kapnist Lopukhin Lobanov-Rostovsky Leontiev Litke Lanskoy Lindfors Matveyev von_Mohrenheim Meshchersky Muravyov-Vilensky Muravyov-Amursky Muravyov Milyukov Nilus Nalivkin Orlov Osterman Pistohlkors Putyatin Panin de_Polyakov Poltavtsev Perovsky Pisarev Rostopchin Rumyantsev Romanov Razumovsky Rostopchin Rozen Rumyantsev Saltykov Svechnikov Stroganov Sumarokov-Elston Shuvalov Shafirov Shteiger Sheremetev Sviatopolk-Mirskii Sukhomlinov Scriabin de_Seversky Tolstoy Toll Trepov Uvarov Utgof Volkonsky Viranovsky Velio Witte Yengalychev Yusupov Yuryevsky Yaroslavskiy Zarudny }
-	female_noble_last_names = { Adlerberg Apraksina Arakcheyeva Arsenieva Arapova Annenkova Abaza Apukhtina Barclay_de_Tolly Bestuzheva-Ryumina Bulatovich Buturlina Belosselskaya-Belozerskaya Brandt Bobrinskaya Balabina Berkhman Bulygina Bobrikova Bibikova Baratynskaya Cherkasova Chichagova Chicherina Dolgorukova Demidova Delvig Fikelmon Greig Gruzinskaya Golitsyna Gerngross Golovkina Gintsburg Golovina Gurko Glebova Golenishcheva-Kutuzova Hoyningen-Huene Hendrikova Herbel Ignatieva Ivelich Kamenskaya Kelch Kern Kusheleva-Bezborodko Kutaisova Kurakina Keller de_Kash Kamenskaya Kazakova Kapnist Lopukhina Lobanova-Rostovskaya Leontieva Litke Lanskaya Lindfors Matveyeva von_Mohrenheim Meshcherskaya Muravyova-Vilenskaya Muravyova-Amurskaya Muravyova Milyukova Nilus Nalivkina Orlova Osterman Pistohlkors Putyatina Panina de_Polyakova Poltavtseva Perovskaya Pisareva Rostopchina Rumyantseva Romanova Razumovskaya Rostopchina Rozen Rumyantseva Saltykova Svechnikova Stroganova Sumarokova-Elston Shuvalova Shafirova Shteiger Sheremeteva Sviatopolk-Mirskaya Sukhomlinova Scriabina de_Severskaya Tolstaya Toll Trepova Uvarova Utgof Volkonskaya Viranovskaya Velio Witte Yengalycheva Yusupova Yuryevskaya Yaroslavskaya Zarudnaya }
-	common_last_names = { Alexseyev Antonov Azarov Alekseyev Astrov Alekseyevskiy Andreyev Andronnikov Arkhipov Arvatov Arosev Akhmerov Argeyev Arbuzov Badanov Brusilov Budyonny Bolkhovitinov Bludov Babin Borodacheov Baryshnikov Barinov Bykov Bogdanov Bukin Boldov Bondarev Bekleshov Babynin Batmanov Bykovsky Belov Bulatov Brilliantov Chibisov Chutskayev Chernavin Chaplygin Demin Diakonov Danilov Doroshev Davidov Denisov Dagaev Denikin Dragomirov Elizarov Erismann Eremenko Flug Fokeyev Fokin Fortunatov Filippov Filatov Frolov Gavrilov Glukovskiy Goncharov Gendelman Govorov Gorshkov Groman Gorodetsky Gantvarg Galyn Gurevich Golovin Grishin Gurko Ignatov Ilyin Ivin Ilyasov Ivanov Ioffe Kasso Kolchak Konev Konstantinov Kornilov Kuropatkin Kolomenkin Kanin Korotkov Korshunov Kachinskiy Kozlov Kondratiev Kutepov Kholodov Kokushkin Kutuzov Kobiakov Kozhevnikov Krivoscheokov Kuznetsov Khodotov Kabakov Krol Kutler Kotov Kiseleov Kondratenkov Kasherininov Kolesnikov Kuvatov Kokorin Kotelnikov Lazarev Lebedev Linevich Leontiev Lesh Lechitsky Lepyokhin Logachev Lavrov Larin Lotoshnikov Lukyanov Leontyev Leontovitch Lesenko Lemeshev Lesgaft Lash Leandrov Makarov Menshikov Melnitsky Mishchenko Mamonov Maltsev Malyutin Merkulov Meshcheryakov Maklakov Manatov Matushkin Miakutin Maslov Minin Marov Markov Maryutin Martynov Medov Nepenin Nishchenkov Neruchev Nogin Novgorodtsev Nabokov Nabatov Nemtinov Nesterov Neklepayev Nearonov Nakhimov Nebogatov Nikolaevich Naumenko Ostrovsky Ozeretskovsky Ovcharenko Ozemblovskiy Olkhin Okhtin Osinsky Onipko Osintsev Pavlov Putyatin Petrov Panin Parol Popov Pakhomov Pyanykh Pashin Polyakov Pozern Pokrovskiy Panchurin Polivanov Popovich Pishvanov Rozhestvensky Rudnev Rastopchin Romanenko Rusanov Rakov Rodichev Riabov Rokassovsky Romm Ryvkin Skrotsky Shesterikov Sablin Svechnikov Sokovin Skrydlov Samsonov Sakharov Shishkov Spunde Stukov Sviatitskiy Streltsov Shkorbatov Sapronov Smidovich Stepanov Sumgin Stragorodsky Sokolov Shuvalov Skobelev Surkov Sorokin Sumarokov Sereda Sitkovsky Shuvayev Sipyagin Sklifosovsky Shleifer Smagin Salostin Sreznevsky Shkilev Strungs Shubin Smutny Suvorov Sokolnikov Safonov Seslavin Tretyakov Turov Tiurikov Tyapkin Troitsky Tikhomirov Tolmachevskiy Trutovskiy Utkin Usharnov Vorontsov Voroshilov Voyloshnikov Valden Viranovsky Vannovsky Vasilchenko Vlasov Valentinov Vladykin Volodin Volnov Varushkin Villemson Vysotskiy Voskov Voronkov Vladimirov Vagzhanov Vakulovsky Yegorov Yudenich Yermakov Yevdokimov Yermoschenko Zavoyko Zamotin Zakharov Zateischikov Zdobnov Zisman Zenzinov Zatonskiy Zhitarev }
-	female_common_last_names = { Alexseyeva Antonova Azarova Alekseyeva Astrova Alekseyevskaya Andreyeva Andronnikova Arkhipova Arvatova Aroseva Akhmerova Argeyeva Arbuzova Badanova Brusilova Budyonnaya Bolkhovitinova Bludova Babina Borodacheova Baryshnikova Barinova Bykova Bogdanova Bukina Boldova Bondareva Bekleshova Babynina Batmanova Bykovskaya Belova Bulatova Brilliantova Chibisova Chutskayeva Chernavina Chaplygina Demina Diakonova Danilova Dorosheva Davidova Denisova Dagaeva Denikina Dragomirova Elizarova Erismann Eremenko Flug Fokeyeva Fokina Fortunatova Filippova Filatova Frolova Gavrilova Glukovskaya Goncharova Gendelman Govorova Gorshkova Groman Gorodetskaya Gantvarg Galyna Gurevich Golovina Grishina Gurko Ignatova Ilyina Ivina Ilyasova Ivanova Ioffe Kasso Kolchak Koneva Konstantinova Kornilova Kuropatkina Kolomenkina Kanina Korotkova Korshunova Kachinskaya Kozlova Kondratieva Kutepova Kholodova Kokushkina Kutuzova Kobiakova Kozhevnikova Krivoscheokova Kuznetsova Khodotova Kabakova Krol Kutler Kotova Kiseleova Kondratenkova Kasherininova Kolesnikova Kuvatova Kokorina Kotelnikova Lazareva Lebedeva Linevich Leontieva Lesh Lechitskaya Lepyokhina Logacheva Lavrova Larina Lotoshnikova Lukyanova Leontyeva Leontovitch Lesenko Lemesheva Lesgaft Lash Leandrova Makarova Menshikova Melnitskaya Mishchenko Mamonova Maltseva Malyutina Merkulova Meshcheryakova Maklakova Manatova Matushkina Miakutina Maslova Minina Marova Markova Maryutina Martynova Medova Nepenina Nishchenkova Nerucheva Nogina Novgorodtseva Nabokova Nabatova Nemtinova Nesterova Neklepayeva Nearonova Nakhimova Nebogatova Nikolaevich Naumenko Ostrovskaya Ozeretskovskaya Ovcharenko Ozemblovskaya Olkhina Okhtina Osinskaya Onipko Osintseva Pavlova Putyatina Petrova Panina Parol Popova Pakhomova Pyanykh Pashina Polyakova Pozern Pokrovskaya Panchurina Polivanova Popovich Pishvanova Rozhestvenskaya Rudneva Rastopchina Romanenko Rusanova Rakova Rodicheva Riabova Rokassovskaya Romm Ryvkina Skrotskaya Shesterikova Sablina Svechnikova Sokovina Skrydlova Samsonova Sakharova Shishkova Spunde Stukova Sviatitskaya Streltsova Shkorbatova Sapronova Smidovich Stepanova Sumgina Stragorodskaya Sokolova Shuvalova Skobeleva Surkova Sorokina Sumarokova Sereda Sitkovskaya Shuvayeva Sipyagina Sklifosovskaya Shleifer Smagina Salostina Sreznevskaya Shkileva Strungs Shubina Smutnaya Suvorova Sokolnikova Safonova Seslavina Tretyakova Turova Tiurikova Tyapkina Troitskaya Tikhomirova Tolmachevskaya Trutovskaya Utkina Usharnova Vorontsova Voroshilova Voyloshnikova Valden Viranovskaya Vannovskaya Vasilchenko Vlasova Valentinova Vladykina Volodina Volnova Varushkina Villemson Vysotskaya Voskova Voronkova Vladimirova Vagzhanova Vakulovskaya Yegorova Yudenich Yermakova Yevdokimova Yermoschenko Zavoyko Zamotina Zakharova Zateischikova Zdobnova Zisman Zenzinova Zatonskaya Zhitareva }
-	male_regal_first_names = { Aleksandr Alexei Boris Fyodor Ivan Kirill Konstantin Mikhail Nikolai Pavel Pyotr Vasily }
-	female_regal_first_names = { Anastasiya Anna Elena Elizabeta Evgenia Kira Maria Olga Xenia Yekaterina }
-	regal_last_names = { Belevsky-Zhukovsky Konstantinovich Mikhailovich Nikolaevich Pavlovich Paley Romanov Vladimirovich }
-	female_regal_last_names = { Belevskaya-Zhukovskaya Konstantinovna Mikhailovna Nikolaevna Pavlovna Paley Romanova Vladimirovna }
+	heritage = heritage_han
+	language = language_mandarin
+	name_format = last_first
+	obsessions = { opium }
+	traditions = { tradition_sinosphere }
+	male_common_first_names = { Chen Cheng Deng Dong Gao Hsia Hu Huang Kong Kwong Li Liang Liao Liu Luo Ma Mao Pan Tan Wang Xie Yang Yu Zhang Zhu }
+	female_common_first_names = { Akew Jin Jinhong Junying Qingtang Sanniang Shanziang Shih Taiqing Xiefen Xiugu Xuanjiao Yu Yunmei }
+	noble_last_names = { Cui Li Nie Zhang }
+	common_last_names = { Dong Fang Hu Jiang Jin Lu Ma Peng Qiu Shen Sun Tian Ting Wei Wu Ye Zhao }
 	ethnicities = {
-		1 = slavic
+		1 = asian_east
 	}
-	graphics = european
-	seal_and_signature_texture = gfx/interface/diplomatic_treaties/seal_and_signature_cultures/diplomatic_treaties_seal_and_signature_russian.dds
+	graphics = east_asian
+	seal_and_signature_texture = gfx/interface/diplomatic_treaties/seal_and_signature_cultures/diplomatic_treaties_seal_and_signature_chinese.dds
 }
 
 orang_ulu = {
@@ -890,21 +900,17 @@ sasak = {
 
 siberian = {
 	color = { 40 240 240 }
-	religion = animist
-	heritage = heritage_manchu
-	language = language_jurchenic
-	name_format = last_first
-	obsessions = { }
-	traditions = { tradition_sinosphere }
-	male_common_first_names = { Changlin Deng Fu Guan Hesehn Ma Mingzhu Nalan Oboi Songgotu Sonin Suksaha Tong Zhao }
-	female_common_first_names = { Abahai Huixing Linggui Quejing Wanrong Wengjing Xingzhen }
-	noble_last_names = { An Cheng Chun Fu Gong Guo He Heng Hui Jingjin Keqin LiLu Ning Qian Rong Rui Shen Shuncheng Su Wen Xian Xun Yi Ying Yu Zheng Zhi Zhon Zhuang Guan }
-	common_last_names = { Kang_an Linge Shangzhi Tiemei Xiangying Xingde Zhanshan }
+	religion = gelugpa
+	heritage = heritage_mongolian
+	language = language_buryat
+	traditions = { }
+	male_common_first_names = { Agvan Apollon Ardan Bidia Bavasan Bulat Bazar Barady Batamunkhe Batozhargal Buyanto Damba Dashirabdan Gunga Khosta Namzhal Rinchendorj Serenzhab Solbon Shemed-Dorzho Tsokto Tseden Zhamso }
+	female_common_first_names = { Fedosia Galina Larisa Maria Namgar Olga Serendulma Sofya }
+	common_last_names = { Abiduev Bimbayev Batozhabay Baldano Baradiin Dorzhiev Dandaron Danshinimaev Dondubon Dondogoy Inkizhinov Purbyn Shagzhin Tsydenov Zhamtsarano Zhigzhitov }
 	ethnicities = {
-		1 = asian
+		1 = central_asian
 	}
 	graphics = east_asian
-	seal_and_signature_texture = gfx/interface/diplomatic_treaties/seal_and_signature_cultures/diplomatic_treaties_seal_and_signature_chinese.dds
 }
 
 siberian_tatar = {
@@ -933,18 +939,18 @@ siberian_tatar = {
 
 sinitic = {
 	color = { 89 63 24 }
-	religion = mahayana
-	heritage = heritage_han
-	language = language_mandarin
+	religion = confucian
+	heritage = heritage_manchu
+	language = language_jurchenic
 	name_format = last_first
-	obsessions = { opium }
+	obsessions = { }
 	traditions = { tradition_sinosphere }
-	male_common_first_names = { Chen Cheng Deng Dong Gao Hsia Hu Huang Kong Kwong Li Liang Liao Liu Luo Ma Mao Pan Tan Wang Xie Yang Yu Zhang Zhu }
-	female_common_first_names = { Akew Jin Jinhong Junying Qingtang Sanniang Shanziang Shih Taiqing Xiefen Xiugu Xuanjiao Yu Yunmei }
-	noble_last_names = { Cui Li Nie Zhang }
-	common_last_names = { Dong Fang Hu Jiang Jin Lu Ma Peng Qiu Shen Sun Tian Ting Wei Wu Ye Zhao }
+	male_common_first_names = { Changlin Deng Fu Guan Hesehn Ma Mingzhu Nalan Oboi Songgotu Sonin Suksaha Tong Zhao }
+	female_common_first_names = { Abahai Huixing Linggui Quejing Wanrong Wengjing Xingzhen }
+	noble_last_names = { An Cheng Chun Fu Gong Guo He Heng Hui Jingjin Keqin LiLu Ning Qian Rong Rui Shen Shuncheng Su Wen Xian Xun Yi Ying Yu Zheng Zhi Zhon Zhuang Guan }
+	common_last_names = { Kang_an Linge Shangzhi Tiemei Xiangying Xingde Zhanshan }
 	ethnicities = {
-		1 = asian_east
+		1 = asian
 	}
 	graphics = east_asian
 	seal_and_signature_texture = gfx/interface/diplomatic_treaties/seal_and_signature_cultures/diplomatic_treaties_seal_and_signature_chinese.dds
@@ -1040,36 +1046,46 @@ texan = {
 
 volta = {
 	color = { 88 68 147 }
-	religion = animist
-	heritage = heritage_guinean
-	language = language_igbo
+	religion = protestant
+	heritage = heritage_british
+	language = language_anglophone
 	traditions = { }
-	male_common_first_names = { Anene Azuka Chiemeka Dibia Dumaka Elechi Enweleana Ewenetem Ikenna Jideofor Jiofo Mgbawa Nnaemeka Nnamdi Nnanna Nonyelum Obalike Obijiaku Oji Onyeka Orji Olaudah Rapuluchukwu Taabansi Udoka Zebenjo Zinachukwudi }
-	female_common_first_names = { Ahebi Awkusaku Chima Nwaoluchi Nwaozichi Nwanyieze Ugboaku }
-	noble_last_names = { Nnofo Nri Onuorah Ugbabe Wachuku }
-	common_last_names = { Achebe Equiano Onyeso Opobo Ohuhu Udene }
+	obsessions = { tea }
+	male_common_first_names = { Algernon Alexander Adam Andrew Albert Alphonse Arthur Augustus Anthony Archibald Adolphus Abel Alfred Acton Aylmer Ambrose Austen Adrian Alan Arnold Auberon Allen Bruce Benedict Beauchamp Benjamin Byron Bartholomew Barnaby Basil Bertram Bertrand Charles Christopher Cecil Chichester Collingwood Cornelius Caleb Clarence Claude David Daniel Donald Dudley Ebenezer Edward Edmund Edgar Evelyn Egerton Edwin Eustace Eric Francis Frederick Frederic Fairfax George Gregory Garnet Guildford Gathorne Gerard Gipps Granville Geoffrey Gonville Godfrey Harold Henry Hugh Horatio Hedworth Humphrey Harold Harcourt Hedley Herbert Isambard Isaac John James Jacob Jeremy Joseph Julian Josslyn Joshua Kenelm Laurence Leonard Lyon Lionel Lewis Mark Michael Matthew Massey Montague Myles Murrough Maurice Martin Maxwell Nigel Nicholas Nathaniel Neville Oliver Octavius Oscar Oswald Peter Paul Patrick Poulett Philip Percy Richard Robert Roger Rudyard Redvers Rowland Reginald Roundell Rupert Rufus Ross Stephen Simon Spencer Stanley Samuel Stafford Sewallis Sackville Sutherland Theodore Tristan Theobald Thomas Terence Teignmouth Timothy Victor Valentine_2 Winston Walter William Wilfred Watkin Wellwood Weston Wentworth Wilbraham Wyndham Weetman Zachary }
+	female_common_first_names = { Alice Anne Ada Arabella Amelia Adelaide Agnes Alethea Augusta Adela Annot Amabel Barbarina Bertha Beatrice Barbara Catherine Charlotte Constance Clara Caroline Clementina Cecilia Christabel Camilla Christina Dorothea Diana Edith Emma Elizabeth Eleanor Eliza Emmeline Esther Euphemia Ella Frances Flora Florence Favell Felicia Georgia Gertrude Georgiana Geraldine Grace Grisell Hannah Harriette Harriet Henrietta Isabella Ivy Jane Josephine Joanna Julia Jeanette Janet Lucy Lydia Louisa Laura Laetitia Lillian Mary Marianne Mathilde Margaret May Marian Madeleine Menella Mariana Nona Nora Olivia Phoebe Pauline Rachel Rhoda Rosina Rosaline Regina Ruth Sarah Sophia Selina Sibella Susan Theodora Victoria Violet Virginia Wilhelmine }
+	common_last_names = { Allenby Anstruther Abercromby Annesley Assheton Arkwright Acland Armistead Archdale Anderson Akroyd Adair Aytoun Amcotts Allen Amherst Ashton Aytoun Brown Buller Barrie Bright Benyon Brinckman Bathurst Bagwell Brewer Bruce Backhouse Bass Bateson Bowring Bourne Barrington Blennerhassett Bourke Beach Beaumont Brassey Bailey Biddulph Brand Baring Baines Brocklehurst Bentall Bazley Birley Bingham Bolckow Baxter Bagge Barttelot Beevor Barbauld Balfour Baillie Barnard Bayly Beerbohm Bellairs Bewick Bloomfield Blagden Borthwick Booth Bousfield Brightwell Broderip Broughton Budden Burdon Borradaile Buxton Beauclerk Bosanquet Bromhead Brightwen Brander Cory Chard Courtney Coward Cowell Craufurd Cave Collins Cadogan Chambers Conolly Callan Coleridge Cole Carnegie Cholmeley Clive Croft Cowper Cameron Castlerosse Clay Cogan Colthurst Colebrooke Cross Chaplin Cowen Cartwright Cardwell Corrance Cochrane Conroy Cotton Calthorpe Duff Dalrymple Dixon Dalway Dilke Downing Dickson Davison Dalglish Dimsdale Dyott Dowse Dawson Dease Denison Dillwyn Dow Dunnell Despard Day Darter Selkirk Edge Ennis Edwards Eaton Elliot Elcho Eastwick Eddowes Fortescue Finnie Fordyce Feilden Forster Fowler Fagan Fletcher Fellowes Fothergill Fetherstonhaugh Fanshawe Flowerdew Fullteron Fleming Follows Gresley Gooch Grenfell Glass Gilpin Gilbert Grosvenor Goldney Graham Grieve Goschen Gimbert Gardener Grimstead Greenwell Howard Hornby Hick Hughes Hardcastle Hope Hibbert Hoare Hodgson Henderson Hanmer Hughes Hutt Holford Holms Hurst Holmesdale Holt Harris Heygate Hodgkinson Headlam Hutton Haig Illingworth Ivatt Irby Inchbald Ingelow Inglis Jones Johnston Jessel Jardine Jackson Jolliffe Kennard Kavanagh Kekewich Keown Knox Kingscote Knightley Kinnaird Kinglake Kempthorne Lovelace Laird Lambert Lawson Legh Lennox Lowther Lopes Lefroy Lusk Leatham Lowe Leslie Lane Letby Larwood Moore Macfarlane Mellor McClure Muntz Murphy Maguire Matthews Miller Merry Moncreiff Monk Marling Mackintosh McArthur Manners Macfie McLagan Moore McEvoy Mitford McMahon Matheson Moynihan Majendie Mansfield Marindin Markham Maxse McBean McCorrie McDermond McMurdo McWheeney Mouat Northcote North Nicol Norwood Nightall Notcott Newdegate Napier Otway Ogilvy Onslow Ord Owens Primrose Plunket Potter Plimsoll Pakington Pim Pease Playfair Price Pell Pelham Palmer Ponsonby Peppercorn Pennefather Plumptre Pitblado Pardoe Palliser Pardon Rawlinson Robertson Ripley Richards Raikes Rebow Round Reed Ramsden Pennington Ross Rumbold Raines Ramage Ridley Rowlands Russell Reddish Ridding Stephenson Stanhope Seymour Stronge Sullivan Shaftoe Samuelson Shaw Stapleton Sartoris Saunderson Staveley Strutt Sheridan Stacpoole Scargill Salomons Stansfeld Smith Starkie Synan Seely Shirley Sidebottom Scratchley Sargent Shields Shute Sandbach Sellon Squire Snodgrass Stanger Sibthorp Sparks Tite Traill Torrens Tollemache Trehawke Taylor Talbot Tomline Tolman Trevelyan Temple Thornycroft Troubridge Templeton Teesdale Tottenhame Tremayne Titmus Tyldesley Upton Underdown Veitch Vance Verner Vandeleur Vivian Vicars Woollcombe Wedderburn Whitbread Whitmore Willyams Whitworth Waterlow Williamson Wethered Wyllie Wheelhouse Whatman Waterhouse Walsh Winterbotham Weguelin Wedgwood Whitelaw Wheatley Wingate Willan Waugh Wisden Young Younghusband }
+	male_noble_first_names = { }
+	female_noble_first_names = { }
+	noble_last_names = { Agar-Ellis Althorp Baden-Powell Brudenell-Bruce Bolingbroke Bridport Butler-Henderson Bowes-Lyon Bulwer-Lytton Bertie Churchill Cromwell Cavendish Crichton-Stuart Cowell-Stepney Cowper-Temple Crum-Ewing Campbell-Bannerman Cobham Courtenay Caversham Dawson-Damer Dalrymple-Hay Enfield FitzGerald FitzMaurice Ferguson-Davie Falmouth Fane Foley Grey Gordon-Lennox Greville-Nugent Graham-Montgomery Goldsmid Green-Price Gathorne-Hardy Glencorse Hamilton Haviland-Burke Hill-Trevor Hanbury-Tracy Henley Hampden Hume-Campbell Jones-Parry Jervis-White-Jervis Keppel Loyd-Lindsay Leveson-Gower Launceston Lane Maynard Manningham-Buller Meynell-Ingram Montgomery-Cuninghame Mure-Campbell Newport Newark Orr-Ewing Ormsby-Gore Pleydell-Bouverie Pelham-Clinton Prothero Rosebery Ruggles-Brise Ramsay-Gibson-Maitland Rawdon-Hastings Salisbury Salusbury-Trelawny Smith-Barry Selwin-Ibeetson Sclater-Booth Somerset Stopford-Sackville Shaw-Lefevre Spencer-Churchill Thoroton-Hildyard Torrington Trevor Tadcaster Trematon Townsend Walpole Williams-Wynn Wingfield-Baker Wilson-Patten Welby-Gregory Windsor-Clive Wentworth-FitzWilliam Waldegrave Withers-Lancashire }
+	male_regal_first_names = { Alexander Albert Augustus Edward Edmund Frederick George Henry John Leopold Richard Stephen William }
+	female_regal_first_names = { Alexandrina Alice Augusta Beatrice Elizabeth Helena Louise Margaret Maud Mary Sophia Victoria }
+	regal_last_names = { Brydges Brudenell-Bruce Child_Villiers Conroy FitzClarence Rawdon-Hastings Seymour }
+	graphics = european
 	ethnicities = {
-		1 = african
+		1 = caucasian
 	}
-	graphics = african
-	seal_and_signature_texture = gfx/interface/diplomatic_treaties/seal_and_signature_cultures/diplomatic_treaties_seal_and_signature_african.dds
 }
 
 western_african = {
 	color = { 98 134 18 }
-	religion = animist
-	heritage = heritage_sahelian
-	language = language_mande
+	religion = protestant
+	heritage = heritage_british
+	language = language_anglophone
 	traditions = { }
-	male_common_first_names = { Alhassani Amara Aoua Brima Daba Foda Fodey Hatab Kaleefa Kanji Lansana Losene Massa Neneh Sekou Sekouba Sheka Soumaila Tejan }
-	female_common_first_names = { Aminata Fatima Fuambai Moussa Safiya Tamara }
-	noble_last_names = { Conde Sankoh Sekou }
-	common_last_names = { Diawara Jaabi Jammeh Kanneh Keita Konneh Quiwonkpa Sidibe Suso }
+	obsessions = { tea }
+	male_common_first_names = { Algernon Alexander Adam Andrew Albert Alphonse Arthur Augustus Anthony Archibald Adolphus Abel Alfred Acton Aylmer Ambrose Austen Adrian Alan Arnold Auberon Allen Bruce Benedict Beauchamp Benjamin Byron Bartholomew Barnaby Basil Bertram Bertrand Charles Christopher Cecil Chichester Collingwood Cornelius Caleb Clarence Claude David Daniel Donald Dudley Ebenezer Edward Edmund Edgar Evelyn Egerton Edwin Eustace Eric Francis Frederick Frederic Fairfax George Gregory Garnet Guildford Gathorne Gerard Gipps Granville Geoffrey Gonville Godfrey Harold Henry Hugh Horatio Hedworth Humphrey Harold Harcourt Hedley Herbert Isambard Isaac John James Jacob Jeremy Joseph Julian Josslyn Joshua Kenelm Laurence Leonard Lyon Lionel Lewis Mark Michael Matthew Massey Montague Myles Murrough Maurice Martin Maxwell Nigel Nicholas Nathaniel Neville Oliver Octavius Oscar Oswald Peter Paul Patrick Poulett Philip Percy Richard Robert Roger Rudyard Redvers Rowland Reginald Roundell Rupert Rufus Ross Stephen Simon Spencer Stanley Samuel Stafford Sewallis Sackville Sutherland Theodore Tristan Theobald Thomas Terence Teignmouth Timothy Victor Valentine_2 Winston Walter William Wilfred Watkin Wellwood Weston Wentworth Wilbraham Wyndham Weetman Zachary }
+	female_common_first_names = { Alice Anne Ada Arabella Amelia Adelaide Agnes Alethea Augusta Adela Annot Amabel Barbarina Bertha Beatrice Barbara Catherine Charlotte Constance Clara Caroline Clementina Cecilia Christabel Camilla Christina Dorothea Diana Edith Emma Elizabeth Eleanor Eliza Emmeline Esther Euphemia Ella Frances Flora Florence Favell Felicia Georgia Gertrude Georgiana Geraldine Grace Grisell Hannah Harriette Harriet Henrietta Isabella Ivy Jane Josephine Joanna Julia Jeanette Janet Lucy Lydia Louisa Laura Laetitia Lillian Mary Marianne Mathilde Margaret May Marian Madeleine Menella Mariana Nona Nora Olivia Phoebe Pauline Rachel Rhoda Rosina Rosaline Regina Ruth Sarah Sophia Selina Sibella Susan Theodora Victoria Violet Virginia Wilhelmine }
+	common_last_names = { Allenby Anstruther Abercromby Annesley Assheton Arkwright Acland Armistead Archdale Anderson Akroyd Adair Aytoun Amcotts Allen Amherst Ashton Aytoun Brown Buller Barrie Bright Benyon Brinckman Bathurst Bagwell Brewer Bruce Backhouse Bass Bateson Bowring Bourne Barrington Blennerhassett Bourke Beach Beaumont Brassey Bailey Biddulph Brand Baring Baines Brocklehurst Bentall Bazley Birley Bingham Bolckow Baxter Bagge Barttelot Beevor Barbauld Balfour Baillie Barnard Bayly Beerbohm Bellairs Bewick Bloomfield Blagden Borthwick Booth Bousfield Brightwell Broderip Broughton Budden Burdon Borradaile Buxton Beauclerk Bosanquet Bromhead Brightwen Brander Cory Chard Courtney Coward Cowell Craufurd Cave Collins Cadogan Chambers Conolly Callan Coleridge Cole Carnegie Cholmeley Clive Croft Cowper Cameron Castlerosse Clay Cogan Colthurst Colebrooke Cross Chaplin Cowen Cartwright Cardwell Corrance Cochrane Conroy Cotton Calthorpe Duff Dalrymple Dixon Dalway Dilke Downing Dickson Davison Dalglish Dimsdale Dyott Dowse Dawson Dease Denison Dillwyn Dow Dunnell Despard Day Darter Selkirk Edge Ennis Edwards Eaton Elliot Elcho Eastwick Eddowes Fortescue Finnie Fordyce Feilden Forster Fowler Fagan Fletcher Fellowes Fothergill Fetherstonhaugh Fanshawe Flowerdew Fullteron Fleming Follows Gresley Gooch Grenfell Glass Gilpin Gilbert Grosvenor Goldney Graham Grieve Goschen Gimbert Gardener Grimstead Greenwell Howard Hornby Hick Hughes Hardcastle Hope Hibbert Hoare Hodgson Henderson Hanmer Hughes Hutt Holford Holms Hurst Holmesdale Holt Harris Heygate Hodgkinson Headlam Hutton Haig Illingworth Ivatt Irby Inchbald Ingelow Inglis Jones Johnston Jessel Jardine Jackson Jolliffe Kennard Kavanagh Kekewich Keown Knox Kingscote Knightley Kinnaird Kinglake Kempthorne Lovelace Laird Lambert Lawson Legh Lennox Lowther Lopes Lefroy Lusk Leatham Lowe Leslie Lane Letby Larwood Moore Macfarlane Mellor McClure Muntz Murphy Maguire Matthews Miller Merry Moncreiff Monk Marling Mackintosh McArthur Manners Macfie McLagan Moore McEvoy Mitford McMahon Matheson Moynihan Majendie Mansfield Marindin Markham Maxse McBean McCorrie McDermond McMurdo McWheeney Mouat Northcote North Nicol Norwood Nightall Notcott Newdegate Napier Otway Ogilvy Onslow Ord Owens Primrose Plunket Potter Plimsoll Pakington Pim Pease Playfair Price Pell Pelham Palmer Ponsonby Peppercorn Pennefather Plumptre Pitblado Pardoe Palliser Pardon Rawlinson Robertson Ripley Richards Raikes Rebow Round Reed Ramsden Pennington Ross Rumbold Raines Ramage Ridley Rowlands Russell Reddish Ridding Stephenson Stanhope Seymour Stronge Sullivan Shaftoe Samuelson Shaw Stapleton Sartoris Saunderson Staveley Strutt Sheridan Stacpoole Scargill Salomons Stansfeld Smith Starkie Synan Seely Shirley Sidebottom Scratchley Sargent Shields Shute Sandbach Sellon Squire Snodgrass Stanger Sibthorp Sparks Tite Traill Torrens Tollemache Trehawke Taylor Talbot Tomline Tolman Trevelyan Temple Thornycroft Troubridge Templeton Teesdale Tottenhame Tremayne Titmus Tyldesley Upton Underdown Veitch Vance Verner Vandeleur Vivian Vicars Woollcombe Wedderburn Whitbread Whitmore Willyams Whitworth Waterlow Williamson Wethered Wyllie Wheelhouse Whatman Waterhouse Walsh Winterbotham Weguelin Wedgwood Whitelaw Wheatley Wingate Willan Waugh Wisden Young Younghusband }
+	male_noble_first_names = { }
+	female_noble_first_names = { }
+	noble_last_names = { Agar-Ellis Althorp Baden-Powell Brudenell-Bruce Bolingbroke Bridport Butler-Henderson Bowes-Lyon Bulwer-Lytton Bertie Churchill Cromwell Cavendish Crichton-Stuart Cowell-Stepney Cowper-Temple Crum-Ewing Campbell-Bannerman Cobham Courtenay Caversham Dawson-Damer Dalrymple-Hay Enfield FitzGerald FitzMaurice Ferguson-Davie Falmouth Fane Foley Grey Gordon-Lennox Greville-Nugent Graham-Montgomery Goldsmid Green-Price Gathorne-Hardy Glencorse Hamilton Haviland-Burke Hill-Trevor Hanbury-Tracy Henley Hampden Hume-Campbell Jones-Parry Jervis-White-Jervis Keppel Loyd-Lindsay Leveson-Gower Launceston Lane Maynard Manningham-Buller Meynell-Ingram Montgomery-Cuninghame Mure-Campbell Newport Newark Orr-Ewing Ormsby-Gore Pleydell-Bouverie Pelham-Clinton Prothero Rosebery Ruggles-Brise Ramsay-Gibson-Maitland Rawdon-Hastings Salisbury Salusbury-Trelawny Smith-Barry Selwin-Ibeetson Sclater-Booth Somerset Stopford-Sackville Shaw-Lefevre Spencer-Churchill Thoroton-Hildyard Torrington Trevor Tadcaster Trematon Townsend Walpole Williams-Wynn Wingfield-Baker Wilson-Patten Welby-Gregory Windsor-Clive Wentworth-FitzWilliam Waldegrave Withers-Lancashire }
+	male_regal_first_names = { Alexander Albert Augustus Edward Edmund Frederick George Henry John Leopold Richard Stephen William }
+	female_regal_first_names = { Alexandrina Alice Augusta Beatrice Elizabeth Helena Louise Margaret Maud Mary Sophia Victoria }
+	regal_last_names = { Brydges Brudenell-Bruce Child_Villiers Conroy FitzClarence Rawdon-Hastings Seymour }
+	graphics = european
 	ethnicities = {
-		1 = african
+		1 = caucasian
 	}
-	graphics = african
-	seal_and_signature_texture = gfx/interface/diplomatic_treaties/seal_and_signature_cultures/diplomatic_treaties_seal_and_signature_african.dds
 }
 
 western_slavic = {

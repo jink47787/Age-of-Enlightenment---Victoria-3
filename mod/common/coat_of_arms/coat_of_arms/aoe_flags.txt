@@ -2,6 +2,19 @@
 aoe_ABB_monarchy = { textured_emblem = { texture = "aoe/ABB_monarchy.tga" } }
 aoe_ABB_republic = { textured_emblem = { texture = "aoe/ABB_republic.tga" } }
 aoe_ABB_dominion = { textured_emblem = { texture = "aoe/ABB_dominion.tga" } }
+
+# The Americas in 1700
+aoe_ABP = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 221 202 196 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_sun.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
 aoe_ABU = { textured_emblem = { texture = "aoe/ABU.tga" } }
 aoe_ABU_monarchy = { textured_emblem = { texture = "aoe/ABU_monarchy.tga" } }
 aoe_ABU_republic = { textured_emblem = { texture = "aoe/ABU_republic.tga" } }
@@ -44,10 +57,32 @@ aoe_AGC = { textured_emblem = { texture = "aoe/AGC.tga" } }
 aoe_AGC_monarchy = { textured_emblem = { texture = "aoe/AGC_monarchy.tga" } }
 aoe_AGC_republic = { textured_emblem = { texture = "aoe/AGC_republic.tga" } }
 aoe_AGC_dominion = { textured_emblem = { texture = "aoe/AGC_dominion.tga" } }
+aoe_AIS = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 174 178 168 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_horse_tribal.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
 aoe_ALD = { textured_emblem = { texture = "aoe/ALD.tga" } }
 aoe_ALD_monarchy = { textured_emblem = { texture = "aoe/ALD_monarchy.tga" } }
 aoe_ALD_republic = { textured_emblem = { texture = "aoe/ALD_republic.tga" } }
 aoe_ALD_dominion = { textured_emblem = { texture = "aoe/ALD_dominion.tga" } }
+aoe_ALG = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 168 154 225 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_sun.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
 aoe_ANH = { textured_emblem = { texture = "aoe/ANH.tga" } }
 aoe_ANH_monarchy = { textured_emblem = { texture = "aoe/ANH_monarchy.tga" } }
 aoe_ANH_republic = { textured_emblem = { texture = "aoe/ANH_republic.tga" } }
@@ -60,6 +95,17 @@ aoe_APC = { textured_emblem = { texture = "aoe/APC.tga" } }
 aoe_APC_monarchy = { textured_emblem = { texture = "aoe/APC_monarchy.tga" } }
 aoe_APC_republic = { textured_emblem = { texture = "aoe/APC_republic.tga" } }
 aoe_APC_dominion = { textured_emblem = { texture = "aoe/APC_dominion.tga" } }
+aoe_ARH = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 232 48 233 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_sun.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
 aoe_ARK = { textured_emblem = { texture = "aoe/ARK.tga" } }
 aoe_ARK_monarchy = { textured_emblem = { texture = "aoe/ARK_monarchy.tga" } }
 aoe_ARK_republic = { textured_emblem = { texture = "aoe/ARK_republic.tga" } }
@@ -68,6 +114,28 @@ aoe_ARO = { textured_emblem = { texture = "aoe/ARO.tga" } }
 aoe_ARO_monarchy = { textured_emblem = { texture = "aoe/ARO_monarchy.tga" } }
 aoe_ARO_republic = { textured_emblem = { texture = "aoe/ARO_republic.tga" } }
 aoe_ARO_dominion = { textured_emblem = { texture = "aoe/ARO_dominion.tga" } }
+aoe_ARR = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 182 165 254 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_comanche_sun.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
+aoe_ARW = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 218 232 226 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_horse_tribal.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
 aoe_ASH = { textured_emblem = { texture = "aoe/ASH.tga" } }
 aoe_ASH_monarchy = { textured_emblem = { texture = "aoe/ASH_monarchy.tga" } }
 aoe_ASH_republic = { textured_emblem = { texture = "aoe/ASH_republic.tga" } }
@@ -76,10 +144,32 @@ aoe_ASM = { textured_emblem = { texture = "aoe/ASM.tga" } }
 aoe_ASM_monarchy = { textured_emblem = { texture = "aoe/ASM_monarchy.tga" } }
 aoe_ASM_republic = { textured_emblem = { texture = "aoe/ASM_republic.tga" } }
 aoe_ASM_dominion = { textured_emblem = { texture = "aoe/ASM_dominion.tga" } }
+aoe_ASN = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 192 164 161 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_circle.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
 aoe_ATJ = { textured_emblem = { texture = "aoe/ATJ.tga" } }
 aoe_ATJ_monarchy = { textured_emblem = { texture = "aoe/ATJ_monarchy.tga" } }
 aoe_ATJ_republic = { textured_emblem = { texture = "aoe/ATJ_republic.tga" } }
 aoe_ATJ_dominion = { textured_emblem = { texture = "aoe/ATJ_dominion.tga" } }
+aoe_ATK = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 210 174 152 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_native_american_pattern_diamond.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
 aoe_AUG = { textured_emblem = { texture = "aoe/AUG.tga" } }
 aoe_AUG_monarchy = { textured_emblem = { texture = "aoe/AUG_monarchy.tga" } }
 aoe_AUG_republic = { textured_emblem = { texture = "aoe/AUG_republic.tga" } }
@@ -192,6 +282,17 @@ aoe_BBG = { textured_emblem = { texture = "aoe/BBG.tga" } }
 aoe_BBG_monarchy = { textured_emblem = { texture = "aoe/BBG_monarchy.tga" } }
 aoe_BBG_republic = { textured_emblem = { texture = "aoe/BBG_republic.tga" } }
 aoe_BBG_dominion = { textured_emblem = { texture = "aoe/BBG_dominion.tga" } }
+aoe_BDJ = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 110 190 80 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_circle.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
 aoe_BDK = { textured_emblem = { texture = "aoe/BDK.tga" } }
 aoe_BDK_monarchy = { textured_emblem = { texture = "aoe/BDK_monarchy.tga" } }
 aoe_BDK_republic = { textured_emblem = { texture = "aoe/BDK_republic.tga" } }
@@ -261,6 +362,17 @@ aoe_BIJ_dominion = { # Mughals
 		color2 = color2	
 		instance = { position = { 0.51 0.5 } scale = { 0.06 0.06 } }			
 	}	
+}
+aoe_BLF = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 49 72 153 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_sun.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
 }
 aoe_BNG = { textured_emblem = { texture = "aoe/BNG.tga" } }
 aoe_BNG_monarchy = { textured_emblem = { texture = "aoe/BNG_monarchy.tga" } }
@@ -368,6 +480,28 @@ aoe_BRU = { textured_emblem = { texture = "aoe/BRU.tga" } }
 aoe_BRU_monarchy = { textured_emblem = { texture = "aoe/BRU_monarchy.tga" } }
 aoe_BRU_republic = { textured_emblem = { texture = "aoe/BRU_republic.tga" } }
 aoe_BRU_dominion = { textured_emblem = { texture = "aoe/BRU_dominion.tga" } }
+aoe_BTC = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 225 205 165 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_native_american_pattern_diamond.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
+aoe_BTK = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 163 150 189 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_circle.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
 aoe_BTN = { textured_emblem = { texture = "aoe/BTN.tga" } }
 aoe_BTN_monarchy = { textured_emblem = { texture = "aoe/BTN_monarchy.tga" } }
 aoe_BTN_republic = { textured_emblem = { texture = "aoe/BTN_republic.tga" } }
@@ -419,10 +553,43 @@ aoe_BUR = { textured_emblem = { texture = "aoe/BUR.tga" } }
 aoe_BUR_monarchy = { textured_emblem = { texture = "aoe/BUR_monarchy.tga" } }
 aoe_BUR_republic = { textured_emblem = { texture = "aoe/BUR_republic.tga" } }
 aoe_BUR_dominion = { textured_emblem = { texture = "aoe/BUR_dominion.tga" } }
+aoe_CAD = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 206 173 159 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_sun.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
 aoe_CAM = { textured_emblem = { texture = "aoe/CAM.tga" } }
 aoe_CAM_monarchy = { textured_emblem = { texture = "aoe/CAM_monarchy.tga" } }
 aoe_CAM_republic = { textured_emblem = { texture = "aoe/CAM_republic.tga" } }
 aoe_CAM_dominion = { textured_emblem = { texture = "aoe/CAM_dominion.tga" } }
+aoe_CCH = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 219 237 216 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_comanche_sun.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
+aoe_CCM = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 156 171 67 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_sun.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
 aoe_CHG = { textured_emblem = { texture = "aoe/CHG.tga" } }
 aoe_CHG_monarchy = { textured_emblem = { texture = "aoe/CHG_monarchy.tga" } }
 aoe_CHG_republic = { textured_emblem = { texture = "aoe/CHG_republic.tga" } }
@@ -435,10 +602,32 @@ aoe_CIT = { textured_emblem = { texture = "aoe/CIT.tga" } }
 aoe_CIT_monarchy = { textured_emblem = { texture = "aoe/CIT_monarchy.tga" } }
 aoe_CIT_republic = { textured_emblem = { texture = "aoe/CIT_republic.tga" } }
 aoe_CIT_dominion = { textured_emblem = { texture = "aoe/CIT_dominion.tga" } }
+aoe_CKS = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 158 194 202 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_circle.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
 aoe_CLA = { textured_emblem = { texture = "aoe/CLA.tga" } }
 aoe_CLA_monarchy = { textured_emblem = { texture = "aoe/CLA_monarchy.tga" } }
 aoe_CLA_republic = { textured_emblem = { texture = "aoe/CLA_republic.tga" } }
 aoe_CLA_dominion = { textured_emblem = { texture = "aoe/CLA_dominion.tga" } }
+aoe_CLU = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 150 212 229 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_comanche_sun.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
 aoe_CMG = { textured_emblem = { texture = "aoe/CMG.tga" } }
 aoe_CMG_monarchy = { textured_emblem = { texture = "aoe/CMG_monarchy.tga" } }
 aoe_CMG_republic = { textured_emblem = { texture = "aoe/CMG_republic.tga" } }
@@ -456,10 +645,91 @@ aoe_CRL = { textured_emblem = { texture = "aoe/CRL.tga" } }
 aoe_CRL_monarchy = { textured_emblem = { texture = "aoe/CRL_monarchy.tga" } }
 aoe_CRL_republic = { textured_emblem = { texture = "aoe/CRL_republic.tga" } }
 aoe_CRL_dominion = { textured_emblem = { texture = "aoe/CRL_dominion.tga" } }
+aoe_CRR = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 232 158 218 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_spearhead.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
+aoe_CSC = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 105 152 73 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_native_american_pattern_diamond.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
+aoe_CTA = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 229 223 203 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_circle.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
+aoe_CTF = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 220 147 37 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_horse_tribal.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
+aoe_CTL = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 159 154 227 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_horse_tribal.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
+aoe_CTM = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 151 199 182 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_comanche_sun.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
+aoe_CTW = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 172 233 169 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_comanche_sun.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
 aoe_DAH = { textured_emblem = { texture = "aoe/DAH.tga" } }
 aoe_DAH_monarchy = { textured_emblem = { texture = "aoe/DAH_monarchy.tga" } }
 aoe_DAH_republic = { textured_emblem = { texture = "aoe/DAH_republic.tga" } }
 aoe_DAH_dominion = { textured_emblem = { texture = "aoe/DAH_dominion.tga" } }
+aoe_DAR = { textured_emblem = { texture = "aoe/DAR.tga" } }
+aoe_DAR_monarchy = { textured_emblem = { texture = "aoe/DAR_monarchy.tga" } }
+aoe_DAR_republic = { textured_emblem = { texture = "aoe/DAR_republic.tga" } }
+aoe_DAR_dominion = { textured_emblem = { texture = "aoe/DAR_dominion.tga" } }
 aoe_DGH = { textured_emblem = { texture = "aoe/DGH.tga" } }
 aoe_DGH_monarchy = { textured_emblem = { texture = "aoe/DGH_monarchy.tga" } }
 aoe_DGH_republic = { textured_emblem = { texture = "aoe/DGH_republic.tga" } }
@@ -564,6 +834,88 @@ aoe_DOR = { textured_emblem = { texture = "aoe/DOR.tga" } }
 aoe_DOR_monarchy = { textured_emblem = { texture = "aoe/DOR_monarchy.tga" } }
 aoe_DOR_republic = { textured_emblem = { texture = "aoe/DOR_republic.tga" } }
 aoe_DOR_dominion = { textured_emblem = { texture = "aoe/DOR_dominion.tga" } }
+aoe_DPR = {
+	pattern = "pattern_solid.tga"
+	color1 = "white"
+	color2 = "black"
+	color3 = "yellow"
+
+	colored_emblem = {
+		texture = "ce_eagle_aoe.dds"
+		color1 = "black"
+		color2 = "yellow"
+		color3 = "white"
+		instance = { scale = { 1 1 } position = { 0.5 0.5 } }
+	}
+	colored_emblem = {
+		texture = "ce_crown_aoe.dds"
+		color1 = "yellow"
+		color3 = "red"
+		instance = { scale = { 0.25 0.25 } position = { 0.5 0.35 } }
+	}
+	
+	colored_emblem = {
+		texture = "ce_letter_s_variant_bold.dds"
+		color1 = "yellow"
+		color3 = "orange"
+		instance = { scale = { 0.2 0.2 } position = { 0.5 0.44 } }
+	}
+}
+aoe_DPR_monarchy = {
+	pattern = "pattern_solid.tga"
+	color1 = "white"
+	color2 = "black"
+	color3 = "yellow"
+
+	colored_emblem = {
+		texture = "ce_eagle_aoe.dds"
+		color1 = "black"
+		color2 = "yellow"
+		color3 = "white"
+		instance = { scale = { 1 1 } position = { 0.5 0.5 } }
+	}
+	colored_emblem = {
+		texture = "ce_crown_aoe.dds"
+		color1 = "yellow"
+		color3 = "red"
+		instance = { scale = { 0.25 0.25 } position = { 0.5 0.35 } }
+	}
+	
+	colored_emblem = {
+		texture = "ce_letter_s_variant_bold.dds"
+		color1 = "yellow"
+		color3 = "orange"
+		instance = { scale = { 0.2 0.2 } position = { 0.5 0.44 } }
+	}
+}
+aoe_DPR_republic = { textured_emblem = { texture = "aoe/DPR_republic.tga" } }
+aoe_DPR_dominion = {
+	pattern = "pattern_solid.tga"
+	color1 = "white"
+	color2 = "black"
+	color3 = "yellow"
+
+	colored_emblem = {
+		texture = "ce_eagle_aoe.dds"
+		color1 = "black"
+		color2 = "yellow"
+		color3 = "white"
+		instance = { scale = { 1 1 } position = { 0.5 0.5 } }
+	}
+	colored_emblem = {
+		texture = "ce_crown_aoe.dds"
+		color1 = "yellow"
+		color3 = "red"
+		instance = { scale = { 0.25 0.25 } position = { 0.5 0.35 } }
+	}
+	
+	colored_emblem = {
+		texture = "ce_letter_s_variant_bold.dds"
+		color1 = "yellow"
+		color3 = "orange"
+		instance = { scale = { 0.2 0.2 } position = { 0.5 0.44 } }
+	}
+}
 aoe_DZN = { textured_emblem = { texture = "aoe/DZN.tga" } }
 aoe_DZN_monarchy = { textured_emblem = { texture = "aoe/DZN_monarchy.tga" } }
 aoe_DZN_republic = { textured_emblem = { texture = "aoe/DZN_republic.tga" } }
@@ -576,6 +928,17 @@ aoe_EIC = { textured_emblem = { texture = "aoe/EIC.tga" } }
 aoe_EIC_monarchy = { textured_emblem = { texture = "aoe/EIC_monarchy.tga" } }
 aoe_EIC_republic = { textured_emblem = { texture = "aoe/EIC_republic.tga" } }
 aoe_EIC_dominion = { textured_emblem = { texture = "aoe/EIC_dominion.tga" } }
+aoe_EMB = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 227 156 167 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_sun.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
 aoe_ETH = { textured_emblem = { texture = "aoe/ETH.tga" } }
 aoe_ETH_monarchy = { textured_emblem = { texture = "aoe/ETH_monarchy.tga" } }
 aoe_ETH_republic = { textured_emblem = { texture = "aoe/ETH_republic.tga" } }
@@ -590,6 +953,17 @@ aoe_FCA_dominion = {# France - White semy, greater coa, cherubs - Absolute monar
 	textured_emblem = {
 		texture = "te_coa_france_variant.dds"
 		instance = { position = { 0.5 0.5 } scale = { 0.8 0.8 } }
+	}
+}
+aoe_FLK = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 179 154 209 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_horse_tribal.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
 	}
 }
 aoe_FRA = {# France - White semy, greater coa, cherubs - Absolute monarchy 17th-18th c.
@@ -762,6 +1136,28 @@ aoe_GFL = { textured_emblem = { texture = "aoe/GFL.tga" } }
 aoe_GFL_monarchy = { textured_emblem = { texture = "aoe/GFL_monarchy.tga" } }
 aoe_GFL_republic = { textured_emblem = { texture = "aoe/GFL_republic.tga" } }
 aoe_GFL_dominion = { textured_emblem = { texture = "aoe/GFL_dominion.tga" } }
+aoe_GNA = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 235 172 191 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_sun.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
+aoe_GNI = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 73 139 166 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_horse_tribal.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
 aoe_GOL = { textured_emblem = { texture = "aoe/GOL.tga" } }
 aoe_GOL_monarchy = { textured_emblem = { texture = "aoe/GOL_monarchy.tga" } }
 aoe_GOL_republic = { textured_emblem = { texture = "aoe/GOL_republic.tga" } }
@@ -822,6 +1218,28 @@ aoe_GRH_dominion = { # Mughals
 		instance = { position = { 0.51 0.5 } scale = { 0.06 0.06 } }			
 	}	
 }
+aoe_GRM = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 156 178 203 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_comanche_sun.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
+aoe_GRW = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 190 16 32 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_circle.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
 aoe_GUJ = { textured_emblem = { texture = "aoe/GUJ.tga" } }
 aoe_GUJ_monarchy = { textured_emblem = { texture = "aoe/GUJ_monarchy.tga" } }
 aoe_GUJ_republic = { textured_emblem = { texture = "aoe/GUJ_republic.tga" } }
@@ -851,6 +1269,28 @@ aoe_GUJ_dominion = { # Mughals
 		color2 = color2	
 		instance = { position = { 0.51 0.5 } scale = { 0.06 0.06 } }			
 	}	
+}
+aoe_GYC = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 171 205 150 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_horse_tribal.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
+aoe_GYP = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 155 192 154 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_circle.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
 }
 aoe_GZK = { textured_emblem = { texture = "aoe/GZK.tga" } }
 aoe_GZK_monarchy = { textured_emblem = { texture = "aoe/GZK_monarchy.tga" } }
@@ -944,14 +1384,69 @@ aoe_HET_dominion = { # Cossack Hetmanate
 aoe_HOL = { textured_emblem = { texture = "aoe/HOL.tga" } }
 aoe_HOL_monarchy = { textured_emblem = { texture = "aoe/HOL_monarchy.tga" } }
 aoe_HOL_dominion = { textured_emblem = { texture = "aoe/HOL_dominion.tga" } }
+aoe_HOP = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 223 150 194 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_spearhead.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
+aoe_HOU = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 162 189 189 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_comanche_sun.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
 aoe_HSA = { textured_emblem = { texture = "aoe/HSA.tga" } }
 aoe_HSA_monarchy = { textured_emblem = { texture = "aoe/HSA_monarchy.tga" } }
 aoe_HSA_republic = { textured_emblem = { texture = "aoe/HSA_republic.tga" } }
 aoe_HSA_dominion = { textured_emblem = { texture = "aoe/HSA_dominion.tga" } }
+aoe_ICB = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 216 163 234 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_comanche_sun.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
+aoe_ILN = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 198 225 193 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_horse_tribal.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
 aoe_IMO = { textured_emblem = { texture = "aoe/IMO.tga" } }
 aoe_IMO_monarchy = { textured_emblem = { texture = "aoe/IMO_monarchy.tga" } }
 aoe_IMO_republic = { textured_emblem = { texture = "aoe/IMO_republic.tga" } }
 aoe_IMO_dominion = { textured_emblem = { texture = "aoe/IMO_dominion.tga" } }
+aoe_INU = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 205 176 226 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_comanche_sun.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
 aoe_IQS = { textured_emblem = { texture = "aoe/IQS.tga" } }
 aoe_IQS_monarchy = { textured_emblem = { texture = "aoe/IQS_monarchy.tga" } }
 aoe_IQS_republic = { textured_emblem = { texture = "aoe/IQS_republic.tga" } }
@@ -966,11 +1461,44 @@ aoe_JEY = { textured_emblem = { texture = "aoe/JEY.tga" } }
 aoe_JEY_monarchy = { textured_emblem = { texture = "aoe/JEY_monarchy.tga" } }
 aoe_JEY_republic = { textured_emblem = { texture = "aoe/JEY_republic.tga" } }
 aoe_JEY_dominion = { textured_emblem = { texture = "aoe/JEY_dominion.tga" } }
+aoe_JMN = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 216 217 183 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_comanche_sun.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
+aoe_JNB = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 224 215 157 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_comanche_sun.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
 aoe_JOD_dominion = { textured_emblem = { texture = "aoe/JOD_dominion.tga" } }
 aoe_JOH = { textured_emblem = { texture = "aoe/JOH.tga" } }
 aoe_JOH_monarchy = { textured_emblem = { texture = "aoe/JOH_monarchy.tga" } }
 aoe_JOH_republic = { textured_emblem = { texture = "aoe/JOH_republic.tga" } }
 aoe_JOH_dominion = { textured_emblem = { texture = "aoe/JOH_dominion.tga" } }
+aoe_KAI = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 201 171 152 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_spearhead.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
 aoe_KAL_monarchy = { textured_emblem = { texture = "aoe/KAL_monarchy.tga" } }
 aoe_KAL_dominion = { textured_emblem = { texture = "aoe/KAL_dominion.tga" } }
 aoe_KAS_monarchy = { textured_emblem = { texture = "aoe/KAS_monarchy.tga" } }
@@ -1001,10 +1529,25 @@ aoe_KAS_dominion = { # Mughals
 		instance = { position = { 0.51 0.5 } scale = { 0.06 0.06 } }			
 	}	
 }
+aoe_KAU = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 245 212 134 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_circle.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
 aoe_KAZ = { textured_emblem = { texture = "aoe/KAZ.tga" } }
 aoe_KAZ_monarchy = { textured_emblem = { texture = "aoe/KAZ_monarchy.tga" } }
 aoe_KAZ_republic = { textured_emblem = { texture = "aoe/KAZ_republic.tga" } }
 aoe_KAZ_dominion = { textured_emblem = { texture = "aoe/KAZ_dominion.tga" } }
+aoe_KBO = { textured_emblem = { texture = "aoe/KBO.tga" } }
+aoe_KBO_monarchy = { textured_emblem = { texture = "aoe/KBO_monarchy.tga" } }
+aoe_KBO_republic = { textured_emblem = { texture = "aoe/KBO_republic.tga" } }
+aoe_KBO_dominion = { textured_emblem = { texture = "aoe/KBO_dominion.tga" } }
 aoe_KED = { textured_emblem = { texture = "aoe/KED.tga" } }
 aoe_KED_monarchy = { textured_emblem = { texture = "aoe/KED_monarchy.tga" } }
 aoe_KED_republic = { textured_emblem = { texture = "aoe/KED_republic.tga" } }
@@ -1021,6 +1564,17 @@ aoe_KLM = { textured_emblem = { texture = "aoe/KLM.tga" } }
 aoe_KLM_monarchy = { textured_emblem = { texture = "aoe/KLM_monarchy.tga" } }
 aoe_KLM_republic = { textured_emblem = { texture = "aoe/KLM_republic.tga" } }
 aoe_KLM_dominion = { textured_emblem = { texture = "aoe/KLM_dominion.tga" } }
+aoe_KLN = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 27 1 230 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_comanche_sun.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
 aoe_KMK = { textured_emblem = { texture = "aoe/KMK.tga" } }
 aoe_KMK_monarchy = { textured_emblem = { texture = "aoe/KMK_monarchy.tga" } }
 aoe_KMK_republic = { textured_emblem = { texture = "aoe/KMK_republic.tga" } }
@@ -1029,6 +1583,17 @@ aoe_KML = { textured_emblem = { texture = "aoe/KML.tga" } }
 aoe_KML_monarchy = { textured_emblem = { texture = "aoe/KML_monarchy.tga" } }
 aoe_KML_republic = { textured_emblem = { texture = "aoe/KML_republic.tga" } }
 aoe_KML_dominion = { textured_emblem = { texture = "aoe/KML_dominion.tga" } }
+aoe_KNC = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 236 232 85 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_native_american_pattern_diamond.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
 aoe_KND = { textured_emblem = { texture = "aoe/KND.tga" } }
 aoe_KND_monarchy = { textured_emblem = { texture = "aoe/KND_monarchy.tga" } }
 aoe_KND_republic = { textured_emblem = { texture = "aoe/KND_republic.tga" } }
@@ -1069,6 +1634,28 @@ aoe_KOR_monarchy = {
 }
 aoe_KOR_republic = { textured_emblem = { texture = "aoe/KOR_republic.tga" } }
 aoe_KOR_dominion = { textured_emblem = { texture = "aoe/KOR_dominion.tga" } }
+aoe_KRI = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 132 202 127 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_comanche_sun.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
+aoe_KRK = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 200 167 155 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_comanche_sun.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
 aoe_KRN = { textured_emblem = { texture = "aoe/KRN.tga" } }
 aoe_KRN_monarchy = { textured_emblem = { texture = "aoe/KRN_monarchy.tga" } }
 aoe_KRN_republic = { textured_emblem = { texture = "aoe/KRN_republic.tga" } }
@@ -1107,6 +1694,17 @@ aoe_KTI = { textured_emblem = { texture = "aoe/KTI.tga" } }
 aoe_KTI_monarchy = { textured_emblem = { texture = "aoe/KTI_monarchy.tga" } }
 aoe_KTI_republic = { textured_emblem = { texture = "aoe/KTI_republic.tga" } }
 aoe_KTI_dominion = { textured_emblem = { texture = "aoe/KTI_dominion.tga" } }
+aoe_KTU = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 244 126 55 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_circle.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
 aoe_KUR = { textured_emblem = { texture = "aoe/KUR.tga" } }
 aoe_KUR_monarchy = { # Kurland (Bishopric)
 	pattern = "pattern_horizontal_split_01.tga"
@@ -1115,6 +1713,39 @@ aoe_KUR_monarchy = { # Kurland (Bishopric)
 }
 aoe_KUR_republic = { textured_emblem = { texture = "aoe/KUR_republic.tga" } }
 aoe_KUR_dominion = { textured_emblem = { texture = "aoe/KUR_dominion.tga" } }
+aoe_KYN = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 73 229 248 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_native_american_pattern_diamond.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
+aoe_KYP = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 198 195 236 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_circle.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
+aoe_KYS = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 179 206 177 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_spearhead.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
 aoe_LAD_dominion = { # Mughals
 	pattern = "pattern_solid.tga"
 	color1 = hsv360 	{	97	70	35	} 
@@ -1160,6 +1791,17 @@ aoe_LOR = { textured_emblem = { texture = "aoe/LOR.tga" } }
 aoe_LOR_monarchy = { textured_emblem = { texture = "aoe/LOR_monarchy.tga" } }
 aoe_LOR_republic = { textured_emblem = { texture = "aoe/LOR_republic.tga" } }
 aoe_LOR_dominion = { textured_emblem = { texture = "aoe/LOR_dominion.tga" } }
+aoe_LRR = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 238 127 130 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_circle.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
 aoe_LUB_republic = { textured_emblem = { texture = "aoe/LUB_republic.tga" } }
 aoe_LUB_dominion = { textured_emblem = { texture = "aoe/LUB_dominion.tga" } }
 aoe_LUC_republic = { textured_emblem = { texture = "aoe/LUC_republic.tga" } }
@@ -1186,6 +1828,17 @@ aoe_MAL = { textured_emblem = { texture = "aoe/MAL.tga" } }
 aoe_MAL_monarchy = { textured_emblem = { texture = "aoe/MAL_monarchy.tga" } }
 aoe_MAL_republic = { textured_emblem = { texture = "aoe/MAL_republic.tga" } }
 aoe_MAL_dominion = { textured_emblem = { texture = "aoe/MAL_dominion.tga" } }
+aoe_MAP = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 150 211 223 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_horse_tribal.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
 aoe_MAW = { textured_emblem = { texture = "aoe/MAW.tga" } }
 aoe_MAW_monarchy = { textured_emblem = { texture = "aoe/MAW_monarchy.tga" } }
 aoe_MAW_republic = { textured_emblem = { texture = "aoe/MAW_republic.tga" } }
@@ -1216,10 +1869,32 @@ aoe_MAW_dominion = { # Mughals
 		instance = { position = { 0.51 0.5 } scale = { 0.06 0.06 } }			
 	}	
 }
+aoe_MBL = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 213 233 197 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_sun.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
 aoe_MDR = { textured_emblem = { texture = "aoe/MDR.tga" } }
 aoe_MDR_monarchy = { textured_emblem = { texture = "aoe/MDR_monarchy.tga" } }
 aoe_MDR_republic = { textured_emblem = { texture = "aoe/MDR_republic.tga" } }
 aoe_MDR_dominion = { textured_emblem = { texture = "aoe/MDR_dominion.tga" } }
+aoe_MDU = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 150 178 204 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_comanche_sun.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
 aoe_MEC_monarchy = { textured_emblem = { texture = "aoe/MEC_monarchy.tga" } }
 aoe_MEC_dominion = { textured_emblem = { texture = "aoe/MEC_dominion.tga" } }
 aoe_MEI_monarchy = { textured_emblem = { texture = "aoe/MEI_monarchy.tga" } }
@@ -1230,6 +1905,10 @@ aoe_MGL = { textured_emblem = { texture = "aoe/MGL.tga" } }
 aoe_MGL_monarchy = { textured_emblem = { texture = "aoe/MGL_monarchy.tga" } }
 aoe_MGL_republic = { textured_emblem = { texture = "aoe/MGL_republic.tga" } }
 aoe_MGL_dominion = { textured_emblem = { texture = "aoe/MGL_dominion.tga" } }
+aoe_MGP = { textured_emblem = { texture = "aoe/MGP.tga" } }
+aoe_MGP_monarchy = { textured_emblem = { texture = "aoe/MGP_monarchy.tga" } }
+aoe_MGP_republic = { textured_emblem = { texture = "aoe/MGP_republic.tga" } }
+aoe_MGP_dominion = { textured_emblem = { texture = "aoe/MGP_dominion.tga" } }
 aoe_MGW = { textured_emblem = { texture = "aoe/MGW.tga" } }
 aoe_MGW_monarchy = { textured_emblem = { texture = "aoe/MGW_monarchy.tga" } }
 aoe_MGW_republic = { textured_emblem = { texture = "aoe/MGW_republic.tga" } }
@@ -1238,6 +1917,17 @@ aoe_MHR = { textured_emblem = { texture = "aoe/MHR.tga" } }
 aoe_MHR_monarchy = { textured_emblem = { texture = "aoe/MHR_monarchy.tga" } }
 aoe_MHR_republic = { textured_emblem = { texture = "aoe/MHR_republic.tga" } }
 aoe_MHR_dominion = { textured_emblem = { texture = "aoe/MHR_dominion.tga" } }
+aoe_MIA = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 159 185 233 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_circle.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
 aoe_MLD = { textured_emblem = { texture = "aoe/MLD.tga" } }
 aoe_MLD_monarchy = { textured_emblem = { texture = "aoe/MLD_monarchy.tga" } }
 aoe_MLD_republic = { textured_emblem = { texture = "aoe/MLD_republic.tga" } }
@@ -1246,6 +1936,17 @@ aoe_MLT = { textured_emblem = { texture = "aoe/MLT.tga" } }
 aoe_MLT_monarchy = { textured_emblem = { texture = "aoe/MLT_monarchy.tga" } }
 aoe_MLT_republic = { textured_emblem = { texture = "aoe/MLT_republic.tga" } }
 aoe_MLT_dominion = { textured_emblem = { texture = "aoe/MLT_dominion.tga" } }
+aoe_MNO = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 209 150 169 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_horse_tribal.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
 aoe_MNP = { textured_emblem = { texture = "aoe/MNP.tga" } }
 aoe_MNP_monarchy = { textured_emblem = { texture = "aoe/MNP_monarchy.tga" } }
 aoe_MNP_republic = { textured_emblem = { texture = "aoe/MNP_republic.tga" } }
@@ -1254,6 +1955,17 @@ aoe_MNT = { textured_emblem = { texture = "aoe/MNT.tga" } }
 aoe_MNT_monarchy = { textured_emblem = { texture = "aoe/MNT_monarchy.tga" } }
 aoe_MNT_republic = { textured_emblem = { texture = "aoe/MNT_republic.tga" } }
 aoe_MNT_dominion = { textured_emblem = { texture = "aoe/MNT_dominion.tga" } }
+aoe_MNU = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 153 167 216 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_circle.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
 aoe_MNZ = { textured_emblem = { texture = "aoe/MNZ.tga" } }
 aoe_MNZ_monarchy = { textured_emblem = { texture = "aoe/MNZ_monarchy.tga" } }
 aoe_MNZ_republic = { textured_emblem = { texture = "aoe/MNZ_republic.tga" } }
@@ -1396,10 +2108,76 @@ aoe_MOR = { textured_emblem = { texture = "aoe/MOR.tga" } }
 aoe_MOR_monarchy = { textured_emblem = { texture = "aoe/MOR_monarchy.tga" } }
 aoe_MOR_republic = { textured_emblem = { texture = "aoe/MOR_republic.tga" } }
 aoe_MOR_dominion = { textured_emblem = { texture = "aoe/MOR_dominion.tga" } }
+aoe_MRA = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 55 24 41 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_native_american_pattern_diamond.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
+aoe_MRN = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 3 113 211 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_native_american_pattern_diamond.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
+aoe_MSC = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 108 139 208 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_horse_tribal.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
 aoe_MSK = { textured_emblem = { texture = "aoe/MSK.tga" } }
 aoe_MSK_monarchy = { textured_emblem = { texture = "aoe/MSK_monarchy.tga" } }
 aoe_MSK_republic = { textured_emblem = { texture = "aoe/MSK_republic.tga" } }
 aoe_MSK_dominion = { textured_emblem = { texture = "aoe/MSK_dominion.tga" } }
+aoe_MSQ = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 220 161 203 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_horse_tribal.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
+aoe_MTG = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 178 174 205 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_comanche_sun.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
+aoe_MTL = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 197 171 158 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_native_american_pattern_diamond.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
 aoe_MUG = { textured_emblem = { texture = "aoe/MUG.tga" } }
 aoe_MUG_monarchy = { # Mughals
 	pattern = "pattern_solid.tga"
@@ -1676,6 +2454,17 @@ aoe_N0H = {
 		instance = { scale = { 0.6 0.6 } }
 	}
 }
+aoe_N0I = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 136 164 190 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_horse_tribal.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
 aoe_N0J = {
 	pattern = "pattern_solid.tga"
 	color1 = rgb { 94 161 115 }
@@ -1690,17 +2479,6 @@ aoe_N0J = {
 aoe_N0K = {
 	pattern = "pattern_solid.tga"
 	color1 = rgb { 122 198 104 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_spearhead.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_N0L = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 110 128 136 }
 	color2 = "white"
 	colored_emblem = {
 		texture = "ce_spearhead.dds"
@@ -1726,6 +2504,28 @@ aoe_N0N = {
 	color2 = "white"
 	colored_emblem = {
 		texture = "ce_native_american_pattern_diamond.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
+aoe_N0O = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 149 189 148 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_comanche_sun.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
+aoe_N0P = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 148 184 166 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_comanche_sun.dds"
 		color1 = "white"
 		color2 = "black"
 		instance = { scale = { 0.6 0.6 } }
@@ -1797,17 +2597,6 @@ aoe_N0V = {
 		instance = { scale = { 0.6 0.6 } }
 	}
 }
-aoe_N0W = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 109 161 137 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_spearhead.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
 aoe_N0Y = {
 	pattern = "pattern_solid.tga"
 	color1 = rgb { 185 190 112 }
@@ -1819,12 +2608,45 @@ aoe_N0Y = {
 		instance = { scale = { 0.6 0.6 } }
 	}
 }
+aoe_N0Z = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 197 191 114 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_circle.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
+aoe_N10 = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 172 151 94 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_native_american_pattern_diamond.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
 aoe_N11 = {
 	pattern = "pattern_solid.tga"
 	color1 = rgb { 114 189 158 }
 	color2 = "white"
 	colored_emblem = {
 		texture = "ce_spearhead.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
+aoe_N12 = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 165 143 130 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_native_american_pattern_diamond.dds"
 		color1 = "white"
 		color2 = "black"
 		instance = { scale = { 0.6 0.6 } }
@@ -1863,6 +2685,17 @@ aoe_N15 = {
 		instance = { scale = { 0.6 0.6 } }
 	}
 }
+aoe_N16 = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 166 176 189 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_native_american_pattern_diamond.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
 aoe_N17 = {
 	pattern = "pattern_solid.tga"
 	color1 = rgb { 176 108 94 }
@@ -1874,45 +2707,23 @@ aoe_N17 = {
 		instance = { scale = { 0.6 0.6 } }
 	}
 }
-aoe_N18 = {
+aoe_N19 = {
 	pattern = "pattern_solid.tga"
-	color1 = rgb { 196 194 189 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_circle.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_N1A = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 180 162 94 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_native_american_pattern_diamond.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_N1E = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 118 187 129 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_spearhead.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_N1G = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 134 177 190 }
+	color1 = rgb { 129 91 126 }
 	color2 = "white"
 	colored_emblem = {
 		texture = "ce_horse_tribal.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
+aoe_N1F = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 192 192 181 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_circle.dds"
 		color1 = "white"
 		color2 = "black"
 		instance = { scale = { 0.6 0.6 } }
@@ -1951,12 +2762,23 @@ aoe_N1K = {
 		instance = { scale = { 0.6 0.6 } }
 	}
 }
-aoe_N1L = {
+aoe_N1O = {
 	pattern = "pattern_solid.tga"
-	color1 = rgb { 124 175 193 }
+	color1 = rgb { 148 184 166 }
 	color2 = "white"
 	colored_emblem = {
-		texture = "ce_spearhead.dds"
+		texture = "ce_comanche_sun.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
+aoe_N1P = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 101 120 118 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_sun.dds"
 		color1 = "white"
 		color2 = "black"
 		instance = { scale = { 0.6 0.6 } }
@@ -1973,12 +2795,34 @@ aoe_N1Q = {
 		instance = { scale = { 0.6 0.6 } }
 	}
 }
-aoe_N1R = {
+aoe_N1S = {
 	pattern = "pattern_solid.tga"
-	color1 = rgb { 167 121 156 }
+	color1 = rgb { 119 169 159 }
 	color2 = "white"
 	colored_emblem = {
-		texture = "ce_native_american_pattern_diamond.dds"
+		texture = "ce_spearhead.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
+aoe_N1T = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 107 139 98 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_sun.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
+aoe_N1V = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 109 161 137 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_spearhead.dds"
 		color1 = "white"
 		color2 = "black"
 		instance = { scale = { 0.6 0.6 } }
@@ -1990,50 +2834,6 @@ aoe_N1W = {
 	color2 = "white"
 	colored_emblem = {
 		texture = "ce_sun.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_N1X = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 185 190 112 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_circle.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_N1Y = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 197 191 114 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_circle.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_N1Z = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 171 184 198 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_native_american_pattern_diamond.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_N20 = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 114 189 158 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_spearhead.dds"
 		color1 = "white"
 		color2 = "black"
 		instance = { scale = { 0.6 0.6 } }
@@ -2072,9 +2872,20 @@ aoe_N23 = {
 		instance = { scale = { 0.6 0.6 } }
 	}
 }
-aoe_N24 = {
+aoe_N28 = {
 	pattern = "pattern_solid.tga"
-	color1 = rgb { 116 153 152 }
+	color1 = rgb { 129 91 126 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_horse_tribal.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
+aoe_N29 = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 121 114 189 }
 	color2 = "white"
 	colored_emblem = {
 		texture = "ce_spearhead.dds"
@@ -2083,31 +2894,20 @@ aoe_N24 = {
 		instance = { scale = { 0.6 0.6 } }
 	}
 }
-aoe_N25 = {
+aoe_N2A = {
 	pattern = "pattern_solid.tga"
-	color1 = rgb { 166 176 189 }
+	color1 = rgb { 159 145 181 }
 	color2 = "white"
 	colored_emblem = {
-		texture = "ce_native_american_pattern_diamond.dds"
+		texture = "ce_comanche_sun.dds"
 		color1 = "white"
 		color2 = "black"
 		instance = { scale = { 0.6 0.6 } }
 	}
 }
-aoe_N26 = {
+aoe_N2B = {
 	pattern = "pattern_solid.tga"
-	color1 = rgb { 176 108 94 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_native_american_pattern_diamond.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_N27 = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 196 194 189 }
+	color1 = rgb { 193 185 115 }
 	color2 = "white"
 	colored_emblem = {
 		texture = "ce_circle.dds"
@@ -2116,12 +2916,12 @@ aoe_N27 = {
 		instance = { scale = { 0.6 0.6 } }
 	}
 }
-aoe_N28 = {
+aoe_N2C = {
 	pattern = "pattern_solid.tga"
-	color1 = rgb { 129 91 126 }
+	color1 = rgb { 119 93 108 }
 	color2 = "white"
 	colored_emblem = {
-		texture = "ce_horse_tribal.dds"
+		texture = "ce_spearhead.dds"
 		color1 = "white"
 		color2 = "black"
 		instance = { scale = { 0.6 0.6 } }
@@ -2149,8 +2949,96 @@ aoe_N2E = {
 		instance = { scale = { 0.6 0.6 } }
 	}
 }
+aoe_N2F = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 134 177 190 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_horse_tribal.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
+aoe_N2G = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 136 164 190 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_horse_tribal.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
+aoe_N2H = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 94 161 115 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_sun.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
+aoe_N2I = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 122 198 104 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_spearhead.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
+aoe_N2J = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 110 128 136 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_spearhead.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
+aoe_N2O = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 101 120 118 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_sun.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
+aoe_N2P = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 188 194 183 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_circle.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
 aoe_NAS_monarchy = { textured_emblem = { texture = "aoe/NAS_monarchy.tga" } }
 aoe_NAS_dominion = { textured_emblem = { texture = "aoe/NAS_dominion.tga" } }
+aoe_NAY = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 219 232 186 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_comanche_sun.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
 aoe_NEJ = { textured_emblem = { texture = "aoe/NEJ.tga" } }
 aoe_NEJ_monarchy = { textured_emblem = { texture = "aoe/NEJ_monarchy.tga" } }
 aoe_NEJ_dominion = { textured_emblem = { texture = "aoe/NEJ_dominion.tga" } }
@@ -2212,6 +3100,28 @@ aoe_NJN = { textured_emblem = { texture = "aoe/NJN.tga" } }
 aoe_NJN_monarchy = { textured_emblem = { texture = "aoe/NJN_monarchy.tga" } }
 aoe_NJN_republic = { textured_emblem = { texture = "aoe/NJN_republic.tga" } }
 aoe_NJN_dominion = { textured_emblem = { texture = "aoe/NJN_dominion.tga" } }
+aoe_NNG = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 209 160 107 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_horse_tribal.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
+aoe_NTZ = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 174 170 199 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_circle.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
 aoe_NUR = { textured_emblem = { texture = "aoe/NUR.tga" } }
 aoe_NUR_monarchy = { textured_emblem = { texture = "aoe/NUR_monarchy.tga" } }
 aoe_NUR_republic = { textured_emblem = { texture = "aoe/NUR_republic.tga" } }
@@ -2220,20 +3130,75 @@ aoe_NYE = { textured_emblem = { texture = "aoe/NYE.tga" } }
 aoe_NYE_monarchy = { textured_emblem = { texture = "aoe/NYE_monarchy.tga" } }
 aoe_NYE_republic = { textured_emblem = { texture = "aoe/NYE_republic.tga" } }
 aoe_NYE_dominion = { textured_emblem = { texture = "aoe/NYE_dominion.tga" } }
+aoe_NYP = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 18 141 110 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_spearhead.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
 aoe_OMA = { textured_emblem = { texture = "aoe/OMA.tga" } }
 aoe_OMA_monarchy = { textured_emblem = { texture = "aoe/OMA_monarchy.tga" } }
 aoe_OMA_republic = { textured_emblem = { texture = "aoe/OMA_republic.tga" } }
 aoe_OMA_dominion = { textured_emblem = { texture = "aoe/OMA_dominion.tga" } }
 aoe_ORI_monarchy = { textured_emblem = { texture = "aoe/ORI_monarchy.tga" } }
 aoe_ORI_dominion = { textured_emblem = { texture = "aoe/ORI_dominion.tga" } }
+aoe_ORN = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 55 120 25 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_native_american_pattern_diamond.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
+aoe_OSA = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 211 218 196 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_horse_tribal.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
 aoe_OYO = { textured_emblem = { texture = "aoe/OYO.tga" } }
 aoe_OYO_monarchy = { textured_emblem = { texture = "aoe/OYO_monarchy.tga" } }
 aoe_OYO_republic = { textured_emblem = { texture = "aoe/OYO_republic.tga" } }
 aoe_OYO_dominion = { textured_emblem = { texture = "aoe/OYO_dominion.tga" } }
+aoe_PAA = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 77 68 204 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_spearhead.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
 aoe_PAL = { textured_emblem = { texture = "aoe/PAL.tga" } }
 aoe_PAL_monarchy = { textured_emblem = { texture = "aoe/PAL_monarchy.tga" } }
 aoe_PAL_republic = { textured_emblem = { texture = "aoe/PAL_republic.tga" } }
 aoe_PAL_dominion = { textured_emblem = { texture = "aoe/PAL_dominion.tga" } }
+aoe_PAM = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 212 226 183 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_horse_tribal.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
 aoe_PAP = {
 	pattern = "pattern_vertical_split_01.tga"
 	color1 = "yellow"
@@ -2308,6 +3273,39 @@ aoe_PLM = { textured_emblem = { texture = "aoe/PLM.tga" } }
 aoe_PLM_monarchy = { textured_emblem = { texture = "aoe/PLM_monarchy.tga" } }
 aoe_PLM_republic = { textured_emblem = { texture = "aoe/PLM_republic.tga" } }
 aoe_PLM_dominion = { textured_emblem = { texture = "aoe/PLM_dominion.tga" } }
+aoe_PLW = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 150 110 190 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_circle.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
+aoe_PMA = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 207 182 66 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_horse_tribal.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
+aoe_PMP = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 230 216 228 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_native_american_pattern_diamond.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
 aoe_PNJ = { textured_emblem = { texture = "aoe/PNJ.tga" } }
 aoe_PNJ_monarchy = { textured_emblem = { texture = "aoe/PNJ_monarchy.tga" } }
 aoe_PNJ_republic = { textured_emblem = { texture = "aoe/PNJ_republic.tga" } }
@@ -2363,96 +3361,58 @@ aoe_PRK = { textured_emblem = { texture = "aoe/PRK.tga" } }
 aoe_PRK_monarchy = { textured_emblem = { texture = "aoe/PRK_monarchy.tga" } }
 aoe_PRK_republic = { textured_emblem = { texture = "aoe/PRK_republic.tga" } }
 aoe_PRK_dominion = { textured_emblem = { texture = "aoe/PRK_dominion.tga" } }
-aoe_DPR = {
-	pattern = "pattern_solid.tga"
-	color1 = "white"
-	color2 = "black"
-	color3 = "yellow"
-
-	colored_emblem = {
-		texture = "ce_eagle_aoe.dds"
-		color1 = "black"
-		color2 = "yellow"
-		color3 = "white"
-		instance = { scale = { 1 1 } position = { 0.5 0.5 } }
-	}
-	colored_emblem = {
-		texture = "ce_crown_aoe.dds"
-		color1 = "yellow"
-		color3 = "red"
-		instance = { scale = { 0.25 0.25 } position = { 0.5 0.35 } }
-	}
-	
-	colored_emblem = {
-		texture = "ce_letter_s_variant_bold.dds"
-		color1 = "yellow"
-		color3 = "orange"
-		instance = { scale = { 0.2 0.2 } position = { 0.5 0.44 } }
-	}
-}
-aoe_DPR_monarchy = {
-	pattern = "pattern_solid.tga"
-	color1 = "white"
-	color2 = "black"
-	color3 = "yellow"
-
-	colored_emblem = {
-		texture = "ce_eagle_aoe.dds"
-		color1 = "black"
-		color2 = "yellow"
-		color3 = "white"
-		instance = { scale = { 1 1 } position = { 0.5 0.5 } }
-	}
-	colored_emblem = {
-		texture = "ce_crown_aoe.dds"
-		color1 = "yellow"
-		color3 = "red"
-		instance = { scale = { 0.25 0.25 } position = { 0.5 0.35 } }
-	}
-	
-	colored_emblem = {
-		texture = "ce_letter_s_variant_bold.dds"
-		color1 = "yellow"
-		color3 = "orange"
-		instance = { scale = { 0.2 0.2 } position = { 0.5 0.44 } }
-	}
-}
-aoe_DPR_republic = { textured_emblem = { texture = "aoe/DPR_republic.tga" } }
-aoe_DPR_dominion = {
-	pattern = "pattern_solid.tga"
-	color1 = "white"
-	color2 = "black"
-	color3 = "yellow"
-
-	colored_emblem = {
-		texture = "ce_eagle_aoe.dds"
-		color1 = "black"
-		color2 = "yellow"
-		color3 = "white"
-		instance = { scale = { 1 1 } position = { 0.5 0.5 } }
-	}
-	colored_emblem = {
-		texture = "ce_crown_aoe.dds"
-		color1 = "yellow"
-		color3 = "red"
-		instance = { scale = { 0.25 0.25 } position = { 0.5 0.35 } }
-	}
-	
-	colored_emblem = {
-		texture = "ce_letter_s_variant_bold.dds"
-		color1 = "yellow"
-		color3 = "orange"
-		instance = { scale = { 0.2 0.2 } position = { 0.5 0.44 } }
-	}
-}
 aoe_PTK = { textured_emblem = { texture = "aoe/PTK.tga" } }
 aoe_PTK_monarchy = { textured_emblem = { texture = "aoe/PTK_monarchy.tga" } }
 aoe_PTK_republic = { textured_emblem = { texture = "aoe/PTK_republic.tga" } }
 aoe_PTK_dominion = { textured_emblem = { texture = "aoe/PTK_dominion.tga" } }
+aoe_PUR = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 226 194 209 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_spearhead.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
+aoe_PWN = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 252 84 118 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_circle.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
 aoe_PYG = { textured_emblem = { texture = "aoe/PYG.tga" } }
 aoe_PYG_monarchy = { textured_emblem = { texture = "aoe/PYG_monarchy.tga" } }
 aoe_PYG_republic = { textured_emblem = { texture = "aoe/PYG_republic.tga" } }
 aoe_PYG_dominion = { textured_emblem = { texture = "aoe/PYG_dominion.tga" } }
+aoe_PYU = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 217 192 171 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_spearhead.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
+aoe_QCN = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 171 201 183 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_circle.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
 aoe_QNG = {
 	pattern = "pattern_solid.tga"
 	color1 = "yellow"
@@ -2595,6 +3555,17 @@ aoe_QNG_dominion = { # Han Imperial China
 		color2 = "red"
 	}
 }
+aoe_QPW = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 217 205 156 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_comanche_sun.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
 aoe_QSM = { textured_emblem = { texture = "aoe/QSM.tga" } }
 aoe_QSM_monarchy = { textured_emblem = { texture = "aoe/QSM_monarchy.tga" } }
 aoe_QSM_republic = { textured_emblem = { texture = "aoe/QSM_republic.tga" } }
@@ -2629,10 +3600,32 @@ aoe_RAJ_dominion = { # Mughals
 		instance = { position = { 0.51 0.5 } scale = { 0.06 0.06 } }			
 	}	
 }
+aoe_RAR = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 183 181 209 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_comanche_sun.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
 aoe_REW = { textured_emblem = { texture = "aoe/REW.tga" } }
 aoe_REW_monarchy = { textured_emblem = { texture = "aoe/REW_monarchy.tga" } }
 aoe_REW_republic = { textured_emblem = { texture = "aoe/REW_republic.tga" } }
 aoe_REW_dominion = { textured_emblem = { texture = "aoe/REW_dominion.tga" } }
+aoe_RPN = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 160 163 213 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_circle.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
 aoe_RTP = { textured_emblem = { texture = "aoe/RTP.tga" } }
 aoe_RTP_monarchy = { textured_emblem = { texture = "aoe/RTP_monarchy.tga" } }
 aoe_RTP_republic = { textured_emblem = { texture = "aoe/RTP_republic.tga" } }
@@ -2803,6 +3796,17 @@ aoe_SAL_dominion = { # Salzburg
 	
 	}
 }
+aoe_SAP = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 213 215 168 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_comanche_sun.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
 aoe_SAT = { textured_emblem = { texture = "aoe/SAT.tga" } }
 aoe_SAT_monarchy = { textured_emblem = { texture = "aoe/SAT_monarchy.tga" } }
 aoe_SAT_republic = { textured_emblem = { texture = "aoe/SAT_republic.tga" } }
@@ -2889,6 +3893,28 @@ aoe_SGM_republic = { textured_emblem = { texture = "aoe/SGM_republic.tga" } }
 aoe_SGM_dominion = { textured_emblem = { texture = "aoe/SGM_dominion.tga" } }
 aoe_SHI_monarchy = { textured_emblem = { texture = "aoe/SHI_monarchy.tga" } }
 aoe_SHI_dominion = { textured_emblem = { texture = "aoe/SHI_dominion.tga" } }
+aoe_SHO = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 163 227 202 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_horse_tribal.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
+aoe_SHR = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 166 231 156 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_native_american_pattern_diamond.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
 aoe_SIE = { textured_emblem = { texture = "aoe/SIE.tga" } }
 aoe_SIE_monarchy = { # Transylvania - 17th c.
 	pattern = "pattern_horizontal_split_01.tga"
@@ -2984,6 +4010,17 @@ aoe_SKH = { textured_emblem = { texture = "aoe/SKH.tga" } }
 aoe_SKH_monarchy = { textured_emblem = { texture = "aoe/SKH_monarchy.tga" } }
 aoe_SKH_republic = { textured_emblem = { texture = "aoe/SKH_republic.tga" } }
 aoe_SKH_dominion = { textured_emblem = { texture = "aoe/SKH_dominion.tga" } }
+aoe_SLS = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 50 152 173 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_native_american_pattern_diamond.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
 aoe_SLW = { textured_emblem = { texture = "aoe/SLW.tga" } }
 aoe_SLW_monarchy = { textured_emblem = { texture = "aoe/SLW_monarchy.tga" } }
 aoe_SLW_republic = { textured_emblem = { texture = "aoe/SLW_republic.tga" } }
@@ -3022,6 +4059,17 @@ aoe_SPA_dominion = {
 		color2 = color2
 	}
 }
+aoe_SRI = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 150 227 188 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_comanche_sun.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
 aoe_SUD = { textured_emblem = { texture = "aoe/SUD.tga" } }
 aoe_SUD_monarchy = { textured_emblem = { texture = "aoe/SUD_monarchy.tga" } }
 aoe_SUD_republic = { textured_emblem = { texture = "aoe/SUD_republic.tga" } }
@@ -3030,6 +4078,17 @@ aoe_SUL = { textured_emblem = { texture = "aoe/SUL.tga" } }
 aoe_SUL_monarchy = { textured_emblem = { texture = "aoe/SUL_monarchy.tga" } }
 aoe_SUL_republic = { textured_emblem = { texture = "aoe/SUL_republic.tga" } }
 aoe_SUL_dominion = { textured_emblem = { texture = "aoe/SUL_dominion.tga" } }
+aoe_SUM = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 165 172 159 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_circle.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
 aoe_SVY = { textured_emblem = { texture = "aoe/SVY.tga" } }
 aoe_SVY_monarchy = { # Savoy
 	pattern = "pattern_solid.tga"
@@ -3062,14 +4121,58 @@ aoe_SWI = { textured_emblem = { texture = "aoe/SWI.tga" } }
 aoe_SWI_monarchy = { textured_emblem = { texture = "aoe/SWI_monarchy.tga" } }
 aoe_SWI_republic = { textured_emblem = { texture = "aoe/SWI_republic.tga" } }
 aoe_SWI_dominion = { textured_emblem = { texture = "aoe/SWI_dominion.tga" } }
+aoe_SWN = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 215 155 192 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_comanche_sun.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
+aoe_TBS = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 165 172 190 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_sun.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
 aoe_THC = { textured_emblem = { texture = "aoe/THC.tga" } }
 aoe_THC_monarchy = { textured_emblem = { texture = "aoe/THC_monarchy.tga" } }
 aoe_THC_republic = { textured_emblem = { texture = "aoe/THC_republic.tga" } }
 aoe_THC_dominion = { textured_emblem = { texture = "aoe/THC_dominion.tga" } }
+aoe_THL = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 57 124 138 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_comanche_sun.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
 aoe_TIB = { textured_emblem = { texture = "aoe/TIB.tga" } }
 aoe_TIB_monarchy = { textured_emblem = { texture = "aoe/TIB_monarchy.tga" } }
 aoe_TIB_republic = { textured_emblem = { texture = "aoe/TIB_republic.tga" } }
 aoe_TIB_dominion = { textured_emblem = { texture = "aoe/TIB_dominion.tga" } }
+aoe_TIW = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 80 180 160 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_circle.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
 aoe_TKG = { textured_emblem = { texture = "aoe/TKG.tga" } }
 aoe_TKG_monarchy = { textured_emblem = { texture = "aoe/TKG_monarchy.tga" } }
 aoe_TKG_republic = { textured_emblem = { texture = "aoe/TKG_republic.tga" } }
@@ -3078,6 +4181,50 @@ aoe_TKL = { textured_emblem = { texture = "aoe/TKL.tga" } }
 aoe_TKL_monarchy = { textured_emblem = { texture = "aoe/TKL_monarchy.tga" } }
 aoe_TKL_republic = { textured_emblem = { texture = "aoe/TKL_republic.tga" } }
 aoe_TKL_dominion = { textured_emblem = { texture = "aoe/TKL_dominion.tga" } }
+aoe_TLI = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 179 181 221 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_sun.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
+aoe_TLM = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 168 173 172 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_native_american_pattern_diamond.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
+aoe_TMB = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 178 220 193 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_horse_tribal.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
+aoe_TNC = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 157 173 191 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_comanche_sun.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
 aoe_TOS = { textured_emblem = { texture = "aoe/TOS.tga" } }
 aoe_TOS_monarchy = { textured_emblem = { texture = "aoe/TOS_monarchy.tga" } }
 aoe_TOS_republic = { textured_emblem = { texture = "aoe/TOS_republic.tga" } }
@@ -3100,10 +4247,32 @@ aoe_TRR = { textured_emblem = { texture = "aoe/TRR.tga" } }
 aoe_TRR_monarchy = { textured_emblem = { texture = "aoe/TRR_monarchy.tga" } }
 aoe_TRR_republic = { textured_emblem = { texture = "aoe/TRR_republic.tga" } }
 aoe_TRR_dominion = { textured_emblem = { texture = "aoe/TRR_dominion.tga" } }
+aoe_TRU = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 151 206 177 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_sun.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
 aoe_TRZ = { textured_emblem = { texture = "aoe/TRZ.tga" } }
 aoe_TRZ_monarchy = { textured_emblem = { texture = "aoe/TRZ_monarchy.tga" } }
 aoe_TRZ_republic = { textured_emblem = { texture = "aoe/TRZ_republic.tga" } }
 aoe_TRZ_dominion = { textured_emblem = { texture = "aoe/TRZ_dominion.tga" } }
+aoe_TSC = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 190 194 212 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_horse_tribal.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
 aoe_TUR_monarchy = { # Ottomans (Later variant)
 	pattern = "pattern_solid.tga"
 	color1 = hsv360 	{	358 	85	55	}
@@ -3128,6 +4297,17 @@ aoe_ULM = { textured_emblem = { texture = "aoe/ULM.tga" } }
 aoe_ULM_monarchy = { textured_emblem = { texture = "aoe/ULM_monarchy.tga" } }
 aoe_ULM_republic = { textured_emblem = { texture = "aoe/ULM_republic.tga" } }
 aoe_ULM_dominion = { textured_emblem = { texture = "aoe/ULM_dominion.tga" } }
+aoe_UTE = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 235 126 175 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_comanche_sun.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
 aoe_VEN_monarchy = { textured_emblem = { texture = "aoe/VEN_monarchy.tga" } }
 aoe_VEN_republic = { # Venice
 	pattern = "pattern_border_venice.dds"
@@ -3209,7 +4389,11 @@ aoe_VOP_dominion = {
 		instance = { position = { 0.5 0.51 } scale = { 0.7 0.7 } }			
 	}
 }
-aoe_WAL_monarchy = { # Wallachia - Modern eagle variant in Romanian arms
+aoe_WAD = { textured_emblem = { texture = "aoe/WAD.tga" } }
+aoe_WAD_monarchy = { textured_emblem = { texture = "aoe/WAD_monarchy.tga" } }
+aoe_WAD_republic = { textured_emblem = { texture = "aoe/WAD_republic.tga" } }
+aoe_WAD_dominion = { textured_emblem = { texture = "aoe/WAD_dominion.tga" } }
+aoe_WAL = { # Wallachia - Modern eagle variant in Romanian arms
 	pattern = "pattern_solid.tga"
 	color1 = hsv360 { 204 100 60 }
 	color2 = "yellow"
@@ -3236,34 +4420,7 @@ aoe_WAL_monarchy = { # Wallachia - Modern eagle variant in Romanian arms
 		instance = { position = { 0.90 0.16 } scale = { 0.225 0.225 } }
 	}
 }
-aoe_WAL_dominion = { # Wallachia - Modern eagle variant in Romanian arms
-	pattern = "pattern_solid.dds"
-	color1 = hsv360 { 204 100 60 }
-	color2 = "yellow"
-	color3 = "red_secondary"
-
-	colored_emblem = {
-		texture = "ce_eagle_wallachia_late.dds"
-		color1 = color2
-		color2 = color3
-		color3 = color2
-		instance = { position = { 0.5 0.5 }  scale = { 0.95 0.95 } }
-	}
-	colored_emblem = {
-		texture = "ce_sun_radiant_small.dds"
-		color1 = color2
-		color2 = color2
-		color3= color1
-		instance = { position = { 0.10 0.15 }  scale = { 0.275 0.275 } }
-	}
-	colored_emblem = {
-		texture = "ce_crescent_increscent_shield_charge.dds"
-		color1 = color2
-		color2 = color2
-		instance = { position = { 0.90 0.16 } scale = { 0.225 0.225 } }
-	}
-}
-aoe_WAL = { # Wallachia - Modern eagle variant in Romanian arms
+aoe_WAL_monarchy = { # Wallachia - Modern eagle variant in Romanian arms
 	pattern = "pattern_solid.tga"
 	color1 = hsv360 { 204 100 60 }
 	color2 = "yellow"
@@ -3317,900 +4474,31 @@ aoe_WAL_republic = { # Wallachia - Modern eagle variant in Romanian arms
 		instance = { position = { 0.90 0.16 } scale = { 0.225 0.225 } }
 	}
 }
-aoe_WEI_monarchy = { textured_emblem = { texture = "aoe/WEI_monarchy.tga" } }
-aoe_WEI_dominion = { textured_emblem = { texture = "aoe/WEI_dominion.tga" } }
-aoe_WRI = { textured_emblem = { texture = "aoe/WRI.tga" } }
-aoe_WRI_monarchy = { textured_emblem = { texture = "aoe/WRI_monarchy.tga" } }
-aoe_WRI_republic = { textured_emblem = { texture = "aoe/WRI_republic.tga" } }
-aoe_WRI_dominion = { textured_emblem = { texture = "aoe/WRI_dominion.tga" } }
-aoe_WRL = { textured_emblem = { texture = "aoe/WRL.tga" } }
-aoe_WRL_monarchy = { textured_emblem = { texture = "aoe/WRL_monarchy.tga" } }
-aoe_WRL_republic = { textured_emblem = { texture = "aoe/WRL_republic.tga" } }
-aoe_WRL_dominion = { textured_emblem = { texture = "aoe/WRL_dominion.tga" } }
-aoe_WUL = { textured_emblem = { texture = "aoe/WUL.tga" } }
-aoe_WUL_monarchy = { textured_emblem = { texture = "aoe/WUL_monarchy.tga" } }
-aoe_WUL_republic = { textured_emblem = { texture = "aoe/WUL_republic.tga" } }
-aoe_WUL_dominion = { textured_emblem = { texture = "aoe/WUL_dominion.tga" } }
-aoe_WUR_monarchy = { textured_emblem = { texture = "aoe/WUR_monarchy.tga" } }
-aoe_WUR_dominion = { textured_emblem = { texture = "aoe/WUR_dominion.tga" } }
-aoe_XIN = { textured_emblem = { texture = "aoe/XIN.tga" } }
-aoe_XIN_monarchy = { textured_emblem = { texture = "aoe/XIN_monarchy.tga" } }
-aoe_XIN_republic = { textured_emblem = { texture = "aoe/XIN_republic.tga" } }
-aoe_XIN_dominion = { textured_emblem = { texture = "aoe/XIN_dominion.tga" } }
-aoe_YZW = { textured_emblem = { texture = "aoe/YZW.tga" } }
-aoe_YZW_monarchy = { textured_emblem = { texture = "aoe/YZW_monarchy.tga" } }
-aoe_YZW_republic = { textured_emblem = { texture = "aoe/YZW_republic.tga" } }
-aoe_YZW_dominion = { textured_emblem = { texture = "aoe/YZW_dominion.tga" } }
-aoe_ZAN = { textured_emblem = { texture = "aoe/ZAN.tga" } }
-aoe_ZAN_monarchy = { textured_emblem = { texture = "aoe/ZAN_monarchy.tga" } }
-aoe_ZAN_republic = { textured_emblem = { texture = "aoe/ZAN_republic.tga" } }
-aoe_ZAN_dominion = { textured_emblem = { texture = "aoe/ZAN_dominion.tga" } }
-aoe_ZZH = { textured_emblem = { texture = "aoe/ZZH.tga" } }
-aoe_ZZH_monarchy = { textured_emblem = { texture = "aoe/ZZH_monarchy.tga" } }
-aoe_ZZH_republic = { textured_emblem = { texture = "aoe/ZZH_republic.tga" } }
-aoe_ZZH_dominion = { textured_emblem = { texture = "aoe/ZZH_dominion.tga" } }
+aoe_WAL_dominion = { # Wallachia - Modern eagle variant in Romanian arms
+	pattern = "pattern_solid.dds"
+	color1 = hsv360 { 204 100 60 }
+	color2 = "yellow"
+	color3 = "red_secondary"
 
-# The Americas in 1700
-aoe_ABP = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 221 202 196 }
-	color2 = "white"
 	colored_emblem = {
-		texture = "ce_sun.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
+		texture = "ce_eagle_wallachia_late.dds"
+		color1 = color2
+		color2 = color3
+		color3 = color2
+		instance = { position = { 0.5 0.5 }  scale = { 0.95 0.95 } }
 	}
-}
-aoe_AIS = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 174 178 168 }
-	color2 = "white"
 	colored_emblem = {
-		texture = "ce_horse_tribal.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
+		texture = "ce_sun_radiant_small.dds"
+		color1 = color2
+		color2 = color2
+		color3= color1
+		instance = { position = { 0.10 0.15 }  scale = { 0.275 0.275 } }
 	}
-}
-aoe_ALG = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 168 154 225 }
-	color2 = "white"
 	colored_emblem = {
-		texture = "ce_sun.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_ARW = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 218 232 226 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_horse_tribal.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_ASN = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 192 164 161 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_circle.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_ATK = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 210 174 152 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_native_american_pattern_diamond.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_BLF = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 49 72 153 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_sun.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_BTC = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 225 205 165 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_native_american_pattern_diamond.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_BTK = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 163 150 189 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_circle.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_CAD = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 206 173 159 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_sun.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_CCH = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 219 237 216 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_comanche_sun.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_CCM = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 156 171 67 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_sun.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_CKS = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 158 194 202 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_circle.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_CLU = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 150 212 229 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_comanche_sun.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_CRR = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 232 158 218 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_spearhead.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_CSC = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 105 152 73 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_native_american_pattern_diamond.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_CTA = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 229 223 203 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_circle.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_CTF = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 220 147 37 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_horse_tribal.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_CTL = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 159 154 227 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_horse_tribal.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_CTM = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 151 199 182 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_comanche_sun.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_CTW = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 172 233 169 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_comanche_sun.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_EMB = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 227 156 167 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_sun.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_FLK = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 179 154 209 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_horse_tribal.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_GNA = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 235 172 191 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_sun.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_GNI = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 73 139 166 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_horse_tribal.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_GRM = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 156 178 203 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_comanche_sun.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_GYC = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 171 205 150 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_horse_tribal.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_GYP = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 155 192 154 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_circle.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_HOP = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 223 150 194 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_spearhead.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_HOU = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 162 189 189 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_comanche_sun.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_ICB = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 216 163 234 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_comanche_sun.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_ILN = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 198 225 193 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_horse_tribal.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_INU = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 205 176 226 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_comanche_sun.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_JMN = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 216 217 183 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_comanche_sun.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_JNB = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 224 215 157 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_comanche_sun.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_KAI = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 201 171 152 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_spearhead.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_KRK = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 200 167 155 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_comanche_sun.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_KYP = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 198 195 236 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_circle.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_KYS = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 179 206 177 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_spearhead.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_MAP = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 150 211 223 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_horse_tribal.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_MBL = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 213 233 197 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_sun.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_MDU = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 150 178 204 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_comanche_sun.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_MGP = { textured_emblem = { texture = "aoe/MGP.tga" } }
-aoe_MGP_monarchy = { textured_emblem = { texture = "aoe/MGP_monarchy.tga" } }
-aoe_MGP_republic = { textured_emblem = { texture = "aoe/MGP_republic.tga" } }
-aoe_MGP_dominion = { textured_emblem = { texture = "aoe/MGP_dominion.tga" } }
-aoe_MIA = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 159 185 233 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_circle.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_MNO = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 209 150 169 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_horse_tribal.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_MNU = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 153 167 216 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_circle.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_MSC = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 108 139 208 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_horse_tribal.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_MSQ = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 220 161 203 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_horse_tribal.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_MTG = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 178 174 205 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_comanche_sun.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_MTL = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 197 171 158 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_native_american_pattern_diamond.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_NAY = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 219 232 186 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_comanche_sun.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_NTZ = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 174 170 199 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_circle.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_ORN = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 55 120 25 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_native_american_pattern_diamond.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_OSA = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 211 218 196 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_horse_tribal.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_PAM = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 212 226 183 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_horse_tribal.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_PMP = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 230 216 228 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_native_american_pattern_diamond.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_PUR = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 226 194 209 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_spearhead.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_PWN = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 252 84 118 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_circle.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_PYU = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 217 192 171 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_spearhead.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_QCN = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 171 201 183 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_circle.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_QPW = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 217 205 156 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_comanche_sun.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_RAR = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 183 181 209 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_comanche_sun.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_RPN = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 160 163 213 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_circle.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_SAP = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 213 215 168 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_comanche_sun.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_SHO = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 163 227 202 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_horse_tribal.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_SHR = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 166 231 156 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_native_american_pattern_diamond.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_SLS = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 50 152 173 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_native_american_pattern_diamond.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_SRI = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 150 227 188 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_comanche_sun.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_SUM = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 165 172 159 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_circle.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_SWN = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 215 155 192 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_comanche_sun.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_TBS = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 165 172 190 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_sun.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_THL = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 57 124 138 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_comanche_sun.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_TLI = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 179 181 221 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_sun.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_TLM = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 168 173 172 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_native_american_pattern_diamond.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_TMB = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 178 220 193 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_horse_tribal.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_TNC = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 157 173 191 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_comanche_sun.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_TRU = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 151 206 177 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_sun.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_TSC = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 190 194 212 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_horse_tribal.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
-	}
-}
-aoe_UTE = {
-	pattern = "pattern_solid.tga"
-	color1 = rgb { 235 126 175 }
-	color2 = "white"
-	colored_emblem = {
-		texture = "ce_comanche_sun.dds"
-		color1 = "white"
-		color2 = "black"
-		instance = { scale = { 0.6 0.6 } }
+		texture = "ce_crescent_increscent_shield_charge.dds"
+		color1 = color2
+		color2 = color2
+		instance = { position = { 0.90 0.16 } scale = { 0.225 0.225 } }
 	}
 }
 aoe_WCH = {
@@ -4224,6 +4512,38 @@ aoe_WCH = {
 		instance = { scale = { 0.6 0.6 } }
 	}
 }
+aoe_WDJ = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 140 70 67 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_comanche_sun.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
+aoe_WEI_monarchy = { textured_emblem = { texture = "aoe/WEI_monarchy.tga" } }
+aoe_WEI_dominion = { textured_emblem = { texture = "aoe/WEI_dominion.tga" } }
+aoe_WKB = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 252 112 227 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_comanche_sun.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
+aoe_WRI = { textured_emblem = { texture = "aoe/WRI.tga" } }
+aoe_WRI_monarchy = { textured_emblem = { texture = "aoe/WRI_monarchy.tga" } }
+aoe_WRI_republic = { textured_emblem = { texture = "aoe/WRI_republic.tga" } }
+aoe_WRI_dominion = { textured_emblem = { texture = "aoe/WRI_dominion.tga" } }
+aoe_WRL = { textured_emblem = { texture = "aoe/WRL.tga" } }
+aoe_WRL_monarchy = { textured_emblem = { texture = "aoe/WRL_monarchy.tga" } }
+aoe_WRL_republic = { textured_emblem = { texture = "aoe/WRL_republic.tga" } }
+aoe_WRL_dominion = { textured_emblem = { texture = "aoe/WRL_dominion.tga" } }
 aoe_WRO = {
 	pattern = "pattern_solid.tga"
 	color1 = rgb { 234 209 156 }
@@ -4235,6 +4555,34 @@ aoe_WRO = {
 		instance = { scale = { 0.6 0.6 } }
 	}
 }
+aoe_WRR = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 206 205 45 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_sun.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
+aoe_WTI = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 54 112 16 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_circle.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
+aoe_WUL = { textured_emblem = { texture = "aoe/WUL.tga" } }
+aoe_WUL_monarchy = { textured_emblem = { texture = "aoe/WUL_monarchy.tga" } }
+aoe_WUL_republic = { textured_emblem = { texture = "aoe/WUL_republic.tga" } }
+aoe_WUL_dominion = { textured_emblem = { texture = "aoe/WUL_dominion.tga" } }
+aoe_WUR_monarchy = { textured_emblem = { texture = "aoe/WUR_monarchy.tga" } }
+aoe_WUR_dominion = { textured_emblem = { texture = "aoe/WUR_dominion.tga" } }
 aoe_WYN = {
 	pattern = "pattern_solid.tga"
 	color1 = rgb { 162 157 217 }
@@ -4257,6 +4605,10 @@ aoe_WYU = {
 		instance = { scale = { 0.6 0.6 } }
 	}
 }
+aoe_XIN = { textured_emblem = { texture = "aoe/XIN.tga" } }
+aoe_XIN_monarchy = { textured_emblem = { texture = "aoe/XIN_monarchy.tga" } }
+aoe_XIN_republic = { textured_emblem = { texture = "aoe/XIN_republic.tga" } }
+aoe_XIN_dominion = { textured_emblem = { texture = "aoe/XIN_dominion.tga" } }
 aoe_XVT = {
 	pattern = "pattern_solid.tga"
 	color1 = rgb { 179 161 198 }
@@ -4279,6 +4631,28 @@ aoe_YAM = {
 		instance = { scale = { 0.6 0.6 } }
 	}
 }
+aoe_YGU = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 78 11 105 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_circle.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
+aoe_YIN = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 225 140 60 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_circle.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
 aoe_YKT = {
 	pattern = "pattern_solid.tga"
 	color1 = rgb { 216 215 167 }
@@ -4290,3 +4664,26 @@ aoe_YKT = {
 		instance = { scale = { 0.6 0.6 } }
 	}
 }
+aoe_YUR = {
+	pattern = "pattern_solid.tga"
+	color1 = rgb { 218 76 144 }
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_horse_tribal.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { scale = { 0.6 0.6 } }
+	}
+}
+aoe_YZW = { textured_emblem = { texture = "aoe/YZW.tga" } }
+aoe_YZW_monarchy = { textured_emblem = { texture = "aoe/YZW_monarchy.tga" } }
+aoe_YZW_republic = { textured_emblem = { texture = "aoe/YZW_republic.tga" } }
+aoe_YZW_dominion = { textured_emblem = { texture = "aoe/YZW_dominion.tga" } }
+aoe_ZAN = { textured_emblem = { texture = "aoe/ZAN.tga" } }
+aoe_ZAN_monarchy = { textured_emblem = { texture = "aoe/ZAN_monarchy.tga" } }
+aoe_ZAN_republic = { textured_emblem = { texture = "aoe/ZAN_republic.tga" } }
+aoe_ZAN_dominion = { textured_emblem = { texture = "aoe/ZAN_dominion.tga" } }
+aoe_ZZH = { textured_emblem = { texture = "aoe/ZZH.tga" } }
+aoe_ZZH_monarchy = { textured_emblem = { texture = "aoe/ZZH_monarchy.tga" } }
+aoe_ZZH_republic = { textured_emblem = { texture = "aoe/ZZH_republic.tga" } }
+aoe_ZZH_dominion = { textured_emblem = { texture = "aoe/ZZH_dominion.tga" } }

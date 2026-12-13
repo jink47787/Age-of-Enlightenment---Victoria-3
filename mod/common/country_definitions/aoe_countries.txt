@@ -56,7 +56,7 @@ AGC = {
 	color = { 84 96 204 }
 	country_type = unrecognized
 	tier = principality
-	cultures = { bantu }
+	cultures = { makua }
 	religion = sunni
 	capital = STATE_MOCAMBIQUE
 }
@@ -115,6 +115,15 @@ APC = {
 	capital = STATE_ARIZONA
 }
 
+ARH = {
+	color = { 232 48 233 }
+	country_type = decentralized
+	tier = principality
+	cultures = { aborigine }
+	religion = animist
+	capital = STATE_NORTHERN_TERRITORY
+}
+
 ARK = {
 	color = { 109 18 17 }
 	country_type = unrecognized
@@ -128,9 +137,18 @@ ARO = {
 	color = { 88 27 192 }
 	country_type = unrecognized
 	tier = grand_principality
-	cultures = { volta }
+	cultures = { ibo }
 	religion = animist
 	capital = STATE_NIGER_DELTA
+}
+
+ARR = {
+	color = { 182 165 254 }
+	country_type = decentralized
+	tier = principality
+	cultures = { aborigine }
+	religion = animist
+	capital = STATE_NORTHERN_TERRITORY
 }
 
 ARW = {
@@ -146,7 +164,7 @@ ASH = {
 	color = { 255 213 0 }
 	country_type = unrecognized
 	tier = principality
-	cultures = { western_african }
+	cultures = { akan }
 	religion = animist
 	capital = STATE_GHANA
 }
@@ -182,7 +200,7 @@ ATJ = {
 	color = { 73 152 76 }
 	country_type = unrecognized
 	tier = principality
-	cultures = { acehnese malay sinitic }
+	cultures = { acehnese sumatran }
 	religion = sunni
 	capital = STATE_ACEH
 }
@@ -227,7 +245,7 @@ AWS = {
 	color = { 28 255 164 }
 	country_type = unrecognized
 	tier = city_state
-	cultures = { ethiopian }
+	cultures = { afar }
 	religion = sunni
 	capital = STATE_ERITREA
 }
@@ -254,7 +272,7 @@ BAL = {
 	color = { 36 8 2 }
 	country_type = unrecognized
 	tier = principality
-	cultures = { balinese malay sasak }
+	cultures = { balinese }
 	religion = hindu
 	capital = STATE_BALI
 }
@@ -263,7 +281,7 @@ BAS = {
 	color = { 21 50 212 }
 	country_type = unrecognized
 	tier = principality
-	cultures = { telegu asian_minor }
+	cultures = { gondi telegu }
 	religion = hindu
 	capital = STATE_NAGPUR
 }
@@ -286,6 +304,15 @@ BBG = {
 	capital = STATE_YOGYAKARTA
 }
 
+BDJ = {
+	color = { 110 190 80 }
+	country_type = decentralized
+	tier = principality
+	cultures = { aborigine }
+	religion = animist
+	capital = STATE_QUEENSLAND
+}
+
 BDK = {
 	color = { 176 118 11 }
 	country_type = unrecognized
@@ -299,7 +326,7 @@ BEN = {
 	color = { 60 60 60 }
 	country_type = unrecognized
 	tier = principality
-	cultures = { volta }
+	cultures = { edo }
 	religion = animist
 	capital = STATE_BENIN
 }
@@ -380,7 +407,7 @@ BRS = {
 	color = { 17 142 237 }
 	country_type = unrecognized
 	tier = principality
-	cultures = { batak malay }
+	cultures = { batak sumatran }
 	religion = sunni
 	capital = STATE_ACEH
 }
@@ -389,7 +416,7 @@ BRU = {
 	color = { 41 89 174 }
 	country_type = unrecognized
 	tier = principality
-	cultures = { malay sinitic }
+	cultures = { bornean }
 	religion = sunni
 	capital = STATE_WEST_BORNEO
 }
@@ -506,7 +533,7 @@ CHP = {
 	color = { 70 50 200 }
 	country_type = unrecognized
 	tier = principality
-	cultures = { asian_minor vietnamese }
+	cultures = { champa vietnamese }
 	religion = hindu
 	capital = STATE_VINHLONG
 }
@@ -533,7 +560,7 @@ CLA = {
 	color = { 136 157 23 }
 	country_type = unrecognized
 	tier = principality
-	cultures = { volta }
+	cultures = { ibibio }
 	religion = animist
 	capital = STATE_NIGER_DELTA
 }
@@ -587,7 +614,7 @@ CRI = {
 	color = { 59 158 125 }
 	country_type = unrecognized
 	tier = grand_principality
-	cultures = { tatar cossack }
+	cultures = { crimean_tatar caucasian_turk cossack }
 	religion = sunni
 	capital = STATE_CRIMEA
 }
@@ -668,9 +695,18 @@ DAH = {
 	color = { 188 92 47 }
 	country_type = unrecognized
 	tier = principality
-	cultures = { volta }
+	cultures = { fon }
 	religion = animist
 	capital = STATE_YORUBA_STATES
+}
+
+DAR = {
+	color = { 84 75 91 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { fur }
+	religion = sunni
+	capital = STATE_DARFUR
 }
 
 DGH = {
@@ -686,7 +722,7 @@ DJA = {
 	color = { 23 114 143 }
 	country_type = unrecognized
 	tier = city_state
-	cultures = { malay }
+	cultures = { malay sumatran }
 	religion = sunni
 	capital = STATE_SIAK
 }
@@ -722,7 +758,7 @@ DMS = {
 	color = { 184 193 79 }
 	country_type = unrecognized
 	tier = principality
-	cultures = { asian_minor }
+	cultures = { lushai }
 	religion = sunni
 	capital = STATE_ASSAM
 }
@@ -740,7 +776,7 @@ DON = {
 	color = { 51 104 204 }
 	country_type = recognized
 	tier = principality
-	cultures = { cossack ukrainian tatar }
+	cultures = { cossack ukrainian caucasian_turk }
 	religion = orthodox
 	capital = STATE_DONBASS
 }
@@ -767,7 +803,7 @@ DZN = {
 	color = { 129 97 62 }
 	country_type = unrecognized
 	tier = grand_principality
-	cultures = { oirat mongol siberian_tatar }
+	cultures = { oirat mongol tuvan }
 	religion = gelugpa
 	capital = STATE_URUMQUI
 }
@@ -803,7 +839,7 @@ ETH = {
 	color = { 56 120 191 }
 	country_type = unrecognized
 	tier = grand_principality
-	cultures = { ethiopian }
+	cultures = { amhara tigray }
 	religion = oriental_orthodox
 	capital = STATE_OROMIA
 }
@@ -857,7 +893,7 @@ GAZ = {
 	color = { 165 43 18 }
 	country_type = unrecognized
 	tier = principality
-	cultures = { bantu }
+	cultures = { tonga }
 	religion = animist
 	capital = STATE_GAZA
 }
@@ -884,7 +920,7 @@ GBU = {
 	color = { 119 62 40 }
 	country_type = unrecognized
 	tier = principality
-	cultures = { western_african mande }
+	cultures = { mande }
 	religion = animist
 	capital = STATE_GAMBIA
 }
@@ -911,7 +947,7 @@ GFL = {
 	color = { 239 228 176 }
 	country_type = unrecognized
 	tier = principality
-	cultures = { western_african }
+	cultures = { fulbe wolof }
 	religion = animist
 	capital = STATE_SENEGAL
 }
@@ -959,6 +995,15 @@ GRM = {
 	cultures = { guarani }
 	religion = animist
 	capital = STATE_MATO_GROSSO
+}
+
+GRW = {
+	color = { 190 16 32 }
+	country_type = decentralized
+	tier = principality
+	cultures = { aborigine }
+	religion = animist
+	capital = STATE_NORTHERN_TERRITORY
 }
 
 GUJ = {
@@ -1019,7 +1064,7 @@ HAR = {
 	color = { 216 213 203 }
 	country_type = unrecognized
 	tier = grand_principality
-	cultures = { ethiopian somali }
+	cultures = { amhara somali }
 	religion = sunni
 	capital = STATE_OROMIA
 }
@@ -1028,7 +1073,7 @@ HAW = {
 	color = { 48 169 96 }
 	country_type = unrecognized
 	tier = principality
-	cultures = { polynesian }
+	cultures = { hawaiian }
 	religion = animist
 	capital = STATE_HAWAIIAN_ISLANDS
 }
@@ -1172,7 +1217,7 @@ JEY = {
 	color = { 237 174 221 }
 	country_type = unrecognized
 	tier = grand_principality
-	cultures = { telegu asian_minor }
+	cultures = { telegu gondi }
 	religion = hindu
 	capital = STATE_CICARS
 }
@@ -1208,7 +1253,7 @@ JOH = {
 	color = { 165 151 80 }
 	country_type = unrecognized
 	tier = principality
-	cultures = { malay sinitic }
+	cultures = { malay }
 	religion = sunni
 	capital = STATE_MALAYA
 }
@@ -1240,20 +1285,38 @@ KAS = {
 	capital = STATE_KASHMIR
 }
 
+KAU = {
+	color = { 245 212 134 }
+	country_type = decentralized
+	tier = principality
+	cultures = { aborigine }
+	religion = animist
+	capital = STATE_SOUTH_AUSTRALIA
+}
+
 KAZ = {
 	color = { 202 217 170 }
 	country_type = unrecognized
-	tier = grand_principality
+	tier = kingdom
 	cultures = { kazak }
 	religion = sunni
 	capital = STATE_AKMOLINSK
+}
+
+KBO = {
+	color = { 189 142 177 }
+	country_type = unrecognized
+	tier = grand_principality
+	cultures = { kanuri bedouin }
+	religion = sunni
+	capital = STATE_BORNU
 }
 
 KED = {
 	color = { 15 15 115 }
 	country_type = unrecognized
 	tier = city_state
-	cultures = { malay sinitic }
+	cultures = { malay }
 	religion = sunni
 	capital = STATE_PATTANI
 }
@@ -1280,16 +1343,25 @@ KLM = {
 	color = { 121 175 235 }
 	country_type = unrecognized
 	tier = principality
-	cultures = { banjarnese malay }
+	cultures = { bornean }
 	religion = sunni
 	capital = STATE_SOUTH_BORNEO
+}
+
+KLN = {
+	color = { 27 1 230 }
+	country_type = decentralized
+	tier = principality
+	cultures = { aborigine }
+	religion = animist
+	capital = STATE_VICTORIA
 }
 
 KMK = {
 	color = { 74 138 199 }
 	country_type = unrecognized
 	tier = principality
-	cultures = { oirat siberian_tatar }
+	cultures = { oirat caucasian_turk }
 	religion = gelugpa
 	capital = STATE_ASTRAKHAN
 }
@@ -1301,6 +1373,15 @@ KML = {
 	cultures = { uighur }
 	religion = sunni
 	capital = STATE_URUMQUI
+}
+
+KNC = {
+	color = { 236 232 85 }
+	country_type = decentralized
+	tier = principality
+	cultures = { aborigine }
+	religion = animist
+	capital = STATE_QUEENSLAND
 }
 
 KND = {
@@ -1325,7 +1406,7 @@ KON = {
 	color = { 87 145 62 }
 	country_type = unrecognized
 	tier = principality
-	cultures = { bantu }
+	cultures = { bakongo }
 	religion = catholic
 	capital = STATE_BAS_CONGO
 }
@@ -1337,6 +1418,15 @@ KOR = {
 	cultures = { korean }
 	religion = mahayana
 	capital = STATE_HANSEONG
+}
+
+KRI = {
+	color = { 132 202 127 }
+	country_type = decentralized
+	tier = principality
+	cultures = { aborigine }
+	religion = animist
+	capital = STATE_VICTORIA
 }
 
 KRK = {
@@ -1370,9 +1460,18 @@ KTI = {
 	color = { 21 75 135 }
 	country_type = unrecognized
 	tier = principality
-	cultures = { malay sinitic }
+	cultures = { bornean dayak }
 	religion = sunni
 	capital = STATE_EAST_BORNEO
+}
+
+KTU = {
+	color = { 244 126 55 }
+	country_type = decentralized
+	tier = principality
+	cultures = { aborigine }
+	religion = animist
+	capital = STATE_WESTERN_AUSTRALIA
 }
 
 KUR = {
@@ -1382,6 +1481,15 @@ KUR = {
 	cultures = { north_german latvian }
 	religion = protestant
 	capital = STATE_COURLAND
+}
+
+KYN = {
+	color = { 73 229 248 }
+	country_type = decentralized
+	tier = principality
+	cultures = { aborigine }
+	religion = animist
+	capital = STATE_WESTERN_AUSTRALIA
 }
 
 KYP = {
@@ -1454,6 +1562,15 @@ LOR = {
 	cultures = { south_german french }
 	religion = catholic
 	capital = STATE_LORRAINE
+}
+
+LRR = {
+	color = { 238 127 130 }
+	country_type = decentralized
+	tier = principality
+	cultures = { aborigine }
+	religion = animist
+	capital = STATE_NORTHERN_TERRITORY
 }
 
 LUB = {
@@ -1631,7 +1748,7 @@ MGW = {
 	color = { 12 177 122 }
 	country_type = unrecognized
 	tier = principality
-	cultures = { filipino asian_minor }
+	cultures = { moro lumad }
 	religion = sunni
 	capital = STATE_MINDANAO
 }
@@ -1658,7 +1775,7 @@ MLD = {
 	color = { 28 237 0 }
 	country_type = unrecognized
 	tier = city_state
-	cultures = { asian_minor }
+	cultures = { sinhala }
 	religion = sunni
 	capital = STATE_CEYLON
 }
@@ -1742,6 +1859,24 @@ MOR = {
 	cultures = { maghrebi berber }
 	religion = sunni
 	capital = STATE_FEZ
+}
+
+MRA = {
+	color = { 55 24 41 }
+	country_type = decentralized
+	tier = principality
+	cultures = { aborigine }
+	religion = animist
+	capital = STATE_QUEENSLAND
+}
+
+MRN = {
+	color = { 3 113 211 }
+	country_type = decentralized
+	tier = principality
+	cultures = { aborigine }
+	religion = animist
+	capital = STATE_WESTERN_AUSTRALIA
 }
 
 MSC = {
@@ -1829,25 +1964,25 @@ N00 = {
 	color = { 128 191 94 }
 	country_type = decentralized
 	tier = principality
-	cultures = { nigerian }
-	religion = sunni
-	capital = STATE_EAST_HAUSALAND
+	cultures = { rundi }
+	religion = animist
+	capital = STATE_TANGANYIKA
 }
 
 N01 = {
 	color = { 172 151 94 }
 	country_type = decentralized
 	tier = principality
-	cultures = { bantu }
-	religion = animist
-	capital = STATE_TANGANYIKA
+	cultures = { hausa }
+	religion = sunni
+	capital = STATE_EAST_HAUSALAND
 }
 
 N02 = {
 	color = { 114 189 158 }
 	country_type = decentralized
 	tier = principality
-	cultures = { western_african }
+	cultures = { mossi }
 	religion = animist
 	capital = STATE_EASTERN_MALI
 }
@@ -1856,7 +1991,7 @@ N03 = {
 	color = { 165 143 130 }
 	country_type = decentralized
 	tier = principality
-	cultures = { ethiopian }
+	cultures = { oromo }
 	religion = animist
 	capital = STATE_OROMIA
 }
@@ -1865,7 +2000,7 @@ N04 = {
 	color = { 151 173 104 }
 	country_type = decentralized
 	tier = principality
-	cultures = { bantu }
+	cultures = { luba }
 	religion = animist
 	capital = STATE_KATANGA
 }
@@ -1874,7 +2009,7 @@ N05 = {
 	color = { 198 190 105 }
 	country_type = decentralized
 	tier = principality
-	cultures = { bantoid }
+	cultures = { equatorial_bantu }
 	religion = animist
 	capital = STATE_NORTH_CAMEROON
 }
@@ -1883,40 +2018,22 @@ N06 = {
 	color = { 116 153 152 }
 	country_type = decentralized
 	tier = principality
-	cultures = { nilotic }
-	religion = sunni
-	capital = STATE_DARFUR
+	cultures = { kru }
+	religion = animist
+	capital = STATE_LIBERIA
 }
 
 N07 = {
 	color = { 166 176 189 }
 	country_type = decentralized
 	tier = principality
-	cultures = { bantu }
-	religion = animist
-	capital = STATE_CAMEROON
-}
-
-N08 = {
-	color = { 176 108 94 }
-	country_type = decentralized
-	tier = principality
-	cultures = { western_african }
-	religion = animist
-	capital = STATE_LIBERIA
-}
-
-N09 = {
-	color = { 196 194 189 }
-	country_type = decentralized
-	tier = principality
-	cultures = { nilotic }
+	cultures = { dinka }
 	religion = animist
 	capital = STATE_EQUATORIA
 }
 
-N0A = {
-	color = { 101 196 106 }
+N08 = {
+	color = { 176 108 94 }
 	country_type = decentralized
 	tier = principality
 	cultures = { melanesian }
@@ -1924,26 +2041,53 @@ N0A = {
 	capital = STATE_MADANG
 }
 
+N09 = {
+	color = { 196 194 189 }
+	country_type = decentralized
+	tier = principality
+	cultures = { lacustrine_bantu }
+	religion = animist
+	capital = STATE_UGANDA
+}
+
+N0A = {
+	color = { 101 196 106 }
+	country_type = decentralized
+	tier = principality
+	cultures = { nuba }
+	religion = animist
+	capital = STATE_DARFUR
+}
+
 N0B = {
 	color = { 180 162 94 }
 	country_type = decentralized
 	tier = principality
-	cultures = { bantu }
-	religion = animist
-	capital = STATE_ZULULAND
+	cultures = { mande }
+	religion = sunni
+	capital = STATE_FREETOWN
 }
 
 N0C = {
 	color = { 159 145 181 }
 	country_type = decentralized
 	tier = principality
-	cultures = { bantu }
+	cultures = { nguni }
 	religion = animist
-	capital = STATE_MOCAMBIQUE
+	capital = STATE_ZULULAND
 }
 
 N0D = {
 	color = { 193 185 115 }
+	country_type = decentralized
+	tier = principality
+	cultures = { yao }
+	religion = animist
+	capital = STATE_MOCAMBIQUE
+}
+
+N0E = {
+	color = { 119 93 108 }
 	country_type = decentralized
 	tier = principality
 	cultures = { ainu }
@@ -1951,44 +2095,62 @@ N0D = {
 	capital = STATE_EZO
 }
 
-N0E = {
-	color = { 119 93 108 }
-	country_type = decentralized
-	tier = principality
-	cultures = { volta }
-	religion = animist
-	capital = STATE_BENIN
-}
-
 N0F = {
 	color = { 118 187 129 }
 	country_type = decentralized
 	tier = principality
-	cultures = { western_african }
+	cultures = { yoruba }
 	religion = animist
-	capital = STATE_TOGO
+	capital = STATE_BENIN
 }
 
 N0G = {
 	color = { 192 192 181 }
 	country_type = decentralized
 	tier = principality
-	cultures = { asian_minor }
+	cultures = { tswana }
 	religion = animist
-	capital = STATE_ASSAM
+	capital = STATE_TKY_GARIEP
 }
 
 N0H = {
 	color = { 134 177 190 }
 	country_type = decentralized
 	tier = principality
-	cultures = { bantu }
+	cultures = { ewe }
 	religion = animist
-	capital = STATE_MASHONALAND
+	capital = STATE_TOGO
+}
+
+N0I = {
+	color = { 136 164 190 }
+	country_type = decentralized
+	tier = principality
+	cultures = { mongo }
+	religion = animist
+	capital = STATE_KIVU
 }
 
 N0J = {
 	color = { 94 161 115 }
+	country_type = decentralized
+	tier = principality
+	cultures = { lushai }
+	religion = animist
+	capital = STATE_IMPHAL
+}
+
+N0K = {
+	color = { 122 198 104 }
+	country_type = decentralized
+	tier = principality
+	cultures = { shona }
+	religion = animist
+	capital = STATE_MASHONALAND
+}
+
+N0M = {
+	color = { 124 175 193 }
 	country_type = decentralized
 	tier = principality
 	cultures = { circassian }
@@ -1996,8 +2158,26 @@ N0J = {
 	capital = STATE_CIRCASSIA
 }
 
-N0K = {
-	color = { 122 198 104 }
+N0N = {
+	color = { 171 149 188 }
+	country_type = decentralized
+	tier = principality
+	cultures = { sotho }
+	religion = animist
+	capital = STATE_BASUTOLAND
+}
+
+N0O = {
+	color = { 149 189 148 }
+	country_type = decentralized
+	tier = principality
+	cultures = { ibo }
+	religion = animist
+	capital = STATE_NIGER_DELTA
+}
+
+N0P = {
+	color = { 148 184 166 }
 	country_type = decentralized
 	tier = principality
 	cultures = { bedouin }
@@ -2005,17 +2185,35 @@ N0K = {
 	capital = STATE_NEJD
 }
 
-N0L = {
-	color = { 110 128 136 }
+N0Q = {
+	color = { 101 120 118 }
 	country_type = decentralized
 	tier = principality
-	cultures = { bantu }
+	cultures = { ovimbundu }
 	religion = animist
-	capital = STATE_KENYA
+	capital = STATE_SOUTH_ANGOLA
 }
 
-N0M = {
-	color = { 124 175 193 }
+N0R = {
+	color = { 188 194 183 }
+	country_type = decentralized
+	tier = principality
+	cultures = { akan }
+	religion = animist
+	capital = STATE_GRAND_LAHOU
+}
+
+N0S = {
+	color = { 167 121 156 }
+	country_type = decentralized
+	tier = principality
+	cultures = { lacustrine_bantu }
+	religion = animist
+	capital = STATE_ZANZIBAR
+}
+
+N0T = {
+	color = { 119 169 159 }
 	country_type = decentralized
 	tier = principality
 	cultures = { oirat }
@@ -2023,44 +2221,80 @@ N0M = {
 	capital = STATE_ASTRAKHAN
 }
 
-N0N = {
-	color = { 171 149 188 }
+N0U = {
+	color = { 107 139 98 }
 	country_type = decentralized
 	tier = principality
-	cultures = { bantu }
+	cultures = { khoisan }
 	religion = animist
 	capital = STATE_GAMKA
 }
 
-N0Q = {
-	color = { 101 120 118 }
+N0V = {
+	color = { 90 152 177 }
 	country_type = decentralized
 	tier = principality
-	cultures = { kazak }
-	religion = sunni
-	capital = STATE_URALSK
+	cultures = { xhosa }
+	religion = animist
+	capital = STATE_GQEBERHA
 }
 
-N0R = {
-	color = { 188 194 183 }
+N0Y = {
+	color = { 185 190 112 }
 	country_type = decentralized
 	tier = principality
-	cultures = { malay }
+	cultures = { naga }
+	religion = animist
+	capital = STATE_TIBETAN_PLATEAU
+}
+
+N0Z = {
+	color = { 197 191 114 }
+	country_type = decentralized
+	tier = principality
+	cultures = { batak }
 	religion = sunni
 	capital = STATE_ACEH
 }
 
-N0S = {
-	color = { 167 121 156 }
+N10 = {
+	color = { 172 151 94 }
 	country_type = decentralized
 	tier = principality
-	cultures = { berber }
+	cultures = { bidan }
 	religion = sunni
 	capital = STATE_INNER_MAURITANIA
 }
 
-N0T = {
-	color = { 119 169 159 }
+N11 = {
+	color = { 114 189 158 }
+	country_type = decentralized
+	tier = principality
+	cultures = { sena }
+	religion = animist
+	capital = STATE_SENA
+}
+
+N12 = {
+	color = { 165 143 130 }
+	country_type = decentralized
+	tier = principality
+	cultures = { nilotic }
+	religion = animist
+	capital = STATE_SUDAN
+}
+
+N13 = {
+	color = { 151 173 104 }
+	country_type = decentralized
+	tier = principality
+	cultures = { tonga }
+	religion = animist
+	capital = STATE_ZAMBIA
+}
+
+N14 = {
+	color = { 198 190 105 }
 	country_type = decentralized
 	tier = principality
 	cultures = { turkmen }
@@ -2068,26 +2302,26 @@ N0T = {
 	capital = STATE_TURKMENIA
 }
 
-N0U = {
-	color = { 107 139 98 }
+N15 = {
+	color = { 116 153 152 }
 	country_type = decentralized
 	tier = principality
-	cultures = { khoikhoi }
+	cultures = { fluvian_bantu }
 	religion = animist
-	capital = STATE_CAPE_TOWN
+	capital = STATE_NKUNA
 }
 
-N0V = {
-	color = { 90 152 177 }
+N16 = {
+	color = { 166 176 189 }
 	country_type = decentralized
 	tier = principality
-	cultures = { russian }
-	religion = orthodox
-	capital = STATE_SAMARA
+	cultures = { bakongo }
+	religion = animist
+	capital = STATE_NORTH_ANGOLA
 }
 
-N0W = {
-	color = { 109 161 137 }
+N17 = {
+	color = { 176 108 94 }
 	country_type = decentralized
 	tier = principality
 	cultures = { melanesian }
@@ -2095,8 +2329,8 @@ N0W = {
 	capital = STATE_FIJI_2
 }
 
-N0Y = {
-	color = { 185 190 112 }
+N19 = {
+	color = { 129 91 126 }
 	country_type = decentralized
 	tier = principality
 	cultures = { somali }
@@ -2104,26 +2338,8 @@ N0Y = {
 	capital = STATE_MOGADISHU
 }
 
-N11 = {
-	color = { 114 189 158 }
-	country_type = decentralized
-	tier = principality
-	cultures = { aborigine }
-	religion = animist
-	capital = STATE_VICTORIA
-}
-
-N13 = {
-	color = { 151 173 104 }
-	country_type = decentralized
-	tier = principality
-	cultures = { aborigine }
-	religion = animist
-	capital = STATE_WESTERN_AUSTRALIA
-}
-
-N14 = {
-	color = { 198 190 105 }
+N1F = {
+	color = { 192 192 181 }
 	country_type = decentralized
 	tier = principality
 	cultures = { maori }
@@ -2131,26 +2347,8 @@ N14 = {
 	capital = STATE_TE_IKA_A_MAUI
 }
 
-N15 = {
-	color = { 116 153 152 }
-	country_type = decentralized
-	tier = principality
-	cultures = { siberian_tatar }
-	religion = sunni
-	capital = STATE_OMSK
-}
-
-N17 = {
-	color = { 176 108 94 }
-	country_type = decentralized
-	tier = principality
-	cultures = { tatar }
-	religion = sunni
-	capital = STATE_KUBAN
-}
-
-N18 = {
-	color = { 196 194 189 }
+N1H = {
+	color = { 136 164 190 }
 	country_type = decentralized
 	tier = principality
 	cultures = { malagasy }
@@ -2158,8 +2356,8 @@ N18 = {
 	capital = STATE_SOUTH_MADAGASCAR
 }
 
-N1A = {
-	color = { 180 162 94 }
+N1J = {
+	color = { 122 198 104 }
 	country_type = decentralized
 	tier = principality
 	cultures = { polynesian }
@@ -2167,17 +2365,44 @@ N1A = {
 	capital = STATE_TAHITI
 }
 
-N1E = {
-	color = { 118 187 129 }
+N1K = {
+	color = { 110 128 136 }
 	country_type = decentralized
 	tier = principality
-	cultures = { melanesian }
+	cultures = { teda }
+	religion = sunni
+	capital = STATE_EGYPTIAN_DESERT
+}
+
+N1O = {
+	color = { 148 184 166 }
+	country_type = decentralized
+	tier = principality
+	cultures = { nilotic }
+	religion = animist
+	capital = STATE_LODWAR
+}
+
+N1P = {
+	color = { 101 120 118 }
+	country_type = decentralized
+	tier = principality
+	cultures = { baguirmi }
+	religion = animist
+	capital = STATE_WADAI
+}
+
+N1Q = {
+	color = { 188 194 183 }
+	country_type = decentralized
+	tier = principality
+	cultures = { moluccan }
 	religion = animist
 	capital = STATE_BALI
 }
 
-N1G = {
-	color = { 134 177 190 }
+N1S = {
+	color = { 119 169 159 }
 	country_type = decentralized
 	tier = principality
 	cultures = { maori }
@@ -2185,8 +2410,8 @@ N1G = {
 	capital = STATE_TE_WAIPOUNAMU
 }
 
-N1H = {
-	color = { 136 164 190 }
+N1T = {
+	color = { 107 139 98 }
 	country_type = decentralized
 	tier = principality
 	cultures = { yakut }
@@ -2194,8 +2419,8 @@ N1H = {
 	capital = STATE_HAILANPAO
 }
 
-N1J = {
-	color = { 122 198 104 }
+N1V = {
+	color = { 109 161 137 }
 	country_type = decentralized
 	tier = principality
 	cultures = { micronesian }
@@ -2203,8 +2428,8 @@ N1J = {
 	capital = STATE_MARIANA_ISLANDS
 }
 
-N1K = {
-	color = { 110 128 136 }
+N1W = {
+	color = { 90 100 131 }
 	country_type = decentralized
 	tier = principality
 	cultures = { micronesian }
@@ -2212,17 +2437,8 @@ N1K = {
 	capital = STATE_KIRIBATI
 }
 
-N1L = {
-	color = { 124 175 193 }
-	country_type = decentralized
-	tier = principality
-	cultures = { malagasy }
-	religion = animist
-	capital = STATE_MAURITIUS
-}
-
-N1Q = {
-	color = { 188 194 183 }
+N21 = {
+	color = { 165 143 130 }
 	country_type = decentralized
 	tier = principality
 	cultures = { polynesian }
@@ -2230,17 +2446,26 @@ N1Q = {
 	capital = STATE_FIJI
 }
 
-N1R = {
-	color = { 167 121 156 }
+N22 = {
+	color = { 151 173 104 }
 	country_type = decentralized
 	tier = principality
-	cultures = { berber }
+	cultures = { tuareg }
 	religion = sunni
 	capital = STATE_TRIPOLITANIA
 }
 
-N1W = {
-	color = { 90 100 131 }
+N23 = {
+	color = { 198 190 105 }
+	country_type = decentralized
+	tier = principality
+	cultures = { malagasy }
+	religion = animist
+	capital = STATE_MAURITIUS
+}
+
+N28 = {
+	color = { 129 91 126 }
 	country_type = decentralized
 	tier = principality
 	cultures = { ugrian }
@@ -2248,44 +2473,35 @@ N1W = {
 	capital = STATE_ARKHANGEL_SK
 }
 
-N1X = {
-	color = { 185 190 112 }
+N29 = {
+	color = { 121 114 189 }
 	country_type = decentralized
 	tier = principality
-	cultures = { siberian }
+	cultures = { evenki }
 	religion = animist
 	capital = STATE_POGOBI
 }
 
-N1Y = {
-	color = { 197 191 114 }
+N2A = {
+	color = { 159 145 181 }
 	country_type = decentralized
 	tier = principality
-	cultures = { siberian }
+	cultures = { evenki }
 	religion = animist
 	capital = STATE_NORTHERN_YENISEYSK
 }
 
-N1Z = {
-	color = { 171 184 198 }
+N2B = {
+	color = { 193 185 115 }
 	country_type = decentralized
 	tier = principality
-	cultures = { siberian }
+	cultures = { chukchi }
 	religion = animist
 	capital = STATE_KOLYMA
 }
 
-N20 = {
-	color = { 114 189 158 }
-	country_type = decentralized
-	tier = principality
-	cultures = { asian_minor }
-	religion = catholic
-	capital = STATE_CEYLON
-}
-
-N21 = {
-	color = { 165 143 130 }
+N2C = {
+	color = { 119 93 108 }
 	country_type = decentralized
 	tier = principality
 	cultures = { malay }
@@ -2293,17 +2509,8 @@ N21 = {
 	capital = STATE_CHRISTMAS_COCOS_ISLANDS
 }
 
-N22 = {
-	color = { 151 173 104 }
-	country_type = decentralized
-	tier = principality
-	cultures = { british }
-	religion = protestant
-	capital = STATE_SOUTH_ATLANTIC_ISLANDS
-}
-
-N23 = {
-	color = { 198 190 105 }
+N2D = {
+	color = { 118 187 129 }
 	country_type = decentralized
 	tier = principality
 	cultures = { micronesian }
@@ -2311,8 +2518,8 @@ N23 = {
 	capital = STATE_HAWAIIAN_ISLANDS
 }
 
-N24 = {
-	color = { 116 153 152 }
+N2E = {
+	color = { 192 192 181 }
 	country_type = decentralized
 	tier = principality
 	cultures = { oirat }
@@ -2320,44 +2527,53 @@ N24 = {
 	capital = STATE_ASTRAKHAN
 }
 
-N25 = {
-	color = { 166 176 189 }
+N2F = {
+	color = { 134 177 190 }
 	country_type = decentralized
 	tier = principality
-	cultures = { volta }
+	cultures = { melanesian }
 	religion = animist
-	capital = STATE_NIGER_DELTA
+	capital = STATE_TAHITI
 }
 
-N26 = {
-	color = { 176 108 94 }
+N2G = {
+	color = { 136 164 190 }
 	country_type = decentralized
 	tier = principality
-	cultures = { asian_minor }
-	religion = animist
-	capital = STATE_IMPHAL
-}
-
-N27 = {
-	color = { 196 194 189 }
-	country_type = decentralized
-	tier = principality
-	cultures = { kazak }
+	cultures = { tuareg }
 	religion = sunni
-	capital = STATE_BUKHARA
+	capital = STATE_SAHARA
 }
 
-N28 = {
-	color = { 129 91 126 }
+N2H = {
+	color = { 94 161 115 }
 	country_type = decentralized
 	tier = principality
-	cultures = { khoikhoi }
+	cultures = { maghrebi }
+	religion = sunni
+	capital = STATE_SAHARA
+}
+
+N2I = {
+	color = { 122 198 104 }
+	country_type = decentralized
+	tier = principality
+	cultures = { teda }
+	religion = sunni
+	capital = STATE_SAHARA
+}
+
+N2J = {
+	color = { 110 128 136 }
+	country_type = decentralized
+	tier = principality
+	cultures = { khoisan }
 	religion = animist
 	capital = STATE_OTJOZONDJII
 }
 
-N2D = {
-	color = { 118 187 129 }
+N2O = {
+	color = { 101 120 118 }
 	country_type = decentralized
 	tier = principality
 	cultures = { ugrian }
@@ -2365,11 +2581,11 @@ N2D = {
 	capital = STATE_YAMALIA
 }
 
-N2E = {
-	color = { 192 192 181 }
+N2P = {
+	color = { 188 194 183 }
 	country_type = decentralized
 	tier = principality
-	cultures = { siberian }
+	cultures = { ugrian }
 	religion = animist
 	capital = STATE_NORTHERN_YENISEYSK
 }
@@ -2437,6 +2653,15 @@ NJN = {
 	capital = STATE_NEJD
 }
 
+NNG = {
+	color = { 209 160 107 }
+	country_type = decentralized
+	tier = principality
+	cultures = { aborigine }
+	religion = animist
+	capital = STATE_WESTERN_AUSTRALIA
+}
+
 NTZ = {
 	color = { 174 170 199 }
 	country_type = decentralized
@@ -2471,6 +2696,15 @@ NYE = {
 	cultures = { mashriqi bedouin }
 	religion = shiite
 	capital = STATE_YEMEN
+}
+
+NYP = {
+	color = { 18 141 110 }
+	country_type = decentralized
+	tier = principality
+	cultures = { aborigine }
+	religion = animist
+	capital = STATE_NORTHERN_TERRITORY
 }
 
 OMA = {
@@ -2513,9 +2747,18 @@ OYO = {
 	color = { 184 134 11 }
 	country_type = unrecognized
 	tier = grand_principality
-	cultures = { volta }
+	cultures = { yoruba }
 	religion = animist
 	capital = STATE_YORUBA_STATES
+}
+
+PAA = {
+	color = { 77 68 204 }
+	country_type = decentralized
+	tier = principality
+	cultures = { aborigine }
+	religion = animist
+	capital = STATE_NEW_SOUTH_WALES
 }
 
 PAL = {
@@ -2558,7 +2801,7 @@ PAT = {
 	color = { 175 15 15 }
 	country_type = unrecognized
 	tier = principality
-	cultures = { malay sinitic }
+	cultures = { malay }
 	religion = sunni
 	capital = STATE_PATTANI
 }
@@ -2594,9 +2837,27 @@ PLM = {
 	color = { 232 232 158 }
 	country_type = unrecognized
 	tier = principality
-	cultures = { malay }
+	cultures = { malay sumatran }
 	religion = sunni
 	capital = STATE_PALEMBANG
+}
+
+PLW = {
+	color = { 150 110 190 }
+	country_type = decentralized
+	tier = principality
+	cultures = { aborigine }
+	religion = animist
+	capital = STATE_VICTORIA
+}
+
+PMA = {
+	color = { 207 182 66 }
+	country_type = decentralized
+	tier = principality
+	cultures = { aborigine }
+	religion = animist
+	capital = STATE_QUEENSLAND
 }
 
 PMP = {
@@ -2630,7 +2891,7 @@ PRK = {
 	color = { 196 197 33 }
 	country_type = unrecognized
 	tier = principality
-	cultures = { malay sinitic }
+	cultures = { malay }
 	religion = sunni
 	capital = STATE_PATTANI
 }
@@ -2639,7 +2900,7 @@ PTK = {
 	color = { 189 136 44 }
 	country_type = unrecognized
 	tier = principality
-	cultures = { malay dayak }
+	cultures = { bornean dayak }
 	religion = sunni
 	capital = STATE_SOUTH_BORNEO
 }
@@ -2666,7 +2927,7 @@ PYG = {
 	color = { 181 0 0 }
 	country_type = unrecognized
 	tier = principality
-	cultures = { minangkabau malay }
+	cultures = { sumatran }
 	religion = sunni
 	capital = STATE_SIAK
 }
@@ -2756,7 +3017,7 @@ RTP = {
 	color = { 66 126 118 }
 	country_type = unrecognized
 	tier = grand_principality
-	cultures = { telegu asian_minor }
+	cultures = { chhattisgarhi gondi }
 	religion = hindu
 	capital = STATE_NAGPUR
 }
@@ -2819,7 +3080,7 @@ SBP = {
 	color = { 116 207 75 }
 	country_type = unrecognized
 	tier = grand_principality
-	cultures = { telegu asian_minor }
+	cultures = { oriya gondi }
 	religion = hindu
 	capital = STATE_ORISSA
 }
@@ -2837,7 +3098,7 @@ SEG = {
 	color = { 166 72 57 }
 	country_type = unrecognized
 	tier = grand_principality
-	cultures = { western_african }
+	cultures = { bambara }
 	religion = animist
 	capital = STATE_EASTERN_MALI
 }
@@ -2855,7 +3116,7 @@ SFL = {
 	color = { 11 43 150 }
 	country_type = unrecognized
 	tier = principality
-	cultures = { bantu }
+	cultures = { shona }
 	religion = sunni
 	capital = STATE_SENA
 }
@@ -2864,7 +3125,7 @@ SGJ = {
 	color = { 60 222 75 }
 	country_type = unrecognized
 	tier = principality
-	cultures = { telegu asian_minor }
+	cultures = { chhattisgarhi gondi }
 	religion = hindu
 	capital = STATE_CHATTISGARH
 }
@@ -2918,7 +3179,7 @@ SIK = {
 	color = { 139 138 160 }
 	country_type = unrecognized
 	tier = principality
-	cultures = { tibetan asian_minor }
+	cultures = { tibetan }
 	religion = gelugpa
 	capital = STATE_JUMLA
 }
@@ -2981,7 +3242,7 @@ SUD = {
 	color = { 121 175 235 }
 	country_type = unrecognized
 	tier = grand_principality
-	cultures = { nilotic bedouin }
+	cultures = { sudanese bedouin }
 	religion = sunni
 	capital = STATE_SUDAN
 }
@@ -2990,7 +3251,7 @@ SUL = {
 	color = { 105 145 40 }
 	country_type = unrecognized
 	tier = grand_principality
-	cultures = { malay filipino }
+	cultures = { moro }
 	religion = sunni
 	capital = STATE_MINDANAO
 }
@@ -3074,6 +3335,15 @@ TIB = {
 	cultures = { tibetan oirat }
 	religion = gelugpa
 	capital = STATE_TIBETAN_PLATEAU
+}
+
+TIW = {
+	color = { 80 180 160 }
+	country_type = decentralized
+	tier = principality
+	cultures = { aborigine }
+	religion = animist
+	capital = STATE_NORTHERN_TERRITORY
 }
 
 TKG = {
@@ -3170,7 +3440,7 @@ TRP = {
 	color = { 84 93 79 }
 	country_type = unrecognized
 	tier = principality
-	cultures = { asian_minor bengali }
+	cultures = { lushai bengali }
 	religion = sunni
 	capital = STATE_IMPHAL
 }
@@ -3197,7 +3467,7 @@ TRZ = {
 	color = { 235 48 99 }
 	country_type = unrecognized
 	tier = principality
-	cultures = { western_african berber bedouin }
+	cultures = { bidan }
 	religion = sunni
 	capital = STATE_MAURITANIA
 }
@@ -3274,6 +3544,15 @@ VOP = {
 	capital = STATE_LIMA
 }
 
+WAD = {
+	color = { 131 101 85 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { fur }
+	religion = sunni
+	capital = STATE_WADAI
+}
+
 WAL = {
 	color = { 161 126 128 }
 	country_type = recognized
@@ -3292,6 +3571,15 @@ WCH = {
 	capital = STATE_CENTRAL_GREAT_PLAINS
 }
 
+WDJ = {
+	color = { 140 70 67 }
+	country_type = decentralized
+	tier = principality
+	cultures = { aborigine }
+	religion = animist
+	capital = STATE_NEW_SOUTH_WALES
+}
+
 WEI = {
 	color = { 209 212 126 }
 	country_type = recognized
@@ -3301,11 +3589,20 @@ WEI = {
 	capital = STATE_THURINGEN
 }
 
+WKB = {
+	color = { 252 112 227 }
+	country_type = decentralized
+	tier = principality
+	cultures = { aborigine }
+	religion = animist
+	capital = STATE_QUEENSLAND
+}
+
 WRI = {
 	color = { 209 251 255 }
 	country_type = unrecognized
 	tier = principality
-	cultures = { volta }
+	cultures = { edo }
 	religion = animist
 	capital = STATE_NIGER_DELTA
 }
@@ -3326,6 +3623,24 @@ WRO = {
 	cultures = { cariban }
 	religion = animist
 	capital = STATE_ZULIA
+}
+
+WRR = {
+	color = { 206 205 45 }
+	country_type = decentralized
+	tier = principality
+	cultures = { aborigine }
+	religion = animist
+	capital = STATE_WESTERN_AUSTRALIA
+}
+
+WTI = {
+	color = { 54 112 16 }
+	country_type = decentralized
+	tier = principality
+	cultures = { aborigine }
+	religion = animist
+	capital = STATE_WESTERN_AUSTRALIA
 }
 
 WUL = {
@@ -3391,6 +3706,24 @@ YAM = {
 	capital = STATE_CREEK_TERRITORY
 }
 
+YGU = {
+	color = { 78 11 105 }
+	country_type = decentralized
+	tier = principality
+	cultures = { aborigine }
+	religion = animist
+	capital = STATE_NORTHERN_TERRITORY
+}
+
+YIN = {
+	color = { 225 140 60 }
+	country_type = decentralized
+	tier = principality
+	cultures = { aborigine }
+	religion = animist
+	capital = STATE_NEW_SOUTH_WALES
+}
+
 YKT = {
 	color = { 216 215 167 }
 	country_type = decentralized
@@ -3398,6 +3731,15 @@ YKT = {
 	cultures = { californian }
 	religion = animist
 	capital = STATE_CALIFORNIA
+}
+
+YUR = {
+	color = { 218 76 144 }
+	country_type = decentralized
+	tier = principality
+	cultures = { aborigine }
+	religion = animist
+	capital = STATE_SOUTH_AUSTRALIA
 }
 
 YZW = {
@@ -3413,7 +3755,7 @@ ZAN = {
 	color = { 166 189 199 }
 	country_type = unrecognized
 	tier = grand_principality
-	cultures = { bantu }
+	cultures = { swahili }
 	religion = sunni
 	capital = STATE_ZANZIBAR
 }
