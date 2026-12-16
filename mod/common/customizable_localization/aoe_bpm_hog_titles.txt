@@ -43,6 +43,34 @@ bpm_hog_title_country_spec = {
 		localization_key = bpm_hog_title_default_premier
 	}
 
+	# AoE: Poland-Lithuania's Grand Chancellor (Kanclerz Wielki), while the Commonwealth is a monarchy.
+	text = {
+		trigger = {
+			c:PLC ?= this
+			has_law_or_variant = law_type:law_monarchy
+		}
+		localization_key = aoe_bpm_hog_title_plc
+	}
+
+	# AoE: Sweden. Under Autocracy the President of Chancery (Kanslipresident, as under Charles XI), otherwise the
+	# Lord High Chancellor (Rikskansler, as under the council-led governments).
+	text = {
+		trigger = {
+			c:SWE ?= this
+			has_law_or_variant = law_type:law_monarchy
+			has_law = law_type:law_autocracy
+		}
+		localization_key = aoe_bpm_hog_title_swe_autocracy
+	}
+
+	text = {
+		trigger = {
+			c:SWE ?= this
+			has_law_or_variant = law_type:law_monarchy
+		}
+		localization_key = aoe_bpm_hog_title_swe
+	}
+
 	text = {
 		trigger = {
 			OR = {

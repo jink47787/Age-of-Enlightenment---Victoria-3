@@ -1,0 +1,2323 @@
+﻿# Age of Enlightenment: new character ideologies (IG leader ideologies).
+# Stances come from the CHARACTER IDEOLOGIES sheet. Which IG leaders can roll each ideology is set inline in
+# interest_group_leader_trigger (vanilla does the same through ideology_*_valid_trigger scripted triggers).
+# Weights follow vanilla: base value, a bonus for the main IG, +12 per law group with a strongly disapproved law in force,
+# -8 per law group with a strongly approved law in force.
+
+ideology_aoe_parliamentarian = { # Parliamentarian; IGs: Landowners, Industrialists, Intelligentsia, Petite Bourgeoisie
+	icon = "gfx/interface/icons/ideology_icons/ideology_leader/aoe_parliamentarian.dds"
+
+	character_ideology = yes
+
+	lawgroup_legislative_power = {
+		law_diet = approve
+		law_advisory_body = strongly_disapprove
+		law_seperation_of_powers = approve
+		law_supreme_legislature = strongly_approve
+	}
+
+	lawgroup_executive_structure = {
+		law_head_of_state_appointed = strongly_disapprove
+		law_appointed_on_advice = strongly_approve
+		law_ceremonial_monarch = approve
+		law_unified_executive = disapprove
+	}
+
+	lawgroup_distribution_of_power = {
+		law_autocracy = strongly_disapprove
+		law_oligarchy = approve
+		law_elder_council = neutral
+		law_landed_voting = strongly_approve
+		law_wealth_voting = approve
+	}
+
+	lawgroup_diplomatic_corps = {
+		law_no_ministry = neutral
+		law_centralized_foreign_affairs = disapprove
+		law_parliamentary_control_foreign_affairs = strongly_approve
+		law_split_foreign_affairs = strongly_disapprove
+	}
+
+	interest_group_leader_trigger = {
+		OR = {
+			is_interest_group_type = ig_landowners
+			is_interest_group_type = ig_industrialists
+			is_interest_group_type = ig_intelligentsia
+			is_interest_group_type = ig_petty_bourgeoisie
+		}
+	}
+
+	non_interest_group_leader_trigger = {
+		# Agitators need at least one strongly approved law missing
+		NAND = {
+			has_role_of_type = agitator
+			owner ?= {
+				has_law_or_variant = law_type:law_supreme_legislature
+				has_law_or_variant = law_type:law_appointed_on_advice
+				has_law_or_variant = law_type:law_landed_voting
+				has_law_or_variant = law_type:law_parliamentary_control_foreign_affairs
+			}
+		}
+		interest_group ?= {
+			OR = {
+				is_interest_group_type = ig_landowners
+				is_interest_group_type = ig_industrialists
+				is_interest_group_type = ig_intelligentsia
+				is_interest_group_type = ig_petty_bourgeoisie
+			}
+		}
+	}
+
+	interest_group_leader_weight = {
+		value = {
+			add = 75
+			desc = "base_value"
+		}
+		# more likely for its main interest group
+		if = {
+			limit = {
+				is_interest_group_type = ig_landowners
+			}
+			add = {
+				value = 25
+				desc = "ig_landowners"
+			}
+		}
+		# more likely if issues are relevant
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_advisory_body
+				}
+			}
+			add = {
+				value = 12
+				desc = "DISFAVORED_LAWS"
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_head_of_state_appointed
+				}
+			}
+			add = {
+				value = 12
+				desc = "DISFAVORED_LAWS"
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_autocracy
+				}
+			}
+			add = {
+				value = 12
+				desc = "DISFAVORED_LAWS"
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_split_foreign_affairs
+				}
+			}
+			add = {
+				value = 12
+				desc = "DISFAVORED_LAWS"
+			}
+		}
+		# less likely if issues are not relevant
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_supreme_legislature
+				}
+			}
+			subtract = {
+				value = 8
+				desc = "FAVORED_LAWS"
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_appointed_on_advice
+				}
+			}
+			subtract = {
+				value = 8
+				desc = "FAVORED_LAWS"
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_landed_voting
+				}
+			}
+			subtract = {
+				value = 8
+				desc = "FAVORED_LAWS"
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_parliamentary_control_foreign_affairs
+				}
+			}
+			subtract = {
+				value = 8
+				desc = "FAVORED_LAWS"
+			}
+		}
+	}
+
+	non_interest_group_leader_weight = {
+		value = 75
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_advisory_body
+				}
+			}
+			add = {
+				value = 12
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_head_of_state_appointed
+				}
+			}
+			add = {
+				value = 12
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_autocracy
+				}
+			}
+			add = {
+				value = 12
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_split_foreign_affairs
+				}
+			}
+			add = {
+				value = 12
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_supreme_legislature
+				}
+			}
+			subtract = {
+				value = 8
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_appointed_on_advice
+				}
+			}
+			subtract = {
+				value = 8
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_landed_voting
+				}
+			}
+			subtract = {
+				value = 8
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_parliamentary_control_foreign_affairs
+				}
+			}
+			subtract = {
+				value = 8
+			}
+		}
+	}
+}
+
+ideology_aoe_cameralist = { # Cameralist; IGs: Intelligentsia, Industrialists, Landowners
+	icon = "gfx/interface/icons/ideology_icons/ideology_leader/aoe_cameralist.dds"
+
+	character_ideology = yes
+
+	lawgroup_taxation = {
+		law_commoners_only_taxation = disapprove
+		law_estate_contributions = neutral
+		law_noble_liability = strongly_approve
+		law_universal_taxation = approve
+	}
+
+	lawgroup_trade_policy = {
+		law_heavy_mercantilism = approve
+		law_light_mercantilism = strongly_approve
+		law_protectionism = approve
+		law_isolationism = disapprove
+	}
+
+	lawgroup_guild_system = {
+		law_urbanism_repressed = disapprove
+		law_feudal_guild_rights = neutral
+		law_free_enterprise = strongly_approve
+		law_capitalism = disapprove
+	}
+
+	lawgroup_market_system = {
+		law_barter_system = strongly_disapprove
+		law_limited_exchange = disapprove
+		law_regulated_prices = strongly_approve
+		law_open_price_signals = disapprove
+	}
+
+	lawgroup_migration = {
+		law_serf_retrieval = disapprove
+		law_urban_freedom = approve
+		law_open_migration = strongly_approve
+		# decentralized/Korea only, not on the sheet
+		law_closed_borders = neutral
+	}
+
+	interest_group_leader_trigger = {
+		OR = {
+			is_interest_group_type = ig_intelligentsia
+			is_interest_group_type = ig_industrialists
+			is_interest_group_type = ig_landowners
+		}
+	}
+
+	non_interest_group_leader_trigger = {
+		# Agitators need at least one strongly approved law missing
+		NAND = {
+			has_role_of_type = agitator
+			owner ?= {
+				has_law_or_variant = law_type:law_noble_liability
+				has_law_or_variant = law_type:law_light_mercantilism
+				has_law_or_variant = law_type:law_free_enterprise
+				has_law_or_variant = law_type:law_regulated_prices
+				has_law_or_variant = law_type:law_open_migration
+			}
+		}
+		interest_group ?= {
+			OR = {
+				is_interest_group_type = ig_intelligentsia
+				is_interest_group_type = ig_industrialists
+				is_interest_group_type = ig_landowners
+			}
+		}
+	}
+
+	interest_group_leader_weight = {
+		value = {
+			add = 75
+			desc = "base_value"
+		}
+		# more likely for its main interest group
+		if = {
+			limit = {
+				is_interest_group_type = ig_intelligentsia
+			}
+			add = {
+				value = 25
+				desc = "ig_intelligentsia"
+			}
+		}
+		# more likely if issues are relevant
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_barter_system
+				}
+			}
+			add = {
+				value = 12
+				desc = "DISFAVORED_LAWS"
+			}
+		}
+		# less likely if issues are not relevant
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_noble_liability
+				}
+			}
+			subtract = {
+				value = 8
+				desc = "FAVORED_LAWS"
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_light_mercantilism
+				}
+			}
+			subtract = {
+				value = 8
+				desc = "FAVORED_LAWS"
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_free_enterprise
+				}
+			}
+			subtract = {
+				value = 8
+				desc = "FAVORED_LAWS"
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_regulated_prices
+				}
+			}
+			subtract = {
+				value = 8
+				desc = "FAVORED_LAWS"
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_open_migration
+				}
+			}
+			subtract = {
+				value = 8
+				desc = "FAVORED_LAWS"
+			}
+		}
+	}
+
+	non_interest_group_leader_weight = {
+		value = 75
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_barter_system
+				}
+			}
+			add = {
+				value = 12
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_noble_liability
+				}
+			}
+			subtract = {
+				value = 8
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_light_mercantilism
+				}
+			}
+			subtract = {
+				value = 8
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_free_enterprise
+				}
+			}
+			subtract = {
+				value = 8
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_regulated_prices
+				}
+			}
+			subtract = {
+				value = 8
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_open_migration
+				}
+			}
+			subtract = {
+				value = 8
+			}
+		}
+	}
+}
+
+ideology_aoe_physiocrat = { # Physiocrat; IGs: Landowners, Intelligentsia
+	icon = "gfx/interface/icons/ideology_icons/ideology_leader/aoe_physiocrat.dds"
+
+	character_ideology = yes
+
+	lawgroup_taxation = {
+		law_commoners_only_taxation = strongly_disapprove
+		law_estate_contributions = disapprove
+		law_noble_liability = approve
+		law_universal_taxation = strongly_approve
+	}
+
+	lawgroup_land_reform = {
+		law_heavy_peasant_burden = strongly_disapprove
+		law_symbolic_lordship = disapprove
+		law_tenant_farmers = approve
+		law_commercialized_agriculture = strongly_approve
+		law_peasant_proprietorship = neutral
+	}
+
+	lawgroup_trade_policy = {
+		law_heavy_mercantilism = strongly_disapprove
+		law_light_mercantilism = neutral
+		law_protectionism = approve
+		law_isolationism = strongly_disapprove
+	}
+
+	lawgroup_guild_system = {
+		law_urbanism_repressed = disapprove
+		law_feudal_guild_rights = strongly_disapprove
+		law_free_enterprise = strongly_approve
+		law_capitalism = approve
+	}
+
+	lawgroup_property_rights = {
+		law_customary_rights = disapprove
+		law_noble_privileges = strongly_disapprove
+		law_alienable_property = approve
+		law_defined_property_rights = strongly_approve
+	}
+
+	interest_group_leader_trigger = {
+		OR = {
+			is_interest_group_type = ig_landowners
+			is_interest_group_type = ig_intelligentsia
+		}
+	}
+
+	non_interest_group_leader_trigger = {
+		# Agitators need at least one strongly approved law missing
+		NAND = {
+			has_role_of_type = agitator
+			owner ?= {
+				has_law_or_variant = law_type:law_universal_taxation
+				has_law_or_variant = law_type:law_commercialized_agriculture
+				has_law_or_variant = law_type:law_free_enterprise
+				has_law_or_variant = law_type:law_defined_property_rights
+			}
+		}
+		interest_group ?= {
+			OR = {
+				is_interest_group_type = ig_landowners
+				is_interest_group_type = ig_intelligentsia
+			}
+		}
+	}
+
+	interest_group_leader_weight = {
+		value = {
+			add = 75
+			desc = "base_value"
+		}
+		# more likely for its main interest group
+		if = {
+			limit = {
+				is_interest_group_type = ig_landowners
+			}
+			add = {
+				value = 25
+				desc = "ig_landowners"
+			}
+		}
+		# more likely if issues are relevant
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_commoners_only_taxation
+				}
+			}
+			add = {
+				value = 12
+				desc = "DISFAVORED_LAWS"
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_heavy_peasant_burden
+				}
+			}
+			add = {
+				value = 12
+				desc = "DISFAVORED_LAWS"
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					OR = {
+						has_law_or_variant = law_type:law_heavy_mercantilism
+						has_law_or_variant = law_type:law_isolationism
+					}
+				}
+			}
+			add = {
+				value = 12
+				desc = "DISFAVORED_LAWS"
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_feudal_guild_rights
+				}
+			}
+			add = {
+				value = 12
+				desc = "DISFAVORED_LAWS"
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_noble_privileges
+				}
+			}
+			add = {
+				value = 12
+				desc = "DISFAVORED_LAWS"
+			}
+		}
+		# less likely if issues are not relevant
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_universal_taxation
+				}
+			}
+			subtract = {
+				value = 8
+				desc = "FAVORED_LAWS"
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_commercialized_agriculture
+				}
+			}
+			subtract = {
+				value = 8
+				desc = "FAVORED_LAWS"
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_free_enterprise
+				}
+			}
+			subtract = {
+				value = 8
+				desc = "FAVORED_LAWS"
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_defined_property_rights
+				}
+			}
+			subtract = {
+				value = 8
+				desc = "FAVORED_LAWS"
+			}
+		}
+	}
+
+	non_interest_group_leader_weight = {
+		value = 75
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_commoners_only_taxation
+				}
+			}
+			add = {
+				value = 12
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_heavy_peasant_burden
+				}
+			}
+			add = {
+				value = 12
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					OR = {
+						has_law_or_variant = law_type:law_heavy_mercantilism
+						has_law_or_variant = law_type:law_isolationism
+					}
+				}
+			}
+			add = {
+				value = 12
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_feudal_guild_rights
+				}
+			}
+			add = {
+				value = 12
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_noble_privileges
+				}
+			}
+			add = {
+				value = 12
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_universal_taxation
+				}
+			}
+			subtract = {
+				value = 8
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_commercialized_agriculture
+				}
+			}
+			subtract = {
+				value = 8
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_free_enterprise
+				}
+			}
+			subtract = {
+				value = 8
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_defined_property_rights
+				}
+			}
+			subtract = {
+				value = 8
+			}
+		}
+	}
+}
+
+ideology_aoe_mercantilist = { # Mercantilist; IGs: Industrialists, Petite Bourgeoisie
+	icon = "gfx/interface/icons/ideology_icons/ideology_leader/aoe_mercantilist.dds"
+
+	character_ideology = yes
+
+	lawgroup_trade_policy = {
+		law_heavy_mercantilism = strongly_approve
+		law_light_mercantilism = approve
+		law_protectionism = neutral
+		law_isolationism = strongly_disapprove
+	}
+
+	lawgroup_monopoly_laws = {
+		law_monopolies_allowed = strongly_approve
+		law_monopolies_unallowed = disapprove
+	}
+
+	lawgroup_investment_rights = {
+		law_agrarianism_investment = disapprove
+		law_artisanalism = approve
+		law_commercialism = strongly_approve
+	}
+
+	lawgroup_navy_model = {
+		law_merchant_navy = approve
+		law_jeune_ecole = neutral
+		law_professional_navy = strongly_approve
+		law_diplomatic_navy = neutral
+	}
+
+	lawgroup_guild_system = {
+		law_urbanism_repressed = disapprove
+		law_feudal_guild_rights = approve
+		law_free_enterprise = neutral
+		law_capitalism = strongly_disapprove
+	}
+
+	interest_group_leader_trigger = {
+		OR = {
+			is_interest_group_type = ig_industrialists
+			is_interest_group_type = ig_petty_bourgeoisie
+		}
+	}
+
+	non_interest_group_leader_trigger = {
+		# Agitators need at least one strongly approved law missing
+		NAND = {
+			has_role_of_type = agitator
+			owner ?= {
+				has_law_or_variant = law_type:law_heavy_mercantilism
+				has_law_or_variant = law_type:law_monopolies_allowed
+				has_law_or_variant = law_type:law_commercialism
+				has_law_or_variant = law_type:law_professional_navy
+			}
+		}
+		interest_group ?= {
+			OR = {
+				is_interest_group_type = ig_industrialists
+				is_interest_group_type = ig_petty_bourgeoisie
+			}
+		}
+	}
+
+	interest_group_leader_weight = {
+		value = {
+			add = 75
+			desc = "base_value"
+		}
+		# more likely for its main interest group
+		if = {
+			limit = {
+				is_interest_group_type = ig_industrialists
+			}
+			add = {
+				value = 25
+				desc = "ig_industrialists"
+			}
+		}
+		# more likely if issues are relevant
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_isolationism
+				}
+			}
+			add = {
+				value = 12
+				desc = "DISFAVORED_LAWS"
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_capitalism
+				}
+			}
+			add = {
+				value = 12
+				desc = "DISFAVORED_LAWS"
+			}
+		}
+		# less likely if issues are not relevant
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_heavy_mercantilism
+				}
+			}
+			subtract = {
+				value = 8
+				desc = "FAVORED_LAWS"
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_monopolies_allowed
+				}
+			}
+			subtract = {
+				value = 8
+				desc = "FAVORED_LAWS"
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_commercialism
+				}
+			}
+			subtract = {
+				value = 8
+				desc = "FAVORED_LAWS"
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_professional_navy
+				}
+			}
+			subtract = {
+				value = 8
+				desc = "FAVORED_LAWS"
+			}
+		}
+	}
+
+	non_interest_group_leader_weight = {
+		value = 75
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_isolationism
+				}
+			}
+			add = {
+				value = 12
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_capitalism
+				}
+			}
+			add = {
+				value = 12
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_heavy_mercantilism
+				}
+			}
+			subtract = {
+				value = 8
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_monopolies_allowed
+				}
+			}
+			subtract = {
+				value = 8
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_commercialism
+				}
+			}
+			subtract = {
+				value = 8
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_professional_navy
+				}
+			}
+			subtract = {
+				value = 8
+			}
+		}
+	}
+}
+
+ideology_aoe_devout_revivalist = { # Devout Revivalist; IGs: Devout, Rural Folk, Petite Bourgeoisie
+	icon = "gfx/interface/icons/ideology_icons/ideology_leader/aoe_devout_revivalist.dds"
+
+	character_ideology = yes
+
+	lawgroup_education_system = {
+		law_aristocratic_tutorage = disapprove
+		law_ecclesiastical_universities = strongly_approve
+		law_state_sponsored_universities = neutral
+		law_national_curriculum = strongly_disapprove
+	}
+
+	lawgroup_welfare = {
+		law_no_social_security = strongly_approve
+		law_poor_laws = approve
+		law_wage_subsidies = neutral
+		law_old_age_pension = strongly_disapprove
+	}
+
+	lawgroup_health_system = {
+		law_local_sanitation = neutral
+		law_lazaretto_sanitation = neutral
+		law_husbandry_remedies = neutral
+		law_charity_hospitals = strongly_approve
+		law_free_pratique = neutral
+	}
+
+	lawgroup_church_and_state = {
+		law_sovereign_rel_authority = neutral
+		law_cesaropapism = disapprove
+		law_total_separation = approve
+	}
+
+	interest_group_leader_trigger = {
+		OR = {
+			is_interest_group_type = ig_devout
+			is_interest_group_type = ig_rural_folk
+			is_interest_group_type = ig_petty_bourgeoisie
+		}
+	}
+
+	non_interest_group_leader_trigger = {
+		# Agitators need at least one strongly approved law missing
+		NAND = {
+			has_role_of_type = agitator
+			owner ?= {
+				has_law_or_variant = law_type:law_ecclesiastical_universities
+				has_law_or_variant = law_type:law_no_social_security
+				has_law_or_variant = law_type:law_charity_hospitals
+			}
+		}
+		interest_group ?= {
+			OR = {
+				is_interest_group_type = ig_devout
+				is_interest_group_type = ig_rural_folk
+				is_interest_group_type = ig_petty_bourgeoisie
+			}
+		}
+	}
+
+	interest_group_leader_weight = {
+		value = {
+			add = 75
+			desc = "base_value"
+		}
+		# more likely for its main interest group
+		if = {
+			limit = {
+				is_interest_group_type = ig_devout
+			}
+			add = {
+				value = 25
+				desc = "ig_devout"
+			}
+		}
+		# more likely if issues are relevant
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_national_curriculum
+				}
+			}
+			add = {
+				value = 12
+				desc = "DISFAVORED_LAWS"
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_old_age_pension
+				}
+			}
+			add = {
+				value = 12
+				desc = "DISFAVORED_LAWS"
+			}
+		}
+		# less likely if issues are not relevant
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_ecclesiastical_universities
+				}
+			}
+			subtract = {
+				value = 8
+				desc = "FAVORED_LAWS"
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_no_social_security
+				}
+			}
+			subtract = {
+				value = 8
+				desc = "FAVORED_LAWS"
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_charity_hospitals
+				}
+			}
+			subtract = {
+				value = 8
+				desc = "FAVORED_LAWS"
+			}
+		}
+	}
+
+	non_interest_group_leader_weight = {
+		value = 75
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_national_curriculum
+				}
+			}
+			add = {
+				value = 12
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_old_age_pension
+				}
+			}
+			add = {
+				value = 12
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_ecclesiastical_universities
+				}
+			}
+			subtract = {
+				value = 8
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_no_social_security
+				}
+			}
+			subtract = {
+				value = 8
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_charity_hospitals
+				}
+			}
+			subtract = {
+				value = 8
+			}
+		}
+	}
+}
+
+ideology_aoe_patrician = { # Patrician; IGs: Industrialists, Petite Bourgeoisie, Landowners
+	icon = "gfx/interface/icons/ideology_icons/ideology_leader/aoe_patrician.dds"
+
+	character_ideology = yes
+
+	lawgroup_land_titles = {
+		law_strict_land_titles_hierarchy = strongly_approve
+		law_loose_land_titles_hierarchy = approve
+		law_very_loose_land_titles_hierarchy = disapprove
+	}
+
+	lawgroup_distribution_of_power = {
+		law_autocracy = strongly_disapprove
+		law_oligarchy = strongly_approve
+		law_elder_council = neutral
+		law_landed_voting = neutral
+		law_wealth_voting = approve
+	}
+
+	lawgroup_local_government = {
+		law_lg_local_custom = approve
+		law_lg_state_subserviant = strongly_disapprove
+		law_lg_self_governence = strongly_approve
+	}
+
+	lawgroup_monopoly_laws = {
+		law_monopolies_allowed = approve
+		law_monopolies_unallowed = disapprove
+	}
+
+	lawgroup_guild_system = {
+		law_urbanism_repressed = disapprove
+		law_feudal_guild_rights = strongly_approve
+		law_free_enterprise = neutral
+		law_capitalism = disapprove
+	}
+
+	interest_group_leader_trigger = {
+		OR = {
+			is_interest_group_type = ig_industrialists
+			is_interest_group_type = ig_petty_bourgeoisie
+			is_interest_group_type = ig_landowners
+		}
+	}
+
+	non_interest_group_leader_trigger = {
+		# Agitators need at least one strongly approved law missing
+		NAND = {
+			has_role_of_type = agitator
+			owner ?= {
+				has_law_or_variant = law_type:law_strict_land_titles_hierarchy
+				has_law_or_variant = law_type:law_oligarchy
+				has_law_or_variant = law_type:law_lg_self_governence
+				has_law_or_variant = law_type:law_feudal_guild_rights
+			}
+		}
+		interest_group ?= {
+			OR = {
+				is_interest_group_type = ig_industrialists
+				is_interest_group_type = ig_petty_bourgeoisie
+				is_interest_group_type = ig_landowners
+			}
+		}
+	}
+
+	interest_group_leader_weight = {
+		value = {
+			add = 75
+			desc = "base_value"
+		}
+		# more likely for its main interest group
+		if = {
+			limit = {
+				is_interest_group_type = ig_industrialists
+			}
+			add = {
+				value = 25
+				desc = "ig_industrialists"
+			}
+		}
+		# more likely if issues are relevant
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_autocracy
+				}
+			}
+			add = {
+				value = 12
+				desc = "DISFAVORED_LAWS"
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_lg_state_subserviant
+				}
+			}
+			add = {
+				value = 12
+				desc = "DISFAVORED_LAWS"
+			}
+		}
+		# less likely if issues are not relevant
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_strict_land_titles_hierarchy
+				}
+			}
+			subtract = {
+				value = 8
+				desc = "FAVORED_LAWS"
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_oligarchy
+				}
+			}
+			subtract = {
+				value = 8
+				desc = "FAVORED_LAWS"
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_lg_self_governence
+				}
+			}
+			subtract = {
+				value = 8
+				desc = "FAVORED_LAWS"
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_feudal_guild_rights
+				}
+			}
+			subtract = {
+				value = 8
+				desc = "FAVORED_LAWS"
+			}
+		}
+	}
+
+	non_interest_group_leader_weight = {
+		value = 75
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_autocracy
+				}
+			}
+			add = {
+				value = 12
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_lg_state_subserviant
+				}
+			}
+			add = {
+				value = 12
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_strict_land_titles_hierarchy
+				}
+			}
+			subtract = {
+				value = 8
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_oligarchy
+				}
+			}
+			subtract = {
+				value = 8
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_lg_self_governence
+				}
+			}
+			subtract = {
+				value = 8
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_feudal_guild_rights
+				}
+			}
+			subtract = {
+				value = 8
+			}
+		}
+	}
+}
+
+ideology_aoe_sarmatian_traditionalist = { # Sarmatian Traditionalist; IGs: Landowners
+	icon = "gfx/interface/icons/ideology_icons/ideology_leader/aoe_sarmatian_traditionalist.dds"
+
+	character_ideology = yes
+
+	lawgroup_governance_principles = {
+		law_monarchy = disapprove
+		law_presidential_republic = strongly_disapprove
+		law_theocracy = strongly_disapprove
+		law_elective_monarchy = strongly_approve # variant, explicit so it does not inherit its parent
+		# decentralized-only laws, not on the sheet
+		law_chiefdom = neutral
+		law_parliamentary_republic = neutral
+		law_council_republic = neutral
+		law_corporate_state = neutral
+		law_social_monarchy = neutral
+	}
+
+	lawgroup_distribution_of_power = {
+		law_autocracy = strongly_disapprove
+		law_oligarchy = approve
+		law_elder_council = neutral
+		law_landed_voting = disapprove
+		law_wealth_voting = strongly_disapprove
+		law_magnate_oligarchy = strongly_approve # variant, explicit so it does not inherit its parent
+	}
+
+	lawgroup_ennoblement = {
+		law_strict_nobile_hierarchy = disapprove
+		law_loose_nobile_hierarchy = disapprove
+		law_very_loose_nobile_hierarchy = disapprove
+		law_international_nobility = strongly_disapprove
+		law_equal_nobility = strongly_approve
+	}
+
+	lawgroup_legislative_power = {
+		law_diet = strongly_approve
+		law_advisory_body = strongly_disapprove
+		law_seperation_of_powers = disapprove
+		law_supreme_legislature = approve
+	}
+
+	lawgroup_citizenship = {
+		law_strat_aristo = strongly_approve
+		law_state_service_aristo = disapprove
+		law_middling_sort_represented = disapprove
+		law_national_supremacy = strongly_disapprove
+	}
+
+	# Tied to the Commonwealth's country-unique laws (Elective Monarchy, Magnate Oligarchy, Equality of the Szlachta)
+	country_trigger = {
+		OR = {
+			c:PLC ?= this
+			c:POL ?= this
+		}
+	}
+
+	interest_group_leader_trigger = {
+		is_interest_group_type = ig_landowners
+	}
+
+	non_interest_group_leader_trigger = {
+		# Agitators need at least one strongly approved law missing
+		NAND = {
+			has_role_of_type = agitator
+			owner ?= {
+				has_law_or_variant = law_type:law_elective_monarchy
+				has_law_or_variant = law_type:law_magnate_oligarchy
+				has_law_or_variant = law_type:law_equal_nobility
+				has_law_or_variant = law_type:law_diet
+				has_law_or_variant = law_type:law_strat_aristo
+			}
+		}
+		interest_group ?= {
+			is_interest_group_type = ig_landowners
+		}
+	}
+
+	interest_group_leader_weight = {
+		value = {
+			add = 75
+			desc = "base_value"
+		}
+		# more likely for its main interest group
+		if = {
+			limit = {
+				is_interest_group_type = ig_landowners
+			}
+			add = {
+				value = 25
+				desc = "ig_landowners"
+			}
+		}
+		# more likely if issues are relevant
+		if = {
+			limit = {
+				owner ?= {
+					OR = {
+						has_law_or_variant = law_type:law_presidential_republic
+						has_law_or_variant = law_type:law_theocracy
+					}
+				}
+			}
+			add = {
+				value = 12
+				desc = "DISFAVORED_LAWS"
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					OR = {
+						has_law_or_variant = law_type:law_autocracy
+						has_law_or_variant = law_type:law_wealth_voting
+					}
+				}
+			}
+			add = {
+				value = 12
+				desc = "DISFAVORED_LAWS"
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_international_nobility
+				}
+			}
+			add = {
+				value = 12
+				desc = "DISFAVORED_LAWS"
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_advisory_body
+				}
+			}
+			add = {
+				value = 12
+				desc = "DISFAVORED_LAWS"
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_national_supremacy
+				}
+			}
+			add = {
+				value = 12
+				desc = "DISFAVORED_LAWS"
+			}
+		}
+		# less likely if issues are not relevant
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_elective_monarchy
+				}
+			}
+			subtract = {
+				value = 8
+				desc = "FAVORED_LAWS"
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_magnate_oligarchy
+				}
+			}
+			subtract = {
+				value = 8
+				desc = "FAVORED_LAWS"
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_equal_nobility
+				}
+			}
+			subtract = {
+				value = 8
+				desc = "FAVORED_LAWS"
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_diet
+				}
+			}
+			subtract = {
+				value = 8
+				desc = "FAVORED_LAWS"
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_strat_aristo
+				}
+			}
+			subtract = {
+				value = 8
+				desc = "FAVORED_LAWS"
+			}
+		}
+	}
+
+	non_interest_group_leader_weight = {
+		value = 75
+		if = {
+			limit = {
+				owner ?= {
+					OR = {
+						has_law_or_variant = law_type:law_presidential_republic
+						has_law_or_variant = law_type:law_theocracy
+					}
+				}
+			}
+			add = {
+				value = 12
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					OR = {
+						has_law_or_variant = law_type:law_autocracy
+						has_law_or_variant = law_type:law_wealth_voting
+					}
+				}
+			}
+			add = {
+				value = 12
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_international_nobility
+				}
+			}
+			add = {
+				value = 12
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_advisory_body
+				}
+			}
+			add = {
+				value = 12
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_national_supremacy
+				}
+			}
+			add = {
+				value = 12
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_elective_monarchy
+				}
+			}
+			subtract = {
+				value = 8
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_magnate_oligarchy
+				}
+			}
+			subtract = {
+				value = 8
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_equal_nobility
+				}
+			}
+			subtract = {
+				value = 8
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_diet
+				}
+			}
+			subtract = {
+				value = 8
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_strat_aristo
+				}
+			}
+			subtract = {
+				value = 8
+			}
+		}
+	}
+}
+
+ideology_aoe_cabinet_statesman = { # Cabinet Statesman; IGs: Landowners, Armed Forces, Intelligentsia
+	icon = "gfx/interface/icons/ideology_icons/ideology_leader/aoe_cabinet_statesman.dds"
+
+	character_ideology = yes
+
+	lawgroup_diplomatic_corps = {
+		law_no_ministry = disapprove
+		law_centralized_foreign_affairs = strongly_approve
+		law_parliamentary_control_foreign_affairs = disapprove
+		law_split_foreign_affairs = approve
+	}
+
+	lawgroup_executive_structure = {
+		law_head_of_state_appointed = strongly_approve
+		law_appointed_on_advice = neutral
+		law_ceremonial_monarch = strongly_disapprove
+		law_unified_executive = approve
+	}
+
+	lawgroup_navy_model = {
+		law_merchant_navy = neutral
+		law_jeune_ecole = neutral
+		law_professional_navy = approve
+		law_diplomatic_navy = strongly_approve
+	}
+
+	interest_group_leader_trigger = {
+		OR = {
+			is_interest_group_type = ig_landowners
+			is_interest_group_type = ig_armed_forces
+			is_interest_group_type = ig_intelligentsia
+		}
+	}
+
+	non_interest_group_leader_trigger = {
+		# Agitators need at least one strongly approved law missing
+		NAND = {
+			has_role_of_type = agitator
+			owner ?= {
+				has_law_or_variant = law_type:law_centralized_foreign_affairs
+				has_law_or_variant = law_type:law_head_of_state_appointed
+				has_law_or_variant = law_type:law_diplomatic_navy
+			}
+		}
+		interest_group ?= {
+			OR = {
+				is_interest_group_type = ig_landowners
+				is_interest_group_type = ig_armed_forces
+				is_interest_group_type = ig_intelligentsia
+			}
+		}
+	}
+
+	interest_group_leader_weight = {
+		value = {
+			add = 75
+			desc = "base_value"
+		}
+		# more likely for its main interest group
+		if = {
+			limit = {
+				is_interest_group_type = ig_landowners
+			}
+			add = {
+				value = 25
+				desc = "ig_landowners"
+			}
+		}
+		# more likely if issues are relevant
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_ceremonial_monarch
+				}
+			}
+			add = {
+				value = 12
+				desc = "DISFAVORED_LAWS"
+			}
+		}
+		# less likely if issues are not relevant
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_centralized_foreign_affairs
+				}
+			}
+			subtract = {
+				value = 8
+				desc = "FAVORED_LAWS"
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_head_of_state_appointed
+				}
+			}
+			subtract = {
+				value = 8
+				desc = "FAVORED_LAWS"
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_diplomatic_navy
+				}
+			}
+			subtract = {
+				value = 8
+				desc = "FAVORED_LAWS"
+			}
+		}
+	}
+
+	non_interest_group_leader_weight = {
+		value = 75
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_ceremonial_monarch
+				}
+			}
+			add = {
+				value = 12
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_centralized_foreign_affairs
+				}
+			}
+			subtract = {
+				value = 8
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_head_of_state_appointed
+				}
+			}
+			subtract = {
+				value = 8
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_diplomatic_navy
+				}
+			}
+			subtract = {
+				value = 8
+			}
+		}
+	}
+}
+
+ideology_aoe_philosophe = { # Philosophe; IGs: Intelligentsia, Industrialists
+	icon = "gfx/interface/icons/ideology_icons/ideology_leader/aoe_philosophe.dds"
+
+	character_ideology = yes
+
+	lawgroup_church_and_state = {
+		law_sovereign_rel_authority = strongly_disapprove
+		law_cesaropapism = approve
+		law_total_separation = strongly_approve
+	}
+
+	lawgroup_rel_minorities = {
+		law_persecusion = strongly_disapprove
+		law_exclusion_from_public_office = disapprove
+		law_criminilized_apostasy = strongly_disapprove
+		law_freedom_of_religion = strongly_approve
+		law_millet_system = neutral
+		law_people_of_the_book = neutral
+	}
+
+	lawgroup_free_speech = {
+		law_outlawed_dissent = strongly_disapprove
+		law_lese_majeste = strongly_disapprove
+		law_censorship = disapprove
+		law_protected_speech = strongly_approve
+	}
+
+	lawgroup_education_system = {
+		law_aristocratic_tutorage = disapprove
+		law_ecclesiastical_universities = strongly_disapprove
+		law_state_sponsored_universities = strongly_approve
+		law_national_curriculum = approve
+	}
+
+	interest_group_leader_trigger = {
+		OR = {
+			is_interest_group_type = ig_intelligentsia
+			is_interest_group_type = ig_industrialists
+		}
+	}
+
+	non_interest_group_leader_trigger = {
+		# Agitators need at least one strongly approved law missing
+		NAND = {
+			has_role_of_type = agitator
+			owner ?= {
+				has_law_or_variant = law_type:law_total_separation
+				has_law_or_variant = law_type:law_freedom_of_religion
+				has_law_or_variant = law_type:law_protected_speech
+				has_law_or_variant = law_type:law_state_sponsored_universities
+			}
+		}
+		interest_group ?= {
+			OR = {
+				is_interest_group_type = ig_intelligentsia
+				is_interest_group_type = ig_industrialists
+			}
+		}
+	}
+
+	interest_group_leader_weight = {
+		value = {
+			add = 75
+			desc = "base_value"
+		}
+		# more likely for its main interest group
+		if = {
+			limit = {
+				is_interest_group_type = ig_intelligentsia
+			}
+			add = {
+				value = 25
+				desc = "ig_intelligentsia"
+			}
+		}
+		# more likely if issues are relevant
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_sovereign_rel_authority
+				}
+			}
+			add = {
+				value = 12
+				desc = "DISFAVORED_LAWS"
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					OR = {
+						has_law_or_variant = law_type:law_persecusion
+						has_law_or_variant = law_type:law_criminilized_apostasy
+					}
+				}
+			}
+			add = {
+				value = 12
+				desc = "DISFAVORED_LAWS"
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					OR = {
+						has_law_or_variant = law_type:law_outlawed_dissent
+						has_law_or_variant = law_type:law_lese_majeste
+					}
+				}
+			}
+			add = {
+				value = 12
+				desc = "DISFAVORED_LAWS"
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_ecclesiastical_universities
+				}
+			}
+			add = {
+				value = 12
+				desc = "DISFAVORED_LAWS"
+			}
+		}
+		# less likely if issues are not relevant
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_total_separation
+				}
+			}
+			subtract = {
+				value = 8
+				desc = "FAVORED_LAWS"
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_freedom_of_religion
+				}
+			}
+			subtract = {
+				value = 8
+				desc = "FAVORED_LAWS"
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_protected_speech
+				}
+			}
+			subtract = {
+				value = 8
+				desc = "FAVORED_LAWS"
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_state_sponsored_universities
+				}
+			}
+			subtract = {
+				value = 8
+				desc = "FAVORED_LAWS"
+			}
+		}
+	}
+
+	non_interest_group_leader_weight = {
+		value = 75
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_sovereign_rel_authority
+				}
+			}
+			add = {
+				value = 12
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					OR = {
+						has_law_or_variant = law_type:law_persecusion
+						has_law_or_variant = law_type:law_criminilized_apostasy
+					}
+				}
+			}
+			add = {
+				value = 12
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					OR = {
+						has_law_or_variant = law_type:law_outlawed_dissent
+						has_law_or_variant = law_type:law_lese_majeste
+					}
+				}
+			}
+			add = {
+				value = 12
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_ecclesiastical_universities
+				}
+			}
+			add = {
+				value = 12
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_total_separation
+				}
+			}
+			subtract = {
+				value = 8
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_freedom_of_religion
+				}
+			}
+			subtract = {
+				value = 8
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_protected_speech
+				}
+			}
+			subtract = {
+				value = 8
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_state_sponsored_universities
+				}
+			}
+			subtract = {
+				value = 8
+			}
+		}
+	}
+}
+
+ideology_aoe_regalist = { # Regalist; IGs: Landowners, Intelligentsia, Devout
+	icon = "gfx/interface/icons/ideology_icons/ideology_leader/aoe_regalist.dds"
+
+	character_ideology = yes
+
+	lawgroup_church_and_state = {
+		law_sovereign_rel_authority = strongly_disapprove
+		law_cesaropapism = strongly_approve
+		law_total_separation = disapprove
+	}
+
+	lawgroup_rel_minorities = {
+		law_persecusion = disapprove
+		law_exclusion_from_public_office = approve
+		law_criminilized_apostasy = neutral
+		law_freedom_of_religion = neutral
+		law_millet_system = approve
+		law_people_of_the_book = approve
+	}
+
+	lawgroup_education_system = {
+		law_aristocratic_tutorage = neutral
+		law_ecclesiastical_universities = disapprove
+		law_state_sponsored_universities = strongly_approve
+		law_national_curriculum = approve
+	}
+
+	lawgroup_taxation = {
+		law_commoners_only_taxation = strongly_disapprove
+		law_estate_contributions = neutral
+		law_noble_liability = approve
+		law_universal_taxation = strongly_approve
+	}
+
+	interest_group_leader_trigger = {
+		OR = {
+			is_interest_group_type = ig_landowners
+			is_interest_group_type = ig_intelligentsia
+			is_interest_group_type = ig_devout
+		}
+	}
+
+	non_interest_group_leader_trigger = {
+		# Agitators need at least one strongly approved law missing
+		NAND = {
+			has_role_of_type = agitator
+			owner ?= {
+				has_law_or_variant = law_type:law_cesaropapism
+				has_law_or_variant = law_type:law_state_sponsored_universities
+				has_law_or_variant = law_type:law_universal_taxation
+			}
+		}
+		interest_group ?= {
+			OR = {
+				is_interest_group_type = ig_landowners
+				is_interest_group_type = ig_intelligentsia
+				is_interest_group_type = ig_devout
+			}
+		}
+	}
+
+	interest_group_leader_weight = {
+		value = {
+			add = 75
+			desc = "base_value"
+		}
+		# more likely for its main interest group
+		if = {
+			limit = {
+				is_interest_group_type = ig_landowners
+			}
+			add = {
+				value = 25
+				desc = "ig_landowners"
+			}
+		}
+		# more likely if issues are relevant
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_sovereign_rel_authority
+				}
+			}
+			add = {
+				value = 12
+				desc = "DISFAVORED_LAWS"
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_commoners_only_taxation
+				}
+			}
+			add = {
+				value = 12
+				desc = "DISFAVORED_LAWS"
+			}
+		}
+		# less likely if issues are not relevant
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_cesaropapism
+				}
+			}
+			subtract = {
+				value = 8
+				desc = "FAVORED_LAWS"
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_state_sponsored_universities
+				}
+			}
+			subtract = {
+				value = 8
+				desc = "FAVORED_LAWS"
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_universal_taxation
+				}
+			}
+			subtract = {
+				value = 8
+				desc = "FAVORED_LAWS"
+			}
+		}
+	}
+
+	non_interest_group_leader_weight = {
+		value = 75
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_sovereign_rel_authority
+				}
+			}
+			add = {
+				value = 12
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_commoners_only_taxation
+				}
+			}
+			add = {
+				value = 12
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_cesaropapism
+				}
+			}
+			subtract = {
+				value = 8
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_state_sponsored_universities
+				}
+			}
+			subtract = {
+				value = 8
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_universal_taxation
+				}
+			}
+			subtract = {
+				value = 8
+			}
+		}
+	}
+}

@@ -1,0 +1,180 @@
+﻿# Country formation popups, fired by common/journal_entries/aoe_formation_journal_entries.txt
+# aoe_formation.3-5: Brandenburg asks Austria for the royal crown (button je_aoe_kingdom_in_prussia_ask_austria_button)
+# Texts from AoE Remake (Vic2 SP): event 1740009 and decision unite_great_britain
+
+namespace = aoe_formation
+
+aoe_formation.1 = { # The Prussian Union (SP event 1740009)
+	type = country_event
+	placement = ROOT
+
+	title = aoe_formation.1.t
+	desc = aoe_formation.1.d
+	flavor = aoe_formation.1.f
+
+	event_image = {
+		video = "unspecific_signed_contract"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 3
+
+	option = {
+		name = aoe_formation.1.a
+		default_option = yes
+	}
+}
+
+aoe_formation.2 = { # The Acts of Union (SP decision unite_great_britain)
+	type = country_event
+	placement = ROOT
+
+	title = aoe_formation.2.t
+	desc = aoe_formation.2.d
+	flavor = aoe_formation.2.f
+
+	event_image = {
+		video = "unspecific_signed_contract"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 3
+
+	option = {
+		name = aoe_formation.2.a
+		default_option = yes
+	}
+}
+
+aoe_formation.3 = { # Austria: Brandenburg asks for the royal crown (Crown Treaty of 1700)
+	type = country_event
+	placement = ROOT
+
+	title = aoe_formation.3.t
+	desc = aoe_formation.3.d
+	flavor = aoe_formation.3.f
+
+	gui_window = event_window_1char_tabloid
+
+	left_icon = scope:aoe_prussia_requester_ruler
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/misc/1Character_Banner"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 3
+
+	trigger = {
+		exists = scope:aoe_prussia_requester
+		exists = scope:aoe_prussia_requester_ruler
+	}
+
+	option = { # Grant the crown
+		name = aoe_formation.3.a
+		default_option = yes
+		scope:aoe_prussia_requester = {
+			if = {
+				limit = { c:DPR ?= { is_subject_of = scope:aoe_prussia_requester } }
+				annex = c:DPR
+			}
+			set_variable = aoe_prussian_crown_granted
+			set_owes_obligation_to = {
+				country = root
+				setting = yes
+			}
+			trigger_event = { id = aoe_formation.4 popup = yes }
+		}
+		ai_chance = {
+			base = 100
+		}
+	}
+
+	option = { # Refuse
+		name = aoe_formation.3.b
+		scope:aoe_prussia_requester = {
+			trigger_event = { id = aoe_formation.5 popup = yes }
+		}
+		ai_chance = {
+			base = 0
+		}
+	}
+}
+
+aoe_formation.4 = { # Brandenburg: Austria grants the crown
+	type = country_event
+	placement = ROOT
+
+	title = aoe_formation.4.t
+	desc = aoe_formation.4.d
+	flavor = aoe_formation.4.f
+
+	event_image = {
+		video = "unspecific_signed_contract"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 3
+
+	option = {
+		name = aoe_formation.4.a
+		default_option = yes
+	}
+}
+
+aoe_formation.5 = { # Brandenburg: Austria refuses
+	type = country_event
+	placement = ROOT
+
+	title = aoe_formation.5.t
+	desc = aoe_formation.5.d
+	flavor = aoe_formation.5.f
+
+	event_image = {
+		video = "unspecific_signed_contract"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 3
+
+	option = {
+		name = aoe_formation.5.a
+		default_option = yes
+	}
+}
+
+aoe_formation.6 = { # The Russian Empire (SP decision declere_russian_empire)
+	type = country_event
+	placement = ROOT
+
+	title = aoe_formation.6.t
+	desc = aoe_formation.6.d
+	flavor = aoe_formation.6.f
+
+	event_image = {
+		video = "unspecific_signed_contract"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 3
+
+	option = {
+		name = aoe_formation.6.a
+		default_option = yes
+	}
+}

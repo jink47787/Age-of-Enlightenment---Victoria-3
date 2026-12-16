@@ -22,6 +22,8 @@
 	}
 	c:ABU ?= {
 		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
 		effect_starting_politics_traditional = yes
 		effect_starting_economy_traditional = yes
 		effect_starting_church_independent_church = yes
@@ -54,6 +56,8 @@
 	}
 	c:AGC ?= {
 		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
 		effect_starting_politics_traditional = yes
 		effect_starting_economy_traditional = yes
 		effect_starting_church_independent_church = yes
@@ -133,6 +137,8 @@
 	}
 	c:ARO ?= {
 		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
 		effect_starting_politics_traditional = yes
 		effect_starting_economy_traditional = yes
 		effect_starting_church_independent_church = yes
@@ -158,6 +164,8 @@
 	}
 	c:ASH ?= {
 		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
 		effect_starting_politics_traditional = yes
 		effect_starting_economy_traditional = yes
 		effect_starting_church_independent_church = yes
@@ -241,6 +249,8 @@
 	}
 	c:AWS ?= {
 		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
 		effect_starting_politics_traditional = yes
 		effect_starting_economy_traditional = yes
 		effect_starting_church_independent_church = yes
@@ -329,6 +339,8 @@
 	}
 	c:BEN ?= {
 		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
 		effect_starting_politics_traditional = yes
 		effect_starting_economy_traditional = yes
 		effect_starting_church_independent_church = yes
@@ -350,6 +362,8 @@
 	}
 	c:BIH ?= {
 		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
 		effect_starting_politics_traditional = yes
 		effect_starting_economy_traditional = yes
 		effect_starting_church_independent_church = yes
@@ -430,6 +444,8 @@
 	}
 	c:BRU ?= {
 		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
 		effect_starting_politics_traditional = yes
 		effect_starting_economy_traditional = yes
 		effect_starting_church_independent_church = yes
@@ -455,6 +471,8 @@
 	}
 	c:BTN ?= {
 		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
 		effect_starting_politics_traditional = yes
 		effect_starting_economy_traditional = yes
 		effect_starting_church_independent_church = yes
@@ -534,6 +552,8 @@
 	}
 	c:CHG ?= {
 		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
 		effect_starting_politics_traditional = yes
 		effect_starting_economy_traditional = yes
 		effect_starting_church_independent_church = yes
@@ -572,6 +592,8 @@
 	}
 	c:CLA ?= {
 		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
 		effect_starting_politics_traditional = yes
 		effect_starting_economy_traditional = yes
 		effect_starting_church_independent_church = yes
@@ -696,6 +718,8 @@
 	}
 	c:DAH ?= {
 		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
 		effect_starting_politics_traditional = yes
 		effect_starting_economy_traditional = yes
 		effect_starting_church_independent_church = yes
@@ -765,6 +789,8 @@
 	}
 	c:DMS ?= {
 		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
 		effect_starting_politics_traditional = yes
 		effect_starting_economy_traditional = yes
 		effect_starting_church_independent_church = yes
@@ -923,6 +949,8 @@
 	}
 	c:GAZ ?= {
 		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
 		effect_starting_politics_traditional = yes
 		effect_starting_economy_traditional = yes
 		effect_starting_church_independent_church = yes
@@ -948,6 +976,8 @@
 	}
 	c:GBU ?= {
 		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
 		effect_starting_politics_traditional = yes
 		effect_starting_economy_traditional = yes
 		effect_starting_church_independent_church = yes
@@ -959,6 +989,8 @@
 	}
 	c:GEL ?= {
 		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
 		effect_starting_politics_traditional = yes
 		effect_starting_economy_traditional = yes
 		effect_starting_church_independent_church = yes
@@ -981,6 +1013,8 @@
 	}
 	c:GFL ?= {
 		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
 		effect_starting_politics_traditional = yes
 		effect_starting_economy_traditional = yes
 		effect_starting_church_independent_church = yes
@@ -1095,6 +1129,8 @@
 	}
 	c:HAR ?= {
 		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
 		effect_starting_politics_traditional = yes
 		effect_starting_economy_traditional = yes
 		effect_starting_church_independent_church = yes
@@ -1210,6 +1246,27 @@
 		effect_starting_church_independent_church = yes
 		activate_law = law_type:law_diet
 	}
+	c:KLL ?= {
+		effect_starting_technology_tier_7_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_tribal = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_diet
+	}
+	c:NVM ?= {
+		effect_starting_technology_tier_7_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_tribal = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_diet
+	}
+	c:LBM ?= {
+		effect_starting_technology_tier_7_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_tribal = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_diet
+	}
 	c:IQS ?= {
 		effect_starting_technology_tier_5_tech = yes
 		effect_starting_politics_traditional = yes
@@ -1311,6 +1368,8 @@
 	}
 	c:KAS ?= {
 		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
 		effect_starting_politics_traditional = yes
 		effect_starting_economy_traditional = yes
 		effect_starting_church_independent_church = yes
@@ -1339,6 +1398,8 @@
 	}
 	c:KBO ?= {
 		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
 		effect_starting_politics_traditional = yes
 		effect_starting_economy_traditional = yes
 		effect_starting_church_independent_church = yes
@@ -1370,6 +1431,8 @@
 	}
 	c:KLD ?= {
 		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
 		effect_starting_politics_traditional = yes
 		effect_starting_economy_traditional = yes
 		effect_starting_church_independent_church = yes
@@ -1381,6 +1444,8 @@
 	}
 	c:KLM ?= {
 		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
 		effect_starting_politics_traditional = yes
 		effect_starting_economy_traditional = yes
 		effect_starting_church_independent_church = yes
@@ -1426,6 +1491,8 @@
 	}
 	c:KND ?= {
 		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
 		effect_starting_politics_traditional = yes
 		effect_starting_economy_traditional = yes
 		effect_starting_church_independent_church = yes
@@ -1447,6 +1514,8 @@
 	}
 	c:KON ?= {
 		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
 		effect_starting_politics_traditional = yes
 		effect_starting_economy_traditional = yes
 		effect_starting_church_independent_church = yes
@@ -1503,6 +1572,8 @@
 	}
 	c:KTI ?= {
 		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
 		effect_starting_politics_traditional = yes
 		effect_starting_economy_traditional = yes
 		effect_starting_church_independent_church = yes
@@ -1669,6 +1740,8 @@
 	}
 	c:MAJ ?= {
 		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
 		effect_starting_politics_traditional = yes
 		effect_starting_economy_traditional = yes
 		effect_starting_church_independent_church = yes
@@ -1690,6 +1763,8 @@
 	}
 	c:MAL ?= {
 		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
 		effect_starting_politics_traditional = yes
 		effect_starting_economy_traditional = yes
 		effect_starting_church_independent_church = yes
@@ -1732,6 +1807,8 @@
 	}
 	c:MDR ?= {
 		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
 		effect_starting_politics_traditional = yes
 		effect_starting_economy_traditional = yes
 		effect_starting_church_independent_church = yes
@@ -1829,6 +1906,8 @@
 	}
 	c:MLD ?= {
 		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
 		effect_starting_politics_traditional = yes
 		effect_starting_economy_traditional = yes
 		effect_starting_church_independent_church = yes
@@ -2258,17 +2337,29 @@
 		activate_law = law_type:law_diet
 	}
 	c:N11 ?= {
-		effect_starting_technology_tier_7_tech = yes
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
 		effect_starting_politics_traditional = yes
-		effect_starting_economy_tribal = yes
+		effect_starting_economy_traditional = yes
 		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
 		activate_law = law_type:law_diet
 	}
 	c:N12 ?= {
-		effect_starting_technology_tier_7_tech = yes
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
 		effect_starting_politics_traditional = yes
-		effect_starting_economy_tribal = yes
+		effect_starting_economy_traditional = yes
 		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
 		activate_law = law_type:law_diet
 	}
 	c:N13 ?= {
@@ -2293,10 +2384,16 @@
 		activate_law = law_type:law_diet
 	}
 	c:N16 ?= {
-		effect_starting_technology_tier_7_tech = yes
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
 		effect_starting_politics_traditional = yes
-		effect_starting_economy_tribal = yes
+		effect_starting_economy_traditional = yes
 		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
 		activate_law = law_type:law_diet
 	}
 	c:N17 ?= {
@@ -2349,10 +2446,16 @@
 		activate_law = law_type:law_diet
 	}
 	c:N1P ?= {
-		effect_starting_technology_tier_7_tech = yes
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
 		effect_starting_politics_traditional = yes
-		effect_starting_economy_tribal = yes
+		effect_starting_economy_traditional = yes
 		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
 		activate_law = law_type:law_diet
 	}
 	c:N1Q ?= {
@@ -2641,6 +2744,8 @@
 	}
 	c:ORI ?= {
 		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
 		effect_starting_politics_traditional = yes
 		effect_starting_economy_traditional = yes
 		effect_starting_church_independent_church = yes
@@ -2666,6 +2771,8 @@
 	}
 	c:OYO ?= {
 		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
 		effect_starting_politics_traditional = yes
 		effect_starting_economy_traditional = yes
 		effect_starting_church_independent_church = yes
@@ -2835,6 +2942,8 @@
 	}
 	c:PTK ?= {
 		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
 		effect_starting_politics_traditional = yes
 		effect_starting_economy_traditional = yes
 		effect_starting_church_independent_church = yes
@@ -2902,6 +3011,8 @@
 	}
 	c:QSM ?= {
 		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
 		effect_starting_politics_traditional = yes
 		effect_starting_economy_traditional = yes
 		effect_starting_church_independent_church = yes
@@ -3038,6 +3149,8 @@
 	}
 	c:SEG ?= {
 		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
 		effect_starting_politics_traditional = yes
 		effect_starting_economy_traditional = yes
 		effect_starting_church_independent_church = yes
@@ -3059,6 +3172,8 @@
 	}
 	c:SFL ?= {
 		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
 		effect_starting_politics_traditional = yes
 		effect_starting_economy_traditional = yes
 		effect_starting_church_independent_church = yes
@@ -3161,6 +3276,8 @@
 	}
 	c:SLW ?= {
 		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
 		effect_starting_politics_traditional = yes
 		effect_starting_economy_traditional = yes
 		effect_starting_church_independent_church = yes
@@ -3190,6 +3307,8 @@
 	}
 	c:SUD ?= {
 		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
 		effect_starting_politics_traditional = yes
 		effect_starting_economy_traditional = yes
 		effect_starting_church_independent_church = yes
@@ -3201,6 +3320,8 @@
 	}
 	c:SUL ?= {
 		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
 		effect_starting_politics_traditional = yes
 		effect_starting_economy_traditional = yes
 		effect_starting_church_independent_church = yes
@@ -3395,6 +3516,8 @@
 	}
 	c:TRP ?= {
 		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
 		effect_starting_politics_traditional = yes
 		effect_starting_economy_traditional = yes
 		effect_starting_church_independent_church = yes
@@ -3423,6 +3546,8 @@
 	}
 	c:TRZ ?= {
 		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
 		effect_starting_politics_traditional = yes
 		effect_starting_economy_traditional = yes
 		effect_starting_church_independent_church = yes
@@ -3440,6 +3565,7 @@
 		activate_law = law_type:law_diet
 	}
 	c:TUR ?= {
+		set_capital = STATE_THRACE
 		effect_starting_technology_tier_4_tech = yes
 		effect_starting_politics_traditional = yes
 		effect_starting_economy_traditional = yes
@@ -3516,6 +3642,8 @@
 	}
 	c:WAD ?= {
 		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
 		effect_starting_politics_traditional = yes
 		effect_starting_economy_traditional = yes
 		effect_starting_church_independent_church = yes
@@ -3569,6 +3697,8 @@
 	}
 	c:WRI ?= {
 		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
 		effect_starting_politics_traditional = yes
 		effect_starting_economy_traditional = yes
 		effect_starting_church_independent_church = yes
@@ -3580,6 +3710,8 @@
 	}
 	c:WRL ?= {
 		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
 		effect_starting_politics_traditional = yes
 		effect_starting_economy_traditional = yes
 		effect_starting_church_independent_church = yes
@@ -3708,6 +3840,8 @@
 	}
 	c:ZAN ?= {
 		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
 		effect_starting_politics_traditional = yes
 		effect_starting_economy_traditional = yes
 		effect_starting_church_independent_church = yes
@@ -3726,5 +3860,1788 @@
 		activate_law = law_type:law_slavery_banned
 		activate_law = law_type:law_light_mercantilism
 		activate_law = law_type:law_supreme_legislature
+	}
+	# Caucasus 1700 (hand-made 2026-12-13, Mateusz's go): new countries from the Vic3 Caucasus proposal
+	c:KAK ?= {
+		effect_starting_technology_tier_5_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_diet
+	}
+	c:IMR ?= {
+		effect_starting_technology_tier_5_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_diet
+	}
+	c:GUR ?= {
+		effect_starting_technology_tier_5_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_diet
+	}
+	c:MIG ?= {
+		effect_starting_technology_tier_5_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_diet
+	}
+	c:ABK ?= {
+		effect_starting_technology_tier_7_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_tribal = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_diet
+	}
+	c:SVA ?= {
+		effect_starting_technology_tier_7_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_tribal = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_diet
+	}
+	c:OSS ?= {
+		effect_starting_technology_tier_7_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_tribal = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_diet
+	}
+	c:CHY ?= {
+		effect_starting_technology_tier_7_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_tribal = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_diet
+	}
+	c:KBR ?= {
+		effect_starting_technology_tier_7_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_tribal = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_diet
+	}
+	c:NGI ?= {
+		effect_starting_technology_tier_7_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_tribal = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_diet
+	}
+	c:TAR ?= {
+		effect_starting_technology_tier_5_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_diet
+	}
+	c:AVR ?= {
+		effect_starting_technology_tier_5_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_diet
+	}
+	c:BTL ?= {
+		effect_starting_technology_tier_5_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_diet
+	}
+	c:HKR ?= {
+		effect_starting_technology_tier_5_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_diet
+	}
+	c:BOT ?= {
+		effect_starting_technology_tier_5_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_diet
+	}
+	c:BDN ?= {
+		effect_starting_technology_tier_5_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_diet
+	}
+	c:SRN ?= {
+		effect_starting_technology_tier_5_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_diet
+	}
+	c:BNB ?= {
+		effect_starting_technology_tier_5_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_diet
+	}
+	c:RDL ?= {
+		effect_starting_technology_tier_5_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_diet
+	}
+	c:MKN ?= {
+		effect_starting_technology_tier_5_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_diet
+	}
+	c:OSN ?= {
+		effect_starting_technology_tier_4_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_theocracy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slavery_banned
+		activate_law = law_type:law_light_mercantilism
+	}
+	c:PAD ?= {
+		effect_starting_technology_tier_4_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_theocracy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slavery_banned
+		activate_law = law_type:law_light_mercantilism
+	}
+	c:HEK ?= {
+		effect_starting_technology_tier_4_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_state_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slavery_banned
+		activate_law = law_type:law_light_mercantilism
+	}
+	c:WLD ?= {
+		effect_starting_technology_tier_4_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_state_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slavery_banned
+		activate_law = law_type:law_light_mercantilism
+	}
+	# Siberia and Kazakh steppe 1700 (hand-made 2026-12-14, Mateusz's go)
+	c:BSK ?= {
+		effect_starting_technology_tier_7_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_tribal = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_diet
+	}
+	c:BYL ?= {
+		effect_starting_technology_tier_7_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_tribal = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_diet
+	}
+	c:KKP ?= {
+		effect_starting_technology_tier_7_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_tribal = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_diet
+	}
+	c:TKA ?= {
+		effect_starting_technology_tier_7_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_tribal = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_diet
+	}
+	c:ERS ?= {
+		effect_starting_technology_tier_7_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_tribal = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_diet
+	}
+	c:CWR ?= {
+		effect_starting_technology_tier_7_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_tribal = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_diet
+	}
+	c:BUY ?= {
+		effect_starting_technology_tier_7_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_tribal = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_diet
+	}
+	c:BRB ?= {
+		effect_starting_technology_tier_7_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_tribal = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_diet
+	}
+	c:EVN ?= {
+		effect_starting_technology_tier_7_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_tribal = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_diet
+	}
+	c:KYZ ?= {
+		effect_starting_technology_tier_7_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_tribal = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_diet
+	}
+	c:NGN ?= {
+		effect_starting_technology_tier_7_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_tribal = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_diet
+	}
+	c:MNS ?= {
+		effect_starting_technology_tier_7_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_tribal = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_diet
+	}
+	c:KET ?= {
+		effect_starting_technology_tier_7_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_tribal = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_diet
+	}
+	c:WAA ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:KAY ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:BAO ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:SNE ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:SLM ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:JLF ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:BND ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:GJG ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:BRK ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:TMN ?= {
+		effect_starting_technology_tier_7_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_tribal = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_diet
+	}
+	c:KPE ?= {
+		effect_starting_technology_tier_7_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_tribal = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_diet
+	}
+	c:SNF ?= {
+		effect_starting_technology_tier_7_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_tribal = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_diet
+	}
+	c:MND ?= {
+		effect_starting_technology_tier_7_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_tribal = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_diet
+	}
+	c:MOS ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:YAT ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:GMA ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:MMP ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:DGB ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:GNJ ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:DKR ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:AKW ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:AKY ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:WAS ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:BON ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:GYM ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:ARD ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:IFE ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:IJB ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:IGL ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:GOB ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:KTS ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:KNA ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:ZZU ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:ZAM ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:KEB ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:DAU ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:NUP ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:JUK ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:AIR ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:ZRM ?= {
+		effect_starting_technology_tier_7_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_tribal = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_diet
+	}
+	c:BAM ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:WAN ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:FNG ?= {
+		effect_starting_technology_tier_7_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_tribal = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_diet
+	}
+	c:GBY ?= {
+		effect_starting_technology_tier_7_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_tribal = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_diet
+	}
+	c:ORU ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:LGO ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:TIO ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:SOY ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:MTM ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:YKA ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:KSJ ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:BAI ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:VIY ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:OVA ?= {
+		effect_starting_technology_tier_7_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_tribal = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_diet
+	}
+	c:LBA ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:LND ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:KUB ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:LOZ ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:CKW ?= {
+		effect_starting_technology_tier_7_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_tribal = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_diet
+	}
+	c:BUG ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:BNY ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:ANK ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:RWA ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:BRD ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:KRG ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:PTE ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:MRV ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:LDU ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:UND ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:RZV ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:MNY ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:BAU ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:HRR ?= {
+		effect_starting_technology_tier_7_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_tribal = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_diet
+	}
+	c:NAM ?= {
+		effect_starting_technology_tier_7_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_tribal = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_diet
+	}
+	c:VND ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:BNA ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:MNE ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:FHR ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:BTS ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:ATM ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:ATN ?= {
+		effect_starting_technology_tier_7_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_tribal = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_diet
+	}
+	c:MHF ?= {
+		effect_starting_technology_tier_7_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_tribal = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_diet
+	}
+	c:BTM ?= {
+		effect_starting_technology_tier_7_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_tribal = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_diet
+	}
+	c:AKR ?= {
+		effect_starting_technology_tier_7_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_tribal = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_diet
+	}
+	c:BAR ?= {
+		effect_starting_technology_tier_7_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_tribal = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_diet
+	}
+	c:NUE ?= {
+		effect_starting_technology_tier_7_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_tribal = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_diet
+	}
+	c:ANU ?= {
+		effect_starting_technology_tier_7_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_tribal = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_diet
+	}
+	c:BRJ ?= {
+		effect_starting_technology_tier_7_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_tribal = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_diet
+	}
+	c:ZND ?= {
+		effect_starting_technology_tier_7_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_tribal = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_diet
+	}
+	c:FRT ?= {
+		effect_starting_technology_tier_7_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_tribal = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_diet
+	}
+	c:BDA ?= {
+		effect_starting_technology_tier_7_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_tribal = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_diet
+	}
+	c:SRA ?= {
+		effect_starting_technology_tier_7_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_tribal = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_diet
+	}
+	c:NGB ?= {
+		effect_starting_technology_tier_7_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_tribal = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_diet
+	}
+	c:BLI ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:BOB ?= {
+		effect_starting_technology_tier_7_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_tribal = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_diet
+	}
+	c:NGM ?= {
+		effect_starting_technology_tier_7_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_tribal = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_diet
+	}
+	c:LKL ?= {
+		effect_starting_technology_tier_7_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_tribal = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_diet
+	}
+	c:BUA ?= {
+		effect_starting_technology_tier_7_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_tribal = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_diet
+	}
+	c:TTL ?= {
+		effect_starting_technology_tier_7_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_tribal = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_diet
+	}
+	c:LGA ?= {
+		effect_starting_technology_tier_7_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_tribal = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_diet
+	}
+	c:BSH ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:NND ?= {
+		effect_starting_technology_tier_7_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_tribal = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_diet
+	}
+	c:MBT ?= {
+		effect_starting_technology_tier_7_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_tribal = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_diet
+	}
+	c:KFA ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:WLT ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:ENR ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:TQL ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:MSB ?= {
+		effect_starting_technology_tier_6_tech = yes
+		add_technology_researched = tech_bureaucracy
+		add_technology_researched = navigation
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_outlawed_dissent
+		activate_law = law_type:law_diet
+	}
+	c:BJA ?= {
+		effect_starting_technology_tier_7_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_tribal = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_diet
+	}
+	# Arabia 1700 (hand-made 2026-12-14, Mateusz's go)
+	c:HDJ ?= {
+		effect_starting_technology_tier_5_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_diet
+	}
+	c:UYN ?= {
+		effect_starting_technology_tier_5_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_diet
+	}
+	c:DRM ?= {
+		effect_starting_technology_tier_5_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_diet
+	}
+	c:RYD ?= {
+		effect_starting_technology_tier_5_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_diet
+	}
+	c:MNF ?= {
+		effect_starting_technology_tier_5_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_diet
+	}
+	c:KHJ ?= {
+		effect_starting_technology_tier_5_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_diet
+	}
+	c:HRM ?= {
+		effect_starting_technology_tier_5_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_diet
+	}
+	c:SDR ?= {
+		effect_starting_technology_tier_5_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_diet
+	}
+	c:WSM ?= {
+		effect_starting_technology_tier_5_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_diet
+	}
+	c:BYD ?= {
+		effect_starting_technology_tier_5_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_diet
+	}
+	c:UNZ ?= {
+		effect_starting_technology_tier_5_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_diet
+	}
+	c:RSS ?= {
+		effect_starting_technology_tier_5_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_diet
+	}
+	c:HRQ ?= {
+		effect_starting_technology_tier_5_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_diet
+	}
+	c:HWT ?= {
+		effect_starting_technology_tier_5_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_diet
+	}
+	c:AFL ?= {
+		effect_starting_technology_tier_5_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_traditional = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_slave_trade
+		activate_law = law_type:law_diet
+	}
+	c:HAL ?= {
+		effect_starting_technology_tier_7_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_tribal = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_diet
+	}
+	c:AZH ?= {
+		effect_starting_technology_tier_7_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_tribal = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_diet
+	}
+	c:SRH ?= {
+		effect_starting_technology_tier_7_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_tribal = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_diet
+	}
+	c:MWL ?= {
+		effect_starting_technology_tier_7_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_tribal = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_diet
+	}
+	c:HRB ?= {
+		effect_starting_technology_tier_7_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_tribal = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_diet
+	}
+	c:UTB ?= {
+		effect_starting_technology_tier_7_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_tribal = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_diet
+	}
+	c:QHT ?= {
+		effect_starting_technology_tier_7_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_tribal = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_diet
+	}
+	c:DWS ?= {
+		effect_starting_technology_tier_7_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_tribal = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_diet
+	}
+	c:MRH ?= {
+		effect_starting_technology_tier_7_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_tribal = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_diet
+	}
+	c:SAI ?= {
+		effect_starting_technology_tier_7_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_tribal = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_diet
+	}
+	c:DRU ?= {
+		effect_starting_technology_tier_7_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_tribal = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_diet
+	}
+	c:JNA ?= {
+		effect_starting_technology_tier_7_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_tribal = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_diet
+	}
+	c:QRA ?= {
+		effect_starting_technology_tier_7_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_tribal = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_diet
+	}
+	c:AWQ ?= {
+		effect_starting_technology_tier_7_tech = yes
+		effect_starting_politics_traditional = yes
+		effect_starting_economy_tribal = yes
+		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_diet
 	}
 }

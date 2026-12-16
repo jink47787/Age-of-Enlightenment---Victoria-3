@@ -1,0 +1,12 @@
+﻿# Country formations (common/journal_entries/aoe_formation_journal_entries.txt); 10 years each
+# SP gave prestige = 20 for both
+
+aoe_kingdom_in_prussia_prestige = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_prestige_add = 20
+}
+
+aoe_acts_of_union_prestige = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_prestige_add = 20
+}

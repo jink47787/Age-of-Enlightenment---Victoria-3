@@ -119,6 +119,15 @@
 	c:INU ?= {
 		effect_native_conscription_10 = yes
 	}
+	c:KLL ?= {
+		effect_native_conscription_10 = yes
+	}
+	c:NVM ?= {
+		effect_native_conscription_10 = yes
+	}
+	c:LBM ?= {
+		effect_native_conscription_10 = yes
+	}
 	c:IRC ?= {
 		effect_native_conscription_10 = yes
 	}

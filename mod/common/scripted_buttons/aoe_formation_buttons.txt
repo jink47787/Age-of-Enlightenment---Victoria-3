@@ -1,0 +1,38 @@
+﻿# Buttons for common/journal_entries/aoe_formation_journal_entries.txt
+
+je_aoe_kingdom_in_prussia_ask_austria_button = { # je_aoe_kingdom_in_prussia
+	name = "je_aoe_kingdom_in_prussia_ask_austria_button"
+	desc = "je_aoe_kingdom_in_prussia_ask_austria_button_desc"
+
+	visible = {
+		exists = c:AUS
+		NOT = { has_variable = aoe_prussian_crown_granted }
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = je_aoe_kingdom_in_prussia_allied_austria_tt
+			any_scope_treaty = {
+				binds = c:AUS
+				any_scope_article = { has_type = alliance }
+			}
+		}
+		custom_tooltip = {
+			text = je_aoe_kingdom_in_prussia_ask_austria_cooldown_tt
+			NOT = { has_variable = aoe_prussian_crown_asked }
+		}
+	}
+
+	effect = {
+		set_variable = { name = aoe_prussian_crown_asked days = 3650 }
+		save_scope_as = aoe_prussia_requester
+		ruler ?= { save_scope_as = aoe_prussia_requester_ruler }
+		c:AUS ?= {
+			trigger_event = { id = aoe_formation.3 popup = yes }
+		}
+	}
+
+	ai_chance = {
+		value = 100
+	}
+}

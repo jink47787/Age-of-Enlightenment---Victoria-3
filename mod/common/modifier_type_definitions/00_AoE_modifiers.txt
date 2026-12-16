@@ -127,3 +127,15 @@ country_aoe_conscription_decree_recruiting_parties_bool = {
 	color = good
 	boolean = yes
 }
+
+# University curriculum. Display only: shows the officer qualification bonus on the Officer Commission and
+# Military Engineering Curriculum PMs and in the state. The real effect is in common/pop_types/officers.txt
+# (x1.5 / x1.25); keep the two in step.
+state_aoe_officer_qualifications_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+	game_data = {
+		ai_value = 0
+	}
+}

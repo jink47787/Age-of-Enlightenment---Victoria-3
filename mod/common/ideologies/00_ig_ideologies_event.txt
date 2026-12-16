@@ -1,0 +1,99 @@
+﻿# Age of Enlightenment: same-name override of vanilla common/ideologies/00_ig_ideologies_event.txt
+# Law stances fitted to AoE laws (proposal https://claude.ai/artifact/HqALqLqTNbpG2Am9872Qo8, 2026-12-06).
+# Re-sync with vanilla after game updates.
+
+ideology_patriarchal_suffrage = {
+	icon = "gfx/interface/icons/ideology_icons/patriarchal.dds"
+	priority = 100
+
+	lawgroup_free_speech = {
+		law_outlawed_dissent = strongly_approve
+		law_censorship = approve
+		law_right_of_assembly = neutral
+		law_protected_speech = disapprove
+		law_lese_majeste = approve
+	}
+}
+
+ideology_feminist_ig = {
+	icon = "gfx/interface/icons/ideology_icons/womens_liberation.dds"
+	priority = 250
+}
+
+ideology_modernizer = {
+	icon = "gfx/interface/icons/ideology_icons/modernizer.dds"
+	priority = 100
+
+	lawgroup_trade_policy = {
+		law_protectionism = approve
+		law_isolationism = strongly_disapprove
+		law_mercantilism = disapprove
+		law_free_trade = neutral
+		law_light_mercantilism = neutral
+	}
+}
+
+ideology_liberal_modern = {
+	icon = "gfx/interface/icons/ideology_icons/liberal.dds"
+	priority = 100
+
+	lawgroup_citizenship = {
+		law_multicultural = strongly_disapprove
+		law_ethnostate = strongly_disapprove
+		law_national_supremacy = disapprove
+		law_racial_segregation = neutral
+		law_cultural_exclusion = approve
+		law_subjecthood = strongly_disapprove
+		law_strat_aristo = strongly_disapprove
+		law_state_service_aristo = disapprove
+		law_middling_sort_represented = approve
+	}
+
+	lawgroup_internal_security = {
+		law_national_guard = neutral
+		law_no_home_affairs = neutral
+		law_secret_police = disapprove
+		law_courts_and_sovereign_councils = approve
+	}
+
+	lawgroup_free_speech = {
+		law_protected_speech = strongly_approve
+		law_right_of_assembly = approve
+		law_censorship = neutral
+		law_outlawed_dissent = disapprove
+		law_lese_majeste = neutral
+	}
+}
+
+ideology_egalitarian_modern = {
+	icon = "gfx/interface/icons/ideology_icons/egalitarian.dds"
+	priority = 100
+
+	lawgroup_caste_hegemony = {
+		law_hindu_caste_enforced = strongly_disapprove
+		law_hindu_caste_codified = strongly_disapprove
+		law_hindu_caste_not_enforced = neutral
+		law_affirmative_action = approve
+	}
+
+	lawgroup_edo_social_system = {
+		law_strict_edo_system = strongly_disapprove
+		law_intermediate_edo_system = disapprove
+		law_lax_edo_system = strongly_approve
+	}
+
+	lawgroup_education_system = {
+		law_public_schools = approve
+		law_private_schools = disapprove
+		law_religious_schools = neutral
+		law_no_schools = disapprove
+	}
+
+	lawgroup_free_speech = {
+		law_protected_speech = strongly_approve
+		law_right_of_assembly = approve
+		law_censorship = neutral
+		law_outlawed_dissent = disapprove
+		law_lese_majeste = neutral
+	}
+}

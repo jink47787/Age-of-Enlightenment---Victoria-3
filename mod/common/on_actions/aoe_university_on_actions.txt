@@ -1,0 +1,94 @@
+﻿# University curriculum (pmg_aoe_curriculum). Hooks onto vanilla on-actions without replacing them.
+# The state stores the university's curriculum as a number in aoe_curriculum_var (no variable = General Curriculum):
+#   0 General, 1 Theological, 2 Military Engineering, 3 Officer Commission, 4 Scientific, 5 Cameral.
+# When any production method of a university changes and the curriculum number differs from the stored one,
+# the state gets aoe_curriculum_reorganization (-50% university throughput) for 15 years, restarting if it
+# already had it, and the owner's Curriculum Upheaval is recounted. Changes in the other university groups
+# leave the number unchanged and cost nothing.
+
+on_production_method_changed = {
+	on_actions = {
+		aoe_curriculum_changed_on_action
+	}
+}
+
+on_monthly_pulse_country = {
+	on_actions = {
+		aoe_curriculum_upheaval_monthly_on_action
+	}
+}
+
+# Root = Building
+aoe_curriculum_changed_on_action = {
+	trigger = {
+		is_building_type = building_university
+	}
+	effect = {
+		if = {
+			limit = { has_active_production_method = pm_aoe_theological_curriculum }
+			set_local_variable = { name = aoe_curriculum_now value = 1 }
+		}
+		else_if = {
+			limit = { has_active_production_method = pm_aoe_military_engineering_curriculum }
+			set_local_variable = { name = aoe_curriculum_now value = 2 }
+		}
+		else_if = {
+			limit = { has_active_production_method = pm_aoe_officer_commission }
+			set_local_variable = { name = aoe_curriculum_now value = 3 }
+		}
+		else_if = {
+			limit = { has_active_production_method = pm_aoe_scientific_curriculum }
+			set_local_variable = { name = aoe_curriculum_now value = 4 }
+		}
+		else_if = {
+			limit = { has_active_production_method = pm_aoe_cameral_curriculum }
+			set_local_variable = { name = aoe_curriculum_now value = 5 }
+		}
+		else = {
+			set_local_variable = { name = aoe_curriculum_now value = 0 }
+		}
+
+		state = {
+			if = {
+				limit = { has_variable = aoe_curriculum_var }
+				set_local_variable = { name = aoe_curriculum_old value = var:aoe_curriculum_var }
+			}
+			else = {
+				set_local_variable = { name = aoe_curriculum_old value = 0 }
+			}
+		}
+
+		if = {
+			limit = {
+				NOT = { local_var:aoe_curriculum_now = local_var:aoe_curriculum_old }
+			}
+			state = {
+				set_variable = { name = aoe_curriculum_var value = local_var:aoe_curriculum_now }
+				if = {
+					limit = { has_modifier = aoe_curriculum_reorganization }
+					remove_modifier = aoe_curriculum_reorganization
+				}
+				add_modifier = {
+					name = aoe_curriculum_reorganization
+					months = 180 # 15 years
+				}
+			}
+			owner = {
+				aoe_update_curriculum_upheaval_effect = yes
+			}
+		}
+	}
+}
+
+# Root = Country. Recounts Curriculum Upheaval so it shrinks as reorganizations run out.
+aoe_curriculum_upheaval_monthly_on_action = {
+	trigger = {
+		OR = {
+			has_modifier = aoe_curriculum_upheaval
+			any_scope_state = { has_modifier = aoe_curriculum_reorganization }
+		}
+	}
+	effect = {
+		aoe_update_curriculum_upheaval_effect = yes
+	}
+}

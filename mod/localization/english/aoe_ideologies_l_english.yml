@@ -1,0 +1,31 @@
+﻿l_english:
+ # Age of Enlightenment character ideologies
+ ideology_aoe_parliamentarian: "Parliamentarian"
+ ideology_aoe_parliamentarian_desc: "#lore Estates constitutionalism: English Parliament after 1688, Sweden's Age of Liberty (1719–72) where the Riksdag's Secret Committee ran foreign policy; ministers answer to the estates.#!"
+
+ ideology_aoe_cameralist: "Cameralist"
+ ideology_aoe_cameralist_desc: "#lore Cameral science as state economics: Justi's Staatswirthschaft (1755), Sonnenfels; princely revenue from taxes on all subjects, state-licensed manufactures outside the guilds (Reichszunftordnung 1731), grain magazines and price regulation, Peuplierung (settling Huguenots and Salzburgers).#!"
+
+ ideology_aoe_physiocrat: "Physiocrat"
+ ideology_aoe_physiocrat_desc: "#lore Quesnay's Tableau économique (1758), Mirabeau, Turgot's Six Edicts (1776): land is the only source of wealth, single tax on land, free grain trade, no guilds, secure property.#!"
+
+ ideology_aoe_mercantilist: "Mercantilist"
+ ideology_aoe_mercantilist_desc: "#lore Colbertism and Thomas Mun's England's Treasure by Forraign Trade: chartered companies, royal manufactures, a battle fleet to guard trade.#!"
+
+ ideology_aoe_devout_revivalist: "Devout Revivalist"
+ ideology_aoe_devout_revivalist_desc: "#lore The 18th-century revivals in every faith: Pietism (Francke's Halle foundations), Methodism, Jansenism, Hasidism, Wahhabism; inner faith, charity schools and alms, wary of state-run churches.#!"
+
+ ideology_aoe_patrician: "Patrician"
+ ideology_aoe_patrician_desc: "#lore Urban patriciates: Dutch regents, Venetian and Genoese nobility, Hanseatic and Imperial Free City councils; trade wealth, closed councils, civic self-government.#!"
+
+ ideology_aoe_sarmatian_traditionalist: "Sarmatian Traditionalist"
+ ideology_aoe_sarmatian_traditionalist_desc: "#lore Sarmatism and the szlachta's Golden Liberty: free royal election, liberum veto, the Sejm, equality of all nobles; hostile to absolutum dominium.#!"
+
+ ideology_aoe_cabinet_statesman: "Cabinet Statesman"
+ ideology_aoe_cabinet_statesman_desc: "#lore Kabinettspolitik and the balance of power: Utrecht (1713), Kaunitz's Diplomatic Revolution (1756), Louis XV's Secret du Roi; foreign policy kept in the ruler's cabinet.#!"
+
+ ideology_aoe_philosophe: "Philosophe"
+ ideology_aoe_philosophe_desc: "#lore The Encyclopédie (1751–72), Voltaire's Treatise on Tolerance (1763), Diderot, Hume: reason over revelation, toleration, free press, secular learning.#!"
+
+ ideology_aoe_regalist: "Regalist"
+ ideology_aoe_regalist_desc: "#lore Crown control of the church: the Gallican Articles (1682), Erastianism, Febronius (1763), Josephinism, Pombal's and Charles III's expulsion of the Jesuits.#!"

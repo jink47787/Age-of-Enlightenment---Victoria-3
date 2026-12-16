@@ -12,7 +12,7 @@ geographic_region_subsaharan_africa = {
 geographic_region_north_africa_egypt = {
 	short_key = north_africa_egypt
 	strategic_regions = { sr:region_north_africa }
-	state_regions = { STATE_UPPER_EGYPT STATE_ALEXANDRIA STATE_MIDDLE_EGYPT STATE_CAIRO STATE_SINAI }
+	state_regions = { STATE_UPPER_EGYPT STATE_LOWER_EGYPT STATE_MIDDLE_EGYPT STATE_MATRUH STATE_SINAI }
 }
 
 geographic_region_south_africa = {

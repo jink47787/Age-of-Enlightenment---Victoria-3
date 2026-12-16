@@ -1,0 +1,145 @@
+﻿# Age of Enlightenment: same-name override of vanilla common/ideologies/00_rlit_ideologies.txt
+# Law stances fitted to AoE laws (proposal https://claude.ai/artifact/HqALqLqTNbpG2Am9872Qo8, 2026-12-06).
+# Re-sync with vanilla after game updates.
+
+ideology_autocratic = {
+	icon = "gfx/interface/icons/ideology_icons/tsarist.dds"
+
+	lawgroup_governance_principles = {
+		law_monarchy = strongly_approve
+		law_theocracy = neutral
+		law_presidential_republic = neutral
+		law_parliamentary_republic = neutral
+		law_corporate_state = neutral
+		law_social_monarchy = approve
+		law_council_republic = strongly_disapprove
+	}
+
+	lawgroup_distribution_of_power = {
+		law_anarchy = strongly_disapprove
+		law_universal_suffrage = strongly_disapprove
+		law_census_voting = strongly_disapprove
+		law_wealth_voting = neutral
+		law_landed_voting = neutral
+		law_technocracy = neutral
+		law_oligarchy = neutral
+		law_autocracy = strongly_approve
+		law_single_party_state = disapprove
+		law_elder_council = neutral
+	}
+}
+
+ideology_spiritual = {
+	icon = "gfx/interface/icons/ideology_icons/traditionalist.dds"
+
+	lawgroup_caste_hegemony = {
+		law_hindu_caste_enforced = strongly_disapprove
+		law_hindu_caste_codified = disapprove
+		law_hindu_caste_not_enforced = neutral
+		law_affirmative_action = approve
+	}
+
+	lawgroup_church_and_state = {
+		law_state_atheism = disapprove
+		law_total_separation = approve
+		law_freedom_of_conscience = strongly_approve
+		law_sovereign_rel_authority = neutral
+		law_cesaropapism = neutral
+	}
+
+	lawgroup_bureaucracy = {
+		law_appointed_bureaucrats = approve
+		law_elected_bureaucrats = neutral
+		law_hereditary_bureaucrats = disapprove
+		law_lifetime_appointed = neutral
+	}
+
+	lawgroup_education_system = {
+		law_public_schools = approve
+		law_private_schools = disapprove
+		law_no_schools = disapprove
+		law_religious_schools = strongly_approve
+	}
+
+	lawgroup_army_model = {
+		law_regimental_proprietor = disapprove
+		law_officer_corps_centred = disapprove
+		law_regimental_administration = disapprove
+		law_division_corps_system = disapprove
+	}
+}
+
+ideology_universalist = {
+	icon = "gfx/interface/icons/ideology_icons/humanitarism.dds"
+
+	lawgroup_citizenship = {
+		law_multicultural = neutral
+		law_ethnostate = strongly_disapprove
+		law_national_supremacy = disapprove
+		law_racial_segregation = neutral
+		law_cultural_exclusion = approve
+		law_subjecthood = strongly_disapprove
+		law_strat_aristo = strongly_disapprove
+		law_state_service_aristo = disapprove
+		law_middling_sort_represented = approve
+	}
+
+	lawgroup_internal_security = {
+		law_national_guard = neutral
+		law_no_home_affairs = neutral
+		law_secret_police = strongly_disapprove
+		law_courts_and_sovereign_councils = approve
+	}
+
+	lawgroup_free_speech = {
+		law_protected_speech = strongly_approve
+		law_right_of_assembly = approve
+		law_censorship = neutral
+		law_outlawed_dissent = disapprove
+		law_lese_majeste = neutral
+	}
+
+	lawgroup_migration = {
+		law_migration_controls = disapprove
+		law_closed_borders = strongly_disapprove
+		law_no_migration_controls = approve
+	}
+}
+
+ideology_universalist_modern = {
+	icon = "gfx/interface/icons/ideology_icons/humanitarism.dds"
+	priority = 100
+
+	lawgroup_citizenship = {
+		law_multicultural = neutral
+		law_ethnostate = strongly_disapprove
+		law_national_supremacy = disapprove
+		law_racial_segregation = neutral
+		law_cultural_exclusion = approve
+		law_subjecthood = strongly_disapprove
+		law_strat_aristo = strongly_disapprove
+		law_state_service_aristo = disapprove
+		law_middling_sort_represented = approve
+	}
+
+	lawgroup_internal_security = {
+		law_national_guard = neutral
+		law_no_home_affairs = neutral
+		law_secret_police = strongly_disapprove
+		law_courts_and_sovereign_councils = approve
+	}
+
+	lawgroup_free_speech = {
+		law_protected_speech = strongly_approve
+		law_right_of_assembly = approve
+		law_censorship = neutral
+		law_outlawed_dissent = disapprove
+		law_lese_majeste = neutral
+	}
+
+	lawgroup_migration = {
+		law_migration_controls = disapprove
+		law_closed_borders = strongly_disapprove
+		law_no_migration_controls = approve
+	}
+}

@@ -147,6 +147,17 @@
 			traits = { pious }
 		}
 	}
+	c:AVR ?= {
+		create_character = {
+			first_name = aoe_ruler_AVR_first
+			last_name = aoe_ruler_AVR_last
+			historical = yes
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { wrathful }
+		}
+	}
 	c:AWA ?= {
 		create_character = {
 			ruler = yes
@@ -735,10 +746,13 @@
 	}
 	c:GFL ?= {
 		create_character = {
+			first_name = aoe_ruler_GFL_first
+			last_name = aoe_ruler_GFL_last
+			historical = yes
 			ruler = yes
 			interest_group = ig_landowners
 			ideology = ideology_traditionalist
-			traits = { pious }
+			traits = { cautious }
 		}
 	}
 	c:GOL ?= {
@@ -772,6 +786,17 @@
 			interest_group = ig_armed_forces
 			ideology = ideology_authoritarian
 			traits = { persistent }
+		}
+	}
+	c:GUR ?= {
+		create_character = {
+			first_name = aoe_ruler_GUR_first
+			last_name = aoe_ruler_GUR_last
+			historical = yes
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { ambitious }
 		}
 	}
 	c:GZK ?= {
@@ -894,6 +919,17 @@
 			traits = { pious }
 		}
 	}
+	c:IMR ?= {
+		create_character = {
+			first_name = aoe_ruler_IMR_first
+			last_name = aoe_ruler_IMR_last
+			historical = yes
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { cautious }
+		}
+	}
 	c:IQS ?= {
 		create_character = {
 			ruler = yes
@@ -957,6 +993,18 @@
 			interest_group = ig_landowners
 			ideology = ideology_traditionalist
 			traits = { cautious }
+		}
+	}
+	c:KAK ?= {
+		create_character = {
+			first_name = aoe_ruler_KAK_first
+			last_name = aoe_ruler_KAK_last
+			historical = yes
+			ruler = yes
+			birth_date = 1643.1.1
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { ambitious }
 		}
 	}
 	c:KAL ?= {
@@ -1403,6 +1451,17 @@
 			traits = { direct }
 		}
 	}
+	c:MIG ?= {
+		create_character = {
+			first_name = aoe_ruler_MIG_first
+			last_name = aoe_ruler_MIG_last
+			historical = yes
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { direct }
+		}
+	}
 	c:MLD ?= {
 		create_character = {
 			first_name = aoe_ruler_MLD_first
@@ -1557,6 +1616,9 @@
 	}
 	c:NEJ ?= {
 		create_character = {
+			first_name = aoe_ruler_NEJ_first
+			last_name = aoe_ruler_NEJ_last
+			historical = yes
 			ruler = yes
 			interest_group = ig_landowners
 			ideology = ideology_traditionalist
@@ -2108,6 +2170,17 @@
 			traits = { tactful }
 		}
 	}
+	c:TAR ?= {
+		create_character = {
+			first_name = aoe_ruler_TAR_first
+			last_name = aoe_ruler_TAR_last
+			historical = yes
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { brave }
+		}
+	}
 	c:THC ?= {
 		create_character = {
 			first_name = aoe_ruler_THC_first
@@ -2419,6 +2492,971 @@
 			interest_group = ig_armed_forces
 			ideology = ideology_traditionalist
 			traits = { direct }
+		}
+	}
+	c:OSN ?= {
+		create_character = {
+			first_name = aoe_ruler_OSN_first
+			last_name = aoe_ruler_OSN_last
+			historical = yes
+			ruler = yes
+			birth_date = 1680.11.24
+			interest_group = ig_devout
+			ideology = ideology_theocrat
+			traits = { ambitious }
+		}
+	}
+	c:PAD ?= {
+		create_character = {
+			first_name = aoe_ruler_PAD_first
+			last_name = aoe_ruler_PAD_last
+			historical = yes
+			ruler = yes
+			birth_date = 1625.8.16
+			interest_group = ig_devout
+			ideology = ideology_theocrat
+			traits = { pious }
+		}
+	}
+	c:HEK ?= {
+		create_character = {
+			first_name = aoe_ruler_HEK_first
+			last_name = aoe_ruler_HEK_last
+			historical = yes
+			ruler = yes
+			birth_date = 1654.8.3
+			interest_group = ig_armed_forces
+			ideology = ideology_authoritarian
+			traits = { ambitious }
+		}
+	}
+	c:WLD ?= {
+		create_character = {
+			first_name = aoe_ruler_WLD_first
+			last_name = aoe_ruler_WLD_last
+			historical = yes
+			ruler = yes
+			birth_date = 1635.7.29
+			interest_group = ig_armed_forces
+			ideology = ideology_traditionalist
+			traits = { brave }
+		}
+	}
+	c:BTL ?= {
+		create_character = {
+			first_name = aoe_ruler_BTL_first
+			last_name = aoe_ruler_BTL_last
+			historical = yes
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { ambitious }
+		}
+	}
+	c:HKR ?= {
+		create_character = {
+			first_name = aoe_ruler_HKR_first
+			last_name = aoe_ruler_HKR_last
+			historical = yes
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { wrathful }
+		}
+	}
+	c:BOT ?= {
+		create_character = {
+			first_name = aoe_ruler_BOT_first
+			last_name = aoe_ruler_BOT_last
+			historical = yes
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { cautious }
+		}
+	}
+	c:BDN ?= {
+		create_character = {
+			first_name = aoe_ruler_BDN_first
+			last_name = aoe_ruler_BDN_last
+			historical = yes
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { pious }
+		}
+	}
+	c:SRN ?= {
+		create_character = {
+			first_name = aoe_ruler_SRN_first
+			last_name = aoe_ruler_SRN_last
+			historical = yes
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { reserved }
+		}
+	}
+	c:BNB ?= {
+		create_character = {
+			first_name = aoe_ruler_BNB_first
+			last_name = aoe_ruler_BNB_last
+			historical = yes
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { ambitious }
+		}
+	}
+	c:RDL ?= {
+		create_character = {
+			first_name = aoe_ruler_RDL_first
+			last_name = aoe_ruler_RDL_last
+			historical = yes
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { cautious }
+		}
+	}
+	c:MKN ?= {
+		create_character = {
+			first_name = aoe_ruler_MKN_first
+			last_name = aoe_ruler_MKN_last
+			historical = yes
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { pious }
+		}
+	}
+	c:AIR ?= {
+		create_character = {
+			first_name = aoe_ruler_AIR_first
+			last_name = aoe_ruler_AIR_last
+			historical = yes
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { wrathful }
+		}
+	}
+	c:AKW ?= {
+		create_character = {
+			first_name = aoe_ruler_AKW_first
+			last_name = aoe_ruler_AKW_last
+			historical = yes
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { reserved }
+		}
+	}
+	c:AKY ?= {
+		create_character = {
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { tactful }
+		}
+	}
+	c:ANK ?= {
+		create_character = {
+			first_name = aoe_ruler_ANK_first
+			last_name = aoe_ruler_ANK_last
+			historical = yes
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { pious }
+		}
+	}
+	c:ARD ?= {
+		create_character = {
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { charismatic }
+		}
+	}
+	c:ATM ?= {
+		create_character = {
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { pious }
+		}
+	}
+	c:BAI ?= {
+		create_character = {
+			first_name = aoe_ruler_BAI_first
+			last_name = aoe_ruler_BAI_last
+			historical = yes
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { wrathful }
+		}
+	}
+	c:BAM ?= {
+		create_character = {
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { ambitious }
+		}
+	}
+	c:BAO ?= {
+		create_character = {
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { pious }
+		}
+	}
+	c:BAU ?= {
+		create_character = {
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { ambitious }
+		}
+	}
+	c:BLI ?= {
+		create_character = {
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { charismatic }
+		}
+	}
+	c:BNA ?= {
+		create_character = {
+			first_name = aoe_ruler_BNA_first
+			last_name = aoe_ruler_BNA_last
+			historical = yes
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { cautious }
+		}
+	}
+	c:BND ?= {
+		create_character = {
+			first_name = aoe_ruler_BND_first
+			last_name = aoe_ruler_BND_last
+			historical = yes
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { wrathful }
+		}
+	}
+	c:BNY ?= {
+		create_character = {
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { cautious }
+		}
+	}
+	c:BON ?= {
+		create_character = {
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { charismatic }
+		}
+	}
+	c:BRD ?= {
+		create_character = {
+			first_name = aoe_ruler_BRD_first
+			last_name = aoe_ruler_BRD_last
+			historical = yes
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { ambitious }
+		}
+	}
+	c:BRK ?= {
+		create_character = {
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { charismatic }
+		}
+	}
+	c:BSH ?= {
+		create_character = {
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { tactful }
+		}
+	}
+	c:BTS ?= {
+		create_character = {
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { cautious }
+		}
+	}
+	c:BUG ?= {
+		create_character = {
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { brave }
+		}
+	}
+	c:DAU ?= {
+		create_character = {
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { pious }
+		}
+	}
+	c:DGB ?= {
+		create_character = {
+			first_name = aoe_ruler_DGB_first
+			last_name = aoe_ruler_DGB_last
+			historical = yes
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { tactful }
+		}
+	}
+	c:DKR ?= {
+		create_character = {
+			first_name = aoe_ruler_DKR_first
+			last_name = aoe_ruler_DKR_last
+			historical = yes
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { cautious }
+		}
+	}
+	c:ENR ?= {
+		create_character = {
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { tactful }
+		}
+	}
+	c:FHR ?= {
+		create_character = {
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { ambitious }
+		}
+	}
+	c:GJG ?= {
+		create_character = {
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { ambitious }
+		}
+	}
+	c:GMA ?= {
+		create_character = {
+			first_name = aoe_ruler_GMA_first
+			last_name = aoe_ruler_GMA_last
+			historical = yes
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { tactful }
+		}
+	}
+	c:GNJ ?= {
+		create_character = {
+			first_name = aoe_ruler_GNJ_first
+			last_name = aoe_ruler_GNJ_last
+			historical = yes
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { charismatic }
+		}
+	}
+	c:GOB ?= {
+		create_character = {
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { ambitious }
+		}
+	}
+	c:GYM ?= {
+		create_character = {
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { tactful }
+		}
+	}
+	c:IFE ?= {
+		create_character = {
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { wrathful }
+		}
+	}
+	c:IGL ?= {
+		create_character = {
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { wrathful }
+		}
+	}
+	c:IJB ?= {
+		create_character = {
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { tactful }
+		}
+	}
+	c:JLF ?= {
+		create_character = {
+			first_name = aoe_ruler_JLF_first
+			last_name = aoe_ruler_JLF_last
+			historical = yes
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { wrathful }
+		}
+	}
+	c:JUK ?= {
+		create_character = {
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { pious }
+		}
+	}
+	c:KAY ?= {
+		create_character = {
+			first_name = aoe_ruler_KAY_first
+			last_name = aoe_ruler_KAY_last
+			historical = yes
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { tactful }
+		}
+	}
+	c:KEB ?= {
+		create_character = {
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { pious }
+		}
+	}
+	c:KFA ?= {
+		create_character = {
+			first_name = aoe_ruler_KFA_first
+			last_name = aoe_ruler_KFA_last
+			historical = yes
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { pious }
+		}
+	}
+	c:KNA ?= {
+		create_character = {
+			first_name = aoe_ruler_KNA_first
+			last_name = aoe_ruler_KNA_last
+			historical = yes
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { pious }
+		}
+	}
+	c:KRG ?= {
+		create_character = {
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { wrathful }
+		}
+	}
+	c:KSJ ?= {
+		create_character = {
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { ambitious }
+		}
+	}
+	c:KTS ?= {
+		create_character = {
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { pious }
+		}
+	}
+	c:KUB ?= {
+		create_character = {
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { pious }
+		}
+	}
+	c:LBA ?= {
+		create_character = {
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { charismatic }
+		}
+	}
+	c:LDU ?= {
+		create_character = {
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { tactful }
+		}
+	}
+	c:LGO ?= {
+		create_character = {
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { pious }
+		}
+	}
+	c:LND ?= {
+		create_character = {
+			first_name = aoe_ruler_LND_first
+			last_name = aoe_ruler_LND_last
+			historical = yes
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { brave }
+		}
+	}
+	c:LOZ ?= {
+		create_character = {
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { tactful }
+		}
+	}
+	c:MMP ?= {
+		create_character = {
+			first_name = aoe_ruler_MMP_first
+			last_name = aoe_ruler_MMP_last
+			historical = yes
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { pious }
+		}
+	}
+	c:MNE ?= {
+		create_character = {
+			first_name = aoe_ruler_MNE_first
+			last_name = aoe_ruler_MNE_last
+			historical = yes
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { ambitious }
+		}
+	}
+	c:MNY ?= {
+		create_character = {
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { wrathful }
+		}
+	}
+	c:MOS ?= {
+		create_character = {
+			first_name = aoe_ruler_MOS_first
+			last_name = aoe_ruler_MOS_last
+			historical = yes
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { charismatic }
+		}
+	}
+	c:MRV ?= {
+		create_character = {
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { tactful }
+		}
+	}
+	c:MSB ?= {
+		create_character = {
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { pious }
+		}
+	}
+	c:MTM ?= {
+		create_character = {
+			first_name = aoe_ruler_MTM_first
+			last_name = aoe_ruler_MTM_last
+			historical = yes
+			ruler = yes
+			female = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { brave }
+		}
+	}
+	c:N11 ?= {
+		create_character = {
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { ambitious }
+		}
+	}
+	c:N12 ?= {
+		create_character = {
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { cautious }
+		}
+	}
+	c:N16 ?= {
+		create_character = {
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { tactful }
+		}
+	}
+	c:N1P ?= {
+		create_character = {
+			first_name = aoe_ruler_N1P_first
+			last_name = aoe_ruler_N1P_last
+			historical = yes
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { charismatic }
+		}
+	}
+	c:NUP ?= {
+		create_character = {
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { reserved }
+		}
+	}
+	c:ORU ?= {
+		create_character = {
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { brave }
+		}
+	}
+	c:PTE ?= {
+		create_character = {
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { cautious }
+		}
+	}
+	c:RWA ?= {
+		create_character = {
+			first_name = aoe_ruler_RWA_first
+			last_name = aoe_ruler_RWA_last
+			historical = yes
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { pious }
+		}
+	}
+	c:RZV ?= {
+		create_character = {
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { pious }
+		}
+	}
+	c:SLM ?= {
+		create_character = {
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { wrathful }
+		}
+	}
+	c:SNE ?= {
+		create_character = {
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { brave }
+		}
+	}
+	c:SOY ?= {
+		create_character = {
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { reserved }
+		}
+	}
+	c:TIO ?= {
+		create_character = {
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { wrathful }
+		}
+	}
+	c:TQL ?= {
+		create_character = {
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { cautious }
+		}
+	}
+	c:UND ?= {
+		create_character = {
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { charismatic }
+		}
+	}
+	c:VIY ?= {
+		create_character = {
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { ambitious }
+		}
+	}
+	c:VND ?= {
+		create_character = {
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { ambitious }
+		}
+	}
+	c:WAA ?= {
+		create_character = {
+			first_name = aoe_ruler_WAA_first
+			last_name = aoe_ruler_WAA_last
+			historical = yes
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { cautious }
+		}
+	}
+	c:WAN ?= {
+		create_character = {
+			first_name = aoe_ruler_WAN_first
+			last_name = aoe_ruler_WAN_last
+			historical = yes
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { brave }
+		}
+	}
+	c:WAS ?= {
+		create_character = {
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { reserved }
+		}
+	}
+	c:WLT ?= {
+		create_character = {
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { charismatic }
+		}
+	}
+	c:YAT ?= {
+		create_character = {
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { brave }
+		}
+	}
+	c:YKA ?= {
+		create_character = {
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { tactful }
+		}
+	}
+	c:ZAM ?= {
+		create_character = {
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { ambitious }
+		}
+	}
+	c:ZZU ?= {
+		create_character = {
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { cautious }
+		}
+	}
+	# Arabia 1700 (hand-made 2026-12-14, Mateusz's go)
+	c:HDJ ?= {
+		create_character = {
+			first_name = aoe_ruler_HDJ_first
+			last_name = aoe_ruler_HDJ_last
+			historical = yes
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			traits = { pious }
+		}
+	}
+	c:UYN ?= {
+		create_character = {
+			first_name = aoe_ruler_UYN_first
+			last_name = aoe_ruler_UYN_last
+			historical = yes
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+		}
+	}
+	c:DRM ?= {
+		create_character = {
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+		}
+	}
+	c:RYD ?= {
+		create_character = {
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+		}
+	}
+	c:MNF ?= {
+		create_character = {
+			first_name = aoe_ruler_MNF_first
+			last_name = aoe_ruler_MNF_last
+			historical = yes
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+		}
+	}
+	c:KHJ ?= {
+		create_character = {
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+		}
+	}
+	c:HRM ?= {
+		create_character = {
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+		}
+	}
+	c:SDR ?= {
+		create_character = {
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+		}
+	}
+	c:WSM ?= {
+		create_character = {
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+		}
+	}
+	c:BYD ?= {
+		create_character = {
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+		}
+	}
+	c:UNZ ?= {
+		create_character = {
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+		}
+	}
+	c:RSS ?= {
+		create_character = {
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+		}
+	}
+	c:HRQ ?= {
+		create_character = {
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+		}
+	}
+	c:HWT ?= {
+		create_character = {
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+		}
+	}
+	c:AFL ?= {
+		create_character = {
+			ruler = yes
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
 		}
 	}
 }

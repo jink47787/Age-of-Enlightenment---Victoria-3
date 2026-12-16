@@ -2,7 +2,8 @@
 # Each is an exact copy of vanilla's law (common/laws/01_trade_policy.txt) with REPLACE: and
 # is_visible = { always = no }. They stay defined because vanilla scripts and the two AoE
 # mercantilism variants (00_aoe_trade_policy.txt, parent = law_mercantilism) refer to them.
-# Protectionism and Isolationism (with Canton System and Sakoku) are not touched.
+# Protectionism and Sakoku are not touched. Isolationism and Canton System are copied at the end
+# (still visible) only to point s:STATE_GUANGDONG, which AoE's map lacks, at s:STATE_EAST_CANTON.
 # The file name starts with 99_ so it loads after vanilla's 01_trade_policy.txt.
 
 REPLACE:law_mercantilism = {
@@ -118,6 +119,138 @@ REPLACE:law_free_trade = {
 				has_law_or_variant = law_type:law_isolationism
 			}
 			add = 1000
+		}
+	}
+}
+
+
+# Not hidden: vanilla Isolationism and Canton System, copied only to point s:STATE_GUANGDONG
+# (not on AoE's map) at s:STATE_EAST_CANTON (Canton/Guangzhou).
+REPLACE:law_isolationism = {
+	group = lawgroup_trade_policy
+
+	icon = "gfx/interface/icons/law_icons/isolationism.dds"
+
+	progressiveness = -50
+
+	disallowing_laws = {
+		law_laissez_faire
+	}
+
+	is_visible = {
+		NOR = {
+			AND = {
+				any_primary_culture = {
+					has_discrimination_trait = heritage_han
+				}
+				any_scope_state = {
+					state_region = s:STATE_EAST_CANTON
+					is_largest_state_in_region = yes
+				}
+			}
+			AND = {
+				any_primary_culture = {
+					cu:japanese = this
+				}
+				s:STATE_KYUSHU ?= {
+					any_scope_state = {
+						owner ?= ROOT
+						is_largest_state_in_region = yes
+					}
+				}
+			}
+		}
+	}
+
+	modifier = {
+		country_authority_mult = 0.5
+		state_tax_capacity_mult = 0.25
+		country_tech_spread_mult = -0.15
+
+		country_leverage_resistance_mult = 1.0
+		country_support_separatism_resistance_mult = 0.5
+
+		country_disallow_trade_bool = yes
+	}
+
+	ai_will_do = {
+		OR = {
+			has_journal_entry = je_gyojo_shinwon
+			ruler = {
+				OR = {
+					has_ideology = ideology:ideology_traditionalist
+					has_ideology = ideology:ideology_vanguardist
+				}
+			}
+		}
+	}
+
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+	}
+}
+
+REPLACE:law_canton_system = {
+	group = lawgroup_trade_policy
+	parent = law_isolationism # Inherits ideological stances from parent
+
+	icon = "gfx/interface/icons/law_icons/isolationism.dds"
+
+	progressiveness = -50
+
+	requires_law_or = {
+		law_traditionalism
+	}
+
+	is_visible = {
+		any_primary_culture = {
+			has_discrimination_trait = heritage_han
+		}
+		any_scope_state = {
+			state_region = s:STATE_EAST_CANTON
+			is_largest_state_in_region = yes
+		}
+	}
+
+	modifier = {
+		country_authority_mult = 0.25
+		state_tax_capacity_mult = 0.15
+		country_tech_spread_mult = -0.10
+		state_trade_capacity_mult = -0.25
+		state_tariff_import_add = 0.50
+		state_tariff_export_add = 0.50
+		state_subvention_export_add = 0.20
+		state_subvention_import_add = 0.20
+
+		country_leverage_resistance_mult = 0.75
+
+		country_disallow_trade_outside_canton_bool = yes
+		state_trade_center_max_limit_add = 50
+	}
+
+	ai_will_do = {
+		OR = {
+			has_journal_entry = je_gyojo_shinwon
+			ruler = {
+				OR = {
+					has_ideology = ideology:ideology_traditionalist
+					has_ideology = ideology:ideology_vanguardist
+				}
+			}
+		}
+	}
+
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
 		}
 	}
 }

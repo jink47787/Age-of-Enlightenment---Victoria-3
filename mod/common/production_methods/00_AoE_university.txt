@@ -1,0 +1,115 @@
+﻿############ UNIVERSITY: CURRICULUM (pmg_aoe_curriculum)
+# General Curriculum is the default. Every other curriculum is unlocked by a Schooling law (no tech), adds
+# +10% Schooling institution cost per university level (like the barracks' Army Model cost), and gives a
+# bonus per level scaled by staffing. Officer Commission / Military Engineering also multiply officer qualifications
+# in their state by 1.5 / 1.25 (common/pop_types/officers.txt).
+# Changing curriculum: common/on_actions/aoe_university_on_actions.txt gives the state -50% university
+# throughput for 15 years and the country +1% ahead-of-time research penalty per reorganizing university.
+# Icons are placeholder copies of vanilla icons.
+
+pm_aoe_general_curriculum = {
+	texture = "gfx/interface/icons/production_method_icons/aoe_general_curriculum.dds"
+	is_default = yes
+}
+
+pm_aoe_theological_curriculum = {
+	texture = "gfx/interface/icons/production_method_icons/aoe_theological_curriculum.dds"
+
+	unlocking_laws = {
+		law_ecclesiastical_universities
+	}
+
+	country_modifiers = {
+		workforce_scaled = {
+			country_clergymen_pol_str_mult = 0.05
+			country_society_tech_research_speed_mult = 0.01
+		}
+		level_scaled = {
+			country_institution_cost_institution_schools_mult = 0.1
+		}
+	}
+}
+
+pm_aoe_military_engineering_curriculum = {
+	texture = "gfx/interface/icons/production_method_icons/aoe_military_engineering_curriculum.dds"
+
+	unlocking_laws = {
+		law_state_sponsored_universities
+		law_national_curriculum
+	}
+
+	state_modifiers = {
+		unscaled = {
+			state_aoe_officer_qualifications_mult = 0.25 # display only, see common/pop_types/officers.txt
+		}
+	}
+
+	country_modifiers = {
+		workforce_scaled = {
+			country_military_tech_research_speed_mult = 0.01
+		}
+		level_scaled = {
+			country_institution_cost_institution_schools_mult = 0.1
+		}
+	}
+}
+
+pm_aoe_officer_commission = {
+	texture = "gfx/interface/icons/production_method_icons/aoe_officer_commission.dds"
+
+	unlocking_laws = {
+		law_state_sponsored_universities
+		law_national_curriculum
+	}
+
+	state_modifiers = {
+		unscaled = {
+			state_aoe_officer_qualifications_mult = 0.5 # display only, see common/pop_types/officers.txt
+		}
+	}
+
+	country_modifiers = {
+		workforce_scaled = {
+			country_military_tech_research_speed_mult = 0.005
+		}
+		level_scaled = {
+			country_institution_cost_institution_schools_mult = 0.1
+		}
+	}
+}
+
+pm_aoe_scientific_curriculum = {
+	texture = "gfx/interface/icons/production_method_icons/aoe_scientific_curriculum.dds"
+
+	unlocking_laws = {
+		law_state_sponsored_universities
+		law_national_curriculum
+	}
+
+	country_modifiers = {
+		workforce_scaled = {
+			country_production_tech_research_speed_mult = 0.01
+		}
+		level_scaled = {
+			country_institution_cost_institution_schools_mult = 0.1
+		}
+	}
+}
+
+pm_aoe_cameral_curriculum = {
+	texture = "gfx/interface/icons/production_method_icons/aoe_cameral_curriculum.dds"
+
+	unlocking_laws = {
+		law_state_sponsored_universities
+		law_national_curriculum
+	}
+
+	country_modifiers = {
+		workforce_scaled = {
+			country_society_tech_research_speed_mult = 0.01
+		}
+		level_scaled = {
+			country_institution_cost_institution_schools_mult = 0.1
+		}
+	}
+}

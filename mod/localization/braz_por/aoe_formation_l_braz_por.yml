@@ -1,0 +1,59 @@
+﻿l_braz_por:
+ # AoE country formations (common/journal_entries/aoe_formation_journal_entries.txt, events/aoe_formation_events.txt)
+ # Texts from AoE Remake (Vic2 SP): decisions king_in_prussia, unite_great_britain, declere_russian_empire; event 1740009
+
+ je_group_aoe_prussia: "The Prussian Crown"
+ je_aoe_kingdom_in_prussia: "The King in Prussia"
+ je_aoe_kingdom_in_prussia_reason: "On 18 January 1701, Frederick William's son, Elector Frederick III, upgraded Prussia from a duchy to a kingdom and crowned himself King Frederick I. In the Crown Treaty of 16 November 1700, Leopold I, Emperor of the Holy Roman Empire, allowed Frederick only to title himself “King in Prussia”, not “King of Prussia”. The state of Brandenburg-Prussia became commonly known as “Prussia”, although most of its territory, in Brandenburg, Pomerania and western Germany, lay outside Prussia proper."
+ je_aoe_kingdom_in_prussia_completed_desc: "The Elector of Brandenburg has been crowned King in Prussia, and Brandenburg-Prussia is now the Kingdom of Prussia."
+ je_aoe_kingdom_in_prussia_crown_tt: "The Emperor in Vienna has consented to a royal crown in Prussia"
+ je_aoe_kingdom_in_prussia_annex_dpr_tt: "We have annexed Ducal Prussia and hold East Prussia"
+ je_aoe_kingdom_in_prussia_ask_austria_button: "Seek the Emperor's Consent"
+ je_aoe_kingdom_in_prussia_ask_austria_button_desc: "Ask our Austrian ally to recognise a royal crown in Prussia. If the Emperor agrees, Ducal Prussia is joined to our lands and we will owe Austria an obligation."
+ je_aoe_kingdom_in_prussia_allied_austria_tt: "We are allied with Austria"
+ je_aoe_kingdom_in_prussia_ask_austria_cooldown_tt: "We have not asked Austria within the last 10 years"
+
+ je_aoe_acts_of_union: "Enact the Acts of Union"
+ je_aoe_acts_of_union_reason: "With the final uniting of the island of Great Britain a new era for her people can begin. Under the stalwart and Protestant leadership of our monarch, we shall know no fear or disunity. The Scottish regiments have already joined the English army and the first imperial profits for Scottish merchants are on their way across the Atlantic. The world had best remember the Union flag, for they shall be seeing a great deal more of it on every continent. The kingdoms of Scotland and England are figments of the past, consigned to dusty tomes. The future shall be written by the two as one!"
+ je_aoe_acts_of_union_completed_desc: "The kingdoms of England and Scotland have been united as the Kingdom of Great Britain."
+
+ aoe_formation.1.t: "The Prussian Union"
+ aoe_formation.1.d: "In return for an alliance against France in the War of the Spanish Succession, the Great Elector's son, Frederick III, was allowed to elevate Prussia to a kingdom in the Crown Treaty of 16 November 1700. Frederick crowned himself “King in Prussia” as Frederick I on 18 January 1701. Legally, no kingdoms could exist in the Holy Roman Empire except for Bohemia. However, Frederick took the line that since Prussia had never been part of the empire and the Hohenzollerns were fully sovereign over it, he could elevate Prussia to a kingdom."
+ aoe_formation.1.f: "Suum cuique."
+ aoe_formation.1.a: "Long live the King in Prussia!"
+
+ aoe_formation.2.t: "The Acts of Union"
+ aoe_formation.2.d: "With the final uniting of the island of Great Britain a new era for her people can begin. Under the stalwart and Protestant leadership of our monarch, we shall know no fear or disunity. The Scottish regiments have already joined the English army and the first imperial profits for Scottish merchants are on their way across the Atlantic. The world had best remember the Union flag, for they shall be seeing a great deal more of it on every continent. The kingdoms of Scotland and England are figments of the past, consigned to dusty tomes. The future shall be written by the two as one!"
+ aoe_formation.2.f: "One kingdom, by the name of Great Britain."
+ aoe_formation.2.a: "The two as one!"
+
+ aoe_formation.3.t: "A Crown for Brandenburg"
+ aoe_formation.3.d: "Our ally [SCOPE.sCharacter('aoe_prussia_requester_ruler').GetFullName] of [SCOPE.sCountry('aoe_prussia_requester').GetNameNoFormatting] asks us to recognise a royal crown in Prussia, a land that lies outside the Empire. In return, [SCOPE.sCountry('aoe_prussia_requester').GetNameNoFormatting] would stand in our debt."
+ aoe_formation.3.f: "A King in Prussia, but not of Prussia."
+ aoe_formation.3.a: "Let him be King in Prussia."
+ aoe_formation.3.b: "There shall be no new kings in the Empire."
+
+ aoe_formation.4.t: "The Crown Treaty"
+ aoe_formation.4.d: "The Emperor has agreed to recognise a royal crown in Prussia, and Ducal Prussia is now joined to our lands. In exchange, we have pledged our support to Austria, and we now owe Vienna an obligation."
+ aoe_formation.4.f: "The way to the coronation in Königsberg lies open."
+ aoe_formation.4.a: "A crown is worth the price."
+
+ aoe_formation.5.t: "The Emperor Refuses"
+ aoe_formation.5.d: "Vienna has refused to recognise a royal crown in Prussia. We may ask again in ten years' time."
+ aoe_formation.5.f: "Patience, and the next war, may change the Emperor's mind."
+ aoe_formation.5.a: "We will ask again."
+
+ aoe_kingdom_in_prussia_prestige: "King in Prussia"
+ aoe_acts_of_union_prestige: "Acts of Union"
+
+ je_aoe_russian_empire: "The Emperor and Autocrat of All Russia"
+ je_aoe_russian_empire_reason: "For far too long the other powers of Europe have considered us weak, not worth attention on the stage which is the world. We must show them that we are no backwater, rundown principality but a proper Empire. We must demonstrate our power through strength and superiority!"
+ je_aoe_russian_empire_completed_desc: "Russia has been proclaimed an Empire."
+ je_aoe_russian_empire_effect_tt: "Our country will be known as the #v Russian Empire#! while we remain a monarchy, and our map colour becomes a darker green."
+ dyn_c_aoe_russian_empire: "Russian Empire"
+ dyn_c_aoe_russian_empire_adj: "Russian"
+
+ aoe_formation.6.t: "The Emperor and Autocrat of All Russia"
+ aoe_formation.6.d: "For far too long the other powers of Europe have considered us weak, not worth attention on the stage which is the world. Now we have shown them that we are no backwater, rundown principality but a proper Empire, and Europe must reckon with the Russian Empire."
+ aoe_formation.6.f: "A window on Europe has been opened."
+ aoe_formation.6.a: "Long live the Empire!"

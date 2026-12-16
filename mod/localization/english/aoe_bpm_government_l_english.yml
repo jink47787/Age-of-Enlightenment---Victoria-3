@@ -27,6 +27,9 @@
  bpm_hog_title_default_speaker_of_the_house:0 "Speaker of the House"
  bpm_hog_title_default_secretary_of_state:0 "Secretary of State"
  bpm_hog_title_default_moi:0 "Minister of the Interior"
+ aoe_bpm_hog_title_plc:0 "Grand Chancellor"
+ aoe_bpm_hog_title_swe_autocracy:0 "President of Chancery"
+ aoe_bpm_hog_title_swe:0 "Lord High Chancellor"
 
  # CHARACTER ROLES
  bpm_character_role_hog:0 "[Concept('concept_bpm_head_of_government', Character.GetCountry.GetCustom('bpm_hog_title_country_spec'))]"

@@ -57,7 +57,7 @@ effect_starting_politics_traditional = {
 	}
 	else = {
 		activate_law = law_type:law_monarchy
-		activate_law = law_type:law_courts_and_sovereign_councils
+		activate_law = law_type:law_no_home_affairs # Decentralized
 		activate_law = law_type:law_lese_majeste
 		activate_law = law_type:law_medium_land_tax
 		activate_law = law_type:law_light_mercantilism

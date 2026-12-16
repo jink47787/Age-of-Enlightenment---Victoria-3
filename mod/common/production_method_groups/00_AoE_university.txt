@@ -1,0 +1,13 @@
+﻿pmg_aoe_curriculum = {
+	texture = "gfx/interface/icons/generic_icons/mixed_icon_base.dds"
+	ai_selection = most_productive
+
+	production_methods = {
+		pm_aoe_general_curriculum
+		pm_aoe_theological_curriculum
+		pm_aoe_military_engineering_curriculum
+		pm_aoe_officer_commission
+		pm_aoe_scientific_curriculum
+		pm_aoe_cameral_curriculum
+	}
+}

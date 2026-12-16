@@ -1,0 +1,44 @@
+﻿# Starting ports: AoE's 1700 history has no ports, so every state cut off by land from its market capital
+# is isolated (no trade). At game start, give a level 1 port to:
+#   1. every country's capital state, if coastal and without a port;
+#   2. every coastal state without a port that is isolated from its market.
+# Hooks onto vanilla's on_game_started without replacing it.
+
+on_game_started = {
+	on_actions = { aoe_on_game_started_ports }
+}
+
+# No root scope
+aoe_on_game_started_ports = {
+	effect = {
+		every_country = {
+			capital ?= {
+				if = {
+					limit = {
+						is_coastal = yes
+						NOT = { has_building = building_port }
+					}
+					create_building = {
+						building = building_port
+						level = 1
+						reserves = 1
+						activate_production_methods = { pm_basic_port }
+					}
+				}
+			}
+			every_scope_state = {
+				limit = {
+					is_coastal = yes
+					is_isolated_from_market = yes
+					NOT = { has_building = building_port }
+				}
+				create_building = {
+					building = building_port
+					level = 1
+					reserves = 1
+					activate_production_methods = { pm_basic_port }
+				}
+			}
+		}
+	}
+}

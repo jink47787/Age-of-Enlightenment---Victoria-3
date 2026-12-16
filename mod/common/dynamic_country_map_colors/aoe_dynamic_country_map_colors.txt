@@ -1,0 +1,22 @@
+﻿# AoE dynamic map colours, from AoE Remake (Vic2 SP); colours in common/named_colors/aoe_named_colors.txt
+
+aoe_russian_empire = { # after je_aoe_russian_empire (SP RUS colour)
+	color = "aoe_russian_empire_green"
+
+	possible = {
+		exists = c:RUS
+		c:RUS ?= THIS
+		has_variable = aoe_russian_empire_proclaimed
+		country_has_monarchy_law = yes
+	}
+}
+
+aoe_swedish_absolutism = { # SP absolute_monarchy colour; otherwise the base colour 0 127 229
+	color = "aoe_swedish_absolutist_blue"
+
+	possible = {
+		exists = c:SWE
+		c:SWE ?= THIS
+		aoe_absolutist_monarchy = yes
+	}
+}

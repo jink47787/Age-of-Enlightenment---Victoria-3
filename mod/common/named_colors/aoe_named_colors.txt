@@ -1,0 +1,4 @@
+﻿colors = {
+	aoe_russian_empire_green = rgb { 0 0.337 0.247 }	# SP RUS 0 86 63
+	aoe_swedish_absolutist_blue = rgb { 0 0.416 0.655 }	# SP SWE absolute_monarchy 0 106 167
+}

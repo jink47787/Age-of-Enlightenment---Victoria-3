@@ -437,6 +437,8 @@ gov_aoe_prince_bishopric = {
 			c:MUN ?= this # Munster
 			c:WUL ?= this # Wurzburg
 			c:FUL ?= this # Fulda
+			c:OSN ?= this # Osnabrück
+			c:PAD ?= this # Paderborn
 		}
 	}
 

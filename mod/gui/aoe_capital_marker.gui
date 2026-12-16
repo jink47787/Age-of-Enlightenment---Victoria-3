@@ -1,0 +1,51 @@
+﻿# AoE: textures for the capital name tab on the map only.
+# Used by the "### capital cities" block in gui/map_markers.gui.
+# Copies of vanilla's colored_panel / colored_panel_dark templates, pointing at aoe_ textures.
+
+template aoe_capital_panel
+{
+	texture = "gfx/interface/map_markers/aoe_capital_panel.dds"
+	texture_density = 2
+	spriteborder = { 10 10 }
+	spriteType = Corneredtiled
+
+	icon = {
+		name = "shading"
+		texture = "gfx/interface/map_markers/aoe_capital_panel_shading.dds"
+		spriteType = Corneredstretched
+		spriteborder = { 0 0 }
+		size = { 100% 100% }
+		alpha = 0.75
+
+		modify_texture = {
+			texture = "gfx/interface/map_markers/aoe_capital_panel.dds"
+			texture_density = 2
+			spriteType = Corneredtiled
+			spriteborder = { 10 10 }
+			blend_mode = alphamultiply
+		}
+	}
+
+	icon = {
+		name = "texture"
+		texture = "gfx/interface/map_markers/aoe_capital_panel_texture.dds"
+		size = { 100% 100% }
+		spriteType = Corneredtiled
+		spriteborder = { 0 0 }
+		alpha = 0.5
+
+		modify_texture = {
+			texture = "gfx/interface/map_markers/aoe_capital_panel.dds"
+			texture_density = 2
+			spriteType = Corneredtiled
+			spriteborder = { 10 10 }
+			blend_mode = alphamultiply
+		}
+	}
+}
+
+template aoe_capital_panel_dark
+{
+	using = aoe_capital_panel
+	texture = "gfx/interface/map_markers/aoe_capital_panel_dark.dds"
+}

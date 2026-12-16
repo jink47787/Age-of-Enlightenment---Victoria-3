@@ -324,17 +324,17 @@ lawgroup_slavery = {
 
 lawgroup_guild_system = {
 	law_group_category = human_rights
-	ideological_opinion_impact = 0.0
+	ideological_opinion_impact = 0.5
 }
 
 lawgroup_market_system = {
 	law_group_category = human_rights
-	ideological_opinion_impact = 0.0
+	ideological_opinion_impact = 0.5
 }
 
 lawgroup_property_rights = {
 	law_group_category = human_rights
-	ideological_opinion_impact = 0.0
+	ideological_opinion_impact = 0.5
 }
 
 #lawgroup_labour_associations = {

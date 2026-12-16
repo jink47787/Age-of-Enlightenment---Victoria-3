@@ -1,0 +1,30 @@
+﻿# AoE custom journal entry widgets
+
+flowcontainer = {
+	name = "aoe_je_widget_ruler_with_illustration"
+	ignoreinvisible = yes
+	parentanchor = hcenter
+	direction = vertical
+	spacing = 5
+
+	# Group illustration at vanilla's own header size (560x120), so the
+	# centercrop fit shows it as vanilla JEs do, then the ruler below it
+	widget = {
+		size = { 560 120 }
+		parentanchor = hcenter
+		visible = "[JournalEntry.GetType.GetGroup.HasIllustration]"
+
+		background = {
+			texture = "[JournalEntry.GetType.GetGroup.GetIllustration]"
+			using = top_illu_properties
+			alpha = 0.65
+		}
+	}
+
+	widget = {
+		size = { 275 250 }
+		parentanchor = hcenter
+
+		je_widget_ruler_large_type = {}
+	}
+}

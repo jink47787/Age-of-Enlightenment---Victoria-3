@@ -72,23 +72,33 @@
 		}
 	}
 	s:STATE_AKMOLINSK = {
+		region_state:BSK = {
+			create_pop = { culture = bashkir religion = sunni size = 4000 }
+		}
 		region_state:KAZ = {
-			create_pop = { culture = kazak religion = sunni size = 230908 }
-			create_pop = { culture = russian religion = orthodox size = 12000 }
+			create_pop = { culture = kazak religion = sunni size = 220000 }
+		}
+		region_state:RUS = {
+			create_pop = { culture = russian religion = orthodox size = 6000 }
 		}
 	}
 	s:STATE_ALAY = {
 		region_state:BUK = {
 			create_pop = { culture = kirgiz religion = sunni size = 291388 }
-			create_pop = { culture = uzbek religion = sunni size = 173984 }
+			create_pop = { culture = uzbek religion = sunni size = 113984 }
 			create_pop = { culture = uighur religion = sunni size = 32000 }
-			create_pop = { culture = kazak religion = sunni size = 28000 }
-			create_pop = { culture = tajik religion = sunni size = 7140 }
+			create_pop = { culture = kazak religion = sunni size = 3000 }
+			create_pop = { culture = tajik religion = sunni size = 2140 }
 		}
 		region_state:DZN = {
 			create_pop = { culture = kirgiz religion = animist size = 20100 }
 			create_pop = { culture = kazak religion = sunni size = 20000 }
 			create_pop = { culture = kirgiz religion = sunni size = 16300 }
+		}
+		region_state:KAZ = {
+			create_pop = { culture = uzbek religion = sunni size = 60000 }
+			create_pop = { culture = kazak religion = sunni size = 25000 }
+			create_pop = { culture = tajik religion = sunni size = 5000 }
 		}
 	}
 	s:STATE_ALBANIA = {
@@ -136,19 +146,20 @@
 			create_pop = { culture = albanian religion = shiite size = 272 }
 		}
 	}
-	s:STATE_ALEXANDRIA = {
+	s:STATE_LOWER_EGYPT = {
 		region_state:TUR = {
-			create_pop = { culture = misri religion = sunni size = 916197 }
-			create_pop = { culture = circassian religion = sunni size = 59027 }
-			create_pop = { culture = greek religion = orthodox size = 54136 }
-			create_pop = { culture = bedouin religion = sunni size = 49182 }
-			create_pop = { culture = misri religion = oriental_orthodox size = 39978 }
-			create_pop = { culture = maghrebi religion = sunni size = 37627 }
-			create_pop = { pop_type = slaves culture = sudanese religion = animist size = 22017 }
-			create_pop = { pop_type = slaves culture = misri religion = oriental_orthodox size = 10197 }
-			create_pop = { culture = misri religion = catholic size = 7668 }
-			create_pop = { culture = sephardic religion = jewish size = 3609 }
-			create_pop = { pop_type = slaves culture = kanuri religion = animist size = 362 }
+			create_pop = { culture = misri religion = sunni size = 1886582 }
+			create_pop = { culture = misri religion = oriental_orthodox size = 115336 }
+			create_pop = { culture = circassian religion = sunni size = 114010 }
+			create_pop = { culture = greek religion = orthodox size = 64281 }
+			create_pop = { pop_type = slaves culture = misri religion = oriental_orthodox size = 43302 }
+			create_pop = { pop_type = slaves culture = sudanese religion = animist size = 38216 }
+			create_pop = { culture = misri religion = catholic size = 7416 }
+			create_pop = { culture = sephardic religion = jewish size = 6665 }
+			create_pop = { pop_type = slaves culture = greek religion = orthodox size = 2090 }
+			create_pop = { culture = hungarian religion = sunni size = 815 }
+			create_pop = { culture = maghrebi religion = sunni size = 763 }
+			create_pop = { culture = bedouin religion = sunni size = 501 }
 		}
 	}
 	s:STATE_ALGERIAN_INTERIOR = {
@@ -456,14 +467,16 @@
 		}
 	}
 	s:STATE_AZERBAIJAN = {
+		region_state:GZK = {
+			create_pop = { culture = dagestani religion = sunni size = 40000 }
+		}
 		region_state:PER = {
-			create_pop = { culture = azerbaijani religion = shiite size = 333188 }
+			create_pop = { culture = azerbaijani religion = shiite size = 326985 }
 			create_pop = { culture = azerbaijani religion = sunni size = 152920 }
-			create_pop = { culture = dagestani religion = sunni size = 108792 }
-			create_pop = { culture = armenian religion = orthodox size = 105408 }
+			create_pop = { culture = armenian religion = oriental_orthodox size = 105408 }
+			create_pop = { culture = dagestani religion = sunni size = 78967 }
 			create_pop = { culture = georgian religion = orthodox size = 7664 }
-			create_pop = { culture = russian religion = orthodox size = 3100 }
-			create_pop = { culture = sephardic religion = jewish size = 2860 }
+			create_pop = { culture = sephardic religion = jewish size = 2201 }
 			create_pop = { culture = caucasian_turk religion = sunni size = 176 }
 		}
 	}
@@ -650,20 +663,38 @@
 		}
 	}
 	s:STATE_BAS_CONGO = {
+		region_state:MTM = {
+			create_pop = { culture = bakongo religion = catholic size = 87700 }
+		}
 		region_state:KON = {
-			create_pop = { culture = bakongo religion = animist size = 404396 }
-			create_pop = { pop_type = slaves culture = bakongo religion = animist size = 88000 }
-			create_pop = { culture = fluvian_bantu religion = animist size = 50004 }
-			create_pop = { culture = bakongo religion = catholic size = 32000 }
-			create_pop = { pop_type = slaves culture = fluvian_bantu religion = animist size = 14000 }
+			create_pop = { culture = bakongo religion = animist size = 176943 }
+			create_pop = { pop_type = slaves culture = bakongo religion = animist size = 38504 }
+			create_pop = { culture = fluvian_bantu religion = animist size = 21879 }
+			create_pop = { culture = bakongo religion = catholic size = 14002 }
+			create_pop = { pop_type = slaves culture = fluvian_bantu religion = animist size = 6126 }
+		}
+		region_state:YKA = {
+			create_pop = { culture = bakongo religion = animist size = 605000 }
+		}
+		region_state:SOY = {
+			create_pop = { culture = bakongo religion = catholic size = 30100 }
+		}
+		region_state:BAI = {
+			create_pop = { culture = ovimbundu religion = animist size = 255900 }
+		}
+		region_state:VIY = {
+			create_pop = { culture = ovimbundu religion = animist size = 18000 }
+		}
+		region_state:KSJ = {
+			create_pop = { culture = bakongo religion = animist size = 46900 }
 		}
 		region_state:POR = {
-			create_pop = { culture = ovimbundu religion = animist size = 92800 }
-			create_pop = { culture = bakongo religion = animist size = 91200 }
-			create_pop = { culture = bakongo religion = catholic size = 60000 }
-			create_pop = { pop_type = slaves culture = bakongo religion = animist size = 48800 }
-			create_pop = { pop_type = slaves culture = ovimbundu religion = animist size = 23200 }
-			create_pop = { culture = portuguese religion = catholic size = 3200 }
+			create_pop = { culture = ovimbundu religion = animist size = 40762 }
+			create_pop = { culture = bakongo religion = animist size = 40060 }
+			create_pop = { culture = bakongo religion = catholic size = 26355 }
+			create_pop = { pop_type = slaves culture = bakongo religion = animist size = 21435 }
+			create_pop = { pop_type = slaves culture = ovimbundu religion = animist size = 10191 }
+			create_pop = { culture = portuguese religion = catholic size = 1406 }
 		}
 	}
 	s:STATE_BAYERN = {
@@ -693,9 +724,11 @@
 			create_pop = { culture = edo religion = animist size = 388400 }
 			create_pop = { pop_type = slaves culture = edo religion = animist size = 184000 }
 		}
-		region_state:N0F = {
-			create_pop = { culture = yoruba religion = animist size = 488000 }
-			create_pop = { pop_type = slaves culture = yoruba religion = animist size = 104000 }
+		region_state:IJB = {
+			create_pop = { culture = yoruba religion = animist size = 63200 }
+		}
+		region_state:IFE = {
+			create_pop = { culture = yoruba religion = animist size = 742300 }
 		}
 	}
 	s:STATE_BESSARABIA = {
@@ -803,8 +836,6 @@
 			create_pop = { culture = kanuri religion = sunni size = 400000 }
 			create_pop = { pop_type = slaves culture = kanuri religion = animist size = 124000 }
 			create_pop = { culture = tuareg religion = sunni size = 4000 }
-		}
-		region_state:N01 = {
 			create_pop = { culture = hausa religion = sunni size = 32000 }
 			create_pop = { pop_type = slaves culture = fulbe religion = animist size = 8000 }
 			create_pop = { culture = hausa religion = animist size = 7200 }
@@ -907,15 +938,22 @@
 	}
 	s:STATE_BUKHARA = {
 		region_state:BUK = {
-			create_pop = { culture = uzbek religion = sunni size = 918496 }
+			create_pop = { culture = uzbek religion = sunni size = 908496 }
 			create_pop = { culture = tajik religion = sunni size = 78908 }
 			create_pop = { culture = turkmen religion = sunni size = 49196 }
 			create_pop = { culture = mashriqi religion = sunni size = 22156 }
 			create_pop = { culture = sephardic religion = jewish size = 4924 }
 		}
 		region_state:KAZ = {
-			create_pop = { culture = kazak religion = sunni size = 172000 }
-			create_pop = { culture = uzbek religion = sunni size = 116000 }
+			create_pop = { culture = kazak religion = sunni size = 60000 }
+			create_pop = { culture = uzbek religion = sunni size = 10000 }
+		}
+		region_state:KHI = {
+			create_pop = { culture = uzbek religion = sunni size = 3000 }
+		}
+		region_state:KKP = {
+			create_pop = { culture = qaraqalpaq religion = sunni size = 100000 }
+			create_pop = { culture = kazak religion = sunni size = 10000 }
 		}
 	}
 	s:STATE_BUNDLEKHAND_CENTRAL_INDIA = {
@@ -945,17 +983,27 @@
 			create_pop = { culture = avadhi religion = sunni size = 28000 }
 		}
 	}
-	s:STATE_CAIRO = {
+	s:STATE_MATRUH = {
+		region_state:N1K = {
+			create_pop = { culture = bedouin religion = sunni size = 19966 }
+			create_pop = { culture = berber religion = sunni size = 16243 }
+			create_pop = { pop_type = slaves culture = kanuri religion = sunni size = 370 }
+			create_pop = { pop_type = slaves culture = sudanese religion = sunni size = 51 }
+			create_pop = { pop_type = slaves culture = sudanese religion = oriental_orthodox size = 28 }
+		}
 		region_state:TUR = {
-			create_pop = { culture = misri religion = sunni size = 1000448 }
-			create_pop = { culture = misri religion = oriental_orthodox size = 76670 }
-			create_pop = { culture = circassian religion = sunni size = 54983 }
-			create_pop = { pop_type = slaves culture = misri religion = oriental_orthodox size = 33440 }
-			create_pop = { pop_type = slaves culture = sudanese religion = animist size = 18352 }
-			create_pop = { culture = greek religion = orthodox size = 10145 }
-			create_pop = { culture = sephardic religion = jewish size = 3056 }
-			create_pop = { pop_type = slaves culture = greek religion = orthodox size = 2090 }
-			create_pop = { culture = hungarian religion = sunni size = 815 }
+			create_pop = { culture = bedouin religion = sunni size = 51810 }
+			create_pop = { culture = maghrebi religion = sunni size = 36864 }
+			create_pop = { culture = misri religion = sunni size = 30063 }
+			create_pop = { pop_type = slaves culture = sudanese religion = animist size = 2153 }
+			create_pop = { culture = berber religion = sunni size = 2124 }
+			create_pop = { culture = misri religion = oriental_orthodox size = 1312 }
+			create_pop = { pop_type = slaves culture = kanuri religion = animist size = 362 }
+			create_pop = { pop_type = slaves culture = misri religion = oriental_orthodox size = 335 }
+			create_pop = { culture = misri religion = catholic size = 252 }
+			create_pop = { pop_type = slaves culture = kanuri religion = sunni size = 48 }
+			create_pop = { pop_type = slaves culture = sudanese religion = sunni size = 7 }
+			create_pop = { pop_type = slaves culture = sudanese religion = oriental_orthodox size = 4 }
 		}
 	}
 	s:STATE_CALIFORNIA = {
@@ -965,11 +1013,9 @@
 		region_state:SHO = {
 			create_pop = { culture = paiute religion = animist size = 401 }
 		}
-		region_state:SLS = {
-			create_pop = { culture = salish religion = animist size = 760 }
-		}
 		region_state:YKT = {
 			create_pop = { culture = californian religion = animist size = 272846 }
+			create_pop = { culture = salish religion = animist size = 760 }
 		}
 	}
 	s:STATE_CAMBODIA = {
@@ -982,11 +1028,23 @@
 		}
 	}
 	s:STATE_CAMEROON = {
+		region_state:GBY = {
+			create_pop = { culture = azande religion = animist size = 337700 }
+		}
+		region_state:BAM = {
+			create_pop = { culture = equatorial_bantu religion = animist size = 121100 }
+		}
+		region_state:FNG = {
+			create_pop = { culture = fang religion = animist size = 423500 }
+		}
 		region_state:N05 = {
-			create_pop = { culture = equatorial_bantu religion = animist size = 574000 }
-			create_pop = { pop_type = slaves culture = equatorial_bantu religion = animist size = 150000 }
-			create_pop = { culture = fang religion = animist size = 126000 }
-			create_pop = { pop_type = slaves culture = fang religion = animist size = 46000 }
+			create_pop = { culture = equatorial_bantu religion = animist size = 198519 }
+			create_pop = { pop_type = slaves culture = equatorial_bantu religion = animist size = 51878 }
+			create_pop = { culture = fang religion = animist size = 43577 }
+			create_pop = { pop_type = slaves culture = fang religion = animist size = 15909 }
+		}
+		region_state:JUK = {
+			create_pop = { culture = tiv religion = animist size = 16200 }
 		}
 		region_state:POR = {
 			create_pop = { culture = equatorial_bantu religion = catholic size = 6800 }
@@ -1013,8 +1071,8 @@
 			create_pop = { culture = khoisan religion = animist size = 80000 }
 			create_pop = { culture = khoisan religion = protestant size = 76100 }
 		}
-		region_state:N2J = {
-			create_pop = { culture = khoisan religion = animist size = 12000 }
+		region_state:NAM = {
+			create_pop = { culture = khoisan religion = animist size = 36400 }
 		}
 		region_state:NET = {
 			create_pop = { culture = khoisan religion = animist size = 112000 }
@@ -1250,17 +1308,23 @@
 		}
 	}
 	s:STATE_CIRCASSIA = {
-		region_state:N0M = {
-			create_pop = { culture = circassian religion = sunni size = 383804 }
-			create_pop = { culture = caucasian_turk religion = sunni size = 33708 }
-			create_pop = { culture = ukrainian religion = orthodox size = 10020 }
-			create_pop = { culture = cossack religion = orthodox size = 8412 }
-			create_pop = { culture = oirat religion = gelugpa size = 5976 }
+		region_state:KBR = {
+			create_pop = { culture = circassian religion = sunni size = 115000 }
+			create_pop = { culture = caucasian_turk religion = sunni size = 15000 }
+			create_pop = { culture = abkhazian religion = sunni size = 10000 }
 		}
-		region_state:TUR = {
-			create_pop = { culture = circassian religion = sunni size = 95464 }
-			create_pop = { culture = caucasian_turk religion = sunni size = 19552 }
-			create_pop = { culture = greek religion = orthodox size = 7856 }
+		region_state:N0M = {
+			create_pop = { culture = circassian religion = sunni size = 358075 }
+			create_pop = { culture = caucasian_turk religion = sunni size = 47397 }
+		}
+		region_state:NGI = {
+			create_pop = { culture = caucasian_turk religion = sunni size = 45244 }
+			create_pop = { culture = circassian religion = sunni size = 12000 }
+			create_pop = { culture = oirat religion = gelugpa size = 3000 }
+		}
+		region_state:OSS = {
+			create_pop = { culture = ossetian religion = orthodox size = 8000 }
+			create_pop = { culture = ossetian religion = sunni size = 4000 }
 		}
 	}
 	s:STATE_COLORADO = {
@@ -1334,14 +1398,22 @@
 	}
 	s:STATE_CRIMEA = {
 		region_state:CRI = {
-			create_pop = { culture = crimean_tatar religion = sunni size = 322279 }
-			create_pop = { pop_type = slaves culture = ukrainian religion = orthodox size = 112500 }
-			create_pop = { culture = greek religion = orthodox size = 5499 }
-			create_pop = { culture = ashkenazi religion = jewish size = 4140 }
-			create_pop = { culture = north_german religion = catholic size = 2515 }
-			create_pop = { culture = ukrainian religion = orthodox size = 2079 }
-			create_pop = { culture = turkish religion = sunni size = 921 }
+			create_pop = { culture = crimean_tatar religion = sunni size = 248155 }
+			create_pop = { pop_type = slaves culture = ukrainian religion = orthodox size = 78750 }
+			create_pop = { culture = greek religion = orthodox size = 2200 }
+			create_pop = { culture = ashkenazi religion = jewish size = 2898 }
+			create_pop = { culture = north_german religion = catholic size = 1937 }
+			create_pop = { culture = ukrainian religion = orthodox size = 1601 }
 			create_pop = { culture = cossack religion = orthodox size = 66 }
+		}
+		region_state:TUR = {
+			create_pop = { culture = crimean_tatar religion = sunni size = 74124 }
+			create_pop = { pop_type = slaves culture = ukrainian religion = orthodox size = 33750 }
+			create_pop = { culture = greek religion = orthodox size = 3299 }
+			create_pop = { culture = ashkenazi religion = jewish size = 1242 }
+			create_pop = { culture = north_german religion = catholic size = 578 }
+			create_pop = { culture = ukrainian religion = orthodox size = 478 }
+			create_pop = { culture = turkish religion = sunni size = 921 }
 		}
 	}
 	s:STATE_CRISANA = {
@@ -1393,11 +1465,17 @@
 		}
 	}
 	s:STATE_DAGESTAN = {
-		region_state:GZK = {
-			create_pop = { culture = dagestani religion = sunni size = 57116 }
-			create_pop = { culture = chechen religion = sunni size = 26244 }
-			create_pop = { culture = caucasian_turk religion = sunni size = 7712 }
-			create_pop = { culture = sephardic religion = jewish size = 1100 }
+		region_state:AVR = {
+			create_pop = { culture = dagestani religion = sunni size = 66000 }
+			create_pop = { culture = chechen religion = sunni size = 4000 }
+		}
+		region_state:CHY = {
+			create_pop = { culture = chechen religion = sunni size = 60000 }
+		}
+		region_state:TAR = {
+			create_pop = { culture = caucasian_turk religion = sunni size = 52000 }
+			create_pop = { culture = dagestani religion = sunni size = 16000 }
+			create_pop = { culture = sephardic religion = jewish size = 2000 }
 		}
 		region_state:TRK = {
 			create_pop = { culture = cossack religion = orthodox size = 17572 }
@@ -1464,13 +1542,16 @@
 			create_pop = { culture = bedouin religion = sunni size = 12788 }
 		}
 		region_state:N0A = {
-			create_pop = { culture = nuba religion = animist size = 217344 }
-			create_pop = { culture = sudanese religion = animist size = 166840 }
-			create_pop = { culture = dinka religion = animist size = 108672 }
-			create_pop = { pop_type = slaves culture = sudanese religion = animist size = 95888 }
-			create_pop = { pop_type = slaves culture = nuba religion = animist size = 70316 }
-			create_pop = { pop_type = slaves culture = dinka religion = animist size = 70316 }
-			create_pop = { culture = dinka religion = sunni size = 44748 }
+			create_pop = { culture = nuba religion = animist size = 198039 }
+			create_pop = { culture = sudanese religion = animist size = 152021 }
+			create_pop = { culture = dinka religion = animist size = 99019 }
+			create_pop = { pop_type = slaves culture = sudanese religion = animist size = 87371 }
+			create_pop = { pop_type = slaves culture = nuba religion = animist size = 64070 }
+			create_pop = { pop_type = slaves culture = dinka religion = animist size = 64070 }
+			create_pop = { culture = dinka religion = sunni size = 40773 }
+		}
+		region_state:TQL = {
+			create_pop = { culture = nuba religion = sunni size = 46300 }
 		}
 	}
 	s:STATE_DAULATABAD = {
@@ -1555,16 +1636,40 @@
 		}
 	}
 	s:STATE_DONGOLA = {
+		region_state:BJA = {
+			create_pop = { culture = beja religion = sunni size = 169045 }
+			create_pop = { culture = bedouin religion = sunni size = 7523 }
+			create_pop = { culture = misri religion = sunni size = 1599 }
+			create_pop = { culture = sudanese religion = sunni size = 674 }
+			create_pop = { pop_type = slaves culture = sudanese religion = animist size = 353 }
+			create_pop = { pop_type = slaves culture = beja religion = animist size = 236 }
+			create_pop = { culture = misri religion = oriental_orthodox size = 198 }
+			create_pop = { pop_type = slaves culture = misri religion = oriental_orthodox size = 181 }
+			create_pop = { pop_type = slaves culture = sudanese religion = sunni size = 149 }
+			create_pop = { culture = sudanese religion = shiite size = 55 }
+			create_pop = { culture = misri religion = shiite size = 42 }
+		}
 		region_state:SUD = {
-			create_pop = { culture = bedouin religion = sunni size = 38352 }
-			create_pop = { culture = sudanese religion = sunni size = 25572 }
+			create_pop = { culture = bedouin religion = sunni size = 91457 }
+			create_pop = { culture = beja religion = sunni size = 64423 }
+			create_pop = { culture = sudanese religion = sunni size = 32744 }
+			create_pop = { pop_type = slaves culture = sudanese religion = animist size = 5190 }
+			create_pop = { pop_type = slaves culture = beja religion = animist size = 3459 }
+			create_pop = { culture = misri religion = sunni size = 566 }
+			create_pop = { culture = misri religion = oriental_orthodox size = 70 }
+			create_pop = { pop_type = slaves culture = sudanese religion = sunni size = 64 }
+			create_pop = { pop_type = slaves culture = misri religion = oriental_orthodox size = 64 }
+			create_pop = { culture = hungarian religion = sunni size = 29 }
+			create_pop = { culture = sudanese religion = shiite size = 24 }
+			create_pop = { culture = misri religion = shiite size = 15 }
+			create_pop = { culture = hungarian religion = shiite size = 4 }
 		}
 		region_state:TUR = {
-			create_pop = { culture = beja religion = sunni size = 238080 }
-			create_pop = { culture = bedouin religion = sunni size = 176804 }
-			create_pop = { culture = sudanese religion = sunni size = 26196 }
-			create_pop = { pop_type = slaves culture = sudanese religion = animist size = 19176 }
-			create_pop = { pop_type = slaves culture = beja religion = animist size = 12784 }
+			create_pop = { culture = beja religion = sunni size = 3564 }
+			create_pop = { culture = bedouin religion = sunni size = 2599 }
+			create_pop = { culture = sudanese religion = sunni size = 392 }
+			create_pop = { pop_type = slaves culture = sudanese religion = animist size = 287 }
+			create_pop = { pop_type = slaves culture = beja religion = animist size = 191 }
 		}
 	}
 	s:STATE_DOURO = {
@@ -1606,21 +1711,17 @@
 		}
 	}
 	s:STATE_EASTERN_MALI = {
+		region_state:MOS = {
+			create_pop = { culture = mossi religion = animist size = 637800 }
+		}
 		region_state:N02 = {
-			create_pop = { culture = mossi religion = animist size = 840400 }
-			create_pop = { pop_type = slaves culture = mossi religion = animist size = 288000 }
-			create_pop = { culture = mande religion = animist size = 180400 }
-			create_pop = { culture = senufo religion = animist size = 144400 }
-			create_pop = { culture = bambara religion = animist size = 112000 }
-			create_pop = { culture = dyula religion = sunni size = 94400 }
-			create_pop = { culture = mossi religion = sunni size = 88000 }
-			create_pop = { culture = fulbe religion = sunni size = 48000 }
-			create_pop = { culture = dyula religion = animist size = 28000 }
-			create_pop = { pop_type = slaves culture = senufo religion = animist size = 24000 }
-			create_pop = { pop_type = slaves culture = dyula religion = animist size = 20000 }
-			create_pop = { pop_type = slaves culture = mande religion = animist size = 20000 }
-			create_pop = { culture = senufo religion = sunni size = 12000 }
-			create_pop = { pop_type = slaves culture = bambara religion = animist size = 12000 }
+			create_pop = { culture = mossi religion = animist size = 356800 }
+		}
+		region_state:YAT = {
+			create_pop = { culture = mossi religion = animist size = 511100 }
+		}
+		region_state:GMA = {
+			create_pop = { culture = mossi religion = animist size = 252200 }
 		}
 		region_state:SEG = {
 			create_pop = { culture = bambara religion = animist size = 187700 }
@@ -1673,23 +1774,36 @@
 	}
 	s:STATE_EAST_HAUSALAND = {
 		region_state:KBO = {
-			create_pop = { culture = hausa religion = sunni size = 289004 }
-			create_pop = { culture = fulbe religion = sunni size = 50996 }
-			create_pop = { culture = hausa religion = animist size = 40796 }
-			create_pop = { pop_type = slaves culture = hausa religion = animist size = 23800 }
-			create_pop = { culture = fulbe religion = animist size = 7204 }
-			create_pop = { pop_type = slaves culture = fulbe religion = animist size = 4200 }
+			create_pop = { culture = hausa religion = sunni size = 347788 }
+			create_pop = { culture = fulbe religion = sunni size = 60538 }
+			create_pop = { culture = hausa religion = animist size = 57296 }
+			create_pop = { pop_type = slaves culture = hausa religion = animist size = 31038 }
+			create_pop = { culture = fulbe religion = animist size = 9352 }
+			create_pop = { pop_type = slaves culture = fulbe religion = animist size = 5200 }
+			create_pop = { culture = equatorial_bantu religion = animist size = 1167 }
+			create_pop = { culture = equatorial_bantu religion = sunni size = 981 }
+			create_pop = { pop_type = slaves culture = equatorial_bantu religion = animist size = 392 }
 		}
 		region_state:N01 = {
-			create_pop = { culture = hausa religion = sunni size = 1198812 }
-			create_pop = { culture = hausa religion = animist size = 336492 }
-			create_pop = { culture = fulbe religion = sunni size = 194588 }
-			create_pop = { pop_type = slaves culture = hausa religion = animist size = 147600 }
-			create_pop = { culture = fulbe religion = animist size = 43808 }
-			create_pop = { culture = equatorial_bantu religion = animist size = 23800 }
-			create_pop = { pop_type = slaves culture = fulbe religion = animist size = 20400 }
-			create_pop = { culture = equatorial_bantu religion = sunni size = 20000 }
-			create_pop = { pop_type = slaves culture = equatorial_bantu religion = animist size = 8000 }
+			create_pop = { culture = tiv religion = animist size = 160000 }
+		}
+		region_state:KTS = {
+			create_pop = { culture = hausa religion = sunni size = 320000 }
+		}
+		region_state:ZZU = {
+			create_pop = { culture = hausa religion = sunni size = 802200 }
+		}
+		region_state:KNA = {
+			create_pop = { culture = hausa religion = sunni size = 474100 }
+		}
+		region_state:ZAM = {
+			create_pop = { culture = hausa religion = sunni size = 20100 }
+		}
+		region_state:NUP = {
+			create_pop = { culture = yoruba religion = animist size = 156100 }
+		}
+		region_state:DAU = {
+			create_pop = { culture = hausa religion = sunni size = 48600 }
 		}
 	}
 	s:STATE_EAST_JAVA = {
@@ -1764,10 +1878,49 @@
 		}
 	}
 	s:STATE_EGYPTIAN_DESERT = {
+		region_state:BJA = {
+			create_pop = { culture = bedouin religion = sunni size = 1356 }
+			create_pop = { culture = misri religion = sunni size = 340 }
+			create_pop = { culture = misri religion = oriental_orthodox size = 42 }
+			create_pop = { culture = sudanese religion = sunni size = 41 }
+			create_pop = { pop_type = slaves culture = misri religion = oriental_orthodox size = 38 }
+			create_pop = { pop_type = slaves culture = sudanese religion = sunni size = 32 }
+			create_pop = { culture = sudanese religion = shiite size = 12 }
+			create_pop = { culture = misri religion = shiite size = 9 }
+		}
 		region_state:N1K = {
-			create_pop = { culture = teda religion = sunni size = 30020 }
-			create_pop = { culture = bedouin religion = sunni size = 18376 }
-			create_pop = { culture = misri religion = sunni size = 2152 }
+			create_pop = { culture = bedouin religion = sunni size = 40369 }
+			create_pop = { culture = teda religion = sunni size = 4600 }
+			create_pop = { culture = misri religion = sunni size = 916 }
+			create_pop = { culture = sudanese religion = sunni size = 487 }
+			create_pop = { pop_type = slaves culture = sudanese religion = sunni size = 392 }
+			create_pop = { culture = sudanese religion = shiite size = 139 }
+			create_pop = { culture = misri religion = oriental_orthodox size = 73 }
+			create_pop = { culture = hungarian religion = sunni size = 69 }
+			create_pop = { pop_type = slaves culture = misri religion = oriental_orthodox size = 66 }
+			create_pop = { culture = misri religion = shiite size = 15 }
+			create_pop = { culture = hungarian religion = shiite size = 10 }
+			create_pop = { pop_type = slaves culture = sudanese religion = oriental_orthodox size = 8 }
+		}
+		region_state:TUR = {
+			create_pop = { culture = misri religion = sunni size = 47002 }
+			create_pop = { culture = bedouin religion = sunni size = 17128 }
+			create_pop = { culture = misri religion = oriental_orthodox size = 5825 }
+			create_pop = { culture = hungarian religion = sunni size = 5468 }
+			create_pop = { pop_type = slaves culture = misri religion = oriental_orthodox size = 5315 }
+			create_pop = { culture = sudanese religion = sunni size = 1617 }
+			create_pop = { pop_type = slaves culture = sudanese religion = sunni size = 1266 }
+			create_pop = { culture = misri religion = shiite size = 1215 }
+			create_pop = { culture = hungarian religion = shiite size = 778 }
+			create_pop = { culture = sudanese religion = shiite size = 462 }
+			create_pop = { pop_type = slaves culture = sudanese religion = oriental_orthodox size = 6 }
+		}
+	}
+	s:STATE_LIBYAN_DESERT = {
+		region_state:N1K = {
+			create_pop = { culture = teda religion = sunni size = 25420 }
+			create_pop = { culture = bedouin religion = sunni size = 11272 }
+			create_pop = { culture = misri religion = sunni size = 1822 }
 		}
 	}
 	s:STATE_EMILIA = {
@@ -1787,15 +1940,32 @@
 		}
 	}
 	s:STATE_EQUATORIA = {
+		region_state:ANU = {
+			create_pop = { culture = luo religion = animist size = 42600 }
+		}
 		region_state:N07 = {
-			create_pop = { culture = dinka religion = animist size = 326648 }
-			create_pop = { culture = nilotic religion = animist size = 223736 }
-			create_pop = { culture = nuer religion = animist size = 139996 }
-			create_pop = { culture = equatorial_bantu religion = animist size = 104000 }
-			create_pop = { pop_type = slaves culture = dinka religion = animist size = 44748 }
-			create_pop = { pop_type = slaves culture = nuer religion = animist size = 19176 }
-			create_pop = { culture = dinka religion = sunni size = 13428 }
-			create_pop = { culture = nuer religion = sunni size = 5752 }
+			create_pop = { culture = dinka religion = animist size = 234300 }
+		}
+		region_state:FRT = {
+			create_pop = { culture = azande religion = animist size = 26900 }
+		}
+		region_state:BDA = {
+			create_pop = { culture = azande religion = animist size = 150300 }
+		}
+		region_state:SRA = {
+			create_pop = { culture = sara religion = animist size = 159600 }
+		}
+		region_state:ZND = {
+			create_pop = { culture = azande religion = animist size = 50700 }
+		}
+		region_state:BRJ = {
+			create_pop = { culture = nilotic religion = animist size = 180100 }
+		}
+		region_state:NUE = {
+			create_pop = { culture = nuer religion = animist size = 141100 }
+		}
+		region_state:NGB = {
+			create_pop = { culture = azande religion = animist size = 13600 }
 		}
 	}
 	s:STATE_ERITREA = {
@@ -1839,11 +2009,18 @@
 		}
 	}
 	s:STATE_EVENKIYSK = {
+		region_state:KET = {
+			create_pop = { culture = ugrian religion = animist size = 300 }
+		}
+		region_state:KYZ = {
+			create_pop = { culture = tuvan religion = tengri size = 800 }
+		}
 		region_state:N2A = {
-			create_pop = { culture = evenki religion = animist size = 384 }
+			create_pop = { culture = evenki religion = animist size = 4000 }
 		}
 		region_state:RUS = {
-			create_pop = { culture = evenki religion = animist size = 768 }
+			create_pop = { culture = russian religion = orthodox size = 2000 }
+			create_pop = { culture = evenki religion = animist size = 500 }
 		}
 	}
 	s:STATE_EXTREMADURA = {
@@ -1885,8 +2062,8 @@
 	}
 	s:STATE_FEZ = {
 		region_state:MOR = {
-			create_pop = { culture = maghrebi religion = sunni size = 635348 }
-			create_pop = { culture = berber religion = sunni size = 201192 }
+			create_pop = { culture = maghrebi religion = sunni size = 708484 }
+			create_pop = { culture = berber religion = sunni size = 246820 }
 			create_pop = { pop_type = slaves culture = haratin religion = animist size = 105780 }
 			create_pop = { culture = sephardic religion = jewish size = 32408 }
 			create_pop = { pop_type = slaves culture = spanish religion = catholic size = 15108 }
@@ -1957,10 +2134,14 @@
 			create_pop = { culture = kissi religion = animist size = 56000 }
 			create_pop = { culture = afro_caribbean religion = protestant size = 20000 }
 		}
+		region_state:MND = {
+			create_pop = { culture = mande religion = animist size = 57200 }
+		}
+		region_state:TMN = {
+			create_pop = { culture = kissi religion = animist size = 19100 }
+		}
 		region_state:N0B = {
-			create_pop = { culture = mande religion = sunni size = 460000 }
-			create_pop = { culture = mande religion = animist size = 196000 }
-			create_pop = { pop_type = slaves culture = mande religion = animist size = 80000 }
+			create_pop = { culture = mande religion = animist size = 9700 }
 		}
 	}
 	s:STATE_FRIESLAND = {
@@ -1971,9 +2152,14 @@
 		}
 	}
 	s:STATE_GABON = {
-		region_state:N05 = {
-			create_pop = { culture = equatorial_bantu religion = animist size = 284000 }
-			create_pop = { culture = bakongo religion = animist size = 32000 }
+		region_state:FNG = {
+			create_pop = { culture = fang religion = animist size = 135600 }
+		}
+		region_state:LGO = {
+			create_pop = { culture = bakongo religion = animist size = 101600 }
+		}
+		region_state:ORU = {
+			create_pop = { culture = equatorial_bantu religion = animist size = 65400 }
 		}
 	}
 	s:STATE_GALICH = {
@@ -2053,33 +2239,77 @@
 		}
 	}
 	s:STATE_GEORGIA = {
-		region_state:PER = {
-			create_pop = { culture = georgian religion = orthodox size = 227904 }
-			create_pop = { culture = circassian religion = orthodox size = 45644 }
-			create_pop = { culture = armenian religion = orthodox size = 39384 }
-			create_pop = { culture = chechen religion = sunni size = 14708 }
-			create_pop = { culture = azerbaijani religion = sunni size = 14324 }
-			create_pop = { culture = sephardic religion = jewish size = 1792 }
-			create_pop = { culture = persian religion = orthodox size = 1436 }
+		region_state:ABK = {
+			create_pop = { culture = abkhazian religion = orthodox size = 38000 }
+			create_pop = { culture = abkhazian religion = sunni size = 17000 }
+			create_pop = { culture = georgian religion = orthodox size = 5000 }
 		}
-		region_state:TUR = {
-			create_pop = { culture = georgian religion = orthodox size = 277980 }
-			create_pop = { culture = circassian religion = sunni size = 60868 }
-			create_pop = { culture = greek religion = orthodox size = 21124 }
-			create_pop = { culture = armenian religion = orthodox size = 17188 }
-			create_pop = { culture = circassian religion = orthodox size = 17100 }
-			create_pop = { culture = azerbaijani religion = shiite size = 4656 }
-			create_pop = { culture = turkish religion = sunni size = 4296 }
-			create_pop = { culture = sephardic religion = jewish size = 892 }
-			create_pop = { culture = gypsy religion = orthodox size = 360 }
+		region_state:GUR = {
+			create_pop = { culture = georgian religion = orthodox size = 49000 }
+			create_pop = { culture = armenian religion = oriental_orthodox size = 500 }
+			create_pop = { culture = sephardic religion = jewish size = 500 }
+		}
+		region_state:IMR = {
+			create_pop = { culture = georgian religion = orthodox size = 112000 }
+			create_pop = { culture = ossetian religion = orthodox size = 3000 }
+			create_pop = { culture = armenian religion = oriental_orthodox size = 2500 }
+			create_pop = { culture = sephardic religion = jewish size = 2500 }
+		}
+		region_state:KAK = {
+			create_pop = { culture = georgian religion = orthodox size = 140000 }
+			create_pop = { culture = ossetian religion = orthodox size = 24000 }
+			create_pop = { culture = armenian religion = oriental_orthodox size = 20000 }
+			create_pop = { culture = azerbaijani religion = shiite size = 4000 }
+			create_pop = { culture = sephardic religion = jewish size = 2000 }
+		}
+		region_state:MIG = {
+			create_pop = { culture = georgian religion = orthodox size = 80000 }
+		}
+		region_state:OSS = {
+			create_pop = { culture = ossetian religion = orthodox size = 18000 }
+			create_pop = { culture = chechen religion = sunni size = 7000 }
+		}
+		region_state:PER = {
+			create_pop = { culture = georgian religion = orthodox size = 88000 }
+			create_pop = { culture = dagestani religion = sunni size = 14000 }
+			create_pop = { culture = azerbaijani religion = shiite size = 12000 }
+			create_pop = { culture = armenian religion = oriental_orthodox size = 9000 }
+			create_pop = { culture = sephardic religion = jewish size = 2000 }
+		}
+		region_state:SVA = {
+			create_pop = { culture = georgian religion = orthodox size = 12000 }
 		}
 	}
 	s:STATE_GHANA = {
+		region_state:DKR = {
+			create_pop = { culture = akan religion = animist size = 62500 }
+		}
+		region_state:AKW = {
+			create_pop = { culture = akan religion = animist size = 28900 }
+		}
+		region_state:GNJ = {
+			create_pop = { culture = akan religion = animist size = 200700 }
+		}
+		region_state:BON = {
+			create_pop = { culture = akan religion = animist size = 40200 }
+		}
 		region_state:ASH = {
-			create_pop = { culture = akan religion = animist size = 392300 }
-			create_pop = { pop_type = slaves culture = akan religion = animist size = 68000 }
-			create_pop = { culture = mossi religion = animist size = 48000 }
-			create_pop = { pop_type = slaves culture = mossi religion = animist size = 12000 }
+			create_pop = { culture = akan religion = animist size = 55376 }
+			create_pop = { pop_type = slaves culture = akan religion = animist size = 9599 }
+			create_pop = { culture = mossi religion = animist size = 6776 }
+			create_pop = { pop_type = slaves culture = mossi religion = animist size = 1694 }
+		}
+		region_state:MMP = {
+			create_pop = { culture = mossi religion = animist size = 32600 }
+		}
+		region_state:DGB = {
+			create_pop = { culture = mossi religion = animist size = 17900 }
+		}
+		region_state:WAS = {
+			create_pop = { culture = akan religion = animist size = 8700 }
+		}
+		region_state:AKY = {
+			create_pop = { culture = akan religion = animist size = 18400 }
 		}
 		region_state:BRN = {
 			create_pop = { culture = akan religion = sunni size = 4139 }
@@ -2092,9 +2322,11 @@
 			create_pop = { culture = akan religion = animist size = 40000 }
 			create_pop = { pop_type = slaves culture = akan religion = animist size = 8000 }
 		}
+		region_state:MOS = {
+			create_pop = { culture = mossi religion = animist size = 97800 }
+		}
 		region_state:N02 = {
-			create_pop = { culture = mossi religion = animist size = 148000 }
-			create_pop = { pop_type = slaves culture = mossi religion = animist size = 12000 }
+			create_pop = { culture = mossi religion = animist size = 14500 }
 		}
 		region_state:NET = {
 			create_pop = { culture = akan religion = animist size = 72000 }
@@ -2159,15 +2391,10 @@
 			create_pop = { pop_type = slaves culture = akan religion = animist size = 16000 }
 		}
 		region_state:N0R = {
-			create_pop = { culture = akan religion = animist size = 196000 }
-			create_pop = { pop_type = slaves culture = akan religion = animist size = 44000 }
-			create_pop = { culture = akan religion = sunni size = 32000 }
-			create_pop = { culture = senufo religion = animist size = 20000 }
-			create_pop = { culture = dyula religion = animist size = 20000 }
-			create_pop = { culture = dyula religion = sunni size = 16004 }
-			create_pop = { culture = senufo religion = sunni size = 15996 }
-			create_pop = { pop_type = slaves culture = senufo religion = animist size = 8000 }
-			create_pop = { pop_type = slaves culture = dyula religion = animist size = 8000 }
+			create_pop = { culture = akan religion = animist size = 79200 }
+		}
+		region_state:GYM = {
+			create_pop = { culture = akan religion = animist size = 228400 }
 		}
 	}
 	s:STATE_GRAO_PARA = {
@@ -2249,10 +2476,10 @@
 	}
 	s:STATE_GUINEA = {
 		region_state:N0B = {
-			create_pop = { culture = mande religion = animist size = 280000 }
-			create_pop = { culture = mande religion = sunni size = 96000 }
-			create_pop = { culture = fulbe religion = sunni size = 88000 }
-			create_pop = { pop_type = slaves culture = mande religion = animist size = 36000 }
+			create_pop = { culture = mande religion = animist size = 640000 }
+		}
+		region_state:TMN = {
+			create_pop = { culture = kissi religion = animist size = 58500 }
 		}
 	}
 	s:STATE_GUJARAT = {
@@ -2266,10 +2493,15 @@
 		}
 	}
 	s:STATE_HAILANPAO = {
+		region_state:EVN = {
+			create_pop = { culture = evenki religion = animist size = 1500 }
+		}
 		region_state:N1T = {
-			create_pop = { culture = yakut religion = animist size = 14660 }
-			create_pop = { culture = yakut religion = orthodox size = 7776 }
-			create_pop = { culture = russian religion = orthodox size = 3052 }
+			create_pop = { culture = yakut religion = animist size = 18000 }
+			create_pop = { culture = russian religion = orthodox size = 2000 }
+		}
+		region_state:N2B = {
+			create_pop = { culture = chukchi religion = animist size = 100 }
 		}
 		region_state:RUS = {
 			create_pop = { culture = russian religion = orthodox size = 1536 }
@@ -2286,7 +2518,7 @@
 			create_pop = { culture = north_german religion = catholic size = 8272 }
 			create_pop = { culture = north_german religion = jewish size = 3768 }
 		}
-		region_state:MUN = {
+		region_state:OSN = {
 			create_pop = { culture = north_german religion = protestant size = 62400 }
 			create_pop = { culture = north_german religion = catholic size = 51928 }
 		}
@@ -2306,20 +2538,23 @@
 		}
 	}
 	s:STATE_HAUSALAND = {
-		region_state:N01 = {
-			create_pop = { culture = hausa religion = sunni size = 777540 }
-			create_pop = { culture = hausa religion = animist size = 198000 }
-			create_pop = { culture = songhai religion = sunni size = 180400 }
-			create_pop = { culture = fulbe religion = sunni size = 154560 }
-			create_pop = { culture = mande religion = sunni size = 72000 }
-			create_pop = { pop_type = slaves culture = hausa religion = animist size = 68600 }
-			create_pop = { culture = tuareg religion = sunni size = 60000 }
-			create_pop = { pop_type = slaves culture = songhai religion = animist size = 32000 }
-			create_pop = { culture = songhai religion = animist size = 28000 }
-			create_pop = { culture = mande religion = animist size = 20000 }
-			create_pop = { culture = fulbe religion = animist size = 18000 }
-			create_pop = { pop_type = slaves culture = mande religion = animist size = 12400 }
-			create_pop = { pop_type = slaves culture = fulbe religion = animist size = 7800 }
+		region_state:NUP = {
+			create_pop = { culture = yoruba religion = animist size = 238800 }
+		}
+		region_state:KEB = {
+			create_pop = { culture = hausa religion = sunni size = 451600 }
+		}
+		region_state:ZRM = {
+			create_pop = { culture = songhai religion = sunni size = 124200 }
+		}
+		region_state:GOB = {
+			create_pop = { culture = hausa religion = sunni size = 219900 }
+		}
+		region_state:ZAM = {
+			create_pop = { culture = hausa religion = sunni size = 288300 }
+		}
+		region_state:ZZU = {
+			create_pop = { culture = hausa religion = sunni size = 144000 }
 		}
 	}
 	s:STATE_HAWAIIAN_ISLANDS = {
@@ -2332,25 +2567,65 @@
 		}
 	}
 	s:STATE_HA_IL = {
+		region_state:AZH = {
+			create_pop = { culture = bedouin religion = sunni size = 60360 }
+			create_pop = { pop_type = slaves culture = sudanese religion = animist size = 3730 }
+		}
+		region_state:BYD = {
+			create_pop = { culture = bedouin religion = sunni size = 9704 }
+			create_pop = { pop_type = slaves culture = sudanese religion = animist size = 600 }
+		}
+		region_state:HAL = {
+			create_pop = { culture = bedouin religion = sunni size = 76836 }
+			create_pop = { pop_type = slaves culture = sudanese religion = animist size = 4749 }
+		}
+		region_state:HDJ = {
+			create_pop = { culture = bedouin religion = sunni size = 2496 }
+			create_pop = { pop_type = slaves culture = sudanese religion = animist size = 154 }
+		}
+		region_state:HRB = {
+			create_pop = { culture = bedouin religion = sunni size = 4997 }
+			create_pop = { pop_type = slaves culture = sudanese religion = animist size = 308 }
+		}
 		region_state:HSA = {
 			create_pop = { culture = bedouin religion = sunni size = 15892 }
 		}
-		region_state:N0P = {
-			create_pop = { culture = bedouin religion = sunni size = 192544 }
-			create_pop = { pop_type = slaves culture = sudanese religion = animist size = 11900 }
+		region_state:MWL = {
+			create_pop = { culture = bedouin religion = sunni size = 2501 }
+			create_pop = { pop_type = slaves culture = sudanese religion = animist size = 155 }
+		}
+		region_state:RSS = {
+			create_pop = { culture = bedouin religion = sunni size = 8421 }
+			create_pop = { pop_type = slaves culture = sudanese religion = animist size = 522 }
+		}
+		region_state:SDR = {
+			create_pop = { culture = bedouin religion = sunni size = 9418 }
+			create_pop = { pop_type = slaves culture = sudanese religion = animist size = 582 }
+		}
+		region_state:SRH = {
+			create_pop = { culture = bedouin religion = sunni size = 7513 }
+			create_pop = { pop_type = slaves culture = sudanese religion = animist size = 464 }
+		}
+		region_state:UNZ = {
+			create_pop = { culture = bedouin religion = sunni size = 9418 }
+			create_pop = { pop_type = slaves culture = sudanese religion = animist size = 582 }
+		}
+		region_state:WSM = {
+			create_pop = { culture = bedouin religion = sunni size = 880 }
+			create_pop = { pop_type = slaves culture = sudanese religion = animist size = 54 }
 		}
 	}
 	s:STATE_HEDJAZ = {
-		region_state:NYE = {
-			create_pop = { culture = mashriqi religion = sunni size = 51172 }
-			create_pop = { culture = bedouin religion = sunni size = 45736 }
-			create_pop = { pop_type = slaves culture = sudanese religion = animist size = 8500 }
-		}
-		region_state:TUR = {
+		region_state:HDJ = {
 			create_pop = { culture = mashriqi religion = sunni size = 213944 }
 			create_pop = { culture = bedouin religion = sunni size = 70456 }
 			create_pop = { pop_type = slaves culture = sudanese religion = animist size = 23800 }
 			create_pop = { culture = misri religion = sunni size = 1360 }
+		}
+		region_state:NYE = {
+			create_pop = { culture = mashriqi religion = sunni size = 51172 }
+			create_pop = { culture = bedouin religion = sunni size = 45736 }
+			create_pop = { pop_type = slaves culture = sudanese religion = animist size = 8500 }
 		}
 	}
 	s:STATE_HERAT = {
@@ -2368,20 +2643,27 @@
 			create_pop = { culture = north_german religion = jewish size = 1760 }
 		}
 		region_state:FUL = {
-			create_pop = { culture = north_german religion = protestant size = 106368 }
-			create_pop = { culture = north_german religion = catholic size = 22844 }
+			create_pop = { culture = north_german religion = protestant size = 56508 }
+			create_pop = { culture = north_german religion = catholic size = 12136 }
+		}
+		region_state:HEK = {
+			create_pop = { culture = north_german religion = protestant size = 310922 }
+			create_pop = { culture = north_german religion = catholic size = 46637 }
+			create_pop = { culture = north_german religion = jewish size = 432 }
 		}
 		region_state:HES = {
-			create_pop = { culture = north_german religion = protestant size = 207592 }
-		}
-		region_state:MUN = {
-			create_pop = { culture = north_german religion = protestant size = 285804 }
-			create_pop = { culture = north_german religion = catholic size = 153112 }
-			create_pop = { culture = north_german religion = jewish size = 1688 }
-		}
-		region_state:PAL = {
-			create_pop = { culture = north_german religion = protestant size = 111524 }
+			create_pop = { culture = north_german religion = protestant size = 191879 }
 			create_pop = { culture = south_german religion = catholic size = 76716 }
+		}
+		region_state:PAD = {
+			create_pop = { culture = north_german religion = catholic size = 99926 }
+			create_pop = { culture = north_german religion = protestant size = 92898 }
+			create_pop = { culture = north_german religion = jewish size = 1051 }
+		}
+		region_state:WLD = {
+			create_pop = { culture = north_german religion = protestant size = 59081 }
+			create_pop = { culture = north_german religion = catholic size = 17257 }
+			create_pop = { culture = north_german religion = jewish size = 205 }
 		}
 	}
 	s:STATE_HIGHLANDS = {
@@ -2546,10 +2828,20 @@
 		}
 	}
 	s:STATE_IRKUTSK = {
+		region_state:BUY = {
+			create_pop = { culture = buryat religion = tengri size = 9000 }
+			create_pop = { culture = buryat religion = gelugpa size = 1000 }
+		}
+		region_state:KYZ = {
+			create_pop = { culture = tuvan religion = tengri size = 1500 }
+		}
+		region_state:N2A = {
+			create_pop = { culture = evenki religion = animist size = 1500 }
+		}
 		region_state:RUS = {
-			create_pop = { culture = buryat religion = gelugpa size = 144588 }
-			create_pop = { culture = russian religion = orthodox size = 54172 }
-			create_pop = { culture = evenki religion = animist size = 1928 }
+			create_pop = { culture = russian religion = orthodox size = 22000 }
+			create_pop = { culture = buryat religion = tengri size = 12000 }
+			create_pop = { culture = evenki religion = animist size = 3000 }
 		}
 	}
 	s:STATE_ISAN = {
@@ -2576,7 +2868,7 @@
 		region_state:DNN = {
 			create_pop = { culture = icelandic religion = protestant size = 50400 }
 		}
-		region_state:INU = {
+		region_state:KLL = {
 			create_pop = { culture = inuit religion = animist size = 8000 }
 		}
 	}
@@ -2700,20 +2992,21 @@
 	s:STATE_KARS = {
 		region_state:TUR = {
 			create_pop = { culture = armenian religion = orthodox size = 98008 }
-			create_pop = { culture = turkish religion = sunni size = 76964 }
-			create_pop = { culture = georgian religion = sunni size = 74836 }
+			create_pop = { culture = turkish religion = sunni size = 79964 }
+			create_pop = { culture = georgian religion = sunni size = 83836 }
 			create_pop = { culture = azerbaijani religion = shiite size = 66284 }
 			create_pop = { culture = kurdish religion = sunni size = 64776 }
 			create_pop = { culture = greek religion = orthodox size = 38772 }
 			create_pop = { culture = kurdish religion = shiite size = 26148 }
 			create_pop = { culture = armenian religion = sunni size = 17724 }
 			create_pop = { culture = azerbaijani religion = sunni size = 15288 }
-			create_pop = { culture = georgian religion = orthodox size = 14836 }
+			create_pop = { culture = georgian religion = orthodox size = 27836 }
 			create_pop = { culture = turkmen religion = sunni size = 5584 }
 			create_pop = { pop_type = slaves culture = georgian religion = orthodox size = 4408 }
 			create_pop = { culture = kurdish religion = catholic size = 1100 }
-			create_pop = { culture = sephardic religion = jewish size = 880 }
+			create_pop = { culture = sephardic religion = jewish size = 1880 }
 			create_pop = { culture = gypsy religion = sunni size = 588 }
+			create_pop = { culture = armenian religion = oriental_orthodox size = 5000 }
 		}
 	}
 	s:STATE_KASHMIR = {
@@ -2739,15 +3032,20 @@
 		}
 	}
 	s:STATE_KATANGA = {
-		region_state:N04 = {
-			create_pop = { culture = luba religion = animist size = 560000 }
-			create_pop = { culture = lunda religion = animist size = 258000 }
-			create_pop = { pop_type = slaves culture = luba religion = animist size = 132000 }
-			create_pop = { culture = ovimbundu religion = animist size = 118400 }
-			create_pop = { pop_type = slaves culture = lunda religion = animist size = 90400 }
-			create_pop = { culture = kavango_bantu religion = animist size = 61800 }
-			create_pop = { pop_type = slaves culture = ovimbundu religion = animist size = 30000 }
-			create_pop = { pop_type = slaves culture = kavango_bantu religion = animist size = 18200 }
+		region_state:CKW = {
+			create_pop = { culture = lunda religion = animist size = 141800 }
+		}
+		region_state:LOZ = {
+			create_pop = { culture = kavango_bantu religion = animist size = 89900 }
+		}
+		region_state:LND = {
+			create_pop = { culture = lunda religion = animist size = 630200 }
+		}
+		region_state:KUB = {
+			create_pop = { culture = luba religion = animist size = 213200 }
+		}
+		region_state:LBA = {
+			create_pop = { culture = luba religion = animist size = 306000 }
 		}
 	}
 	s:STATE_KAZAN = {
@@ -2763,11 +3061,14 @@
 		}
 	}
 	s:STATE_KAZEMBE = {
+		region_state:LBA = {
+			create_pop = { culture = luba religion = animist size = 93900 }
+		}
 		region_state:N04 = {
-			create_pop = { culture = luba religion = animist size = 532400 }
-			create_pop = { culture = chewa religion = animist size = 227200 }
-			create_pop = { pop_type = slaves culture = luba religion = animist size = 64000 }
-			create_pop = { pop_type = slaves culture = chewa religion = animist size = 24000 }
+			create_pop = { culture = luba religion = animist size = 292100 }
+		}
+		region_state:UND = {
+			create_pop = { culture = chewa religion = animist size = 87500 }
 		}
 	}
 	s:STATE_KELADI = {
@@ -2814,9 +3115,11 @@
 	}
 	s:STATE_KHANTY_MANSI = {
 		region_state:N2A = {
-			create_pop = { culture = evenki religion = animist size = 768 }
-			create_pop = { culture = yakut religion = animist size = 368 }
-			create_pop = { culture = russian religion = orthodox size = 16 }
+			create_pop = { culture = evenki religion = animist size = 500 }
+			create_pop = { culture = yakut religion = animist size = 200 }
+		}
+		region_state:NGN = {
+			create_pop = { culture = ugrian religion = animist size = 700 }
 		}
 	}
 	s:STATE_KHARKIV = {
@@ -2836,8 +3139,8 @@
 		}
 	}
 	s:STATE_KHIVA = {
-		region_state:KAZ = {
-			create_pop = { culture = kazak religion = sunni size = 32000 }
+		region_state:CWR = {
+			create_pop = { culture = turkmen religion = sunni size = 30000 }
 		}
 		region_state:KHI = {
 			create_pop = { culture = uzbek religion = sunni size = 284592 }
@@ -2847,6 +3150,9 @@
 			create_pop = { culture = turkmen religion = sunni size = 9844 }
 			create_pop = { pop_type = slaves culture = russian religion = orthodox size = 7632 }
 			create_pop = { culture = kirgiz religion = sunni size = 7384 }
+		}
+		region_state:N14 = {
+			create_pop = { culture = turkmen religion = sunni size = 5000 }
 		}
 	}
 	s:STATE_KHORAMABAD = {
@@ -2877,16 +3183,38 @@
 		}
 	}
 	s:STATE_KIVU = {
+		region_state:NGM = {
+			create_pop = { culture = equatorial_bantu religion = animist size = 186700 }
+		}
 		region_state:N0I = {
-			create_pop = { culture = mongo religion = animist size = 167404 }
-			create_pop = { culture = fluvian_bantu religion = animist size = 102004 }
-			create_pop = { culture = luba religion = animist size = 88000 }
-			create_pop = { culture = lacustrine_bantu religion = animist size = 60000 }
-			create_pop = { pop_type = slaves culture = mongo religion = animist size = 40000 }
-			create_pop = { culture = azande religion = animist size = 26992 }
-			create_pop = { pop_type = slaves culture = luba religion = animist size = 16000 }
-			create_pop = { pop_type = slaves culture = lacustrine_bantu religion = animist size = 16000 }
-			create_pop = { pop_type = slaves culture = fluvian_bantu religion = animist size = 12000 }
+			create_pop = { culture = mongo religion = animist size = 518000 }
+		}
+		region_state:MBT = {
+			create_pop = { culture = equatorial_bantu religion = animist size = 285000 }
+		}
+		region_state:LGA = {
+			create_pop = { culture = equatorial_bantu religion = animist size = 619000 }
+		}
+		region_state:BUA = {
+			create_pop = { culture = equatorial_bantu religion = animist size = 338600 }
+		}
+		region_state:LKL = {
+			create_pop = { culture = equatorial_bantu religion = animist size = 114800 }
+		}
+		region_state:TTL = {
+			create_pop = { culture = mongo religion = animist size = 181000 }
+		}
+		region_state:NND = {
+			create_pop = { culture = lacustrine_bantu religion = animist size = 53600 }
+		}
+		region_state:BSH = {
+			create_pop = { culture = lacustrine_bantu religion = animist size = 11100 }
+		}
+		region_state:BLI = {
+			create_pop = { culture = mongo religion = animist size = 79200 }
+		}
+		region_state:BOB = {
+			create_pop = { culture = fluvian_bantu religion = animist size = 146100 }
 		}
 	}
 	s:STATE_KOLKATA = {
@@ -2904,10 +3232,12 @@
 		}
 	}
 	s:STATE_KOLYMA = {
+		region_state:EVN = {
+			create_pop = { culture = evenki religion = animist size = 500 }
+		}
 		region_state:N2B = {
-			create_pop = { culture = chukchi religion = animist size = 732 }
-			create_pop = { culture = evenki religion = animist size = 384 }
-			create_pop = { culture = russian religion = orthodox size = 40 }
+			create_pop = { culture = chukchi religion = animist size = 1200 }
+			create_pop = { culture = russian religion = orthodox size = 100 }
 		}
 	}
 	s:STATE_KOZHIKODE_CALICUT = {
@@ -2916,12 +3246,17 @@
 	}
 	s:STATE_KUBAN = {
 		region_state:CRI = {
-			create_pop = { culture = caucasian_turk religion = sunni size = 183944 }
-			create_pop = { culture = ukrainian religion = orthodox size = 7569 }
-			create_pop = { culture = cossack religion = orthodox size = 3678 }
-			create_pop = { culture = greek religion = orthodox size = 2877 }
-			create_pop = { culture = oirat religion = gelugpa size = 1623 }
+			create_pop = { culture = caucasian_turk religion = sunni size = 143492 }
+			create_pop = { culture = oirat religion = gelugpa size = 118 }
+		}
+		region_state:NGI = {
+			create_pop = { culture = caucasian_turk religion = sunni size = 51146 }
+			create_pop = { culture = oirat religion = gelugpa size = 1505 }
 			create_pop = { culture = circassian religion = sunni size = 308 }
+		}
+		region_state:TUR = {
+			create_pop = { culture = caucasian_turk religion = sunni size = 2930 }
+			create_pop = { culture = turkish religion = sunni size = 500 }
 		}
 	}
 	s:STATE_KUCHI = {
@@ -3287,10 +3622,16 @@
 	}
 	s:STATE_LURISTAN = {
 		region_state:PER = {
-			create_pop = { culture = kurdish religion = sunni size = 237356 }
+			create_pop = { culture = kurdish religion = sunni size = 119429 }
 			create_pop = { culture = persian religion = shiite size = 172600 }
 			create_pop = { culture = kurdish religion = shiite size = 52000 }
 			create_pop = { culture = sephardic religion = jewish size = 1000 }
+		}
+		region_state:RDL = {
+			create_pop = { culture = kurdish religion = sunni size = 98293 }
+		}
+		region_state:MKN = {
+			create_pop = { culture = kurdish religion = sunni size = 19634 }
 		}
 	}
 	s:STATE_LUXEMBURG = {
@@ -3372,8 +3713,11 @@
 		}
 	}
 	s:STATE_MAGADAN = {
+		region_state:EVN = {
+			create_pop = { culture = evenki religion = animist size = 1500 }
+		}
 		region_state:N2B = {
-			create_pop = { culture = chukchi religion = animist size = 384 }
+			create_pop = { culture = chukchi religion = animist size = 100 }
 		}
 		region_state:RUS = {
 			create_pop = { culture = evenki religion = animist size = 384 }
@@ -3499,8 +3843,8 @@
 	}
 	s:STATE_MARRAKESH = {
 		region_state:MOR = {
-			create_pop = { culture = maghrebi religion = sunni size = 644176 }
-			create_pop = { culture = berber religion = sunni size = 463320 }
+			create_pop = { culture = maghrebi religion = sunni size = 689504 }
+			create_pop = { culture = berber religion = sunni size = 540384 }
 			create_pop = { pop_type = slaves culture = haratin religion = animist size = 129956 }
 			create_pop = { pop_type = slaves culture = spanish religion = catholic size = 24180 }
 			create_pop = { culture = sephardic religion = jewish size = 19492 }
@@ -3518,9 +3862,11 @@
 		}
 	}
 	s:STATE_MASHONALAND = {
-		region_state:N0K = {
-			create_pop = { culture = shona religion = animist size = 465796 }
-			create_pop = { culture = tonga religion = animist size = 18004 }
+		region_state:RZV = {
+			create_pop = { culture = shona religion = animist size = 399100 }
+		}
+		region_state:MNY = {
+			create_pop = { culture = shona religion = animist size = 48500 }
 		}
 	}
 	s:STATE_MASOVIA = {
@@ -3572,15 +3918,21 @@
 		}
 	}
 	s:STATE_MAURITANIA = {
+		region_state:BRK = {
+			create_pop = { culture = bidan religion = sunni size = 43800 }
+		}
+		region_state:WAA = {
+			create_pop = { culture = wolof religion = sunni size = 59700 }
+		}
 		region_state:TRZ = {
-			create_pop = { culture = fulbe religion = sunni size = 96000 }
-			create_pop = { culture = bidan religion = sunni size = 78400 }
-			create_pop = { culture = haratin religion = sunni size = 33600 }
-			create_pop = { pop_type = slaves culture = bidan religion = animist size = 30800 }
-			create_pop = { culture = wolof religion = sunni size = 20000 }
-			create_pop = { pop_type = slaves culture = fulbe religion = animist size = 20000 }
-			create_pop = { pop_type = slaves culture = haratin religion = animist size = 13200 }
-			create_pop = { pop_type = slaves culture = wolof religion = animist size = 4400 }
+			create_pop = { culture = fulbe religion = sunni size = 12997 }
+			create_pop = { culture = bidan religion = sunni size = 10614 }
+			create_pop = { culture = haratin religion = sunni size = 4549 }
+			create_pop = { pop_type = slaves culture = bidan religion = animist size = 4170 }
+			create_pop = { culture = wolof religion = sunni size = 2708 }
+			create_pop = { pop_type = slaves culture = fulbe religion = animist size = 2708 }
+			create_pop = { pop_type = slaves culture = haratin religion = animist size = 1787 }
+			create_pop = { pop_type = slaves culture = wolof religion = animist size = 596 }
 		}
 	}
 	s:STATE_MAURITIUS = {
@@ -3671,15 +4023,13 @@
 	}
 	s:STATE_MIDDLE_EGYPT = {
 		region_state:TUR = {
-			create_pop = { culture = misri religion = sunni size = 603908 }
-			create_pop = { culture = misri religion = oriental_orthodox size = 107698 }
-			create_pop = { culture = bedouin religion = sunni size = 58557 }
-			create_pop = { pop_type = slaves culture = misri religion = oriental_orthodox size = 50948 }
-			create_pop = { culture = berber religion = sunni size = 18367 }
-			create_pop = { culture = hungarian religion = sunni size = 8328 }
-			create_pop = { pop_type = slaves culture = sudanese religion = sunni size = 1149 }
-			create_pop = { pop_type = slaves culture = sudanese religion = oriental_orthodox size = 627 }
-			create_pop = { pop_type = slaves culture = kanuri religion = sunni size = 418 }
+			create_pop = { culture = misri religion = sunni size = 562189 }
+			create_pop = { culture = misri religion = oriental_orthodox size = 100258 }
+			create_pop = { pop_type = slaves culture = misri religion = oriental_orthodox size = 47428 }
+			create_pop = { culture = bedouin religion = sunni size = 13190 }
+			create_pop = { culture = hungarian religion = sunni size = 6038 }
+			create_pop = { pop_type = slaves culture = sudanese religion = sunni size = 986 }
+			create_pop = { pop_type = slaves culture = sudanese religion = oriental_orthodox size = 538 }
 		}
 	}
 	s:STATE_MIDLANDS = {
@@ -3744,22 +4094,36 @@
 		}
 	}
 	s:STATE_MOCAMBIQUE = {
+		region_state:POR = {
+			create_pop = { culture = makua religion = animist size = 10609 }
+			create_pop = { pop_type = slaves culture = makua religion = animist size = 5788 }
+			create_pop = { culture = lomwe religion = animist size = 4002 }
+			create_pop = { culture = makua religion = sunni size = 3164 }
+			create_pop = { pop_type = slaves culture = lomwe religion = animist size = 1024 }
+			create_pop = { culture = portuguese religion = catholic size = 186 }
+		}
 		region_state:AGC = {
-			create_pop = { culture = makua religion = animist size = 228000 }
-			create_pop = { pop_type = slaves culture = makua religion = animist size = 124400 }
-			create_pop = { culture = lomwe religion = animist size = 86000 }
-			create_pop = { culture = makua religion = sunni size = 68000 }
-			create_pop = { pop_type = slaves culture = lomwe religion = animist size = 22000 }
-			create_pop = { culture = portuguese religion = catholic size = 4000 }
+			create_pop = { culture = makua religion = animist size = 217391 }
+			create_pop = { pop_type = slaves culture = makua religion = animist size = 118612 }
+			create_pop = { culture = lomwe religion = animist size = 81998 }
+			create_pop = { culture = makua religion = sunni size = 64836 }
+			create_pop = { pop_type = slaves culture = lomwe religion = animist size = 20976 }
+			create_pop = { culture = portuguese religion = catholic size = 3814 }
 		}
 		region_state:N0D = {
-			create_pop = { culture = chewa religion = animist size = 195900 }
-			create_pop = { culture = makua religion = animist size = 160000 }
-			create_pop = { culture = yao religion = animist size = 156000 }
-			create_pop = { pop_type = slaves culture = yao religion = animist size = 68000 }
-			create_pop = { pop_type = slaves culture = makua religion = animist size = 40000 }
-			create_pop = { pop_type = slaves culture = chewa religion = animist size = 12000 }
-			create_pop = { culture = makua religion = sunni size = 8000 }
+			create_pop = { culture = chewa religion = animist size = 144166 }
+			create_pop = { culture = makua religion = animist size = 117746 }
+			create_pop = { culture = yao religion = animist size = 114803 }
+			create_pop = { pop_type = slaves culture = yao religion = animist size = 50042 }
+			create_pop = { pop_type = slaves culture = makua religion = animist size = 29437 }
+			create_pop = { pop_type = slaves culture = chewa religion = animist size = 8831 }
+			create_pop = { culture = makua religion = sunni size = 5887 }
+		}
+		region_state:LDU = {
+			create_pop = { culture = chewa religion = animist size = 27500 }
+		}
+		region_state:MRV = {
+			create_pop = { culture = chewa religion = animist size = 109600 }
 		}
 	}
 	s:STATE_MOGADISHU = {
@@ -3850,17 +4214,39 @@
 	}
 	s:STATE_MOSUL = {
 		region_state:TUR = {
-			create_pop = { culture = kurdish religion = sunni size = 191556 }
-			create_pop = { culture = mashriqi religion = sunni size = 156944 }
-			create_pop = { culture = assyrian religion = catholic size = 68960 }
+			create_pop = { culture = kurdish religion = sunni size = 130762 }
+			create_pop = { culture = mashriqi religion = sunni size = 136098 }
+			create_pop = { culture = assyrian religion = catholic size = 55621 }
 			create_pop = { culture = bedouin religion = sunni size = 48720 }
-			create_pop = { culture = azerbaijani religion = sunni size = 39892 }
-			create_pop = { culture = kurdish religion = yazidi size = 39516 }
-			create_pop = { culture = assyrian religion = orthodox size = 24364 }
+			create_pop = { culture = azerbaijani religion = sunni size = 28152 }
+			create_pop = { culture = kurdish religion = yazidi size = 38203 }
+			create_pop = { culture = assyrian religion = orthodox size = 23555 }
 			create_pop = { culture = mashriqi religion = shiite size = 10256 }
-			create_pop = { culture = assyrian religion = oriental_orthodox size = 2884 }
+			create_pop = { culture = assyrian religion = oriental_orthodox size = 2788 }
 			create_pop = { culture = mashriqi religion = catholic size = 2564 }
-			create_pop = { pop_type = slaves culture = azerbaijani religion = shiite size = 1284 }
+			create_pop = { pop_type = slaves culture = azerbaijani religion = shiite size = 1241 }
+		}
+		region_state:BDN = {
+			create_pop = { culture = kurdish religion = sunni size = 13647 }
+			create_pop = { culture = mashriqi religion = sunni size = 8064 }
+			create_pop = { culture = assyrian religion = catholic size = 6669 }
+			create_pop = { culture = azerbaijani religion = sunni size = 3822 }
+			create_pop = { culture = kurdish religion = yazidi size = 1313 }
+			create_pop = { culture = assyrian religion = orthodox size = 809 }
+			create_pop = { culture = assyrian religion = oriental_orthodox size = 96 }
+			create_pop = { pop_type = slaves culture = azerbaijani religion = shiite size = 43 }
+		}
+		region_state:SRN = {
+			create_pop = { culture = kurdish religion = sunni size = 5644 }
+			create_pop = { culture = mashriqi religion = sunni size = 3039 }
+			create_pop = { culture = assyrian religion = catholic size = 2387 }
+			create_pop = { culture = azerbaijani religion = sunni size = 1519 }
+		}
+		region_state:BNB = {
+			create_pop = { culture = kurdish religion = sunni size = 41503 }
+			create_pop = { culture = mashriqi religion = sunni size = 9743 }
+			create_pop = { culture = azerbaijani religion = sunni size = 6399 }
+			create_pop = { culture = assyrian religion = catholic size = 4283 }
 		}
 	}
 	s:STATE_MULTAN = {
@@ -3964,14 +4350,85 @@
 		}
 	}
 	s:STATE_NEJD = {
-		region_state:N0P = {
-			create_pop = { culture = bedouin religion = sunni size = 318840 }
-			create_pop = { pop_type = slaves culture = sudanese religion = animist size = 30600 }
-			create_pop = { culture = bedouin religion = shiite size = 16000 }
+		region_state:ABU = {
+			create_pop = { culture = bedouin religion = sunni size = 3886 }
+			create_pop = { pop_type = slaves culture = sudanese religion = animist size = 373 }
+			create_pop = { culture = bedouin religion = shiite size = 195 }
+		}
+		region_state:AFL = {
+			create_pop = { culture = bedouin religion = sunni size = 8724 }
+			create_pop = { pop_type = slaves culture = sudanese religion = animist size = 838 }
+			create_pop = { culture = bedouin religion = shiite size = 438 }
+		}
+		region_state:AWQ = {
+			create_pop = { culture = bedouin religion = sunni size = 10054 }
+			create_pop = { pop_type = slaves culture = sudanese religion = animist size = 966 }
+			create_pop = { culture = bedouin religion = shiite size = 504 }
+		}
+		region_state:DRM = {
+			create_pop = { culture = bedouin religion = sunni size = 8724 }
+			create_pop = { pop_type = slaves culture = sudanese religion = animist size = 838 }
+			create_pop = { culture = bedouin religion = shiite size = 438 }
+		}
+		region_state:DRU = {
+			create_pop = { culture = bedouin religion = sunni size = 3129 }
+			create_pop = { pop_type = slaves culture = sudanese religion = animist size = 300 }
+			create_pop = { culture = bedouin religion = shiite size = 157 }
+		}
+		region_state:DWS = {
+			create_pop = { culture = bedouin religion = sunni size = 16216 }
+			create_pop = { pop_type = slaves culture = sudanese religion = animist size = 1555 }
+			create_pop = { culture = bedouin religion = shiite size = 815 }
+		}
+		region_state:HRB = {
+			create_pop = { culture = bedouin religion = sunni size = 3664 }
+			create_pop = { pop_type = slaves culture = sudanese religion = animist size = 352 }
+			create_pop = { culture = bedouin religion = shiite size = 183 }
+		}
+		region_state:HRM = {
+			create_pop = { culture = bedouin religion = sunni size = 8724 }
+			create_pop = { pop_type = slaves culture = sudanese religion = animist size = 838 }
+			create_pop = { culture = bedouin religion = shiite size = 438 }
+		}
+		region_state:HRQ = {
+			create_pop = { culture = bedouin religion = sunni size = 16112 }
+			create_pop = { pop_type = slaves culture = sudanese religion = animist size = 1546 }
+			create_pop = { culture = bedouin religion = shiite size = 808 }
+		}
+		region_state:HWT = {
+			create_pop = { culture = bedouin religion = sunni size = 8725 }
+			create_pop = { pop_type = slaves culture = sudanese religion = animist size = 837 }
+			create_pop = { culture = bedouin religion = shiite size = 438 }
+		}
+		region_state:JNA = {
+			create_pop = { culture = bedouin religion = sunni size = 3345 }
+			create_pop = { pop_type = slaves culture = sudanese religion = animist size = 322 }
+			create_pop = { culture = bedouin religion = shiite size = 168 }
+		}
+		region_state:KHJ = {
+			create_pop = { culture = bedouin religion = sunni size = 8727 }
+			create_pop = { pop_type = slaves culture = sudanese religion = animist size = 837 }
+			create_pop = { culture = bedouin religion = shiite size = 436 }
+		}
+		region_state:KTH = {
+			create_pop = { culture = bedouin religion = sunni size = 29246 }
+			create_pop = { pop_type = slaves culture = sudanese religion = animist size = 2807 }
+			create_pop = { culture = bedouin religion = shiite size = 1468 }
+		}
+		region_state:MNF = {
+			create_pop = { culture = bedouin religion = sunni size = 21157 }
+			create_pop = { pop_type = slaves culture = sudanese religion = animist size = 2030 }
+			create_pop = { culture = bedouin religion = shiite size = 1062 }
+		}
+		region_state:MRH = {
+			create_pop = { culture = bedouin religion = sunni size = 67666 }
+			create_pop = { pop_type = slaves culture = sudanese religion = animist size = 6496 }
+			create_pop = { culture = bedouin religion = shiite size = 3396 }
 		}
 		region_state:NEJ = {
-			create_pop = { culture = bedouin religion = sunni size = 158436 }
-			create_pop = { pop_type = slaves culture = sudanese religion = animist size = 17000 }
+			create_pop = { culture = bedouin religion = sunni size = 159471 }
+			create_pop = { pop_type = slaves culture = sudanese religion = animist size = 17099 }
+			create_pop = { culture = bedouin religion = shiite size = 52 }
 		}
 		region_state:NJN = {
 			create_pop = { culture = mashriqi religion = shiite size = 55000 }
@@ -3979,6 +4436,46 @@
 			create_pop = { culture = bedouin religion = sunni size = 29800 }
 			create_pop = { pop_type = slaves culture = sudanese religion = animist size = 12000 }
 			create_pop = { culture = sephardic religion = jewish size = 200 }
+		}
+		region_state:QHT = {
+			create_pop = { culture = bedouin religion = sunni size = 8742 }
+			create_pop = { pop_type = slaves culture = sudanese religion = animist size = 839 }
+			create_pop = { culture = bedouin religion = shiite size = 439 }
+		}
+		region_state:QRA = {
+			create_pop = { culture = bedouin religion = sunni size = 7617 }
+			create_pop = { pop_type = slaves culture = sudanese religion = animist size = 730 }
+			create_pop = { culture = bedouin religion = shiite size = 383 }
+		}
+		region_state:RSS = {
+			create_pop = { culture = bedouin religion = sunni size = 923 }
+			create_pop = { pop_type = slaves culture = sudanese religion = animist size = 88 }
+			create_pop = { culture = bedouin religion = shiite size = 46 }
+		}
+		region_state:RYD = {
+			create_pop = { culture = bedouin religion = sunni size = 16552 }
+			create_pop = { pop_type = slaves culture = sudanese religion = animist size = 1588 }
+			create_pop = { culture = bedouin religion = shiite size = 831 }
+		}
+		region_state:SAI = {
+			create_pop = { culture = bedouin religion = sunni size = 24023 }
+			create_pop = { pop_type = slaves culture = sudanese religion = animist size = 2306 }
+			create_pop = { culture = bedouin religion = shiite size = 1205 }
+		}
+		region_state:UTB = {
+			create_pop = { culture = bedouin religion = sunni size = 12125 }
+			create_pop = { pop_type = slaves culture = sudanese religion = animist size = 1164 }
+			create_pop = { culture = bedouin religion = shiite size = 609 }
+		}
+		region_state:UYN = {
+			create_pop = { culture = bedouin religion = sunni size = 21814 }
+			create_pop = { pop_type = slaves culture = sudanese religion = animist size = 2092 }
+			create_pop = { culture = bedouin religion = shiite size = 1094 }
+		}
+		region_state:WSM = {
+			create_pop = { culture = bedouin religion = sunni size = 7910 }
+			create_pop = { pop_type = slaves culture = sudanese religion = animist size = 759 }
+			create_pop = { culture = bedouin religion = shiite size = 397 }
 		}
 	}
 	s:STATE_NEVADA = {
@@ -4008,7 +4505,7 @@
 		region_state:ENG = {
 			create_pop = { culture = british religion = protestant size = 3000 }
 		}
-		region_state:INU = {
+		region_state:LBM = {
 			create_pop = { culture = inuit religion = animist size = 1444 }
 		}
 		region_state:MTG = {
@@ -4094,11 +4591,14 @@
 		}
 	}
 	s:STATE_NIGER_DELTA = {
+		region_state:IGL = {
+			create_pop = { culture = yoruba religion = animist size = 372800 }
+		}
 		region_state:ARO = {
-			create_pop = { culture = ibo religion = animist size = 828000 }
-			create_pop = { culture = yoruba religion = animist size = 484000 }
-			create_pop = { pop_type = slaves culture = ibo religion = animist size = 220000 }
-			create_pop = { pop_type = slaves culture = yoruba religion = animist size = 168000 }
+			create_pop = { culture = ibo religion = animist size = 499877 }
+			create_pop = { culture = yoruba religion = animist size = 292199 }
+			create_pop = { pop_type = slaves culture = ibo religion = animist size = 132818 }
+			create_pop = { pop_type = slaves culture = yoruba religion = animist size = 101424 }
 		}
 		region_state:CLA = {
 			create_pop = { culture = ibibio religion = animist size = 332000 }
@@ -4133,15 +4633,21 @@
 	}
 	s:STATE_NKUNA = {
 		region_state:N15 = {
-			create_pop = { culture = fluvian_bantu religion = animist size = 64000 }
-			create_pop = { culture = bakongo religion = animist size = 36000 }
-			create_pop = { pop_type = slaves culture = bakongo religion = animist size = 12400 }
-			create_pop = { pop_type = slaves culture = fluvian_bantu religion = animist size = 8000 }
+			create_pop = { culture = fluvian_bantu religion = animist size = 95600 }
+		}
+		region_state:TIO = {
+			create_pop = { culture = fluvian_bantu religion = animist size = 96300 }
 		}
 	}
 	s:STATE_NOMABEB = {
+		region_state:NAM = {
+			create_pop = { culture = khoisan religion = animist size = 75100 }
+		}
 		region_state:N2J = {
-			create_pop = { culture = khoisan religion = animist size = 40000 }
+			create_pop = { culture = khoisan religion = animist size = 66400 }
+		}
+		region_state:HRR = {
+			create_pop = { culture = herero religion = animist size = 1800 }
 		}
 	}
 	s:STATE_NORDESTE = {
@@ -4255,13 +4761,24 @@
 		}
 	}
 	s:STATE_NORTHERN_YENISEYSK = {
+		region_state:KET = {
+			create_pop = { culture = ugrian religion = animist size = 50 }
+		}
+		region_state:N28 = {
+			create_pop = { culture = ugrian religion = animist size = 1200 }
+		}
 		region_state:N2A = {
-			create_pop = { culture = evenki religion = animist size = 1856 }
-			create_pop = { culture = russian religion = orthodox size = 76 }
+			create_pop = { culture = evenki religion = animist size = 2000 }
+		}
+		region_state:N2O = {
+			create_pop = { culture = ugrian religion = animist size = 500 }
 		}
 		region_state:N2P = {
-			create_pop = { culture = ugrian religion = animist size = 780 }
-			create_pop = { culture = russian religion = orthodox size = 76 }
+			create_pop = { culture = ugrian religion = animist size = 1200 }
+			create_pop = { culture = russian religion = orthodox size = 50 }
+		}
+		region_state:NGN = {
+			create_pop = { culture = ugrian religion = animist size = 300 }
 		}
 	}
 	s:STATE_NORTHWEST_TERRITORIES = {
@@ -4282,17 +4799,26 @@
 		}
 	}
 	s:STATE_NORTH_CAMEROON = {
+		region_state:GBY = {
+			create_pop = { culture = azande religion = animist size = 458600 }
+		}
+		region_state:WAN = {
+			create_pop = { culture = kanuri religion = animist size = 296700 }
+		}
+		region_state:JUK = {
+			create_pop = { culture = tiv religion = animist size = 243600 }
+		}
 		region_state:N05 = {
-			create_pop = { culture = equatorial_bantu religion = animist size = 396200 }
-			create_pop = { culture = kanuri religion = sunni size = 200000 }
-			create_pop = { culture = equatorial_bantu religion = sunni size = 152400 }
-			create_pop = { culture = tiv religion = animist size = 151200 }
-			create_pop = { pop_type = slaves culture = equatorial_bantu religion = animist size = 108400 }
-			create_pop = { pop_type = slaves culture = kanuri religion = animist size = 48000 }
-			create_pop = { culture = kanuri religion = animist size = 36400 }
-			create_pop = { pop_type = slaves culture = tiv religion = animist size = 32000 }
-			create_pop = { culture = bedouin religion = sunni size = 28000 }
-			create_pop = { pop_type = slaves culture = fulbe religion = animist size = 16000 }
+			create_pop = { culture = equatorial_bantu religion = animist size = 5041 }
+			create_pop = { culture = kanuri religion = sunni size = 2545 }
+			create_pop = { culture = equatorial_bantu religion = sunni size = 1939 }
+			create_pop = { culture = tiv religion = animist size = 1924 }
+			create_pop = { pop_type = slaves culture = equatorial_bantu religion = animist size = 1379 }
+			create_pop = { pop_type = slaves culture = kanuri religion = animist size = 611 }
+			create_pop = { culture = kanuri religion = animist size = 463 }
+			create_pop = { pop_type = slaves culture = tiv religion = animist size = 407 }
+			create_pop = { culture = bedouin religion = sunni size = 356 }
+			create_pop = { pop_type = slaves culture = fulbe religion = animist size = 204 }
 		}
 	}
 	s:STATE_NORTH_CAROLINA = {
@@ -4326,12 +4852,23 @@
 		}
 	}
 	s:STATE_NORTH_MADAGASCAR = {
+		region_state:BTM = {
+			create_pop = { culture = malagasy religion = animist size = 244900 }
+		}
+		region_state:BNA = {
+			create_pop = { culture = malagasy religion = animist size = 314200 }
+		}
+		region_state:BTS = {
+			create_pop = { culture = malagasy religion = animist size = 18200 }
+		}
+		region_state:MNE = {
+			create_pop = { culture = malagasy religion = animist size = 85700 }
+		}
+		region_state:AKR = {
+			create_pop = { culture = malagasy religion = animist size = 108300 }
+		}
 		region_state:MAD = {
-			create_pop = { culture = malagasy religion = animist size = 871100 }
-			create_pop = { culture = malagasy religion = sunni size = 97800 }
-			create_pop = { pop_type = slaves culture = malagasy religion = animist size = 94200 }
-			create_pop = { culture = malagasy religion = protestant size = 12000 }
-			create_pop = { culture = malagasy religion = catholic size = 5000 }
+			create_pop = { culture = malagasy religion = animist size = 169400 }
 		}
 	}
 	s:STATE_NORTH_WEST_ENGLAND = {
@@ -4364,12 +4901,15 @@
 		}
 	}
 	s:STATE_OMAN = {
+		region_state:ABU = {
+			create_pop = { culture = bedouin religion = sunni size = 11796 }
+		}
+		region_state:DRU = {
+			create_pop = { culture = bedouin religion = sunni size = 4204 }
+		}
 		region_state:IMO = {
 			create_pop = { culture = bedouin religion = sunni size = 34900 }
 			create_pop = { culture = bedouin religion = ibadi size = 32000 }
-		}
-		region_state:N0P = {
-			create_pop = { culture = bedouin religion = sunni size = 16000 }
 		}
 		region_state:OMA = {
 			create_pop = { culture = bedouin religion = ibadi size = 130260 }
@@ -4380,11 +4920,19 @@
 		}
 	}
 	s:STATE_OMSK = {
+		region_state:BRB = {
+			create_pop = { culture = siberian_tatar religion = sunni size = 3500 }
+		}
+		region_state:KAZ = {
+			create_pop = { culture = kazak religion = sunni size = 10000 }
+		}
+		region_state:N2P = {
+			create_pop = { culture = ugrian religion = animist size = 600 }
+		}
 		region_state:RUS = {
-			create_pop = { culture = siberian_tatar religion = sunni size = 47484 }
-			create_pop = { culture = russian religion = orthodox size = 23056 }
-			create_pop = { culture = ugrian religion = animist size = 4408 }
-			create_pop = { culture = ashkenazi religion = jewish size = 280 }
+			create_pop = { culture = russian religion = orthodox size = 55000 }
+			create_pop = { culture = siberian_tatar religion = sunni size = 10000 }
+			create_pop = { culture = ugrian religion = animist size = 1500 }
 		}
 	}
 	s:STATE_ONTARIO = {
@@ -4403,7 +4951,7 @@
 		region_state:HBC = {
 			create_pop = { culture = british religion = protestant size = 30 }
 		}
-		region_state:INU = {
+		region_state:NVM = {
 			create_pop = { culture = inuit religion = animist size = 1127 }
 		}
 		region_state:IQS = {
@@ -4433,16 +4981,18 @@
 	s:STATE_OREGON = {
 		region_state:CSC = {
 			create_pop = { culture = northwest_coast religion = animist size = 22362 }
-			create_pop = { culture = salish religion = animist size = 9000 }
+			create_pop = { culture = salish religion = animist size = 9834 }
 		}
 		region_state:SHO = {
 			create_pop = { culture = paiute religion = animist size = 2533 }
+			create_pop = { culture = salish religion = animist size = 1080 }
 		}
 		region_state:SLS = {
-			create_pop = { culture = salish religion = animist size = 10969 }
+			create_pop = { culture = salish religion = animist size = 8821 }
 		}
 		region_state:YKT = {
 			create_pop = { culture = californian religion = animist size = 1667 }
+			create_pop = { culture = salish religion = animist size = 234 }
 		}
 	}
 	s:STATE_ORISSA = {
@@ -4475,23 +5025,37 @@
 			create_pop = { pop_type = slaves culture = oromo religion = oriental_orthodox size = 72800 }
 		}
 		region_state:HAR = {
-			create_pop = { culture = oromo religion = oriental_orthodox size = 500960 }
-			create_pop = { culture = sidama religion = oriental_orthodox size = 247440 }
-			create_pop = { culture = somali religion = sunni size = 172800 }
-			create_pop = { culture = oromo religion = sunni size = 87364 }
-			create_pop = { pop_type = slaves culture = oromo religion = oriental_orthodox size = 67200 }
-			create_pop = { pop_type = slaves culture = somali religion = animist size = 44000 }
-			create_pop = { culture = amhara religion = sunni size = 37436 }
-			create_pop = { pop_type = slaves culture = sidama religion = oriental_orthodox size = 28800 }
+			create_pop = { culture = oromo religion = oriental_orthodox size = 72950 }
+			create_pop = { culture = sidama religion = oriental_orthodox size = 36032 }
+			create_pop = { culture = somali religion = sunni size = 25163 }
+			create_pop = { culture = oromo religion = sunni size = 12722 }
+			create_pop = { pop_type = slaves culture = oromo religion = oriental_orthodox size = 9786 }
+			create_pop = { pop_type = slaves culture = somali religion = animist size = 6407 }
+			create_pop = { culture = amhara religion = sunni size = 5451 }
+			create_pop = { pop_type = slaves culture = sidama religion = oriental_orthodox size = 4194 }
 		}
 		region_state:N03 = {
-			create_pop = { culture = oromo religion = sunni size = 644400 }
-			create_pop = { culture = sidama religion = animist size = 316000 }
-			create_pop = { culture = somali religion = sunni size = 312800 }
-			create_pop = { culture = oromo religion = animist size = 244000 }
-			create_pop = { pop_type = slaves culture = somali religion = animist size = 76000 }
-			create_pop = { pop_type = slaves culture = oromo religion = animist size = 64000 }
-			create_pop = { pop_type = slaves culture = sidama religion = animist size = 52000 }
+			create_pop = { culture = oromo religion = sunni size = 512347 }
+			create_pop = { culture = sidama religion = animist size = 227766 }
+			create_pop = { culture = somali religion = sunni size = 320157 }
+			create_pop = { culture = oromo religion = animist size = 175870 }
+			create_pop = { pop_type = slaves culture = somali religion = animist size = 78892 }
+			create_pop = { pop_type = slaves culture = oromo religion = animist size = 46130 }
+			create_pop = { pop_type = slaves culture = sidama religion = animist size = 37481 }
+			create_pop = { culture = oromo religion = oriental_orthodox size = 274534 }
+			create_pop = { culture = sidama religion = oriental_orthodox size = 135601 }
+			create_pop = { pop_type = slaves culture = oromo religion = oriental_orthodox size = 36827 }
+			create_pop = { culture = amhara religion = sunni size = 20516 }
+			create_pop = { pop_type = slaves culture = sidama religion = oriental_orthodox size = 15783 }
+		}
+		region_state:WLT = {
+			create_pop = { culture = sidama religion = animist size = 257600 }
+		}
+		region_state:KFA = {
+			create_pop = { culture = sidama religion = oriental_orthodox size = 370000 }
+		}
+		region_state:ENR = {
+			create_pop = { culture = sidama religion = animist size = 117300 }
 		}
 	}
 	s:STATE_ORSHA = {
@@ -4544,9 +5108,17 @@
 		}
 	}
 	s:STATE_OTJOZONDJII = {
+		region_state:HRR = {
+			create_pop = { culture = herero religion = animist size = 116600 }
+		}
+		region_state:OVA = {
+			create_pop = { culture = kavango_bantu religion = animist size = 38400 }
+		}
 		region_state:N2J = {
-			create_pop = { culture = khoisan religion = animist size = 76000 }
-			create_pop = { culture = herero religion = animist size = 21900 }
+			create_pop = { culture = khoisan religion = animist size = 18700 }
+		}
+		region_state:NAM = {
+			create_pop = { culture = khoisan religion = animist size = 1600 }
 		}
 	}
 	s:STATE_OTTAWA_TERRITORY = {
@@ -4578,9 +5150,13 @@
 		}
 	}
 	s:STATE_PALESTINE = {
+		region_state:HDJ = {
+			create_pop = { culture = mashriqi religion = sunni size = 3225 }
+			create_pop = { culture = bedouin religion = sunni size = 726 }
+		}
 		region_state:TUR = {
-			create_pop = { culture = mashriqi religion = sunni size = 189988 }
-			create_pop = { culture = bedouin religion = sunni size = 42796 }
+			create_pop = { culture = mashriqi religion = sunni size = 186763 }
+			create_pop = { culture = bedouin religion = sunni size = 42070 }
 			create_pop = { culture = mashriqi religion = orthodox size = 33992 }
 			create_pop = { culture = mashriqi religion = animist size = 17000 }
 			create_pop = { culture = sephardic religion = jewish size = 13940 }
@@ -4813,8 +5389,11 @@
 			create_pop = { culture = french_canadian religion = catholic size = 15355 }
 			create_pop = { culture = native_american_minor religion = catholic size = 2500 }
 		}
-		region_state:INU = {
-			create_pop = { culture = inuit religion = animist size = 5762 }
+		region_state:NVM = {
+			create_pop = { culture = inuit religion = animist size = 4590 }
+		}
+		region_state:LBM = {
+			create_pop = { culture = inuit religion = animist size = 1172 }
 		}
 		region_state:IRC = {
 			create_pop = { culture = cree religion = animist size = 4535 }
@@ -4954,15 +5533,21 @@
 			create_pop = { culture = kanuri religion = animist size = 15488 }
 			create_pop = { pop_type = slaves culture = kanuri religion = animist size = 7200 }
 		}
-		region_state:N01 = {
-			create_pop = { culture = hausa religion = sunni size = 88000 }
-			create_pop = { culture = hausa religion = animist size = 32000 }
-			create_pop = { pop_type = slaves culture = hausa religion = animist size = 16000 }
-			create_pop = { culture = tuareg religion = sunni size = 4000 }
+		region_state:GOB = {
+			create_pop = { culture = hausa religion = sunni size = 257000 }
+		}
+		region_state:KTS = {
+			create_pop = { culture = hausa religion = sunni size = 54400 }
+		}
+		region_state:ZRM = {
+			create_pop = { culture = songhai religion = sunni size = 5200 }
 		}
 		region_state:N2G = {
-			create_pop = { culture = tuareg religion = sunni size = 26384 }
-			create_pop = { pop_type = slaves culture = tuareg religion = animist size = 4400 }
+			create_pop = { culture = tuareg religion = sunni size = 20738 }
+			create_pop = { pop_type = slaves culture = tuareg religion = animist size = 3458 }
+		}
+		region_state:AIR = {
+			create_pop = { culture = tuareg religion = sunni size = 39200 }
 		}
 		region_state:N2H = {
 			create_pop = { culture = maghrebi religion = sunni size = 10856 }
@@ -4984,16 +5569,20 @@
 		}
 	}
 	s:STATE_SAMARA = {
+		region_state:BSK = {
+			create_pop = { culture = bashkir religion = sunni size = 95000 }
+			create_pop = { culture = tatar religion = sunni size = 15000 }
+			create_pop = { culture = chuvash religion = orthodox size = 5000 }
+		}
 		region_state:KAZ = {
-			create_pop = { culture = kazak religion = sunni size = 20000 }
+			create_pop = { culture = kazak religion = sunni size = 2000 }
 		}
 		region_state:RUS = {
 			create_pop = { culture = russian religion = orthodox size = 396384 }
-			create_pop = { culture = tatar religion = sunni size = 154504 }
-			create_pop = { culture = bashkir religion = sunni size = 100028 }
-			create_pop = { culture = chuvash religion = orthodox size = 23148 }
+			create_pop = { culture = tatar religion = sunni size = 139504 }
+			create_pop = { culture = chuvash religion = orthodox size = 18148 }
+			create_pop = { culture = bashkir religion = sunni size = 5000 }
 			create_pop = { pop_type = slaves culture = russian religion = orthodox size = 876 }
-			create_pop = { culture = bashkir religion = animist size = 768 }
 		}
 	}
 	s:STATE_SANTA_CRUZ = {
@@ -5102,11 +5691,11 @@
 		}
 	}
 	s:STATE_SENA = {
+		region_state:UND = {
+			create_pop = { culture = chewa religion = animist size = 141700 }
+		}
 		region_state:N11 = {
-			create_pop = { culture = chewa religion = animist size = 83600 }
-			create_pop = { culture = sena religion = animist size = 82000 }
-			create_pop = { pop_type = slaves culture = sena religion = animist size = 22000 }
-			create_pop = { pop_type = slaves culture = chewa religion = animist size = 20400 }
+			create_pop = { culture = shona religion = animist size = 44700 }
 		}
 		region_state:POR = {
 			create_pop = { culture = shona religion = animist size = 124000 }
@@ -5120,9 +5709,10 @@
 			create_pop = { culture = lomwe religion = sunni size = 4000 }
 		}
 		region_state:SFL = {
-			create_pop = { culture = shona religion = animist size = 202400 }
-			create_pop = { pop_type = slaves culture = shona religion = animist size = 74000 }
-			create_pop = { culture = shona religion = sunni size = 4000 }
+			create_pop = { culture = shona religion = animist size = 471600 }
+		}
+		region_state:BAU = {
+			create_pop = { culture = shona religion = animist size = 137800 }
 		}
 	}
 	s:STATE_SENEGAL = {
@@ -5130,17 +5720,28 @@
 			create_pop = { culture = wolof religion = sunni size = 8000 }
 		}
 		region_state:GFL = {
-			create_pop = { culture = wolof religion = sunni size = 172000 }
-			create_pop = { culture = fulbe religion = sunni size = 88000 }
-			create_pop = { pop_type = slaves culture = wolof religion = animist size = 68000 }
-			create_pop = { culture = wolof religion = animist size = 64400 }
-			create_pop = { pop_type = slaves culture = mande religion = animist size = 24000 }
-			create_pop = { culture = mande religion = animist size = 20000 }
-			create_pop = { pop_type = slaves culture = fulbe religion = animist size = 20000 }
-			create_pop = { culture = bidan religion = sunni size = 11192 }
-			create_pop = { pop_type = slaves culture = bidan religion = animist size = 8400 }
-			create_pop = { culture = haratin religion = sunni size = 4808 }
-			create_pop = { pop_type = slaves culture = haratin religion = animist size = 3600 }
+			create_pop = { culture = fulbe religion = sunni size = 195400 }
+		}
+		region_state:BND = {
+			create_pop = { culture = fulbe religion = sunni size = 137300 }
+		}
+		region_state:JLF = {
+			create_pop = { culture = wolof religion = sunni size = 56200 }
+		}
+		region_state:SLM = {
+			create_pop = { culture = wolof religion = animist size = 99600 }
+		}
+		region_state:GJG = {
+			create_pop = { culture = mande religion = sunni size = 18200 }
+		}
+		region_state:BAO = {
+			create_pop = { culture = wolof religion = sunni size = 9400 }
+		}
+		region_state:SNE = {
+			create_pop = { culture = wolof religion = animist size = 10600 }
+		}
+		region_state:KAY = {
+			create_pop = { culture = wolof religion = sunni size = 29600 }
 		}
 	}
 	s:STATE_SHAN = {
@@ -5416,13 +6017,16 @@
 		}
 	}
 	s:STATE_SOUTH_ANGOLA = {
+		region_state:OVA = {
+			create_pop = { culture = kavango_bantu religion = animist size = 96100 }
+		}
 		region_state:N0Q = {
-			create_pop = { culture = ovimbundu religion = animist size = 164000 }
-			create_pop = { culture = herero religion = animist size = 92800 }
-			create_pop = { pop_type = slaves culture = ovimbundu religion = animist size = 44000 }
-			create_pop = { culture = kavango_bantu religion = animist size = 28700 }
-			create_pop = { pop_type = slaves culture = herero religion = animist size = 23200 }
-			create_pop = { pop_type = slaves culture = kavango_bantu religion = animist size = 7400 }
+			create_pop = { culture = ovimbundu religion = animist size = 109644 }
+			create_pop = { culture = herero religion = animist size = 62042 }
+			create_pop = { pop_type = slaves culture = ovimbundu religion = animist size = 29417 }
+			create_pop = { culture = kavango_bantu religion = animist size = 19188 }
+			create_pop = { pop_type = slaves culture = herero religion = animist size = 15511 }
+			create_pop = { pop_type = slaves culture = kavango_bantu religion = animist size = 4947 }
 		}
 	}
 	s:STATE_SOUTH_ATLANTIC_ISLANDS = {
@@ -5479,10 +6083,29 @@
 		}
 	}
 	s:STATE_SOUTH_MADAGASCAR = {
-		region_state:MAD = {
-			create_pop = { culture = malagasy religion = animist size = 693200 }
-			create_pop = { culture = malagasy religion = sunni size = 88400 }
-			create_pop = { pop_type = slaves culture = malagasy religion = animist size = 76000 }
+		region_state:BNA = {
+			create_pop = { culture = malagasy religion = animist size = 89700 }
+		}
+		region_state:BAR = {
+			create_pop = { culture = malagasy religion = animist size = 134700 }
+		}
+		region_state:MNE = {
+			create_pop = { culture = malagasy religion = animist size = 217200 }
+		}
+		region_state:FHR = {
+			create_pop = { culture = malagasy religion = animist size = 64000 }
+		}
+		region_state:ATN = {
+			create_pop = { culture = malagasy religion = animist size = 75500 }
+		}
+		region_state:MHF = {
+			create_pop = { culture = malagasy religion = animist size = 107200 }
+		}
+		region_state:ATM = {
+			create_pop = { culture = malagasy religion = sunni size = 36700 }
+		}
+		region_state:BTS = {
+			create_pop = { culture = malagasy religion = animist size = 71300 }
 		}
 		region_state:N1H = {
 			create_pop = { culture = malagasy religion = animist size = 24000 }
@@ -5513,33 +6136,27 @@
 			create_pop = { culture = swedish religion = protestant size = 656626 }
 		}
 	}
-	s:STATE_STRUMICA = {
-		region_state:MOR = {
-			create_pop = { culture = berber religion = sunni size = 307044 }
-			create_pop = { culture = maghrebi religion = sunni size = 214560 }
-			create_pop = { culture = sephardic religion = jewish size = 15716 }
-			create_pop = { culture = bedouin religion = sunni size = 12084 }
-			create_pop = { pop_type = slaves culture = haratin religion = sunni size = 2420 }
-		}
-	}
 	s:STATE_SUDAN = {
 		region_state:N12 = {
-			create_pop = { culture = nilotic religion = animist size = 204560 }
+			create_pop = { culture = luo religion = animist size = 175200 }
 		}
 		region_state:SUD = {
-			create_pop = { culture = sudanese religion = sunni size = 794532 }
-			create_pop = { pop_type = slaves culture = sudanese religion = animist size = 361808 }
-			create_pop = { culture = sudanese religion = animist size = 172800 }
-			create_pop = { culture = beja religion = sunni size = 103936 }
-			create_pop = { culture = beja religion = animist size = 103460 }
-			create_pop = { culture = bedouin religion = sunni size = 102276 }
-			create_pop = { culture = nilotic religion = sunni size = 77092 }
-			create_pop = { culture = nuba religion = sunni size = 66740 }
-			create_pop = { pop_type = slaves culture = nuba religion = animist size = 48584 }
-			create_pop = { pop_type = slaves culture = beja religion = animist size = 34520 }
-			create_pop = { culture = nilotic religion = animist size = 30584 }
-			create_pop = { pop_type = slaves culture = nilotic religion = animist size = 15340 }
-			create_pop = { culture = misri religion = sunni size = 9256 }
+			create_pop = { culture = sudanese religion = sunni size = 693023 }
+			create_pop = { pop_type = slaves culture = sudanese religion = animist size = 315583 }
+			create_pop = { culture = sudanese religion = animist size = 150723 }
+			create_pop = { culture = beja religion = sunni size = 90657 }
+			create_pop = { culture = beja religion = animist size = 90242 }
+			create_pop = { culture = bedouin religion = sunni size = 89209 }
+			create_pop = { culture = nilotic religion = sunni size = 67243 }
+			create_pop = { culture = nuba religion = sunni size = 58213 }
+			create_pop = { pop_type = slaves culture = nuba religion = animist size = 42377 }
+			create_pop = { pop_type = slaves culture = beja religion = animist size = 30110 }
+			create_pop = { culture = nilotic religion = animist size = 26677 }
+			create_pop = { pop_type = slaves culture = nilotic religion = animist size = 13380 }
+			create_pop = { culture = misri religion = sunni size = 8073 }
+		}
+		region_state:MSB = {
+			create_pop = { culture = fur religion = sunni size = 132300 }
 		}
 	}
 	s:STATE_SUDTIROL = {
@@ -5579,10 +6196,10 @@
 	}
 	s:STATE_TAFILFALT = {
 		region_state:MOR = {
-			create_pop = { culture = berber religion = sunni size = 319780 }
-			create_pop = { culture = maghrebi religion = sunni size = 102840 }
-			create_pop = { culture = bedouin religion = sunni size = 42796 }
-			create_pop = { culture = sephardic religion = jewish size = 28396 }
+			create_pop = { culture = berber religion = sunni size = 470888 }
+			create_pop = { culture = maghrebi religion = sunni size = 141516 }
+			create_pop = { culture = bedouin religion = sunni size = 54880 }
+			create_pop = { culture = sephardic religion = jewish size = 35048 }
 		}
 	}
 	s:STATE_TAHITI = {
@@ -5614,16 +6231,16 @@
 	}
 	s:STATE_TANGANYIKA = {
 		region_state:N00 = {
-			create_pop = { culture = rundi religion = animist size = 707200 }
-			create_pop = { culture = ruanda religion = animist size = 500000 }
-			create_pop = { culture = sukuma religion = animist size = 268400 }
-			create_pop = { culture = lacustrine_bantu religion = animist size = 231200 }
-			create_pop = { culture = nyamwezi religion = animist size = 207900 }
-			create_pop = { pop_type = slaves culture = sukuma religion = animist size = 96000 }
-			create_pop = { pop_type = slaves culture = lacustrine_bantu religion = animist size = 52000 }
-			create_pop = { pop_type = slaves culture = nyamwezi religion = animist size = 52000 }
-			create_pop = { pop_type = slaves culture = rundi religion = animist size = 48000 }
-			create_pop = { culture = lacustrine_bantu religion = sunni size = 16000 }
+			create_pop = { culture = nyamwezi religion = animist size = 839900 }
+		}
+		region_state:KRG = {
+			create_pop = { culture = lacustrine_bantu religion = animist size = 99000 }
+		}
+		region_state:BRD = {
+			create_pop = { culture = rundi religion = animist size = 454700 }
+		}
+		region_state:RWA = {
+			create_pop = { culture = ruanda religion = animist size = 473100 }
 		}
 	}
 	s:STATE_TARTARIA = {
@@ -5792,24 +6409,36 @@
 	}
 	s:STATE_TKY_GARIEP = {
 		region_state:N0G = {
-			create_pop = { culture = tswana religion = animist size = 391800 }
-			create_pop = { culture = nguni religion = animist size = 80000 }
-			create_pop = { culture = sotho religion = animist size = 52000 }
-			create_pop = { culture = shona religion = animist size = 28400 }
-			create_pop = { culture = tswana religion = protestant size = 9400 }
-			create_pop = { culture = sotho religion = protestant size = 600 }
-			create_pop = { culture = shona religion = protestant size = 200 }
+			create_pop = { culture = tswana religion = animist size = 348025 }
+			create_pop = { culture = nguni religion = animist size = 71062 }
+			create_pop = { culture = sotho religion = animist size = 46190 }
+			create_pop = { culture = shona religion = animist size = 25227 }
+			create_pop = { culture = tswana religion = protestant size = 8350 }
+			create_pop = { culture = sotho religion = protestant size = 533 }
+			create_pop = { culture = shona religion = protestant size = 178 }
+		}
+		region_state:VND = {
+			create_pop = { culture = shona religion = animist size = 84500 }
 		}
 	}
 	s:STATE_TOGO = {
+		region_state:GMA = {
+			create_pop = { culture = mossi religion = animist size = 158800 }
+		}
+		region_state:MMP = {
+			create_pop = { culture = mossi religion = animist size = 56400 }
+		}
+		region_state:DGB = {
+			create_pop = { culture = mossi religion = animist size = 383400 }
+		}
 		region_state:N0H = {
-			create_pop = { culture = ewe religion = animist size = 364000 }
-			create_pop = { culture = mossi religion = animist size = 64000 }
-			create_pop = { pop_type = slaves culture = ewe religion = animist size = 56000 }
-			create_pop = { culture = yoruba religion = animist size = 36000 }
-			create_pop = { culture = mossi religion = sunni size = 16000 }
-			create_pop = { pop_type = slaves culture = mossi religion = animist size = 8000 }
-			create_pop = { pop_type = slaves culture = yoruba religion = animist size = 8000 }
+			create_pop = { culture = ewe religion = animist size = 157705 }
+			create_pop = { culture = mossi religion = animist size = 27728 }
+			create_pop = { pop_type = slaves culture = ewe religion = animist size = 24262 }
+			create_pop = { culture = yoruba religion = animist size = 15597 }
+			create_pop = { culture = mossi religion = sunni size = 6932 }
+			create_pop = { pop_type = slaves culture = mossi religion = animist size = 3466 }
+			create_pop = { pop_type = slaves culture = yoruba religion = animist size = 3466 }
 		}
 	}
 	s:STATE_TOHOKU = {
@@ -5823,21 +6452,28 @@
 		}
 	}
 	s:STATE_TOMSK = {
+		region_state:BRB = {
+			create_pop = { culture = siberian_tatar religion = sunni size = 100 }
+		}
 		region_state:DZN = {
-			create_pop = { culture = tuvan religion = tengri size = 82116 }
+			create_pop = { culture = tuvan religion = tengri size = 74116 }
 			create_pop = { culture = tuvan religion = gelugpa size = 32000 }
-			create_pop = { culture = russian religion = orthodox size = 7328 }
 			create_pop = { culture = siberian_tatar religion = sunni size = 6784 }
 		}
+		region_state:KAZ = {
+			create_pop = { culture = kazak religion = sunni size = 8000 }
+		}
+		region_state:KET = {
+			create_pop = { culture = ugrian religion = animist size = 50 }
+		}
+		region_state:N2P = {
+			create_pop = { culture = ugrian religion = animist size = 400 }
+		}
 		region_state:RUS = {
-			create_pop = { culture = siberian_tatar religion = sunni size = 68316 }
-			create_pop = { culture = russian religion = orthodox size = 56328 }
-			create_pop = { culture = tuvan religion = tengri size = 53520 }
-			create_pop = { culture = ugrian religion = tengri size = 1116 }
-			create_pop = { culture = evenki religion = tengri size = 776 }
-			create_pop = { culture = ashkenazi religion = jewish size = 420 }
-			create_pop = { culture = gypsy religion = orthodox size = 236 }
-			create_pop = { pop_type = slaves culture = russian religion = orthodox size = 128 }
+			create_pop = { culture = russian religion = orthodox size = 20000 }
+			create_pop = { culture = tuvan religion = tengri size = 6000 }
+			create_pop = { culture = siberian_tatar religion = sunni size = 3000 }
+			create_pop = { culture = ugrian religion = animist size = 1000 }
 		}
 	}
 	s:STATE_TOSCANA = {
@@ -5878,33 +6514,51 @@
 		}
 	}
 	s:STATE_TRANS_BAIKAL = {
+		region_state:BUY = {
+			create_pop = { culture = buryat religion = tengri size = 2000 }
+		}
+		region_state:N1T = {
+			create_pop = { culture = yakut religion = animist size = 300 }
+		}
+		region_state:N2A = {
+			create_pop = { culture = evenki religion = animist size = 100 }
+		}
 		region_state:QNG = {
 			create_pop = { culture = manchu religion = mahayana size = 12608 }
 			create_pop = { culture = evenki religion = animist size = 1176 }
 			create_pop = { culture = russian religion = orthodox size = 295 }
 		}
 		region_state:RUS = {
-			create_pop = { culture = buryat religion = gelugpa size = 45732 }
-			create_pop = { culture = russian religion = orthodox size = 14404 }
-			create_pop = { culture = evenki religion = animist size = 3872 }
-			create_pop = { culture = yakut religion = animist size = 2328 }
+			create_pop = { culture = evenki religion = animist size = 6000 }
+			create_pop = { culture = buryat religion = tengri size = 5000 }
+			create_pop = { culture = russian religion = orthodox size = 4000 }
+			create_pop = { culture = yakut religion = animist size = 1000 }
 		}
 	}
 	s:STATE_TRIPOLITANIA = {
+		region_state:N1K = {
+			create_pop = { culture = bedouin religion = sunni size = 7020 }
+			create_pop = { culture = maghrebi religion = sunni size = 3478 }
+			create_pop = { pop_type = slaves culture = berber religion = animist size = 951 }
+			create_pop = { pop_type = slaves culture = bedouin religion = animist size = 914 }
+			create_pop = { culture = berber religion = sunni size = 342 }
+			create_pop = { pop_type = slaves culture = maghrebi religion = animist size = 193 }
+			create_pop = { pop_type = slaves culture = kanuri religion = animist size = 29 }
+		}
 		region_state:N22 = {
 			create_pop = { culture = tuareg religion = sunni size = 4044 }
 			create_pop = { pop_type = slaves culture = kanuri religion = animist size = 2220 }
 			create_pop = { culture = bedouin religion = sunni size = 2120 }
 		}
 		region_state:TUR = {
-			create_pop = { culture = bedouin religion = sunni size = 232676 }
-			create_pop = { culture = maghrebi religion = sunni size = 181572 }
-			create_pop = { pop_type = slaves culture = bedouin religion = animist size = 30300 }
-			create_pop = { pop_type = slaves culture = berber religion = animist size = 17168 }
-			create_pop = { pop_type = slaves culture = maghrebi religion = animist size = 10100 }
-			create_pop = { culture = berber religion = sunni size = 6164 }
+			create_pop = { culture = bedouin religion = sunni size = 225656 }
+			create_pop = { culture = maghrebi religion = sunni size = 178094 }
+			create_pop = { pop_type = slaves culture = bedouin religion = animist size = 29386 }
+			create_pop = { pop_type = slaves culture = berber religion = animist size = 16217 }
+			create_pop = { pop_type = slaves culture = maghrebi religion = animist size = 9907 }
+			create_pop = { culture = berber religion = sunni size = 5822 }
 			create_pop = { culture = sephardic religion = jewish size = 4548 }
-			create_pop = { pop_type = slaves culture = kanuri religion = animist size = 1008 }
+			create_pop = { pop_type = slaves culture = kanuri religion = animist size = 979 }
 		}
 	}
 	s:STATE_TRUCIAL_COAST = {
@@ -5946,14 +6600,20 @@
 		}
 	}
 	s:STATE_TURKMENIA = {
+		region_state:ERS = {
+			create_pop = { culture = turkmen religion = sunni size = 40000 }
+		}
 		region_state:N14 = {
-			create_pop = { culture = turkmen religion = sunni size = 150196 }
-			create_pop = { culture = persian religion = shiite size = 22372 }
+			create_pop = { culture = turkmen religion = sunni size = 50000 }
 		}
 		region_state:PER = {
 			create_pop = { culture = turkmen religion = sunni size = 73508 }
 			create_pop = { culture = persian religion = shiite size = 25568 }
 			create_pop = { culture = tajik religion = sunni size = 6392 }
+		}
+		region_state:TKA = {
+			create_pop = { culture = turkmen religion = sunni size = 60000 }
+			create_pop = { culture = persian religion = shiite size = 10000 }
 		}
 	}
 	s:STATE_TUTTUKKUDI = {
@@ -5967,11 +6627,14 @@
 		}
 	}
 	s:STATE_UGANDA = {
-		region_state:N09 = {
-			create_pop = { culture = baganda religion = animist size = 359800 }
-			create_pop = { culture = lacustrine_bantu religion = animist size = 320000 }
-			create_pop = { pop_type = slaves culture = lacustrine_bantu religion = animist size = 84000 }
-			create_pop = { pop_type = slaves culture = baganda religion = animist size = 40000 }
+		region_state:BNY = {
+			create_pop = { culture = lacustrine_bantu religion = animist size = 454800 }
+		}
+		region_state:BUG = {
+			create_pop = { culture = baganda religion = animist size = 119000 }
+		}
+		region_state:ANK = {
+			create_pop = { culture = lacustrine_bantu religion = animist size = 347300 }
 		}
 	}
 	s:STATE_ULSTER = {
@@ -5982,17 +6645,31 @@
 		}
 	}
 	s:STATE_UPPER_EGYPT = {
+		region_state:BJA = {
+			create_pop = { culture = bedouin religion = sunni size = 3939 }
+			create_pop = { culture = misri religion = sunni size = 987 }
+			create_pop = { culture = misri religion = oriental_orthodox size = 122 }
+			create_pop = { culture = sudanese religion = sunni size = 119 }
+			create_pop = { pop_type = slaves culture = misri religion = oriental_orthodox size = 112 }
+			create_pop = { pop_type = slaves culture = sudanese religion = sunni size = 92 }
+			create_pop = { culture = sudanese religion = shiite size = 34 }
+			create_pop = { culture = misri religion = shiite size = 25 }
+		}
 		region_state:TUR = {
-			create_pop = { culture = misri religion = sunni size = 444210 }
-			create_pop = { culture = bedouin religion = sunni size = 92275 }
-			create_pop = { culture = misri religion = oriental_orthodox size = 55050 }
-			create_pop = { pop_type = slaves culture = misri religion = oriental_orthodox size = 50229 }
-			create_pop = { culture = hungarian religion = sunni size = 16758 }
-			create_pop = { culture = sudanese religion = sunni size = 13396 }
-			create_pop = { culture = misri religion = shiite size = 11483 }
-			create_pop = { pop_type = slaves culture = sudanese religion = sunni size = 10389 }
-			create_pop = { culture = sudanese religion = shiite size = 3825 }
-			create_pop = { culture = hungarian religion = shiite size = 2384 }
+			create_pop = { culture = misri religion = sunni size = 434849 }
+			create_pop = { culture = misri religion = oriental_orthodox size = 56160 }
+			create_pop = { culture = bedouin religion = sunni size = 49396 }
+			create_pop = { pop_type = slaves culture = misri religion = oriental_orthodox size = 47973 }
+			create_pop = { culture = hungarian religion = sunni size = 13482 }
+			create_pop = { culture = sudanese religion = sunni size = 10860 }
+			create_pop = { culture = misri religion = shiite size = 10162 }
+			create_pop = { pop_type = slaves culture = sudanese religion = sunni size = 8499 }
+			create_pop = { culture = sudanese religion = shiite size = 3099 }
+			create_pop = { culture = hungarian religion = shiite size = 1592 }
+			create_pop = { pop_type = slaves culture = sudanese religion = oriental_orthodox size = 43 }
+			create_pop = { culture = beja religion = sunni size = 965 }
+			create_pop = { pop_type = slaves culture = sudanese religion = animist size = 2 }
+			create_pop = { pop_type = slaves culture = beja religion = animist size = 1 }
 		}
 	}
 	s:STATE_UPPER_RHINELAND = {
@@ -6018,20 +6695,45 @@
 		}
 	}
 	s:STATE_URAL = {
+		region_state:BSK = {
+			create_pop = { culture = bashkir religion = sunni size = 15000 }
+		}
+		region_state:KAZ = {
+			create_pop = { culture = kazak religion = sunni size = 500 }
+		}
+		region_state:MNS = {
+			create_pop = { culture = ugrian religion = animist size = 4000 }
+		}
+		region_state:N2O = {
+			create_pop = { culture = ugrian religion = animist size = 3000 }
+		}
 		region_state:RUS = {
-			create_pop = { culture = russian religion = orthodox size = 261148 }
-			create_pop = { culture = ugrian religion = animist size = 5220 }
-			create_pop = { culture = siberian_tatar religion = sunni size = 2304 }
+			create_pop = { culture = russian religion = orthodox size = 115000 }
+			create_pop = { culture = siberian_tatar religion = sunni size = 6000 }
+			create_pop = { culture = ugrian religion = animist size = 1000 }
 		}
 	}
 	s:STATE_URALSK = {
+		region_state:BSK = {
+			create_pop = { culture = bashkir religion = sunni size = 1000 }
+		}
+		region_state:BYL = {
+			create_pop = { culture = kazak religion = sunni size = 90000 }
+		}
+		region_state:CWR = {
+			create_pop = { culture = turkmen religion = sunni size = 10000 }
+		}
 		region_state:KAZ = {
-			create_pop = { culture = kazak religion = sunni size = 307604 }
-			create_pop = { culture = russian religion = orthodox size = 33000 }
+			create_pop = { culture = kazak religion = sunni size = 90000 }
+		}
+		region_state:N2E = {
+			create_pop = { culture = oirat religion = gelugpa size = 20000 }
+			create_pop = { culture = cossack religion = orthodox size = 3000 }
 		}
 		region_state:RUS = {
-			create_pop = { culture = kazak religion = sunni size = 278496 }
-			create_pop = { culture = russian religion = orthodox size = 25000 }
+			create_pop = { culture = kazak religion = sunni size = 8000 }
+			create_pop = { culture = russian religion = orthodox size = 2000 }
+			create_pop = { culture = cossack religion = orthodox size = 1000 }
 		}
 	}
 	s:STATE_URUGUAY = {
@@ -6076,15 +6778,40 @@
 	}
 	s:STATE_VAN = {
 		region_state:TUR = {
-			create_pop = { culture = kurdish religion = sunni size = 251192 }
-			create_pop = { culture = armenian religion = orthodox size = 216492 }
-			create_pop = { culture = assyrian religion = catholic size = 56820 }
-			create_pop = { culture = kurdish religion = catholic size = 13596 }
-			create_pop = { culture = turkish religion = sunni size = 11440 }
-			create_pop = { culture = kurdish religion = shiite size = 7056 }
-			create_pop = { pop_type = slaves culture = armenian religion = orthodox size = 5880 }
-			create_pop = { culture = turkish religion = shiite size = 1608 }
-			create_pop = { culture = sephardic religion = jewish size = 148 }
+			create_pop = { culture = kurdish religion = sunni size = 150840 }
+			create_pop = { culture = armenian religion = orthodox size = 128993 }
+			create_pop = { culture = assyrian religion = catholic size = 13686 }
+			create_pop = { culture = kurdish religion = catholic size = 2612 }
+			create_pop = { culture = turkish religion = sunni size = 5962 }
+			create_pop = { culture = kurdish religion = shiite size = 3331 }
+			create_pop = { pop_type = slaves culture = armenian religion = orthodox size = 4568 }
+			create_pop = { culture = turkish religion = shiite size = 759 }
+			create_pop = { culture = sephardic religion = jewish size = 28 }
+		}
+		region_state:BTL = {
+			create_pop = { culture = armenian religion = orthodox size = 29482 }
+			create_pop = { culture = kurdish religion = sunni size = 26496 }
+			create_pop = { culture = kurdish religion = shiite size = 3725 }
+			create_pop = { culture = turkish religion = sunni size = 3514 }
+			create_pop = { culture = assyrian religion = catholic size = 3024 }
+			create_pop = { culture = turkish religion = shiite size = 849 }
+		}
+		region_state:HKR = {
+			create_pop = { culture = kurdish religion = sunni size = 47188 }
+			create_pop = { culture = armenian religion = orthodox size = 37633 }
+			create_pop = { culture = assyrian religion = catholic size = 13715 }
+			create_pop = { culture = kurdish religion = catholic size = 3675 }
+			create_pop = { pop_type = slaves culture = armenian religion = orthodox size = 1312 }
+			create_pop = { culture = turkish religion = sunni size = 1140 }
+			create_pop = { culture = sephardic religion = jewish size = 40 }
+		}
+		region_state:BOT = {
+			create_pop = { culture = kurdish religion = sunni size = 26668 }
+			create_pop = { culture = assyrian religion = catholic size = 26395 }
+			create_pop = { culture = armenian religion = orthodox size = 20384 }
+			create_pop = { culture = kurdish religion = catholic size = 7309 }
+			create_pop = { culture = turkish religion = sunni size = 824 }
+			create_pop = { culture = sephardic religion = jewish size = 80 }
 		}
 	}
 	s:STATE_VENETIA = {
@@ -6094,8 +6821,14 @@
 		}
 	}
 	s:STATE_VERKHOYANSK = {
+		region_state:EVN = {
+			create_pop = { culture = evenki religion = animist size = 1000 }
+		}
 		region_state:N1T = {
-			create_pop = { culture = yakut religion = animist size = 776 }
+			create_pop = { culture = yakut religion = animist size = 1500 }
+		}
+		region_state:N2B = {
+			create_pop = { culture = chukchi religion = animist size = 400 }
 		}
 	}
 	s:STATE_VESTLANDET = {
@@ -6117,15 +6850,15 @@
 	}
 	s:STATE_VILYUYSK = {
 		region_state:N1T = {
-			create_pop = { culture = yakut religion = animist size = 4324 }
-			create_pop = { culture = russian religion = orthodox size = 3080 }
-			create_pop = { culture = yakut religion = orthodox size = 1584 }
-			create_pop = { culture = evenki religion = animist size = 304 }
+			create_pop = { culture = yakut religion = animist size = 7000 }
+			create_pop = { culture = russian religion = orthodox size = 300 }
+		}
+		region_state:N2A = {
+			create_pop = { culture = evenki religion = animist size = 1500 }
 		}
 		region_state:RUS = {
-			create_pop = { culture = yakut religion = animist size = 1548 }
-			create_pop = { culture = russian religion = orthodox size = 1540 }
-			create_pop = { culture = yakut religion = orthodox size = 792 }
+			create_pop = { culture = russian religion = orthodox size = 300 }
+			create_pop = { culture = yakut religion = animist size = 200 }
 		}
 	}
 	s:STATE_VINHLONG = {
@@ -6341,6 +7074,10 @@
 		region_state:MOR = {
 			create_pop = { culture = bidan religion = sunni size = 13840 }
 			create_pop = { culture = bedouin religion = sunni size = 13716 }
+			create_pop = { culture = maghrebi religion = sunni size = 57420 }
+			create_pop = { culture = berber religion = sunni size = 33244 }
+			create_pop = { culture = sephardic religion = jewish size = 9064 }
+			create_pop = { pop_type = slaves culture = haratin religion = sunni size = 2420 }
 		}
 	}
 	s:STATE_WESTERN_TRANSYLVANIA = {
@@ -6360,21 +7097,25 @@
 	}
 	s:STATE_WESTFALEN = {
 		region_state:BRN = {
-			create_pop = { culture = north_german religion = protestant size = 72443 }
-			create_pop = { culture = north_german religion = catholic size = 45295 }
+			create_pop = { culture = north_german religion = protestant size = 78566 }
+			create_pop = { culture = north_german religion = catholic size = 58317 }
 		}
 		region_state:DOR = {
 			create_pop = { culture = north_german religion = catholic size = 136916 }
 			create_pop = { culture = north_german religion = protestant size = 60316 }
 			create_pop = { culture = north_german religion = jewish size = 468 }
 		}
+		region_state:KOL = {
+			create_pop = { culture = north_german religion = protestant size = 35945 }
+			create_pop = { culture = north_german religion = catholic size = 29653 }
+		}
 		region_state:LIP = {
 			create_pop = { culture = north_german religion = protestant size = 48904 }
 			create_pop = { culture = north_german religion = catholic size = 2056 }
 		}
 		region_state:MUN = {
-			create_pop = { culture = north_german religion = catholic size = 229256 }
-			create_pop = { culture = north_german religion = protestant size = 73872 }
+			create_pop = { culture = north_german religion = catholic size = 186581 }
+			create_pop = { culture = north_german religion = protestant size = 31804 }
 		}
 	}
 	s:STATE_WESTPREUSSEN = {
@@ -6528,15 +7269,11 @@
 		}
 	}
 	s:STATE_WINDWARD_COAST = {
-		region_state:N0B = {
-			create_pop = { culture = mande religion = sunni size = 267800 }
-			create_pop = { culture = kru religion = animist size = 136000 }
-			create_pop = { culture = mande religion = animist size = 80000 }
-			create_pop = { pop_type = slaves culture = mande religion = animist size = 52000 }
-			create_pop = { pop_type = slaves culture = kru religion = animist size = 52000 }
-			create_pop = { culture = senufo religion = animist size = 40000 }
-			create_pop = { culture = senufo religion = sunni size = 12000 }
-			create_pop = { pop_type = slaves culture = senufo religion = animist size = 8000 }
+		region_state:SNF = {
+			create_pop = { culture = senufo religion = animist size = 340500 }
+		}
+		region_state:KPE = {
+			create_pop = { culture = mande religion = animist size = 189700 }
 		}
 	}
 	s:STATE_WURTTEMBERG = {
@@ -6572,12 +7309,15 @@
 		}
 	}
 	s:STATE_YAMALIA = {
+		region_state:N28 = {
+			create_pop = { culture = ugrian religion = animist size = 3500 }
+		}
 		region_state:N2O = {
-			create_pop = { culture = ugrian religion = animist size = 1152 }
+			create_pop = { culture = ugrian religion = animist size = 4000 }
 		}
 		region_state:RUS = {
-			create_pop = { culture = ugrian religion = animist size = 2324 }
-			create_pop = { culture = russian religion = orthodox size = 76 }
+			create_pop = { culture = russian religion = orthodox size = 1500 }
+			create_pop = { culture = ugrian religion = animist size = 1500 }
 		}
 	}
 	s:STATE_YANAM = {
@@ -6620,9 +7360,26 @@
 		}
 	}
 	s:STATE_YENISEYSK = {
+		region_state:KET = {
+			create_pop = { culture = ugrian religion = animist size = 800 }
+		}
+		region_state:N28 = {
+			create_pop = { culture = ugrian religion = animist size = 300 }
+		}
+		region_state:N2A = {
+			create_pop = { culture = evenki religion = animist size = 100 }
+		}
+		region_state:N2O = {
+			create_pop = { culture = ugrian religion = animist size = 400 }
+		}
+		region_state:N2P = {
+			create_pop = { culture = ugrian religion = animist size = 1500 }
+			create_pop = { culture = russian religion = orthodox size = 200 }
+		}
 		region_state:RUS = {
-			create_pop = { culture = ugrian religion = animist size = 1544 }
-			create_pop = { culture = evenki religion = animist size = 1540 }
+			create_pop = { culture = russian religion = orthodox size = 12000 }
+			create_pop = { culture = evenki religion = animist size = 500 }
+			create_pop = { culture = ugrian religion = animist size = 300 }
 		}
 	}
 	s:STATE_YOGYAKARTA = {
@@ -6636,11 +7393,14 @@
 		}
 	}
 	s:STATE_YORUBA_STATES = {
+		region_state:ARD = {
+			create_pop = { culture = fon religion = animist size = 45100 }
+		}
 		region_state:DAH = {
-			create_pop = { culture = fon religion = animist size = 406000 }
-			create_pop = { pop_type = slaves culture = yoruba religion = animist size = 52000 }
-			create_pop = { pop_type = slaves culture = fon religion = animist size = 40800 }
-			create_pop = { culture = yoruba religion = animist size = 14000 }
+			create_pop = { culture = fon religion = animist size = 346830 }
+			create_pop = { pop_type = slaves culture = yoruba religion = animist size = 44422 }
+			create_pop = { pop_type = slaves culture = fon religion = animist size = 34854 }
+			create_pop = { culture = yoruba religion = animist size = 11960 }
 		}
 		region_state:OYO = {
 			create_pop = { culture = yoruba religion = animist size = 1084800 }
@@ -6701,25 +7461,28 @@
 			create_pop = { pop_type = slaves culture = lacustrine_bantu religion = animist size = 56000 }
 			create_pop = { culture = lacustrine_bantu religion = sunni size = 16000 }
 		}
+		region_state:PTE = {
+			create_pop = { culture = swahili religion = sunni size = 49900 }
+		}
 		region_state:ZAN = {
-			create_pop = { culture = swahili religion = sunni size = 471820 }
-			create_pop = { culture = yao religion = sunni size = 165100 }
-			create_pop = { culture = yao religion = animist size = 129900 }
-			create_pop = { culture = swahili religion = animist size = 118540 }
-			create_pop = { pop_type = slaves culture = swahili religion = animist size = 103300 }
-			create_pop = { culture = lacustrine_bantu religion = animist size = 99400 }
-			create_pop = { culture = lacustrine_bantu religion = sunni size = 86400 }
-			create_pop = { pop_type = slaves culture = lacustrine_bantu religion = animist size = 84600 }
-			create_pop = { pop_type = slaves culture = yao religion = animist size = 76000 }
-			create_pop = { culture = somali religion = sunni size = 43220 }
-			create_pop = { culture = oromo religion = animist size = 28500 }
-			create_pop = { culture = oromo religion = sunni size = 11700 }
-			create_pop = { culture = bedouin religion = sunni size = 8320 }
-			create_pop = { culture = bedouin religion = ibadi size = 4200 }
-			create_pop = { pop_type = slaves culture = oromo religion = animist size = 4000 }
-			create_pop = { culture = swahili religion = ibadi size = 2740 }
-			create_pop = { culture = yao religion = ibadi size = 1600 }
-			create_pop = { pop_type = slaves culture = bedouin religion = sunni size = 400 }
+			create_pop = { culture = swahili religion = sunni size = 442933 }
+			create_pop = { culture = yao religion = sunni size = 154992 }
+			create_pop = { culture = yao religion = animist size = 121947 }
+			create_pop = { culture = swahili religion = animist size = 111283 }
+			create_pop = { pop_type = slaves culture = swahili religion = animist size = 96976 }
+			create_pop = { culture = lacustrine_bantu religion = animist size = 93314 }
+			create_pop = { culture = lacustrine_bantu religion = sunni size = 81110 }
+			create_pop = { pop_type = slaves culture = lacustrine_bantu religion = animist size = 79420 }
+			create_pop = { pop_type = slaves culture = yao religion = animist size = 71347 }
+			create_pop = { culture = somali religion = sunni size = 40574 }
+			create_pop = { culture = oromo religion = animist size = 26755 }
+			create_pop = { culture = oromo religion = sunni size = 10984 }
+			create_pop = { culture = bedouin religion = sunni size = 7811 }
+			create_pop = { culture = bedouin religion = ibadi size = 3943 }
+			create_pop = { pop_type = slaves culture = oromo religion = animist size = 3755 }
+			create_pop = { culture = swahili religion = ibadi size = 2572 }
+			create_pop = { culture = yao religion = ibadi size = 1502 }
+			create_pop = { pop_type = slaves culture = bedouin religion = sunni size = 376 }
 		}
 	}
 	s:STATE_ZHANGZHOU = {
@@ -6733,19 +7496,28 @@
 	}
 	s:STATE_ZHETYSU = {
 		region_state:DZN = {
-			create_pop = { culture = kazak religion = sunni size = 128000 }
+			create_pop = { culture = kazak religion = sunni size = 125000 }
 			create_pop = { culture = uighur religion = sunni size = 44000 }
 			create_pop = { culture = kirgiz religion = sunni size = 24000 }
 		}
 		region_state:KAZ = {
-			create_pop = { culture = kazak religion = sunni size = 236800 }
+			create_pop = { culture = kazak religion = sunni size = 225800 }
+			create_pop = { culture = uzbek religion = sunni size = 15000 }
+		}
+		region_state:KKP = {
+			create_pop = { culture = qaraqalpaq religion = sunni size = 15000 }
 		}
 	}
 	s:STATE_ZHIGANSK = {
 		region_state:N1T = {
-			create_pop = { culture = yakut religion = animist size = 6176 }
-			create_pop = { culture = russian religion = orthodox size = 1540 }
-			create_pop = { culture = yakut religion = orthodox size = 1176 }
+			create_pop = { culture = yakut religion = animist size = 3000 }
+			create_pop = { culture = russian religion = orthodox size = 100 }
+		}
+		region_state:N2A = {
+			create_pop = { culture = evenki religion = animist size = 50 }
+		}
+		region_state:N2B = {
+			create_pop = { culture = chukchi religion = animist size = 500 }
 		}
 	}
 	s:STATE_ZHONGDING = {

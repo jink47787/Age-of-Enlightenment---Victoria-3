@@ -1,0 +1,69 @@
+﻿# Age of Enlightenment: decorative monuments built after 1700. They are not buildable (vanilla
+# buildable = no), so they are placed by script once their real completion date is reached:
+#   Kizhi Pogost (Transfiguration Church, 1714): in the largest STATE_KARELIA state, any owner.
+#   Winter Palace (1762): in the largest STATE_INGRIYA state, if its owner's primary culture is Russian.
+# Both need the ip5_content DLC feature, like vanilla's history. Checked once a year per country.
+# Hooks onto vanilla's on_yearly_pulse_country without replacing it.
+
+on_yearly_pulse_country = {
+	on_actions = { aoe_on_yearly_pulse_monuments }
+}
+
+# Root = country
+aoe_on_yearly_pulse_monuments = {
+	effect = {
+		if = {
+			limit = {
+				has_dlc_feature = ip5_content
+				game_date >= 1714.1.1
+				any_scope_state = {
+					state_region = s:STATE_KARELIA
+				}
+				NOT = {
+					s:STATE_KARELIA = {
+						any_scope_state = {
+							has_building = building_kizhi_pogost
+						}
+					}
+				}
+			}
+			every_scope_state = {
+				limit = {
+					state_region = s:STATE_KARELIA
+					is_largest_state_in_region = yes
+				}
+				create_building = {
+					building = building_kizhi_pogost
+					level = 1
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_dlc_feature = ip5_content
+				game_date >= 1762.1.1
+				country_has_primary_culture = cu:russian
+				any_scope_state = {
+					state_region = s:STATE_INGRIYA
+				}
+				NOT = {
+					s:STATE_INGRIYA = {
+						any_scope_state = {
+							has_building = building_winter_palace
+						}
+					}
+				}
+			}
+			every_scope_state = {
+				limit = {
+					state_region = s:STATE_INGRIYA
+					is_largest_state_in_region = yes
+				}
+				create_building = {
+					building = building_winter_palace
+					level = 1
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,44 @@
+﻿# Age of Enlightenment: vanilla Kiel Canal (common/buildings/10_canals.txt) copied with REPLACE:,
+# changed only from STATE_SCHLESWIG_HOLSTEIN (not on AoE's map) to STATE_HOLSTEIN (Kiel).
+
+REPLACE:building_kiel_canal = {
+	building_group = bg_canals
+	icon = "gfx/interface/icons/building_icons/kiel_canal.dds"
+	strait = canal_kiel
+	expandable = no
+	downsizeable = no
+	unique = yes
+	required_construction = construction_cost_canal
+
+	ai_value = 100000 # Canals are very important
+
+	unlocking_technologies = {
+		ironclad_tech
+	}
+
+	potential = {
+		state_region = s:STATE_HOLSTEIN
+	}
+
+	possible = {
+		owner ?= {
+			owns_entire_state_region = STATE_HOLSTEIN
+		}
+	}
+
+	entity_not_constructed = { }
+	entity_under_construction = { }
+	entity_constructed = { "canal_kiel_entity" }
+	locator = "canal_kiel_locator"
+
+	city_gfx_interactions = {
+		clear_collision_mesh_area = yes
+		clear_size_area = no
+	}
+
+	production_method_groups = {
+		pmg_canal
+	}
+
+	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_harbour.dds"
+}

@@ -1,0 +1,7 @@
+﻿# AoE journal entry groups (same pattern as vanilla je_group_usa_american_civil_war)
+
+je_group_aoe_prussia = { # je_aoe_kingdom_in_prussia
+	context = country
+	illustration = "gfx/interface/illustrations/journal/je_group_prussia.dds"
+	themed = yes
+}

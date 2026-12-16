@@ -4378,6 +4378,78 @@ ENG = {
 	}
 }
 
+GBR = { # Great Britain (AoE: formed by England, je_aoe_acts_of_union); vanilla coats of arms.
+	# 1707 Union Flag; vanilla's Irish-saltire (1801) variants left out, as AoE England owns Ireland.
+	flag_definition = {
+		coa = GBR
+		subject_canton = GBR
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = GBR
+		subject_canton = GBR
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+	flag_definition = {
+		coa = GBR_republic
+		subject_canton = GBR_republic
+		allow_overlord_canton = no
+		priority = 15
+		trigger = { coa_def_republic_flag_trigger = yes }
+	}
+	flag_definition = {
+		coa = GBR_republic
+		subject_canton = GBR_republic
+		allow_overlord_canton = yes
+		priority = 16
+		trigger = { coa_def_republic_flag_trigger = yes aoe_coa_def_british_colony_trigger = yes }
+	}
+	flag_definition = {
+		coa = GBR_dictatorship
+		subject_canton = GBR_dictatorship
+		allow_overlord_canton = no
+		priority = 17
+		trigger = { coa_def_dictatorship_flag_trigger = yes }
+	}
+	flag_definition = {
+		coa = GBR_dictatorship
+		subject_canton = GBR_dictatorship
+		allow_overlord_canton = yes
+		priority = 18
+		trigger = { coa_def_dictatorship_flag_trigger = yes aoe_coa_def_british_colony_trigger = yes }
+	}
+	flag_definition = {
+		coa = GBR_coa
+		subject_canton = GBR_coa
+		allow_overlord_canton = no
+		priority = 21
+		trigger = { coa_def_absolute_monarchy_flag_trigger = yes }
+	}
+	flag_definition = {
+		coa = GBR_coa
+		subject_canton = GBR_coa
+		allow_overlord_canton = yes
+		priority = 22
+		trigger = { coa_def_absolute_monarchy_flag_trigger = yes aoe_coa_def_british_colony_trigger = yes }
+	}
+	flag_definition = {
+		coa = GBR_theocracy
+		subject_canton = GBR_theocracy
+		allow_overlord_canton = no
+		priority = 23
+		trigger = { coa_def_theocracy_flag_trigger = yes }
+	}
+	flag_definition = {
+		coa = GBR_theocracy
+		subject_canton = GBR_theocracy
+		allow_overlord_canton = yes
+		priority = 24
+		trigger = { coa_def_theocracy_flag_trigger = yes aoe_coa_def_british_colony_trigger = yes }
+	}
+}
 GBU = {
 	flag_definition = {
 		coa = aoe_GBU
@@ -5515,6 +5587,54 @@ INU = {
 	flag_definition = {
 		coa = aoe_INU
 		subject_canton = aoe_INU
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+KLL = {
+	flag_definition = {
+		coa = aoe_KLL
+		subject_canton = aoe_KLL
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_KLL
+		subject_canton = aoe_KLL
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+NVM = {
+	flag_definition = {
+		coa = aoe_NVM
+		subject_canton = aoe_NVM
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_NVM
+		subject_canton = aoe_NVM
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+LBM = {
+	flag_definition = {
+		coa = aoe_LBM
+		subject_canton = aoe_LBM
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_LBM
+		subject_canton = aoe_LBM
 		allow_overlord_canton = yes
 		priority = 2
 		trigger = { aoe_coa_def_british_colony_trigger = yes }
@@ -15614,5 +15734,3383 @@ ZZH = {
 		allow_overlord_canton = yes
 		priority = 21
 		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+# Caucasus 1700 (hand-made 2026-12-13, Mateusz's go): new countries from the Vic3 Caucasus proposal
+
+KAK = {
+	flag_definition = {
+		coa = aoe_KAK
+		subject_canton = aoe_KAK
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_KAK
+		subject_canton = aoe_KAK
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+	flag_definition = {
+		coa = aoe_KAK_monarchy
+		subject_canton = aoe_KAK_monarchy
+		allow_overlord_canton = no
+		priority = 10
+		trigger = { coa_def_monarchy_flag_trigger = yes }
+	}
+	flag_definition = {
+		coa = aoe_KAK_monarchy
+		subject_canton = aoe_KAK_monarchy
+		allow_overlord_canton = yes
+		priority = 11
+		trigger = { coa_def_monarchy_flag_trigger = yes aoe_coa_def_british_colony_trigger = yes }
+	}
+	flag_definition = {
+		coa = aoe_KAK_republic
+		subject_canton = aoe_KAK_republic
+		allow_overlord_canton = no
+		priority = 10
+		trigger = { coa_def_republic_flag_trigger = yes }
+	}
+	flag_definition = {
+		coa = aoe_KAK_republic
+		subject_canton = aoe_KAK_republic
+		allow_overlord_canton = yes
+		priority = 11
+		trigger = { coa_def_republic_flag_trigger = yes aoe_coa_def_british_colony_trigger = yes }
+	}
+	flag_definition = {
+		coa = aoe_KAK_dominion
+		subject_canton = aoe_KAK_dominion
+		allow_overlord_canton = no
+		priority = 20
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
+	}
+	flag_definition = {
+		coa = aoe_KAK_dominion
+		subject_canton = aoe_KAK_dominion
+		allow_overlord_canton = yes
+		priority = 21
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+IMR = {
+	flag_definition = {
+		coa = aoe_IMR
+		subject_canton = aoe_IMR
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_IMR
+		subject_canton = aoe_IMR
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+	flag_definition = {
+		coa = aoe_IMR_monarchy
+		subject_canton = aoe_IMR_monarchy
+		allow_overlord_canton = no
+		priority = 10
+		trigger = { coa_def_monarchy_flag_trigger = yes }
+	}
+	flag_definition = {
+		coa = aoe_IMR_monarchy
+		subject_canton = aoe_IMR_monarchy
+		allow_overlord_canton = yes
+		priority = 11
+		trigger = { coa_def_monarchy_flag_trigger = yes aoe_coa_def_british_colony_trigger = yes }
+	}
+	flag_definition = {
+		coa = aoe_IMR_republic
+		subject_canton = aoe_IMR_republic
+		allow_overlord_canton = no
+		priority = 10
+		trigger = { coa_def_republic_flag_trigger = yes }
+	}
+	flag_definition = {
+		coa = aoe_IMR_republic
+		subject_canton = aoe_IMR_republic
+		allow_overlord_canton = yes
+		priority = 11
+		trigger = { coa_def_republic_flag_trigger = yes aoe_coa_def_british_colony_trigger = yes }
+	}
+	flag_definition = {
+		coa = aoe_IMR_dominion
+		subject_canton = aoe_IMR_dominion
+		allow_overlord_canton = no
+		priority = 20
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
+	}
+	flag_definition = {
+		coa = aoe_IMR_dominion
+		subject_canton = aoe_IMR_dominion
+		allow_overlord_canton = yes
+		priority = 21
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+GUR = {
+	flag_definition = {
+		coa = aoe_GUR
+		subject_canton = aoe_GUR
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_GUR
+		subject_canton = aoe_GUR
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+MIG = {
+	flag_definition = {
+		coa = aoe_MIG
+		subject_canton = aoe_MIG
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_MIG
+		subject_canton = aoe_MIG
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+	flag_definition = {
+		coa = aoe_MIG_monarchy
+		subject_canton = aoe_MIG_monarchy
+		allow_overlord_canton = no
+		priority = 10
+		trigger = { coa_def_monarchy_flag_trigger = yes }
+	}
+	flag_definition = {
+		coa = aoe_MIG_monarchy
+		subject_canton = aoe_MIG_monarchy
+		allow_overlord_canton = yes
+		priority = 11
+		trigger = { coa_def_monarchy_flag_trigger = yes aoe_coa_def_british_colony_trigger = yes }
+	}
+	flag_definition = {
+		coa = aoe_MIG_republic
+		subject_canton = aoe_MIG_republic
+		allow_overlord_canton = no
+		priority = 10
+		trigger = { coa_def_republic_flag_trigger = yes }
+	}
+	flag_definition = {
+		coa = aoe_MIG_republic
+		subject_canton = aoe_MIG_republic
+		allow_overlord_canton = yes
+		priority = 11
+		trigger = { coa_def_republic_flag_trigger = yes aoe_coa_def_british_colony_trigger = yes }
+	}
+	flag_definition = {
+		coa = aoe_MIG_dominion
+		subject_canton = aoe_MIG_dominion
+		allow_overlord_canton = no
+		priority = 20
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
+	}
+	flag_definition = {
+		coa = aoe_MIG_dominion
+		subject_canton = aoe_MIG_dominion
+		allow_overlord_canton = yes
+		priority = 21
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+ABK = {
+	flag_definition = {
+		coa = aoe_ABK
+		subject_canton = aoe_ABK
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_ABK
+		subject_canton = aoe_ABK
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+	flag_definition = {
+		coa = aoe_ABK_monarchy
+		subject_canton = aoe_ABK_monarchy
+		allow_overlord_canton = no
+		priority = 10
+		trigger = { coa_def_monarchy_flag_trigger = yes }
+	}
+	flag_definition = {
+		coa = aoe_ABK_monarchy
+		subject_canton = aoe_ABK_monarchy
+		allow_overlord_canton = yes
+		priority = 11
+		trigger = { coa_def_monarchy_flag_trigger = yes aoe_coa_def_british_colony_trigger = yes }
+	}
+	flag_definition = {
+		coa = aoe_ABK_republic
+		subject_canton = aoe_ABK_republic
+		allow_overlord_canton = no
+		priority = 10
+		trigger = { coa_def_republic_flag_trigger = yes }
+	}
+	flag_definition = {
+		coa = aoe_ABK_republic
+		subject_canton = aoe_ABK_republic
+		allow_overlord_canton = yes
+		priority = 11
+		trigger = { coa_def_republic_flag_trigger = yes aoe_coa_def_british_colony_trigger = yes }
+	}
+	flag_definition = {
+		coa = aoe_ABK_dominion
+		subject_canton = aoe_ABK_dominion
+		allow_overlord_canton = no
+		priority = 20
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
+	}
+	flag_definition = {
+		coa = aoe_ABK_dominion
+		subject_canton = aoe_ABK_dominion
+		allow_overlord_canton = yes
+		priority = 21
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+SVA = {
+	flag_definition = {
+		coa = aoe_SVA
+		subject_canton = aoe_SVA
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_SVA
+		subject_canton = aoe_SVA
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+	flag_definition = {
+		coa = aoe_SVA_monarchy
+		subject_canton = aoe_SVA_monarchy
+		allow_overlord_canton = no
+		priority = 10
+		trigger = { coa_def_monarchy_flag_trigger = yes }
+	}
+	flag_definition = {
+		coa = aoe_SVA_monarchy
+		subject_canton = aoe_SVA_monarchy
+		allow_overlord_canton = yes
+		priority = 11
+		trigger = { coa_def_monarchy_flag_trigger = yes aoe_coa_def_british_colony_trigger = yes }
+	}
+	flag_definition = {
+		coa = aoe_SVA_republic
+		subject_canton = aoe_SVA_republic
+		allow_overlord_canton = no
+		priority = 10
+		trigger = { coa_def_republic_flag_trigger = yes }
+	}
+	flag_definition = {
+		coa = aoe_SVA_republic
+		subject_canton = aoe_SVA_republic
+		allow_overlord_canton = yes
+		priority = 11
+		trigger = { coa_def_republic_flag_trigger = yes aoe_coa_def_british_colony_trigger = yes }
+	}
+	flag_definition = {
+		coa = aoe_SVA_dominion
+		subject_canton = aoe_SVA_dominion
+		allow_overlord_canton = no
+		priority = 20
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
+	}
+	flag_definition = {
+		coa = aoe_SVA_dominion
+		subject_canton = aoe_SVA_dominion
+		allow_overlord_canton = yes
+		priority = 21
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+OSS = {
+	flag_definition = {
+		coa = aoe_OSS
+		subject_canton = aoe_OSS
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_OSS
+		subject_canton = aoe_OSS
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+CHY = {
+	flag_definition = {
+		coa = aoe_CHY
+		subject_canton = aoe_CHY
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_CHY
+		subject_canton = aoe_CHY
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+	flag_definition = {
+		coa = aoe_CHY_monarchy
+		subject_canton = aoe_CHY_monarchy
+		allow_overlord_canton = no
+		priority = 10
+		trigger = { coa_def_monarchy_flag_trigger = yes }
+	}
+	flag_definition = {
+		coa = aoe_CHY_monarchy
+		subject_canton = aoe_CHY_monarchy
+		allow_overlord_canton = yes
+		priority = 11
+		trigger = { coa_def_monarchy_flag_trigger = yes aoe_coa_def_british_colony_trigger = yes }
+	}
+	flag_definition = {
+		coa = aoe_CHY_republic
+		subject_canton = aoe_CHY_republic
+		allow_overlord_canton = no
+		priority = 10
+		trigger = { coa_def_republic_flag_trigger = yes }
+	}
+	flag_definition = {
+		coa = aoe_CHY_republic
+		subject_canton = aoe_CHY_republic
+		allow_overlord_canton = yes
+		priority = 11
+		trigger = { coa_def_republic_flag_trigger = yes aoe_coa_def_british_colony_trigger = yes }
+	}
+	flag_definition = {
+		coa = aoe_CHY_dominion
+		subject_canton = aoe_CHY_dominion
+		allow_overlord_canton = no
+		priority = 20
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
+	}
+	flag_definition = {
+		coa = aoe_CHY_dominion
+		subject_canton = aoe_CHY_dominion
+		allow_overlord_canton = yes
+		priority = 21
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+KBR = {
+	flag_definition = {
+		coa = aoe_KBR
+		subject_canton = aoe_KBR
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_KBR
+		subject_canton = aoe_KBR
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+	flag_definition = {
+		coa = aoe_KBR_monarchy
+		subject_canton = aoe_KBR_monarchy
+		allow_overlord_canton = no
+		priority = 10
+		trigger = { coa_def_monarchy_flag_trigger = yes }
+	}
+	flag_definition = {
+		coa = aoe_KBR_monarchy
+		subject_canton = aoe_KBR_monarchy
+		allow_overlord_canton = yes
+		priority = 11
+		trigger = { coa_def_monarchy_flag_trigger = yes aoe_coa_def_british_colony_trigger = yes }
+	}
+	flag_definition = {
+		coa = aoe_KBR_republic
+		subject_canton = aoe_KBR_republic
+		allow_overlord_canton = no
+		priority = 10
+		trigger = { coa_def_republic_flag_trigger = yes }
+	}
+	flag_definition = {
+		coa = aoe_KBR_republic
+		subject_canton = aoe_KBR_republic
+		allow_overlord_canton = yes
+		priority = 11
+		trigger = { coa_def_republic_flag_trigger = yes aoe_coa_def_british_colony_trigger = yes }
+	}
+	flag_definition = {
+		coa = aoe_KBR_dominion
+		subject_canton = aoe_KBR_dominion
+		allow_overlord_canton = no
+		priority = 20
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
+	}
+	flag_definition = {
+		coa = aoe_KBR_dominion
+		subject_canton = aoe_KBR_dominion
+		allow_overlord_canton = yes
+		priority = 21
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+NGI = {
+	flag_definition = {
+		coa = aoe_NGI
+		subject_canton = aoe_NGI
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_NGI
+		subject_canton = aoe_NGI
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+	flag_definition = {
+		coa = aoe_NGI_monarchy
+		subject_canton = aoe_NGI_monarchy
+		allow_overlord_canton = no
+		priority = 10
+		trigger = { coa_def_monarchy_flag_trigger = yes }
+	}
+	flag_definition = {
+		coa = aoe_NGI_monarchy
+		subject_canton = aoe_NGI_monarchy
+		allow_overlord_canton = yes
+		priority = 11
+		trigger = { coa_def_monarchy_flag_trigger = yes aoe_coa_def_british_colony_trigger = yes }
+	}
+	flag_definition = {
+		coa = aoe_NGI_republic
+		subject_canton = aoe_NGI_republic
+		allow_overlord_canton = no
+		priority = 10
+		trigger = { coa_def_republic_flag_trigger = yes }
+	}
+	flag_definition = {
+		coa = aoe_NGI_republic
+		subject_canton = aoe_NGI_republic
+		allow_overlord_canton = yes
+		priority = 11
+		trigger = { coa_def_republic_flag_trigger = yes aoe_coa_def_british_colony_trigger = yes }
+	}
+	flag_definition = {
+		coa = aoe_NGI_dominion
+		subject_canton = aoe_NGI_dominion
+		allow_overlord_canton = no
+		priority = 20
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
+	}
+	flag_definition = {
+		coa = aoe_NGI_dominion
+		subject_canton = aoe_NGI_dominion
+		allow_overlord_canton = yes
+		priority = 21
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+TAR = {
+	flag_definition = {
+		coa = aoe_TAR
+		subject_canton = aoe_TAR
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_TAR
+		subject_canton = aoe_TAR
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+AVR = {
+	flag_definition = {
+		coa = aoe_AVR
+		subject_canton = aoe_AVR
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_AVR
+		subject_canton = aoe_AVR
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+BTL = {
+	flag_definition = {
+		coa = aoe_BTL
+		subject_canton = aoe_BTL
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_BTL
+		subject_canton = aoe_BTL
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+HKR = {
+	flag_definition = {
+		coa = aoe_HKR
+		subject_canton = aoe_HKR
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_HKR
+		subject_canton = aoe_HKR
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+BOT = {
+	flag_definition = {
+		coa = aoe_BOT
+		subject_canton = aoe_BOT
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_BOT
+		subject_canton = aoe_BOT
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+BDN = {
+	flag_definition = {
+		coa = aoe_BDN
+		subject_canton = aoe_BDN
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_BDN
+		subject_canton = aoe_BDN
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+SRN = {
+	flag_definition = {
+		coa = aoe_SRN
+		subject_canton = aoe_SRN
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_SRN
+		subject_canton = aoe_SRN
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+BNB = {
+	flag_definition = {
+		coa = aoe_BNB
+		subject_canton = aoe_BNB
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_BNB
+		subject_canton = aoe_BNB
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+RDL = {
+	flag_definition = {
+		coa = aoe_RDL
+		subject_canton = aoe_RDL
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_RDL
+		subject_canton = aoe_RDL
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+MKN = {
+	flag_definition = {
+		coa = aoe_MKN
+		subject_canton = aoe_MKN
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_MKN
+		subject_canton = aoe_MKN
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+HEK = {
+	flag_definition = {
+		coa = aoe_HEK_monarchy
+		subject_canton = aoe_HEK_monarchy
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_HEK_monarchy
+		subject_canton = aoe_HEK_monarchy
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+	flag_definition = {
+		coa = aoe_HEK_monarchy
+		subject_canton = aoe_HEK_monarchy
+		allow_overlord_canton = no
+		priority = 10
+		trigger = { coa_def_monarchy_flag_trigger = yes }
+	}
+	flag_definition = {
+		coa = aoe_HEK_monarchy
+		subject_canton = aoe_HEK_monarchy
+		allow_overlord_canton = yes
+		priority = 11
+		trigger = { coa_def_monarchy_flag_trigger = yes aoe_coa_def_british_colony_trigger = yes }
+	}
+	flag_definition = {
+		coa = aoe_HEK_dominion
+		subject_canton = aoe_HEK_dominion
+		allow_overlord_canton = no
+		priority = 20
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
+	}
+	flag_definition = {
+		coa = aoe_HEK_dominion
+		subject_canton = aoe_HEK_dominion
+		allow_overlord_canton = yes
+		priority = 21
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+WLD = {
+	flag_definition = {
+		coa = aoe_WLD
+		subject_canton = aoe_WLD
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_WLD
+		subject_canton = aoe_WLD
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+	flag_definition = {
+		coa = aoe_WLD_monarchy
+		subject_canton = aoe_WLD_monarchy
+		allow_overlord_canton = no
+		priority = 10
+		trigger = { coa_def_monarchy_flag_trigger = yes }
+	}
+	flag_definition = {
+		coa = aoe_WLD_monarchy
+		subject_canton = aoe_WLD_monarchy
+		allow_overlord_canton = yes
+		priority = 11
+		trigger = { coa_def_monarchy_flag_trigger = yes aoe_coa_def_british_colony_trigger = yes }
+	}
+	flag_definition = {
+		coa = aoe_WLD_republic
+		subject_canton = aoe_WLD_republic
+		allow_overlord_canton = no
+		priority = 10
+		trigger = { coa_def_republic_flag_trigger = yes }
+	}
+	flag_definition = {
+		coa = aoe_WLD_republic
+		subject_canton = aoe_WLD_republic
+		allow_overlord_canton = yes
+		priority = 11
+		trigger = { coa_def_republic_flag_trigger = yes aoe_coa_def_british_colony_trigger = yes }
+	}
+	flag_definition = {
+		coa = aoe_WLD_dominion
+		subject_canton = aoe_WLD_dominion
+		allow_overlord_canton = no
+		priority = 20
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
+	}
+	flag_definition = {
+		coa = aoe_WLD_dominion
+		subject_canton = aoe_WLD_dominion
+		allow_overlord_canton = yes
+		priority = 21
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+OSN = {
+	flag_definition = {
+		coa = aoe_OSN
+		subject_canton = aoe_OSN
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_OSN
+		subject_canton = aoe_OSN
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+PAD = {
+	flag_definition = {
+		coa = aoe_PAD
+		subject_canton = aoe_PAD
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_PAD
+		subject_canton = aoe_PAD
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+# Siberia and Kazakh steppe 1700 (hand-made 2026-12-14, Mateusz's go)
+
+BSK = {
+	flag_definition = {
+		coa = aoe_BSK
+		subject_canton = aoe_BSK
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_BSK
+		subject_canton = aoe_BSK
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+BYL = {
+	flag_definition = {
+		coa = aoe_BYL
+		subject_canton = aoe_BYL
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_BYL
+		subject_canton = aoe_BYL
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+KKP = {
+	flag_definition = {
+		coa = aoe_KKP
+		subject_canton = aoe_KKP
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_KKP
+		subject_canton = aoe_KKP
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+TKA = {
+	flag_definition = {
+		coa = aoe_TKA
+		subject_canton = aoe_TKA
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_TKA
+		subject_canton = aoe_TKA
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+ERS = {
+	flag_definition = {
+		coa = aoe_ERS
+		subject_canton = aoe_ERS
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_ERS
+		subject_canton = aoe_ERS
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+CWR = {
+	flag_definition = {
+		coa = aoe_CWR
+		subject_canton = aoe_CWR
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_CWR
+		subject_canton = aoe_CWR
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+BUY = {
+	flag_definition = {
+		coa = aoe_BUY
+		subject_canton = aoe_BUY
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_BUY
+		subject_canton = aoe_BUY
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+BRB = {
+	flag_definition = {
+		coa = aoe_BRB
+		subject_canton = aoe_BRB
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_BRB
+		subject_canton = aoe_BRB
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+EVN = {
+	flag_definition = {
+		coa = aoe_EVN
+		subject_canton = aoe_EVN
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_EVN
+		subject_canton = aoe_EVN
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+KYZ = {
+	flag_definition = {
+		coa = aoe_KYZ
+		subject_canton = aoe_KYZ
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_KYZ
+		subject_canton = aoe_KYZ
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+NGN = {
+	flag_definition = {
+		coa = aoe_NGN
+		subject_canton = aoe_NGN
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_NGN
+		subject_canton = aoe_NGN
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+MNS = {
+	flag_definition = {
+		coa = aoe_MNS
+		subject_canton = aoe_MNS
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_MNS
+		subject_canton = aoe_MNS
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+KET = {
+	flag_definition = {
+		coa = aoe_KET
+		subject_canton = aoe_KET
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_KET
+		subject_canton = aoe_KET
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+WAA = {
+	flag_definition = {
+		coa = aoe_WAA
+		subject_canton = aoe_WAA
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_WAA
+		subject_canton = aoe_WAA
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+KAY = {
+	flag_definition = {
+		coa = aoe_KAY
+		subject_canton = aoe_KAY
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_KAY
+		subject_canton = aoe_KAY
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+BAO = {
+	flag_definition = {
+		coa = aoe_BAO
+		subject_canton = aoe_BAO
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_BAO
+		subject_canton = aoe_BAO
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+SNE = {
+	flag_definition = {
+		coa = aoe_SNE
+		subject_canton = aoe_SNE
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_SNE
+		subject_canton = aoe_SNE
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+SLM = {
+	flag_definition = {
+		coa = aoe_SLM
+		subject_canton = aoe_SLM
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_SLM
+		subject_canton = aoe_SLM
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+JLF = {
+	flag_definition = {
+		coa = aoe_JLF
+		subject_canton = aoe_JLF
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_JLF
+		subject_canton = aoe_JLF
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+BND = {
+	flag_definition = {
+		coa = aoe_BND
+		subject_canton = aoe_BND
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_BND
+		subject_canton = aoe_BND
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+GJG = {
+	flag_definition = {
+		coa = aoe_GJG
+		subject_canton = aoe_GJG
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_GJG
+		subject_canton = aoe_GJG
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+BRK = {
+	flag_definition = {
+		coa = aoe_BRK
+		subject_canton = aoe_BRK
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_BRK
+		subject_canton = aoe_BRK
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+TMN = {
+	flag_definition = {
+		coa = aoe_TMN
+		subject_canton = aoe_TMN
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_TMN
+		subject_canton = aoe_TMN
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+KPE = {
+	flag_definition = {
+		coa = aoe_KPE
+		subject_canton = aoe_KPE
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_KPE
+		subject_canton = aoe_KPE
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+SNF = {
+	flag_definition = {
+		coa = aoe_SNF
+		subject_canton = aoe_SNF
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_SNF
+		subject_canton = aoe_SNF
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+MND = {
+	flag_definition = {
+		coa = aoe_MND
+		subject_canton = aoe_MND
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_MND
+		subject_canton = aoe_MND
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+MOS = {
+	flag_definition = {
+		coa = aoe_MOS
+		subject_canton = aoe_MOS
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_MOS
+		subject_canton = aoe_MOS
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+YAT = {
+	flag_definition = {
+		coa = aoe_YAT
+		subject_canton = aoe_YAT
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_YAT
+		subject_canton = aoe_YAT
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+GMA = {
+	flag_definition = {
+		coa = aoe_GMA
+		subject_canton = aoe_GMA
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_GMA
+		subject_canton = aoe_GMA
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+MMP = {
+	flag_definition = {
+		coa = aoe_MMP
+		subject_canton = aoe_MMP
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_MMP
+		subject_canton = aoe_MMP
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+DGB = {
+	flag_definition = {
+		coa = aoe_DGB
+		subject_canton = aoe_DGB
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_DGB
+		subject_canton = aoe_DGB
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+GNJ = {
+	flag_definition = {
+		coa = aoe_GNJ
+		subject_canton = aoe_GNJ
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_GNJ
+		subject_canton = aoe_GNJ
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+DKR = {
+	flag_definition = {
+		coa = aoe_DKR
+		subject_canton = aoe_DKR
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_DKR
+		subject_canton = aoe_DKR
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+AKW = {
+	flag_definition = {
+		coa = aoe_AKW
+		subject_canton = aoe_AKW
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_AKW
+		subject_canton = aoe_AKW
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+AKY = {
+	flag_definition = {
+		coa = aoe_AKY
+		subject_canton = aoe_AKY
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_AKY
+		subject_canton = aoe_AKY
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+WAS = {
+	flag_definition = {
+		coa = aoe_WAS
+		subject_canton = aoe_WAS
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_WAS
+		subject_canton = aoe_WAS
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+BON = {
+	flag_definition = {
+		coa = aoe_BON
+		subject_canton = aoe_BON
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_BON
+		subject_canton = aoe_BON
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+GYM = {
+	flag_definition = {
+		coa = aoe_GYM
+		subject_canton = aoe_GYM
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_GYM
+		subject_canton = aoe_GYM
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+ARD = {
+	flag_definition = {
+		coa = aoe_ARD
+		subject_canton = aoe_ARD
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_ARD
+		subject_canton = aoe_ARD
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+IFE = {
+	flag_definition = {
+		coa = aoe_IFE
+		subject_canton = aoe_IFE
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_IFE
+		subject_canton = aoe_IFE
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+IJB = {
+	flag_definition = {
+		coa = aoe_IJB
+		subject_canton = aoe_IJB
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_IJB
+		subject_canton = aoe_IJB
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+IGL = {
+	flag_definition = {
+		coa = aoe_IGL
+		subject_canton = aoe_IGL
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_IGL
+		subject_canton = aoe_IGL
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+GOB = {
+	flag_definition = {
+		coa = aoe_GOB
+		subject_canton = aoe_GOB
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_GOB
+		subject_canton = aoe_GOB
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+KTS = {
+	flag_definition = {
+		coa = aoe_KTS
+		subject_canton = aoe_KTS
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_KTS
+		subject_canton = aoe_KTS
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+KNA = {
+	flag_definition = {
+		coa = aoe_KNA
+		subject_canton = aoe_KNA
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_KNA
+		subject_canton = aoe_KNA
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+ZZU = {
+	flag_definition = {
+		coa = aoe_ZZU
+		subject_canton = aoe_ZZU
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_ZZU
+		subject_canton = aoe_ZZU
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+ZAM = {
+	flag_definition = {
+		coa = aoe_ZAM
+		subject_canton = aoe_ZAM
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_ZAM
+		subject_canton = aoe_ZAM
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+KEB = {
+	flag_definition = {
+		coa = aoe_KEB
+		subject_canton = aoe_KEB
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_KEB
+		subject_canton = aoe_KEB
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+DAU = {
+	flag_definition = {
+		coa = aoe_DAU
+		subject_canton = aoe_DAU
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_DAU
+		subject_canton = aoe_DAU
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+NUP = {
+	flag_definition = {
+		coa = aoe_NUP
+		subject_canton = aoe_NUP
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_NUP
+		subject_canton = aoe_NUP
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+JUK = {
+	flag_definition = {
+		coa = aoe_JUK
+		subject_canton = aoe_JUK
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_JUK
+		subject_canton = aoe_JUK
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+AIR = {
+	flag_definition = {
+		coa = aoe_AIR
+		subject_canton = aoe_AIR
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_AIR
+		subject_canton = aoe_AIR
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+ZRM = {
+	flag_definition = {
+		coa = aoe_ZRM
+		subject_canton = aoe_ZRM
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_ZRM
+		subject_canton = aoe_ZRM
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+BAM = {
+	flag_definition = {
+		coa = aoe_BAM
+		subject_canton = aoe_BAM
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_BAM
+		subject_canton = aoe_BAM
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+WAN = {
+	flag_definition = {
+		coa = aoe_WAN
+		subject_canton = aoe_WAN
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_WAN
+		subject_canton = aoe_WAN
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+FNG = {
+	flag_definition = {
+		coa = aoe_FNG
+		subject_canton = aoe_FNG
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_FNG
+		subject_canton = aoe_FNG
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+GBY = {
+	flag_definition = {
+		coa = aoe_GBY
+		subject_canton = aoe_GBY
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_GBY
+		subject_canton = aoe_GBY
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+ORU = {
+	flag_definition = {
+		coa = aoe_ORU
+		subject_canton = aoe_ORU
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_ORU
+		subject_canton = aoe_ORU
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+LGO = {
+	flag_definition = {
+		coa = aoe_LGO
+		subject_canton = aoe_LGO
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_LGO
+		subject_canton = aoe_LGO
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+TIO = {
+	flag_definition = {
+		coa = aoe_TIO
+		subject_canton = aoe_TIO
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_TIO
+		subject_canton = aoe_TIO
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+SOY = {
+	flag_definition = {
+		coa = aoe_SOY
+		subject_canton = aoe_SOY
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_SOY
+		subject_canton = aoe_SOY
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+MTM = {
+	flag_definition = {
+		coa = aoe_MTM
+		subject_canton = aoe_MTM
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_MTM
+		subject_canton = aoe_MTM
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+YKA = {
+	flag_definition = {
+		coa = aoe_YKA
+		subject_canton = aoe_YKA
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_YKA
+		subject_canton = aoe_YKA
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+KSJ = {
+	flag_definition = {
+		coa = aoe_KSJ
+		subject_canton = aoe_KSJ
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_KSJ
+		subject_canton = aoe_KSJ
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+BAI = {
+	flag_definition = {
+		coa = aoe_BAI
+		subject_canton = aoe_BAI
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_BAI
+		subject_canton = aoe_BAI
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+VIY = {
+	flag_definition = {
+		coa = aoe_VIY
+		subject_canton = aoe_VIY
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_VIY
+		subject_canton = aoe_VIY
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+OVA = {
+	flag_definition = {
+		coa = aoe_OVA
+		subject_canton = aoe_OVA
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_OVA
+		subject_canton = aoe_OVA
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+LBA = {
+	flag_definition = {
+		coa = aoe_LBA
+		subject_canton = aoe_LBA
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_LBA
+		subject_canton = aoe_LBA
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+LND = {
+	flag_definition = {
+		coa = aoe_LND
+		subject_canton = aoe_LND
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_LND
+		subject_canton = aoe_LND
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+KUB = {
+	flag_definition = {
+		coa = aoe_KUB
+		subject_canton = aoe_KUB
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_KUB
+		subject_canton = aoe_KUB
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+LOZ = {
+	flag_definition = {
+		coa = aoe_LOZ
+		subject_canton = aoe_LOZ
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_LOZ
+		subject_canton = aoe_LOZ
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+CKW = {
+	flag_definition = {
+		coa = aoe_CKW
+		subject_canton = aoe_CKW
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_CKW
+		subject_canton = aoe_CKW
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+BUG = {
+	flag_definition = {
+		coa = aoe_BUG
+		subject_canton = aoe_BUG
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_BUG
+		subject_canton = aoe_BUG
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+BNY = {
+	flag_definition = {
+		coa = aoe_BNY
+		subject_canton = aoe_BNY
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_BNY
+		subject_canton = aoe_BNY
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+ANK = {
+	flag_definition = {
+		coa = aoe_ANK
+		subject_canton = aoe_ANK
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_ANK
+		subject_canton = aoe_ANK
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+RWA = {
+	flag_definition = {
+		coa = aoe_RWA
+		subject_canton = aoe_RWA
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_RWA
+		subject_canton = aoe_RWA
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+BRD = {
+	flag_definition = {
+		coa = aoe_BRD
+		subject_canton = aoe_BRD
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_BRD
+		subject_canton = aoe_BRD
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+KRG = {
+	flag_definition = {
+		coa = aoe_KRG
+		subject_canton = aoe_KRG
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_KRG
+		subject_canton = aoe_KRG
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+PRU = { # Prussia (AoE: formed by Brandenburg, je_aoe_kingdom_in_prussia); vanilla coats of arms.
+	# 1701 eagle flag; vanilla's late-19th-c. striped absolute-monarchy flag left out.
+	flag_definition = {
+		coa = PRU
+		subject_canton = PRU
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = PRU
+		subject_canton = PRU
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+	flag_definition = {
+		coa = PRU_republic
+		subject_canton = PRU_republic
+		allow_overlord_canton = no
+		priority = 10
+		trigger = { coa_def_republic_flag_trigger = yes }
+	}
+	flag_definition = {
+		coa = PRU_republic
+		subject_canton = PRU_republic
+		allow_overlord_canton = yes
+		priority = 11
+		trigger = { coa_def_republic_flag_trigger = yes aoe_coa_def_british_colony_trigger = yes }
+	}
+	flag_definition = {
+		coa = PRU_teutonic_order
+		subject_canton = PRU_teutonic_order
+		allow_overlord_canton = no
+		priority = 12
+		trigger = { coa_def_theocracy_flag_trigger = yes }
+	}
+	flag_definition = {
+		coa = PRU_teutonic_order
+		subject_canton = PRU_teutonic_order
+		allow_overlord_canton = yes
+		priority = 13
+		trigger = { coa_def_theocracy_flag_trigger = yes aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+PTE = {
+	flag_definition = {
+		coa = aoe_PTE
+		subject_canton = aoe_PTE
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_PTE
+		subject_canton = aoe_PTE
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+MRV = {
+	flag_definition = {
+		coa = aoe_MRV
+		subject_canton = aoe_MRV
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_MRV
+		subject_canton = aoe_MRV
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+LDU = {
+	flag_definition = {
+		coa = aoe_LDU
+		subject_canton = aoe_LDU
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_LDU
+		subject_canton = aoe_LDU
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+UND = {
+	flag_definition = {
+		coa = aoe_UND
+		subject_canton = aoe_UND
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_UND
+		subject_canton = aoe_UND
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+RZV = {
+	flag_definition = {
+		coa = aoe_RZV
+		subject_canton = aoe_RZV
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_RZV
+		subject_canton = aoe_RZV
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+MNY = {
+	flag_definition = {
+		coa = aoe_MNY
+		subject_canton = aoe_MNY
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_MNY
+		subject_canton = aoe_MNY
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+BAU = {
+	flag_definition = {
+		coa = aoe_BAU
+		subject_canton = aoe_BAU
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_BAU
+		subject_canton = aoe_BAU
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+HRR = {
+	flag_definition = {
+		coa = aoe_HRR
+		subject_canton = aoe_HRR
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_HRR
+		subject_canton = aoe_HRR
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+NAM = {
+	flag_definition = {
+		coa = aoe_NAM
+		subject_canton = aoe_NAM
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_NAM
+		subject_canton = aoe_NAM
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+VND = {
+	flag_definition = {
+		coa = aoe_VND
+		subject_canton = aoe_VND
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_VND
+		subject_canton = aoe_VND
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+BNA = {
+	flag_definition = {
+		coa = aoe_BNA
+		subject_canton = aoe_BNA
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_BNA
+		subject_canton = aoe_BNA
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+MNE = {
+	flag_definition = {
+		coa = aoe_MNE
+		subject_canton = aoe_MNE
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_MNE
+		subject_canton = aoe_MNE
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+FHR = {
+	flag_definition = {
+		coa = aoe_FHR
+		subject_canton = aoe_FHR
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_FHR
+		subject_canton = aoe_FHR
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+BTS = {
+	flag_definition = {
+		coa = aoe_BTS
+		subject_canton = aoe_BTS
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_BTS
+		subject_canton = aoe_BTS
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+ATM = {
+	flag_definition = {
+		coa = aoe_ATM
+		subject_canton = aoe_ATM
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_ATM
+		subject_canton = aoe_ATM
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+ATN = {
+	flag_definition = {
+		coa = aoe_ATN
+		subject_canton = aoe_ATN
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_ATN
+		subject_canton = aoe_ATN
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+MHF = {
+	flag_definition = {
+		coa = aoe_MHF
+		subject_canton = aoe_MHF
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_MHF
+		subject_canton = aoe_MHF
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+BTM = {
+	flag_definition = {
+		coa = aoe_BTM
+		subject_canton = aoe_BTM
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_BTM
+		subject_canton = aoe_BTM
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+AKR = {
+	flag_definition = {
+		coa = aoe_AKR
+		subject_canton = aoe_AKR
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_AKR
+		subject_canton = aoe_AKR
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+BAR = {
+	flag_definition = {
+		coa = aoe_BAR
+		subject_canton = aoe_BAR
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_BAR
+		subject_canton = aoe_BAR
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+NUE = {
+	flag_definition = {
+		coa = aoe_NUE
+		subject_canton = aoe_NUE
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_NUE
+		subject_canton = aoe_NUE
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+ANU = {
+	flag_definition = {
+		coa = aoe_ANU
+		subject_canton = aoe_ANU
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_ANU
+		subject_canton = aoe_ANU
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+BRJ = {
+	flag_definition = {
+		coa = aoe_BRJ
+		subject_canton = aoe_BRJ
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_BRJ
+		subject_canton = aoe_BRJ
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+ZND = {
+	flag_definition = {
+		coa = aoe_ZND
+		subject_canton = aoe_ZND
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_ZND
+		subject_canton = aoe_ZND
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+FRT = {
+	flag_definition = {
+		coa = aoe_FRT
+		subject_canton = aoe_FRT
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_FRT
+		subject_canton = aoe_FRT
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+BDA = {
+	flag_definition = {
+		coa = aoe_BDA
+		subject_canton = aoe_BDA
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_BDA
+		subject_canton = aoe_BDA
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+SRA = {
+	flag_definition = {
+		coa = aoe_SRA
+		subject_canton = aoe_SRA
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_SRA
+		subject_canton = aoe_SRA
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+NGB = {
+	flag_definition = {
+		coa = aoe_NGB
+		subject_canton = aoe_NGB
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_NGB
+		subject_canton = aoe_NGB
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+BLI = {
+	flag_definition = {
+		coa = aoe_BLI
+		subject_canton = aoe_BLI
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_BLI
+		subject_canton = aoe_BLI
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+BOB = {
+	flag_definition = {
+		coa = aoe_BOB
+		subject_canton = aoe_BOB
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_BOB
+		subject_canton = aoe_BOB
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+NGM = {
+	flag_definition = {
+		coa = aoe_NGM
+		subject_canton = aoe_NGM
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_NGM
+		subject_canton = aoe_NGM
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+LKL = {
+	flag_definition = {
+		coa = aoe_LKL
+		subject_canton = aoe_LKL
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_LKL
+		subject_canton = aoe_LKL
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+BUA = {
+	flag_definition = {
+		coa = aoe_BUA
+		subject_canton = aoe_BUA
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_BUA
+		subject_canton = aoe_BUA
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+TTL = {
+	flag_definition = {
+		coa = aoe_TTL
+		subject_canton = aoe_TTL
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_TTL
+		subject_canton = aoe_TTL
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+LGA = {
+	flag_definition = {
+		coa = aoe_LGA
+		subject_canton = aoe_LGA
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_LGA
+		subject_canton = aoe_LGA
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+BSH = {
+	flag_definition = {
+		coa = aoe_BSH
+		subject_canton = aoe_BSH
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_BSH
+		subject_canton = aoe_BSH
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+NND = {
+	flag_definition = {
+		coa = aoe_NND
+		subject_canton = aoe_NND
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_NND
+		subject_canton = aoe_NND
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+MBT = {
+	flag_definition = {
+		coa = aoe_MBT
+		subject_canton = aoe_MBT
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_MBT
+		subject_canton = aoe_MBT
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+KFA = {
+	flag_definition = {
+		coa = aoe_KFA
+		subject_canton = aoe_KFA
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_KFA
+		subject_canton = aoe_KFA
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+WLT = {
+	flag_definition = {
+		coa = aoe_WLT
+		subject_canton = aoe_WLT
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_WLT
+		subject_canton = aoe_WLT
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+ENR = {
+	flag_definition = {
+		coa = aoe_ENR
+		subject_canton = aoe_ENR
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_ENR
+		subject_canton = aoe_ENR
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+TQL = {
+	flag_definition = {
+		coa = aoe_TQL
+		subject_canton = aoe_TQL
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_TQL
+		subject_canton = aoe_TQL
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+MSB = {
+	flag_definition = {
+		coa = aoe_MSB
+		subject_canton = aoe_MSB
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_MSB
+		subject_canton = aoe_MSB
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+BJA = {
+	flag_definition = {
+		coa = aoe_BJA
+		subject_canton = aoe_BJA
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_BJA
+		subject_canton = aoe_BJA
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+# Arabia 1700 (hand-made 2026-12-14, Mateusz's go)
+
+HDJ = {
+	flag_definition = {
+		coa = aoe_HDJ
+		subject_canton = aoe_HDJ
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_HDJ
+		subject_canton = aoe_HDJ
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+	flag_definition = {
+		coa = aoe_HDJ_monarchy
+		subject_canton = aoe_HDJ_monarchy
+		allow_overlord_canton = no
+		priority = 10
+		trigger = { coa_def_monarchy_flag_trigger = yes }
+	}
+	flag_definition = {
+		coa = aoe_HDJ_monarchy
+		subject_canton = aoe_HDJ_monarchy
+		allow_overlord_canton = yes
+		priority = 11
+		trigger = { coa_def_monarchy_flag_trigger = yes aoe_coa_def_british_colony_trigger = yes }
+	}
+	flag_definition = {
+		coa = aoe_HDJ_republic
+		subject_canton = aoe_HDJ_republic
+		allow_overlord_canton = no
+		priority = 10
+		trigger = { coa_def_republic_flag_trigger = yes }
+	}
+	flag_definition = {
+		coa = aoe_HDJ_republic
+		subject_canton = aoe_HDJ_republic
+		allow_overlord_canton = yes
+		priority = 11
+		trigger = { coa_def_republic_flag_trigger = yes aoe_coa_def_british_colony_trigger = yes }
+	}
+	flag_definition = {
+		coa = aoe_HDJ_dominion
+		subject_canton = aoe_HDJ_dominion
+		allow_overlord_canton = no
+		priority = 20
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
+	}
+	flag_definition = {
+		coa = aoe_HDJ_dominion
+		subject_canton = aoe_HDJ_dominion
+		allow_overlord_canton = yes
+		priority = 21
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+UYN = {
+	flag_definition = {
+		coa = aoe_UYN
+		subject_canton = aoe_UYN
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_UYN
+		subject_canton = aoe_UYN
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+DRM = {
+	flag_definition = {
+		coa = aoe_DRM
+		subject_canton = aoe_DRM
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_DRM
+		subject_canton = aoe_DRM
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+RYD = {
+	flag_definition = {
+		coa = aoe_RYD
+		subject_canton = aoe_RYD
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_RYD
+		subject_canton = aoe_RYD
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+MNF = {
+	flag_definition = {
+		coa = aoe_MNF
+		subject_canton = aoe_MNF
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_MNF
+		subject_canton = aoe_MNF
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+KHJ = {
+	flag_definition = {
+		coa = aoe_KHJ
+		subject_canton = aoe_KHJ
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_KHJ
+		subject_canton = aoe_KHJ
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+HRM = {
+	flag_definition = {
+		coa = aoe_HRM
+		subject_canton = aoe_HRM
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_HRM
+		subject_canton = aoe_HRM
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+SDR = {
+	flag_definition = {
+		coa = aoe_SDR
+		subject_canton = aoe_SDR
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_SDR
+		subject_canton = aoe_SDR
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+WSM = {
+	flag_definition = {
+		coa = aoe_WSM
+		subject_canton = aoe_WSM
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_WSM
+		subject_canton = aoe_WSM
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+BYD = {
+	flag_definition = {
+		coa = aoe_BYD
+		subject_canton = aoe_BYD
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_BYD
+		subject_canton = aoe_BYD
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+UNZ = {
+	flag_definition = {
+		coa = aoe_UNZ
+		subject_canton = aoe_UNZ
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_UNZ
+		subject_canton = aoe_UNZ
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+RSS = {
+	flag_definition = {
+		coa = aoe_RSS
+		subject_canton = aoe_RSS
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_RSS
+		subject_canton = aoe_RSS
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+HRQ = {
+	flag_definition = {
+		coa = aoe_HRQ
+		subject_canton = aoe_HRQ
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_HRQ
+		subject_canton = aoe_HRQ
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+HWT = {
+	flag_definition = {
+		coa = aoe_HWT
+		subject_canton = aoe_HWT
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_HWT
+		subject_canton = aoe_HWT
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+AFL = {
+	flag_definition = {
+		coa = aoe_AFL
+		subject_canton = aoe_AFL
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_AFL
+		subject_canton = aoe_AFL
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+HAL = {
+	flag_definition = {
+		coa = aoe_HAL
+		subject_canton = aoe_HAL
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_HAL
+		subject_canton = aoe_HAL
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+	flag_definition = {
+		coa = aoe_HAL_monarchy
+		subject_canton = aoe_HAL_monarchy
+		allow_overlord_canton = no
+		priority = 10
+		trigger = { coa_def_monarchy_flag_trigger = yes }
+	}
+	flag_definition = {
+		coa = aoe_HAL_monarchy
+		subject_canton = aoe_HAL_monarchy
+		allow_overlord_canton = yes
+		priority = 11
+		trigger = { coa_def_monarchy_flag_trigger = yes aoe_coa_def_british_colony_trigger = yes }
+	}
+	flag_definition = {
+		coa = aoe_HAL_republic
+		subject_canton = aoe_HAL_republic
+		allow_overlord_canton = no
+		priority = 10
+		trigger = { coa_def_republic_flag_trigger = yes }
+	}
+	flag_definition = {
+		coa = aoe_HAL_republic
+		subject_canton = aoe_HAL_republic
+		allow_overlord_canton = yes
+		priority = 11
+		trigger = { coa_def_republic_flag_trigger = yes aoe_coa_def_british_colony_trigger = yes }
+	}
+	flag_definition = {
+		coa = aoe_HAL_dominion
+		subject_canton = aoe_HAL_dominion
+		allow_overlord_canton = no
+		priority = 20
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
+	}
+	flag_definition = {
+		coa = aoe_HAL_dominion
+		subject_canton = aoe_HAL_dominion
+		allow_overlord_canton = yes
+		priority = 21
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+AZH = {
+	flag_definition = {
+		coa = aoe_AZH
+		subject_canton = aoe_AZH
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_AZH
+		subject_canton = aoe_AZH
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+	flag_definition = {
+		coa = aoe_AZH_monarchy
+		subject_canton = aoe_AZH_monarchy
+		allow_overlord_canton = no
+		priority = 10
+		trigger = { coa_def_monarchy_flag_trigger = yes }
+	}
+	flag_definition = {
+		coa = aoe_AZH_monarchy
+		subject_canton = aoe_AZH_monarchy
+		allow_overlord_canton = yes
+		priority = 11
+		trigger = { coa_def_monarchy_flag_trigger = yes aoe_coa_def_british_colony_trigger = yes }
+	}
+	flag_definition = {
+		coa = aoe_AZH_republic
+		subject_canton = aoe_AZH_republic
+		allow_overlord_canton = no
+		priority = 10
+		trigger = { coa_def_republic_flag_trigger = yes }
+	}
+	flag_definition = {
+		coa = aoe_AZH_republic
+		subject_canton = aoe_AZH_republic
+		allow_overlord_canton = yes
+		priority = 11
+		trigger = { coa_def_republic_flag_trigger = yes aoe_coa_def_british_colony_trigger = yes }
+	}
+	flag_definition = {
+		coa = aoe_AZH_dominion
+		subject_canton = aoe_AZH_dominion
+		allow_overlord_canton = no
+		priority = 20
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } }
+	}
+	flag_definition = {
+		coa = aoe_AZH_dominion
+		subject_canton = aoe_AZH_dominion
+		allow_overlord_canton = yes
+		priority = 21
+		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+SRH = {
+	flag_definition = {
+		coa = aoe_SRH
+		subject_canton = aoe_SRH
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_SRH
+		subject_canton = aoe_SRH
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+MWL = {
+	flag_definition = {
+		coa = aoe_MWL
+		subject_canton = aoe_MWL
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_MWL
+		subject_canton = aoe_MWL
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+HRB = {
+	flag_definition = {
+		coa = aoe_HRB
+		subject_canton = aoe_HRB
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_HRB
+		subject_canton = aoe_HRB
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+UTB = {
+	flag_definition = {
+		coa = aoe_UTB
+		subject_canton = aoe_UTB
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_UTB
+		subject_canton = aoe_UTB
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+QHT = {
+	flag_definition = {
+		coa = aoe_QHT
+		subject_canton = aoe_QHT
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_QHT
+		subject_canton = aoe_QHT
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+DWS = {
+	flag_definition = {
+		coa = aoe_DWS
+		subject_canton = aoe_DWS
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_DWS
+		subject_canton = aoe_DWS
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+MRH = {
+	flag_definition = {
+		coa = aoe_MRH
+		subject_canton = aoe_MRH
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_MRH
+		subject_canton = aoe_MRH
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+SAI = {
+	flag_definition = {
+		coa = aoe_SAI
+		subject_canton = aoe_SAI
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_SAI
+		subject_canton = aoe_SAI
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+DRU = {
+	flag_definition = {
+		coa = aoe_DRU
+		subject_canton = aoe_DRU
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_DRU
+		subject_canton = aoe_DRU
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+JNA = {
+	flag_definition = {
+		coa = aoe_JNA
+		subject_canton = aoe_JNA
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_JNA
+		subject_canton = aoe_JNA
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+QRA = {
+	flag_definition = {
+		coa = aoe_QRA
+		subject_canton = aoe_QRA
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_QRA
+		subject_canton = aoe_QRA
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
+	}
+}
+
+AWQ = {
+	flag_definition = {
+		coa = aoe_AWQ
+		subject_canton = aoe_AWQ
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = aoe_AWQ
+		subject_canton = aoe_AWQ
+		allow_overlord_canton = yes
+		priority = 2
+		trigger = { aoe_coa_def_british_colony_trigger = yes }
 	}
 }

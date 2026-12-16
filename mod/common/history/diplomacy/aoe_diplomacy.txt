@@ -4,17 +4,21 @@
 		set_relations = { country = c:NET value = 50 }
 		set_relations = { country = c:NET value = 50 }
 		create_diplomatic_pact = { country = c:SIE type = crown_land }
+		create_diplomatic_pact = { country = c:SIE type = grant_own_market }
 	}
 	c:BRN ?= {
 		create_diplomatic_pact = { country = c:DPR type = personal_union }
+		create_diplomatic_pact = { country = c:DPR type = grant_own_market }
 	}
 	c:DNN ?= {
 		create_diplomatic_pact = { country = c:HOL type = protectorate }
+		create_diplomatic_pact = { country = c:HOL type = grant_own_market }
 		set_relations = { country = c:RUS value = 50 }
 		set_relations = { country = c:PLC value = 50 }
 	}
 	c:FRA ?= {
 		create_diplomatic_pact = { country = c:FCA type = colony }
+		create_diplomatic_pact = { country = c:FCA type = grant_own_market }
 		set_relations = { country = c:SPA value = 50 }
 		set_relations = { country = c:LIG value = 50 }
 		set_relations = { country = c:KOL value = 50 }
@@ -22,71 +26,156 @@
 	}
 	c:ENG ?= {
 		create_diplomatic_pact = { country = c:THC type = colony }
+		create_diplomatic_pact = { country = c:THC type = grant_own_market }
 		create_diplomatic_pact = { country = c:NET type = personal_union }
+		create_diplomatic_pact = { country = c:NET type = grant_own_market }
 		create_diplomatic_pact = { country = c:SCO type = personal_union }
+		create_diplomatic_pact = { country = c:SCO type = grant_own_market }
 		create_diplomatic_pact = { country = c:HBC type = chartered_company }
+		create_diplomatic_pact = { country = c:HBC type = grant_own_market }
 		create_diplomatic_pact = { country = c:EIC type = chartered_company }
+		create_diplomatic_pact = { country = c:EIC type = grant_own_market }
 		set_relations = { country = c:POR value = 50 }
 		set_relations = { country = c:SCO value = 50 }
 		set_relations = { country = c:NET value = 50 }
 	}
 	c:MUG ?= {
 		create_diplomatic_pact = { country = c:SIN type = puppet }
+		create_diplomatic_pact = { country = c:SIN type = grant_own_market }
 		create_diplomatic_pact = { country = c:GUJ type = puppet }
+		create_diplomatic_pact = { country = c:GUJ type = grant_own_market }
 		create_diplomatic_pact = { country = c:MAW type = puppet }
+		create_diplomatic_pact = { country = c:MAW type = grant_own_market }
 		create_diplomatic_pact = { country = c:RAJ type = puppet }
+		create_diplomatic_pact = { country = c:RAJ type = grant_own_market }
 		create_diplomatic_pact = { country = c:AWA type = puppet }
+		create_diplomatic_pact = { country = c:AWA type = grant_own_market }
 		create_diplomatic_pact = { country = c:BIJ type = puppet }
+		create_diplomatic_pact = { country = c:BIJ type = grant_own_market }
 		create_diplomatic_pact = { country = c:BRR type = puppet }
+		create_diplomatic_pact = { country = c:BRR type = grant_own_market }
 		create_diplomatic_pact = { country = c:PNJ type = puppet }
+		create_diplomatic_pact = { country = c:PNJ type = grant_own_market }
 		create_diplomatic_pact = { country = c:GOL type = puppet }
+		create_diplomatic_pact = { country = c:GOL type = grant_own_market }
 		create_diplomatic_pact = { country = c:MUL type = puppet }
+		create_diplomatic_pact = { country = c:MUL type = grant_own_market }
 		create_diplomatic_pact = { country = c:BNG type = puppet }
+		create_diplomatic_pact = { country = c:BNG type = grant_own_market }
 		create_diplomatic_pact = { country = c:AFG type = puppet }
+		create_diplomatic_pact = { country = c:AFG type = grant_own_market }
 		create_diplomatic_pact = { country = c:DLT type = puppet }
+		create_diplomatic_pact = { country = c:DLT type = grant_own_market }
 		create_diplomatic_pact = { country = c:KRN type = puppet }
+		create_diplomatic_pact = { country = c:KRN type = grant_own_market }
 		create_diplomatic_pact = { country = c:BIH type = puppet }
+		create_diplomatic_pact = { country = c:BIH type = grant_own_market }
 		create_diplomatic_pact = { country = c:KAS type = puppet }
+		create_diplomatic_pact = { country = c:KAS type = grant_own_market }
 		create_diplomatic_pact = { country = c:DGH type = puppet }
+		create_diplomatic_pact = { country = c:DGH type = grant_own_market }
 		create_diplomatic_pact = { country = c:LAD type = puppet }
+		create_diplomatic_pact = { country = c:LAD type = grant_own_market }
 		create_diplomatic_pact = { country = c:GRH type = puppet }
+		create_diplomatic_pact = { country = c:GRH type = grant_own_market }
 		create_diplomatic_pact = { country = c:MAH type = protectorate }
+		create_diplomatic_pact = { country = c:MAH type = grant_own_market }
+	}
+	c:PER ?= {
+		create_diplomatic_pact = { country = c:KAK type = protectorate }
+		create_diplomatic_pact = { country = c:KAK type = grant_own_market }
+		create_diplomatic_pact = { country = c:RDL type = puppet }
+		create_diplomatic_pact = { country = c:RDL type = grant_own_market }
+		create_diplomatic_pact = { country = c:MKN type = puppet }
+		create_diplomatic_pact = { country = c:MKN type = grant_own_market }
 	}
 	c:PLC ?= {
 		create_diplomatic_pact = { country = c:KUR type = protectorate }
+		create_diplomatic_pact = { country = c:KUR type = grant_own_market }
 		set_relations = { country = c:RUS value = 50 }
 	}
 	c:SAX ?= {
 		create_diplomatic_pact = { country = c:PLC type = personal_union }
+		create_diplomatic_pact = { country = c:PLC type = grant_own_market }
 	}
 	c:POR ?= {
 		create_diplomatic_pact = { country = c:PBZ type = colony }
+		create_diplomatic_pact = { country = c:PBZ type = grant_own_market }
 		create_diplomatic_pact = { country = c:MGP type = colony }
+		create_diplomatic_pact = { country = c:MGP type = grant_own_market }
 	}
 	c:QNG ?= {
 		create_diplomatic_pact = { country = c:KOR type = vassal }
+		create_diplomatic_pact = { country = c:KOR type = grant_own_market }
 		create_diplomatic_pact = { country = c:MGL type = vassal }
+		create_diplomatic_pact = { country = c:MGL type = grant_own_market }
 		create_diplomatic_pact = { country = c:KML type = vassal }
+		create_diplomatic_pact = { country = c:KML type = grant_own_market }
 	}
 	c:RUS ?= {
 		create_diplomatic_pact = { country = c:HET type = puppet }
+		create_diplomatic_pact = { country = c:HET type = grant_own_market }
 		create_diplomatic_pact = { country = c:DON type = puppet }
+		create_diplomatic_pact = { country = c:DON type = grant_own_market }
 		create_diplomatic_pact = { country = c:KMK type = protectorate }
+		create_diplomatic_pact = { country = c:KMK type = grant_own_market }
 		create_diplomatic_pact = { country = c:TRK type = protectorate }
+		create_diplomatic_pact = { country = c:TRK type = grant_own_market }
 	}
 	c:SPA ?= {
 		create_diplomatic_pact = { country = c:VNS type = colony }
+		create_diplomatic_pact = { country = c:VNS type = grant_own_market }
 		create_diplomatic_pact = { country = c:VOP type = colony }
+		create_diplomatic_pact = { country = c:VOP type = grant_own_market }
 	}
 	c:TKG ?= {
-		create_diplomatic_pact = { country = c:SEN type = puppet }
-		create_diplomatic_pact = { country = c:YZW type = puppet }
-		create_diplomatic_pact = { country = c:TOS type = puppet }
-		create_diplomatic_pact = { country = c:SAT type = puppet }
+		create_diplomatic_pact = { country = c:SEN type = vassal }
+		create_diplomatic_pact = { country = c:SEN type = grant_own_market }
+		create_diplomatic_pact = { country = c:YZW type = vassal }
+		create_diplomatic_pact = { country = c:YZW type = grant_own_market }
+		create_diplomatic_pact = { country = c:TOS type = vassal }
+		create_diplomatic_pact = { country = c:TOS type = grant_own_market }
+		create_diplomatic_pact = { country = c:SAT type = vassal }
+		create_diplomatic_pact = { country = c:SAT type = grant_own_market }
 	}
 	c:TUR ?= {
 		create_diplomatic_pact = { country = c:WAL type = protectorate }
+		create_diplomatic_pact = { country = c:WAL type = grant_own_market }
 		create_diplomatic_pact = { country = c:MOL type = protectorate }
+		create_diplomatic_pact = { country = c:MOL type = grant_own_market }
 		create_diplomatic_pact = { country = c:CRI type = protectorate }
+		create_diplomatic_pact = { country = c:CRI type = grant_own_market }
+		create_diplomatic_pact = { country = c:IMR type = protectorate }
+		create_diplomatic_pact = { country = c:IMR type = grant_own_market }
+		create_diplomatic_pact = { country = c:GUR type = protectorate }
+		create_diplomatic_pact = { country = c:GUR type = grant_own_market }
+		create_diplomatic_pact = { country = c:MIG type = protectorate }
+		create_diplomatic_pact = { country = c:MIG type = grant_own_market }
+		create_diplomatic_pact = { country = c:BTL type = protectorate }
+		create_diplomatic_pact = { country = c:BTL type = grant_own_market }
+		create_diplomatic_pact = { country = c:HKR type = protectorate }
+		create_diplomatic_pact = { country = c:HKR type = grant_own_market }
+		create_diplomatic_pact = { country = c:BOT type = protectorate }
+		create_diplomatic_pact = { country = c:BOT type = grant_own_market }
+		create_diplomatic_pact = { country = c:BDN type = puppet }
+		create_diplomatic_pact = { country = c:BDN type = grant_own_market }
+		create_diplomatic_pact = { country = c:SRN type = puppet }
+		create_diplomatic_pact = { country = c:SRN type = grant_own_market }
+		create_diplomatic_pact = { country = c:BNB type = puppet }
+		create_diplomatic_pact = { country = c:BNB type = grant_own_market }
+		create_diplomatic_pact = { country = c:HDJ type = protectorate }
+		create_diplomatic_pact = { country = c:HDJ type = grant_own_market }
+	}
+	c:OMA ?= {
+		create_diplomatic_pact = { country = c:ZAN type = puppet }
+		create_diplomatic_pact = { country = c:ZAN type = grant_own_market }
+	}
+	c:RZV ?= {
+		create_diplomatic_pact = { country = c:MNY type = protectorate }
+		create_diplomatic_pact = { country = c:MNY type = grant_own_market }
+	}
+	c:ETH ?= {
+		create_diplomatic_pact = { country = c:ENR type = protectorate }
+		create_diplomatic_pact = { country = c:ENR type = grant_own_market }
 	}
 }

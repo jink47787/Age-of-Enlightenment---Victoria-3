@@ -1,0 +1,23 @@
+﻿# Country scope. Sets Curriculum Upheaval to +1% ahead-of-time research penalty for every owned state
+# whose university is reorganizing (has aoe_curriculum_reorganization); removes it when there are none.
+aoe_update_curriculum_upheaval_effect = {
+	if = {
+		limit = { has_modifier = aoe_curriculum_upheaval }
+		remove_modifier = aoe_curriculum_upheaval
+	}
+	if = {
+		limit = {
+			any_scope_state = { has_modifier = aoe_curriculum_reorganization }
+		}
+		add_modifier = {
+			name = aoe_curriculum_upheaval
+			multiplier = {
+				value = 0
+				every_scope_state = {
+					limit = { has_modifier = aoe_curriculum_reorganization }
+					add = 1
+				}
+			}
+		}
+	}
+}

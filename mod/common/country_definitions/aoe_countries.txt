@@ -908,7 +908,7 @@ ENG = {
 }
 
 GBR = {
-	color = hsv{ 0.99 0.7 0.9 }
+	color = { 153 0 0 }
 	country_type = recognized
 	tier = kingdom
 	cultures = { british scottish }
@@ -947,8 +947,8 @@ GFL = {
 	color = { 239 228 176 }
 	country_type = unrecognized
 	tier = principality
-	cultures = { fulbe wolof }
-	religion = animist
+	cultures = { fulbe }
+	religion = sunni
 	capital = STATE_SENEGAL
 }
 
@@ -1037,9 +1037,9 @@ GZK = {
 	color = { 162 93 31 }
 	country_type = unrecognized
 	tier = city_state
-	cultures = { circassian }
+	cultures = { dagestani }
 	religion = sunni
-	capital = STATE_DAGESTAN
+	capital = STATE_AZERBAIJAN
 }
 
 HAM = {
@@ -1137,7 +1137,7 @@ HSA = {
 	country_type = unrecognized
 	tier = grand_principality
 	cultures = { bedouin }
-	religion = shiite
+	religion = sunni
 	capital = STATE_TRUCIAL_COAST
 }
 
@@ -1174,7 +1174,34 @@ INU = {
 	tier = principality
 	cultures = { inuit }
 	religion = animist
+	capital = STATE_ALYASKA
+}
+
+KLL = {
+	color = { 160 205 225 }
+	country_type = decentralized
+	tier = principality
+	cultures = { inuit }
+	religion = animist
 	capital = STATE_ISLAND_GRONLAND
+}
+
+NVM = {
+	color = { 150 215 170 }
+	country_type = decentralized
+	tier = principality
+	cultures = { inuit }
+	religion = animist
+	capital = STATE_QUEBEC
+}
+
+LBM = {
+	color = { 200 150 160 }
+	country_type = decentralized
+	tier = principality
+	cultures = { inuit }
+	religion = animist
+	capital = STATE_NEWFOUNDLAND
 }
 
 IQS = {
@@ -1964,7 +1991,7 @@ N00 = {
 	color = { 128 191 94 }
 	country_type = decentralized
 	tier = principality
-	cultures = { rundi }
+	cultures = { nyamwezi }
 	religion = animist
 	capital = STATE_TANGANYIKA
 }
@@ -1973,8 +2000,8 @@ N01 = {
 	color = { 172 151 94 }
 	country_type = decentralized
 	tier = principality
-	cultures = { hausa }
-	religion = sunni
+	cultures = { tiv }
+	religion = animist
 	capital = STATE_EAST_HAUSALAND
 }
 
@@ -2064,7 +2091,7 @@ N0B = {
 	country_type = decentralized
 	tier = principality
 	cultures = { mande }
-	religion = sunni
+	religion = animist
 	capital = STATE_FREETOWN
 }
 
@@ -2268,18 +2295,18 @@ N10 = {
 
 N11 = {
 	color = { 114 189 158 }
-	country_type = decentralized
+	country_type = unrecognized
 	tier = principality
-	cultures = { sena }
+	cultures = { shona }
 	religion = animist
 	capital = STATE_SENA
 }
 
 N12 = {
 	color = { 165 143 130 }
-	country_type = decentralized
+	country_type = unrecognized
 	tier = principality
-	cultures = { nilotic }
+	cultures = { luo }
 	religion = animist
 	capital = STATE_SUDAN
 }
@@ -2313,7 +2340,7 @@ N15 = {
 
 N16 = {
 	color = { 166 176 189 }
-	country_type = decentralized
+	country_type = unrecognized
 	tier = principality
 	cultures = { bakongo }
 	religion = animist
@@ -2371,7 +2398,7 @@ N1K = {
 	tier = principality
 	cultures = { teda }
 	religion = sunni
-	capital = STATE_EGYPTIAN_DESERT
+	capital = STATE_LIBYAN_DESERT
 }
 
 N1O = {
@@ -2385,10 +2412,10 @@ N1O = {
 
 N1P = {
 	color = { 101 120 118 }
-	country_type = decentralized
+	country_type = unrecognized
 	tier = principality
 	cultures = { baguirmi }
-	religion = animist
+	religion = sunni
 	capital = STATE_WADAI
 }
 
@@ -3117,7 +3144,7 @@ SFL = {
 	country_type = unrecognized
 	tier = principality
 	cultures = { shona }
-	religion = sunni
+	religion = animist
 	capital = STATE_SENA
 }
 
@@ -3767,4 +3794,1594 @@ ZZH = {
 	cultures = { cossack ukrainian }
 	religion = orthodox
 	capital = STATE_KYIV
+}
+
+# Caucasus 1700 (hand-made 2026-12-13, Mateusz's go): new countries from the Vic3 Caucasus proposal
+
+KAK = {
+	color = { 36 32 237 }
+	country_type = unrecognized
+	tier = kingdom
+	cultures = { georgian }
+	religion = orthodox
+	capital = STATE_GEORGIA
+}
+
+IMR = {
+	color = { 26 122 227 }
+	country_type = unrecognized
+	tier = kingdom
+	cultures = { georgian }
+	religion = orthodox
+	capital = STATE_GEORGIA
+}
+
+GUR = {
+	color = { 236 150 170 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { georgian }
+	religion = orthodox
+	capital = STATE_GEORGIA
+}
+
+MIG = {
+	color = { 80 140 205 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { georgian }
+	religion = orthodox
+	capital = STATE_GEORGIA
+}
+
+ABK = {
+	color = { 136 170 1 }
+	country_type = decentralized
+	tier = principality
+	cultures = { abkhazian }
+	religion = orthodox
+	capital = STATE_GEORGIA
+}
+
+SVA = {
+	color = { 51 128 0 }
+	country_type = decentralized
+	tier = principality
+	cultures = { georgian }
+	religion = orthodox
+	capital = STATE_GEORGIA
+}
+
+OSS = {
+	color = { 110 80 160 }
+	country_type = decentralized
+	tier = principality
+	cultures = { ossetian }
+	religion = orthodox
+	capital = STATE_GEORGIA
+}
+
+CHY = {
+	color = { 136 153 139 }
+	country_type = decentralized
+	tier = principality
+	cultures = { chechen }
+	religion = sunni
+	capital = STATE_DAGESTAN
+}
+
+KBR = {
+	color = { 175 77 80 }
+	country_type = decentralized
+	tier = principality
+	cultures = { circassian }
+	religion = sunni
+	capital = STATE_CIRCASSIA
+}
+
+NGI = {
+	color = { 102 178 202 }
+	country_type = decentralized
+	tier = principality
+	cultures = { caucasian_turk }
+	religion = sunni
+	capital = STATE_CIRCASSIA
+}
+
+TAR = {
+	color = { 90 170 160 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { caucasian_turk dagestani }
+	religion = sunni
+	capital = STATE_DAGESTAN
+}
+
+AVR = {
+	color = { 170 95 170 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { dagestani }
+	religion = sunni
+	capital = STATE_DAGESTAN
+}
+
+BTL = {
+	color = { 130 60 40 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { kurdish }
+	religion = sunni
+	capital = STATE_VAN
+}
+
+HKR = {
+	color = { 120 40 140 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { kurdish }
+	religion = sunni
+	capital = STATE_VAN
+}
+
+BOT = {
+	color = { 40 90 170 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { kurdish }
+	religion = sunni
+	capital = STATE_VAN
+}
+
+BDN = {
+	color = { 60 120 60 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { kurdish }
+	religion = sunni
+	capital = STATE_MOSUL
+}
+
+SRN = {
+	color = { 230 210 60 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { kurdish }
+	religion = sunni
+	capital = STATE_MOSUL
+}
+
+BNB = {
+	color = { 30 150 130 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { kurdish }
+	religion = sunni
+	capital = STATE_MOSUL
+}
+
+RDL = {
+	color = { 170 30 100 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { kurdish }
+	religion = sunni
+	capital = STATE_LURISTAN
+}
+
+MKN = {
+	color = { 90 170 220 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { kurdish }
+	religion = sunni
+	capital = STATE_LURISTAN
+}
+
+OSN = {
+	color = { 232 150 160 }
+	country_type = recognized
+	tier = principality
+	cultures = { north_german }
+	religion = catholic
+	capital = STATE_HANNOVER
+}
+
+PAD = {
+	color = { 150 30 45 }
+	country_type = recognized
+	tier = principality
+	cultures = { north_german }
+	religion = catholic
+	capital = STATE_HESSEN
+}
+
+HEK = {
+	color = { 70 120 200 }
+	country_type = recognized
+	tier = principality
+	cultures = { north_german }
+	religion = protestant
+	capital = STATE_HESSEN
+}
+
+WLD = {
+	color = { 232 190 40 }
+	country_type = recognized
+	tier = city_state
+	cultures = { north_german }
+	religion = protestant
+	capital = STATE_HESSEN
+}
+
+# Siberia and Kazakh steppe 1700 (hand-made 2026-12-14, Mateusz's go): new native nations
+
+BSK = {
+	color = { 225 135 85 }
+	country_type = decentralized
+	tier = principality
+	cultures = { bashkir }
+	religion = sunni
+	capital = STATE_SAMARA
+}
+
+BYL = {
+	color = { 235 195 110 }
+	country_type = decentralized
+	tier = principality
+	cultures = { kazak }
+	religion = sunni
+	capital = STATE_URALSK
+}
+
+KKP = {
+	color = { 210 200 140 }
+	country_type = decentralized
+	tier = principality
+	cultures = { qaraqalpaq }
+	religion = sunni
+	capital = STATE_BUKHARA
+}
+
+TKA = {
+	color = { 200 170 90 }
+	country_type = decentralized
+	tier = principality
+	cultures = { turkmen }
+	religion = sunni
+	capital = STATE_TURKMENIA
+}
+
+ERS = {
+	color = { 170 150 80 }
+	country_type = decentralized
+	tier = principality
+	cultures = { turkmen }
+	religion = sunni
+	capital = STATE_TURKMENIA
+}
+
+CWR = {
+	color = { 140 185 175 }
+	country_type = decentralized
+	tier = principality
+	cultures = { turkmen }
+	religion = sunni
+	capital = STATE_KHIVA
+}
+
+BUY = {
+	color = { 200 150 90 }
+	country_type = decentralized
+	tier = principality
+	cultures = { buryat }
+	religion = tengri
+	capital = STATE_IRKUTSK
+}
+
+BRB = {
+	color = { 160 200 150 }
+	country_type = decentralized
+	tier = principality
+	cultures = { siberian_tatar }
+	religion = sunni
+	capital = STATE_OMSK
+}
+
+EVN = {
+	color = { 180 150 200 }
+	country_type = decentralized
+	tier = principality
+	cultures = { evenki }
+	religion = animist
+	capital = STATE_HAILANPAO
+}
+
+KYZ = {
+	color = { 190 120 120 }
+	country_type = decentralized
+	tier = principality
+	cultures = { tuvan }
+	religion = tengri
+	capital = STATE_IRKUTSK
+}
+
+NGN = {
+	color = { 170 190 210 }
+	country_type = decentralized
+	tier = principality
+	cultures = { ugrian }
+	religion = animist
+	capital = STATE_KHANTY_MANSI
+}
+
+MNS = {
+	color = { 190 165 110 }
+	country_type = decentralized
+	tier = principality
+	cultures = { ugrian }
+	religion = animist
+	capital = STATE_URAL
+}
+
+KET = {
+	color = { 150 120 160 }
+	country_type = decentralized
+	tier = principality
+	cultures = { ugrian }
+	religion = animist
+	capital = STATE_YENISEYSK
+}
+
+WAA = {
+	color = { 54 151 188 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { wolof }
+	religion = sunni
+	capital = STATE_MAURITANIA
+}
+
+KAY = {
+	color = { 198 58 158 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { wolof }
+	religion = sunni
+	capital = STATE_SENEGAL
+}
+
+BAO = {
+	color = { 148 101 194 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { wolof }
+	religion = sunni
+	capital = STATE_SENEGAL
+}
+
+SNE = {
+	color = { 139 182 78 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { wolof }
+	religion = animist
+	capital = STATE_SENEGAL
+}
+
+SLM = {
+	color = { 150 98 70 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { wolof }
+	religion = animist
+	capital = STATE_SENEGAL
+}
+
+JLF = {
+	color = { 165 81 77 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { wolof }
+	religion = sunni
+	capital = STATE_SENEGAL
+}
+
+BND = {
+	color = { 109 156 70 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { fulbe }
+	religion = sunni
+	capital = STATE_SENEGAL
+}
+
+GJG = {
+	color = { 79 181 70 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { mande }
+	religion = sunni
+	capital = STATE_SENEGAL
+}
+
+BRK = {
+	color = { 128 89 191 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { bidan }
+	religion = sunni
+	capital = STATE_MAURITANIA
+}
+
+TMN = {
+	color = { 127 71 219 }
+	country_type = decentralized
+	tier = principality
+	cultures = { kissi }
+	religion = animist
+	capital = STATE_FREETOWN
+}
+
+KPE = {
+	color = { 40 192 86 }
+	country_type = decentralized
+	tier = principality
+	cultures = { mande }
+	religion = animist
+	capital = STATE_WINDWARD_COAST
+}
+
+SNF = {
+	color = { 71 210 165 }
+	country_type = decentralized
+	tier = principality
+	cultures = { senufo }
+	religion = animist
+	capital = STATE_WINDWARD_COAST
+}
+
+MND = {
+	color = { 119 44 153 }
+	country_type = decentralized
+	tier = principality
+	cultures = { mande }
+	religion = animist
+	capital = STATE_FREETOWN
+}
+
+MOS = {
+	color = { 40 80 180 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { mossi }
+	religion = animist
+	capital = STATE_EASTERN_MALI
+}
+
+YAT = {
+	color = { 214 98 79 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { mossi }
+	religion = animist
+	capital = STATE_EASTERN_MALI
+}
+
+GMA = {
+	color = { 93 204 141 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { mossi }
+	religion = animist
+	capital = STATE_EASTERN_MALI
+}
+
+MMP = {
+	color = { 186 98 107 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { mossi }
+	religion = animist
+	capital = STATE_GHANA
+}
+
+DGB = {
+	color = { 40 185 95 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { mossi }
+	religion = animist
+	capital = STATE_GHANA
+}
+
+GNJ = {
+	color = { 207 141 70 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { akan }
+	religion = animist
+	capital = STATE_GHANA
+}
+
+DKR = {
+	color = { 224 172 117 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { akan }
+	religion = animist
+	capital = STATE_GHANA
+}
+
+AKW = {
+	color = { 65 85 204 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { akan }
+	religion = animist
+	capital = STATE_GHANA
+}
+
+AKY = {
+	color = { 58 43 149 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { akan }
+	religion = animist
+	capital = STATE_GHANA
+}
+
+WAS = {
+	color = { 123 76 200 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { akan }
+	religion = animist
+	capital = STATE_GHANA
+}
+
+BON = {
+	color = { 160 212 116 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { akan }
+	religion = animist
+	capital = STATE_GHANA
+}
+
+GYM = {
+	color = { 138 145 79 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { akan }
+	religion = animist
+	capital = STATE_GRAND_LAHOU
+}
+
+ARD = {
+	color = { 226 57 192 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { fon }
+	religion = animist
+	capital = STATE_YORUBA_STATES
+}
+
+IFE = {
+	color = { 201 160 109 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { yoruba }
+	religion = animist
+	capital = STATE_BENIN
+}
+
+IJB = {
+	color = { 195 79 153 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { yoruba }
+	religion = animist
+	capital = STATE_BENIN
+}
+
+IGL = {
+	color = { 138 150 65 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { yoruba }
+	religion = animist
+	capital = STATE_NIGER_DELTA
+}
+
+GOB = {
+	color = { 75 108 157 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { hausa }
+	religion = sunni
+	capital = STATE_HAUSALAND
+}
+
+KTS = {
+	color = { 189 43 53 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { hausa }
+	religion = sunni
+	capital = STATE_EAST_HAUSALAND
+}
+
+KNA = {
+	color = { 64 217 132 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { hausa }
+	religion = sunni
+	capital = STATE_EAST_HAUSALAND
+}
+
+ZZU = {
+	color = { 103 100 184 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { hausa }
+	religion = sunni
+	capital = STATE_EAST_HAUSALAND
+}
+
+ZAM = {
+	color = { 69 108 192 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { hausa }
+	religion = sunni
+	capital = STATE_HAUSALAND
+}
+
+KEB = {
+	color = { 197 88 117 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { hausa }
+	religion = sunni
+	capital = STATE_HAUSALAND
+}
+
+DAU = {
+	color = { 50 102 187 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { hausa }
+	religion = sunni
+	capital = STATE_EAST_HAUSALAND
+}
+
+NUP = {
+	color = { 192 104 187 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { yoruba }
+	religion = animist
+	capital = STATE_HAUSALAND
+}
+
+JUK = {
+	color = { 98 199 136 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { tiv }
+	religion = animist
+	capital = STATE_NORTH_CAMEROON
+}
+
+AIR = {
+	color = { 91 203 160 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { tuareg }
+	religion = sunni
+	capital = STATE_SAHARA
+}
+
+ZRM = {
+	color = { 211 99 213 }
+	country_type = decentralized
+	tier = principality
+	cultures = { songhai }
+	religion = sunni
+	capital = STATE_HAUSALAND
+}
+
+BAM = {
+	color = { 150 71 79 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { equatorial_bantu }
+	religion = animist
+	capital = STATE_CAMEROON
+}
+
+WAN = {
+	color = { 168 141 71 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { kanuri }
+	religion = animist
+	capital = STATE_NORTH_CAMEROON
+}
+
+FNG = {
+	color = { 45 140 126 }
+	country_type = decentralized
+	tier = principality
+	cultures = { fang }
+	religion = animist
+	capital = STATE_GABON
+}
+
+GBY = {
+	color = { 184 45 107 }
+	country_type = decentralized
+	tier = principality
+	cultures = { azande }
+	religion = animist
+	capital = STATE_CAMEROON
+}
+
+ORU = {
+	color = { 97 100 189 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { equatorial_bantu }
+	religion = animist
+	capital = STATE_GABON
+}
+
+LGO = {
+	color = { 211 63 72 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { bakongo }
+	religion = animist
+	capital = STATE_GABON
+}
+
+TIO = {
+	color = { 135 216 111 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { fluvian_bantu }
+	religion = animist
+	capital = STATE_NKUNA
+}
+
+SOY = {
+	color = { 57 175 123 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { bakongo }
+	religion = catholic
+	capital = STATE_BAS_CONGO
+}
+
+MTM = {
+	color = { 95 181 149 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { bakongo }
+	religion = catholic
+	capital = STATE_BAS_CONGO
+}
+
+YKA = {
+	color = { 216 142 100 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { bakongo }
+	religion = animist
+	capital = STATE_BAS_CONGO
+}
+
+KSJ = {
+	color = { 159 212 104 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { bakongo }
+	religion = animist
+	capital = STATE_BAS_CONGO
+}
+
+BAI = {
+	color = { 72 110 176 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { ovimbundu }
+	religion = animist
+	capital = STATE_BAS_CONGO
+}
+
+VIY = {
+	color = { 88 124 190 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { ovimbundu }
+	religion = animist
+	capital = STATE_BAS_CONGO
+}
+
+OVA = {
+	color = { 188 220 109 }
+	country_type = decentralized
+	tier = principality
+	cultures = { kavango_bantu }
+	religion = animist
+	capital = STATE_OTJOZONDJII
+}
+
+LBA = {
+	color = { 187 210 83 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { luba }
+	religion = animist
+	capital = STATE_KATANGA
+}
+
+LND = {
+	color = { 121 180 221 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { lunda }
+	religion = animist
+	capital = STATE_KATANGA
+}
+
+KUB = {
+	color = { 188 87 229 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { luba }
+	religion = animist
+	capital = STATE_KATANGA
+}
+
+LOZ = {
+	color = { 105 167 212 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { kavango_bantu }
+	religion = animist
+	capital = STATE_KATANGA
+}
+
+CKW = {
+	color = { 178 104 47 }
+	country_type = decentralized
+	tier = principality
+	cultures = { lunda }
+	religion = animist
+	capital = STATE_KATANGA
+}
+
+BUG = {
+	color = { 93 71 221 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { baganda }
+	religion = animist
+	capital = STATE_UGANDA
+}
+
+BNY = {
+	color = { 150 118 75 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { lacustrine_bantu }
+	religion = animist
+	capital = STATE_UGANDA
+}
+
+ANK = {
+	color = { 87 200 148 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { lacustrine_bantu }
+	religion = animist
+	capital = STATE_UGANDA
+}
+
+RWA = {
+	color = { 166 83 54 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { ruanda }
+	religion = animist
+	capital = STATE_TANGANYIKA
+}
+
+BRD = {
+	color = { 185 79 201 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { rundi }
+	religion = animist
+	capital = STATE_TANGANYIKA
+}
+
+KRG = {
+	color = { 59 166 162 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { lacustrine_bantu }
+	religion = animist
+	capital = STATE_TANGANYIKA
+}
+
+PRU = {
+	color = { 0 49 83 }
+	country_type = recognized
+	tier = kingdom
+	cultures = { north_german }
+	religion = protestant
+	capital = STATE_BRANDENBURG
+}
+
+PTE = {
+	color = { 189 59 203 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { swahili }
+	religion = sunni
+	capital = STATE_ZANZIBAR
+}
+
+MRV = {
+	color = { 101 177 223 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { chewa }
+	religion = animist
+	capital = STATE_MOCAMBIQUE
+}
+
+LDU = {
+	color = { 59 57 143 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { chewa }
+	religion = animist
+	capital = STATE_MOCAMBIQUE
+}
+
+UND = {
+	color = { 37 119 140 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { chewa }
+	religion = animist
+	capital = STATE_SENA
+}
+
+RZV = {
+	color = { 51 200 184 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { shona }
+	religion = animist
+	capital = STATE_MASHONALAND
+}
+
+MNY = {
+	color = { 96 203 222 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { shona }
+	religion = animist
+	capital = STATE_MASHONALAND
+}
+
+BAU = {
+	color = { 226 134 87 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { shona }
+	religion = animist
+	capital = STATE_SENA
+}
+
+HRR = {
+	color = { 36 164 128 }
+	country_type = decentralized
+	tier = principality
+	cultures = { herero }
+	religion = animist
+	capital = STATE_OTJOZONDJII
+}
+
+NAM = {
+	color = { 65 82 193 }
+	country_type = decentralized
+	tier = principality
+	cultures = { khoisan }
+	religion = animist
+	capital = STATE_NOMABEB
+}
+
+VND = {
+	color = { 53 115 146 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { shona }
+	religion = animist
+	capital = STATE_TKY_GARIEP
+}
+
+BNA = {
+	color = { 85 161 141 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { malagasy }
+	religion = animist
+	capital = STATE_NORTH_MADAGASCAR
+}
+
+MNE = {
+	color = { 171 41 107 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { malagasy }
+	religion = animist
+	capital = STATE_SOUTH_MADAGASCAR
+}
+
+FHR = {
+	color = { 37 167 123 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { malagasy }
+	religion = animist
+	capital = STATE_SOUTH_MADAGASCAR
+}
+
+BTS = {
+	color = { 170 85 62 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { malagasy }
+	religion = animist
+	capital = STATE_SOUTH_MADAGASCAR
+}
+
+ATM = {
+	color = { 135 193 97 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { malagasy }
+	religion = sunni
+	capital = STATE_SOUTH_MADAGASCAR
+}
+
+ATN = {
+	color = { 154 35 113 }
+	country_type = decentralized
+	tier = principality
+	cultures = { malagasy }
+	religion = animist
+	capital = STATE_SOUTH_MADAGASCAR
+}
+
+MHF = {
+	color = { 157 39 182 }
+	country_type = decentralized
+	tier = principality
+	cultures = { malagasy }
+	religion = animist
+	capital = STATE_SOUTH_MADAGASCAR
+}
+
+BTM = {
+	color = { 111 206 89 }
+	country_type = decentralized
+	tier = principality
+	cultures = { malagasy }
+	religion = animist
+	capital = STATE_NORTH_MADAGASCAR
+}
+
+AKR = {
+	color = { 179 184 72 }
+	country_type = decentralized
+	tier = principality
+	cultures = { malagasy }
+	religion = animist
+	capital = STATE_NORTH_MADAGASCAR
+}
+
+BAR = {
+	color = { 169 50 82 }
+	country_type = decentralized
+	tier = principality
+	cultures = { malagasy }
+	religion = animist
+	capital = STATE_SOUTH_MADAGASCAR
+}
+
+NUE = {
+	color = { 186 64 223 }
+	country_type = decentralized
+	tier = principality
+	cultures = { nuer }
+	religion = animist
+	capital = STATE_EQUATORIA
+}
+
+ANU = {
+	color = { 95 88 173 }
+	country_type = decentralized
+	tier = principality
+	cultures = { luo }
+	religion = animist
+	capital = STATE_EQUATORIA
+}
+
+BRJ = {
+	color = { 153 34 32 }
+	country_type = decentralized
+	tier = principality
+	cultures = { nilotic }
+	religion = animist
+	capital = STATE_EQUATORIA
+}
+
+ZND = {
+	color = { 65 195 158 }
+	country_type = decentralized
+	tier = principality
+	cultures = { azande }
+	religion = animist
+	capital = STATE_EQUATORIA
+}
+
+FRT = {
+	color = { 206 209 71 }
+	country_type = decentralized
+	tier = principality
+	cultures = { azande }
+	religion = animist
+	capital = STATE_EQUATORIA
+}
+
+BDA = {
+	color = { 82 157 209 }
+	country_type = decentralized
+	tier = principality
+	cultures = { azande }
+	religion = animist
+	capital = STATE_EQUATORIA
+}
+
+SRA = {
+	color = { 55 152 33 }
+	country_type = decentralized
+	tier = principality
+	cultures = { sara }
+	religion = animist
+	capital = STATE_EQUATORIA
+}
+
+NGB = {
+	color = { 128 192 79 }
+	country_type = decentralized
+	tier = principality
+	cultures = { azande }
+	religion = animist
+	capital = STATE_EQUATORIA
+}
+
+BLI = {
+	color = { 57 147 42 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { mongo }
+	religion = animist
+	capital = STATE_KIVU
+}
+
+BOB = {
+	color = { 157 87 36 }
+	country_type = decentralized
+	tier = principality
+	cultures = { fluvian_bantu }
+	religion = animist
+	capital = STATE_KIVU
+}
+
+NGM = {
+	color = { 193 95 74 }
+	country_type = decentralized
+	tier = principality
+	cultures = { equatorial_bantu }
+	religion = animist
+	capital = STATE_KIVU
+}
+
+LKL = {
+	color = { 102 179 222 }
+	country_type = decentralized
+	tier = principality
+	cultures = { equatorial_bantu }
+	religion = animist
+	capital = STATE_KIVU
+}
+
+BUA = {
+	color = { 91 163 45 }
+	country_type = decentralized
+	tier = principality
+	cultures = { equatorial_bantu }
+	religion = animist
+	capital = STATE_KIVU
+}
+
+TTL = {
+	color = { 120 150 69 }
+	country_type = decentralized
+	tier = principality
+	cultures = { mongo }
+	religion = animist
+	capital = STATE_KIVU
+}
+
+LGA = {
+	color = { 94 190 105 }
+	country_type = decentralized
+	tier = principality
+	cultures = { equatorial_bantu }
+	religion = animist
+	capital = STATE_KIVU
+}
+
+BSH = {
+	color = { 179 54 152 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { lacustrine_bantu }
+	religion = animist
+	capital = STATE_KIVU
+}
+
+NND = {
+	color = { 47 130 153 }
+	country_type = decentralized
+	tier = principality
+	cultures = { lacustrine_bantu }
+	religion = animist
+	capital = STATE_KIVU
+}
+
+MBT = {
+	color = { 85 222 73 }
+	country_type = decentralized
+	tier = principality
+	cultures = { equatorial_bantu }
+	religion = animist
+	capital = STATE_KIVU
+}
+
+KFA = {
+	color = { 163 91 196 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { sidama }
+	religion = oriental_orthodox
+	capital = STATE_OROMIA
+}
+
+WLT = {
+	color = { 131 59 145 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { sidama }
+	religion = animist
+	capital = STATE_OROMIA
+}
+
+ENR = {
+	color = { 73 109 186 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { sidama }
+	religion = animist
+	capital = STATE_OROMIA
+}
+
+TQL = {
+	color = { 146 56 193 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { nuba }
+	religion = sunni
+	capital = STATE_DARFUR
+}
+
+MSB = {
+	color = { 86 98 174 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { fur }
+	religion = sunni
+	capital = STATE_SUDAN
+}
+
+BJA = {
+	color = { 159 110 76 }
+	country_type = decentralized
+	tier = principality
+	cultures = { beja }
+	religion = sunni
+	capital = STATE_DONGOLA
+}
+
+# Arabia 1700 (hand-made 2026-12-14, Mateusz's go)
+
+HDJ = {
+	color = { 110 200 190 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { mashriqi bedouin }
+	religion = sunni
+	capital = STATE_HEDJAZ
+}
+
+UYN = {
+	color = { 255 250 170 }
+	country_type = unrecognized
+	tier = city_state
+	cultures = { bedouin }
+	religion = sunni
+	capital = STATE_NEJD
+}
+
+DRM = {
+	color = { 180 200 120 }
+	country_type = unrecognized
+	tier = city_state
+	cultures = { bedouin }
+	religion = sunni
+	capital = STATE_NEJD
+}
+
+RYD = {
+	color = { 200 90 60 }
+	country_type = unrecognized
+	tier = city_state
+	cultures = { bedouin }
+	religion = sunni
+	capital = STATE_NEJD
+}
+
+MNF = {
+	color = { 230 150 60 }
+	country_type = unrecognized
+	tier = city_state
+	cultures = { bedouin }
+	religion = sunni
+	capital = STATE_NEJD
+}
+
+KHJ = {
+	color = { 150 110 70 }
+	country_type = unrecognized
+	tier = city_state
+	cultures = { bedouin }
+	religion = sunni
+	capital = STATE_NEJD
+}
+
+HRM = {
+	color = { 250 235 140 }
+	country_type = unrecognized
+	tier = city_state
+	cultures = { bedouin }
+	religion = sunni
+	capital = STATE_NEJD
+}
+
+SDR = {
+	color = { 200 120 40 }
+	country_type = unrecognized
+	tier = city_state
+	cultures = { bedouin }
+	religion = sunni
+	capital = STATE_HA_IL
+}
+
+WSM = {
+	color = { 255 210 120 }
+	country_type = unrecognized
+	tier = city_state
+	cultures = { bedouin }
+	religion = sunni
+	capital = STATE_NEJD
+}
+
+BYD = {
+	color = { 220 180 60 }
+	country_type = unrecognized
+	tier = city_state
+	cultures = { bedouin }
+	religion = sunni
+	capital = STATE_HA_IL
+}
+
+UNZ = {
+	color = { 190 140 30 }
+	country_type = unrecognized
+	tier = city_state
+	cultures = { bedouin }
+	religion = sunni
+	capital = STATE_HA_IL
+}
+
+RSS = {
+	color = { 240 200 90 }
+	country_type = unrecognized
+	tier = city_state
+	cultures = { bedouin }
+	religion = sunni
+	capital = STATE_HA_IL
+}
+
+HRQ = {
+	color = { 210 170 110 }
+	country_type = unrecognized
+	tier = city_state
+	cultures = { bedouin }
+	religion = sunni
+	capital = STATE_NEJD
+}
+
+HWT = {
+	color = { 170 140 90 }
+	country_type = unrecognized
+	tier = city_state
+	cultures = { bedouin }
+	religion = sunni
+	capital = STATE_NEJD
+}
+
+AFL = {
+	color = { 230 190 150 }
+	country_type = unrecognized
+	tier = city_state
+	cultures = { bedouin }
+	religion = sunni
+	capital = STATE_NEJD
+}
+
+HAL = {
+	color = { 165 80 75 }
+	country_type = decentralized
+	tier = principality
+	cultures = { bedouin }
+	religion = sunni
+	capital = STATE_HA_IL
+}
+
+AZH = {
+	color = { 190 160 110 }
+	country_type = decentralized
+	tier = principality
+	cultures = { bedouin }
+	religion = sunni
+	capital = STATE_HA_IL
+}
+
+SRH = {
+	color = { 130 130 130 }
+	country_type = decentralized
+	tier = principality
+	cultures = { bedouin }
+	religion = sunni
+	capital = STATE_HA_IL
+}
+
+MWL = {
+	color = { 160 160 200 }
+	country_type = decentralized
+	tier = principality
+	cultures = { bedouin }
+	religion = sunni
+	capital = STATE_HA_IL
+}
+
+HRB = {
+	color = { 110 150 90 }
+	country_type = decentralized
+	tier = principality
+	cultures = { bedouin }
+	religion = sunni
+	capital = STATE_HA_IL
+}
+
+UTB = {
+	color = { 160 190 110 }
+	country_type = decentralized
+	tier = principality
+	cultures = { bedouin }
+	religion = sunni
+	capital = STATE_NEJD
+}
+
+QHT = {
+	color = { 100 120 160 }
+	country_type = decentralized
+	tier = principality
+	cultures = { bedouin }
+	religion = sunni
+	capital = STATE_NEJD
+}
+
+DWS = {
+	color = { 200 130 170 }
+	country_type = decentralized
+	tier = principality
+	cultures = { bedouin }
+	religion = sunni
+	capital = STATE_NEJD
+}
+
+MRH = {
+	color = { 205 180 140 }
+	country_type = decentralized
+	tier = principality
+	cultures = { bedouin }
+	religion = sunni
+	capital = STATE_NEJD
+}
+
+SAI = {
+	color = { 190 170 90 }
+	country_type = decentralized
+	tier = principality
+	cultures = { bedouin }
+	religion = sunni
+	capital = STATE_NEJD
+}
+
+DRU = {
+	color = { 150 130 110 }
+	country_type = decentralized
+	tier = principality
+	cultures = { bedouin }
+	religion = sunni
+	capital = STATE_OMAN
+}
+
+JNA = {
+	color = { 140 170 180 }
+	country_type = decentralized
+	tier = principality
+	cultures = { bedouin }
+	religion = sunni
+	capital = STATE_NEJD
+}
+
+QRA = {
+	color = { 90 140 90 }
+	country_type = decentralized
+	tier = principality
+	cultures = { bedouin }
+	religion = sunni
+	capital = STATE_NEJD
+}
+
+AWQ = {
+	color = { 120 100 70 }
+	country_type = decentralized
+	tier = principality
+	cultures = { bedouin }
+	religion = sunni
+	capital = STATE_NEJD
 }

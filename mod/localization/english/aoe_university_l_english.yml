@@ -1,0 +1,21 @@
+﻿l_english:
+
+    pmg_aoe_curriculum: "Curriculum"
+
+    pm_aoe_general_curriculum: "General Curriculum"
+    pm_aoe_theological_curriculum: "Theological Curriculum"
+    pm_aoe_military_engineering_curriculum: "Military Engineering Curriculum"
+    pm_aoe_officer_commission: "Officer Commission"
+    pm_aoe_scientific_curriculum: "Scientific Curriculum"
+    pm_aoe_cameral_curriculum: "Cameral Curriculum"
+
+    aoe_curriculum_reorganization: "Curriculum Reorganization"
+    aoe_curriculum_reorganization_desc: "The university of this state has changed its curriculum. Faculties are being rebuilt and its work suffers for years."
+    aoe_curriculum_upheaval: "Curriculum Upheaval"
+    aoe_curriculum_upheaval_desc: "Universities across the country are reorganizing their curricula, making research beyond our time harder."
+
+    AOE_QUALIFICATIONS_OFFICER_COMMISSION: "University with Officer Commission in this state"
+    AOE_QUALIFICATIONS_MILITARY_ENGINEERING: "University with Military Engineering Curriculum in this state"
+
+    state_aoe_officer_qualifications_mult: "Officer Qualifications in this state"
+    state_aoe_officer_qualifications_mult_desc: "Pops in this state qualify faster to become Officers, thanks to the curriculum of the local university."
