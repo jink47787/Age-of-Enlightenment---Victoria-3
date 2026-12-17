@@ -338,7 +338,13 @@ aoe_bpm_law_add_setback = {
 aoe_bpm_law_use_sway = {
 	set_variable = $SWAY$
 	bpm_subtract_from_law_sways = yes
-	owner = { bpm_update_law_enactment_variables_modifiers = yes }
+	owner = {
+		# An edict under negotiation has no vote to update
+		if = {
+			limit = { enacting_any_law = yes }
+			bpm_update_law_enactment_variables_modifiers = yes
+		}
+	}
 }
 
 # Scope: interest group
@@ -368,6 +374,7 @@ bpm_clear_law_sway_vars = {
 		remove_variable = bpm_construction_racket_sway_used
 		remove_variable = bpm_law_sway_promise_made
 		remove_variable = aoe_bpm_promise_pending
+		remove_variable = bpm_military_concessions_sway_used
 	}
 }
 

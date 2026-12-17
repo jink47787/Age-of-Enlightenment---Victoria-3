@@ -1,0 +1,136 @@
+﻿# Law levels and edicts from Better Politics Mod 3.0 (common/scripted_guis/bpm_codification_gui_triggers.txt and
+# bpm_negotiation_special_sway_guis.txt).
+# Used by the Laws tab (gui/politics_panel_constitution.gui), the window where you pick a law (gui/politics_panel_change_law.gui) and
+# the Government tab (gui/aoe_bpm_edict_types.gui and gui/aoe_bpm_law_voting_types.gui).
+# Changes from BPM:
+# - The ruler only has to like the law. (BPM also asked for a supporter in government.)
+# - A negotiation can be cancelled, and signing needs the ruler's support until the end.
+# - Making someone head of government as a concession waits for the cabinet.
+
+### BADGES ---------------------------------
+
+bpm_codification_is_traditional_sg = {
+	scope = law
+	is_shown = {
+		bpm_codification_is_traditional = yes
+	}
+}
+
+bpm_codification_is_decree_sg = {
+	scope = law
+	is_shown = {
+		bpm_codification_is_decree = yes
+	}
+}
+
+bpm_codification_is_legal_sg = {
+	scope = law
+	is_shown = {
+		bpm_codification_is_legal = yes
+	}
+}
+
+bpm_codification_is_constitutional_sg = {
+	scope = law
+	is_shown = {
+		bpm_codification_is_constitutional = yes
+	}
+}
+
+### ISSUING AN EDICT ---------------------------------
+
+bpm_codification_decree_law = {
+	scope = law
+	is_shown = {
+		aoe_bpm_law_is_custom = no
+		owner = {
+			is_player = yes
+			NOT = { has_law = prev.type }
+		}
+	}
+	is_valid = {
+		save_temporary_scope_as = aoe_bpm_wanted_law
+		law_is_available = yes
+		owner = {
+			custom_tooltip = {
+				text = aoe_bpm_edict_no_supreme_legislature_tt
+				NOT = { has_law = law_type:law_supreme_legislature }
+			}
+			custom_tooltip = {
+				text = aoe_bpm_edict_not_enacting_tt
+				enacting_any_law = no
+			}
+			custom_tooltip = {
+				text = aoe_bpm_edict_no_other_tt
+				NOR = {
+					has_variable = aoe_bpm_edict_law
+					has_variable = aoe_bpm_edict_cooldown
+				}
+			}
+			aoe_bpm_edict_signer_approves = yes
+		}
+	}
+	effect = {
+		save_scope_as = aoe_bpm_wanted_law
+		owner = {
+			set_variable = { name = aoe_bpm_edict_law value = scope:aoe_bpm_wanted_law }
+			trigger_event = { id = aoe_bpm_edict.1 popup = yes }
+		}
+	}
+}
+
+### NEGOTIATION ---------------------------------
+
+bpm_negotiation_decree_complete = {
+	scope = country
+	is_shown = {
+		is_player = yes
+		aoe_bpm_edict_in_negotiation = yes
+	}
+	is_valid = {
+		var:aoe_bpm_edict_law ?= {
+			save_temporary_scope_as = aoe_bpm_wanted_law
+		}
+		custom_tooltip = {
+			text = aoe_bpm_edict_no_supreme_legislature_tt
+			NOT = { has_law = law_type:law_supreme_legislature }
+		}
+		aoe_bpm_edict_signer_approves = yes
+	}
+	effect = {
+		aoe_bpm_edict_sign = yes
+	}
+}
+
+aoe_bpm_edict_cancel_negotiation_gui = {
+	scope = country
+	is_shown = {
+		is_player = yes
+		aoe_bpm_edict_in_negotiation = yes
+	}
+	effect = {
+		aoe_bpm_edict_clear = yes
+	}
+}
+
+# Expand the Army: free of Sway Maneuvers, but it has to be kept (common/journal_entries/aoe_bpm_je_concession_military.txt)
+bpm_military_concessions_sway_gui = {
+	scope = interest_group
+	is_shown = {
+		is_interest_group_type = ig_armed_forces
+		aoe_bpm_law_sway_possible = yes
+		NOT = { has_variable = bpm_military_concessions_sway_used }
+		owner = {
+			aoe_bpm_edict_in_negotiation = yes
+			NOT = { has_journal_entry = je_bpm_concession_military }
+		}
+	}
+	effect = {
+		set_variable = bpm_military_concessions_sway_used
+		owner = {
+			add_journal_entry = {
+				type = je_bpm_concession_military
+			}
+		}
+	}
+}

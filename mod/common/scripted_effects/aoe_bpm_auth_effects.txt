@@ -75,6 +75,23 @@ bpm_auth_lose_state_capacity = {
 	bpm_auth_update_state_capacity_modifiers = yes
 }
 
+# Gives $AMOUNT$ State Capacity at once. Scope: country.
+bpm_auth_gain_state_capacity = {
+	if = {
+		limit = { NOT = { has_variable = bpm_state_capacity } }
+		set_variable = { name = bpm_state_capacity value = bpm_state_capacity_target }
+	}
+	change_variable = {
+		name = bpm_state_capacity
+		add = $AMOUNT$
+	}
+	clamp_variable = {
+		name = bpm_state_capacity
+		min = 0 max = 100
+	}
+	bpm_auth_update_state_capacity_modifiers = yes
+}
+
 # Authority from the bureaucracy produced and from the army, at the rates set by the laws. Scope: country.
 bpm_auth_update_authority = {
 	remove_modifier = bpm_auth_buro_to_auth_modifier

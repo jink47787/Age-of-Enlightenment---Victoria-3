@@ -5,7 +5,7 @@
 # - A promised law gives its +50 support (in BPM the modifier was left out of the total).
 # - One value for whoever decides, the ruler or the head of government. The regency branches are gone (the game's own regents stay).
 # - A successful negotiation (the game's own) counts as a better stance, see aoe_bpm_law_store_ig_stances.
-# - Left out: constitutional laws, votes of no confidence, repealing amendments, and sways that need BPM's cabinet or institutions.
+# - Left out: votes of no confidence, repealing amendments, and sways that need BPM's cabinet or institutions.
 
 ### SWAY POINTS ---------------------------------
 
@@ -425,8 +425,13 @@ bpm_ig_law_support_total_value = {
 ### THE VOTE ---------------------------------
 # Scope: country. Votes are counted by Clout among the groups that are not marginalized.
 
+# Replacing a Constitutional Law takes two thirds
 bpm_law_enactment_vote_threshold = {
 	value = 0.5
+	if = {
+		limit = { bpm_is_changing_constitutional_law = yes }
+		value = 0.6666
+	}
 }
 
 bpm_law_enactment_non_marginal_votes = {

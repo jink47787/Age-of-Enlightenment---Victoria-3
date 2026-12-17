@@ -1,0 +1,9 @@
+﻿# Modifiers of edicts, from Better Politics Mod 3.0 (common/static_modifiers/zz_BPM_modifiers.txt).
+# Change from BPM: a negotiation does not take 200 Authority away.
+# Text is in localization/english/aoe_bpm_edict_l_english.yml.
+
+# While an edict is being negotiated
+bpm_in_negotiation = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_cannot_start_law_enactment_bool = yes
+}

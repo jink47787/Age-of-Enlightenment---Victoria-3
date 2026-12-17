@@ -1,0 +1,324 @@
+﻿# The support for an edict, from Better Politics Mod 3.0 (common/script_values/bpm_codification_values.txt and
+# bpm_negotiation_values.txt). Triggers are in common/scripted_triggers/aoe_bpm_codification_triggers.txt, effects in
+# common/scripted_effects/aoe_bpm_edict_effects.txt. The law an edict is about is the country variable aoe_bpm_edict_law.
+# Changes from BPM:
+# - Opposition counts: the armed forces and the officials take support away when they dislike the law (BPM only counted supporters),
+#   and the total can fall below 0.
+# - Autocracy and Separation of Powers count. The army's and officials' laws follow AoE's.
+# - Local government: State Subservience +2, Self-Governance -2. (In BPM the -2 was given to every law but the one it was meant for.)
+# - Negotiating: every interest group won over adds 1. (BPM: only "institutional" groups add, the others multiply that by their Clout.)
+# - The chance of success and the costs are values here, so the texts show the same numbers the effects use.
+
+### COSTS AND LIMITS ---------------------------------
+
+aoe_bpm_edict_sign_cost_value = {
+	value = 10
+}
+aoe_bpm_edict_failure_cost_value = {
+	value = 10
+}
+aoe_bpm_edict_great_failure_cost_value = {
+	value = 20
+}
+aoe_bpm_edict_great_success_gain_value = {
+	value = 10
+}
+# Support needed to sign at once, or to negotiate. Political Rigidity of at most 33 or 66 will do as well.
+aoe_bpm_edict_sign_support_value = {
+	value = 5
+}
+aoe_bpm_edict_prepare_support_value = {
+	value = 3
+}
+
+### SUPPORT ---------------------------------
+
+# Scope: interest group. What they think of the edict's law: 2, 1, 0, -1 or -2.
+aoe_bpm_edict_ig_stance_value = {
+	value = 0
+	if = {
+		limit = {
+			law_stance = {
+				law = owner.var:aoe_bpm_edict_law.type
+				value = strongly_approve
+			}
+		}
+		add = 2
+	}
+	else_if = {
+		limit = {
+			law_stance = {
+				law = owner.var:aoe_bpm_edict_law.type
+				value = approve
+			}
+		}
+		add = 1
+	}
+	else_if = {
+		limit = {
+			law_stance = {
+				law = owner.var:aoe_bpm_edict_law.type
+				value = disapprove
+			}
+		}
+		add = -1
+	}
+	else_if = {
+		limit = {
+			law_stance = {
+				law = owner.var:aoe_bpm_edict_law.type
+				value = strongly_disapprove
+			}
+		}
+		add = -2
+	}
+}
+
+# Scope: country, with an edict under way
+bpm_codification_decree_support = {
+	value = 0
+	if = {
+		limit = { has_variable = aoe_bpm_edict_law }
+
+		# The level of the law it replaces
+		if = {
+			limit = {
+				aoe_bpm_edict_breaks_law = yes
+				var:aoe_bpm_edict_law.currently_active_law_in_group = { bpm_codification_is_constitutional = yes }
+			}
+			add = {
+				value = -6
+				desc = "aoe_bpm_edict_support_replaces_constitutional"
+			}
+		}
+		else_if = {
+			limit = { aoe_bpm_edict_breaks_law = yes }
+			add = {
+				value = -3
+				desc = "aoe_bpm_edict_support_replaces_law"
+			}
+		}
+
+		# The legislature
+		if = {
+			limit = { has_law = law_type:law_advisory_body }
+			add = {
+				value = 3
+				desc = "aoe_bpm_edict_support_advisory_body"
+			}
+		}
+		else_if = {
+			limit = { has_law = law_type:law_seperation_of_powers }
+			add = {
+				value = -2
+				desc = "aoe_bpm_edict_support_separation_of_powers"
+			}
+		}
+
+		# The executive
+		if = {
+			limit = { has_law_or_variant = law_type:law_autocracy }
+			add = {
+				value = 2
+				desc = "aoe_bpm_edict_support_autocracy"
+			}
+		}
+		if = {
+			limit = { has_law = law_type:law_unified_executive }
+			add = {
+				value = 1
+				desc = "aoe_bpm_edict_support_unified_executive"
+			}
+		}
+
+		# Who can speak up
+		if = {
+			limit = {
+				OR = {
+					has_law = law_type:law_lese_majeste
+					has_law = law_type:law_censorship
+				}
+			}
+			add = {
+				value = 1
+				desc = "aoe_bpm_edict_support_speech"
+			}
+		}
+
+		# Local government
+		if = {
+			limit = { has_law = law_type:law_lg_state_subserviant }
+			add = {
+				value = 2
+				desc = "aoe_bpm_edict_support_local_government"
+			}
+		}
+		else_if = {
+			limit = { has_law = law_type:law_lg_self_governence }
+			add = {
+				value = -2
+				desc = "aoe_bpm_edict_support_local_government"
+			}
+		}
+
+		# The army has to enforce it
+		if = {
+			limit = {
+				ig:ig_armed_forces ?= {
+					aoe_bpm_edict_has_stance = yes
+				}
+			}
+			add = {
+				value = ig:ig_armed_forces.aoe_bpm_edict_ig_stance_value
+				desc = "aoe_bpm_edict_support_armed_forces"
+			}
+		}
+
+		# The officials have to carry it out. Nobles hold hereditary and lifetime offices.
+		if = {
+			limit = {
+				OR = {
+					has_law_or_variant = law_type:law_hereditary_bureaucrats
+					has_law = law_type:law_lifetime_appointed
+				}
+			}
+			if = {
+				limit = {
+					ig:ig_landowners ?= {
+						aoe_bpm_edict_has_stance = yes
+					}
+				}
+				add = {
+					value = ig:ig_landowners.aoe_bpm_edict_ig_stance_value
+					desc = "aoe_bpm_edict_support_noble_officials"
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				ig:ig_petty_bourgeoisie ?= {
+					aoe_bpm_edict_has_stance = yes
+				}
+			}
+			add = {
+				value = ig:ig_petty_bourgeoisie.aoe_bpm_edict_ig_stance_value
+				desc = "aoe_bpm_edict_support_common_officials"
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					AND = {
+						has_law = law_type:law_appointed_bureaucrats
+						ig:ig_petty_bourgeoisie ?= { ig_approval >= 0 }
+					}
+					AND = {
+						has_law = law_type:law_elected_bureaucrats
+						ig:ig_petty_bourgeoisie ?= { ig_approval >= happy }
+					}
+				}
+			}
+			add = {
+				value = 1
+				desc = "aoe_bpm_edict_support_loyal_officials"
+			}
+		}
+
+		# Interest groups won over
+		if = {
+			limit = {
+				has_modifier = bpm_in_negotiation
+				aoe_bpm_edict_groups_won_over > 0
+			}
+			add = {
+				value = aoe_bpm_edict_groups_won_over
+				desc = "aoe_bpm_edict_support_negotiation"
+			}
+		}
+	}
+}
+
+# Scope: country, with an edict under way. From 0 to 1, see aoe_bpm_edict_resolve for the rolls.
+aoe_bpm_edict_success_chance = {
+	value = 0
+	if = {
+		limit = { has_variable = aoe_bpm_edict_law }
+		add = bpm_codification_decree_support
+		if = {
+			limit = { aoe_bpm_edict_breaks_law = yes }
+			subtract = 5
+		}
+		divide = 11
+	}
+	min = 0
+	max = 1
+}
+
+### THE ROLL ---------------------------------
+# Scope: country. Support has to be above the roll (var:aoe_bpm_edict_roll).
+
+# Above this it is a great success
+aoe_bpm_edict_great_success_value = {
+	value = var:aoe_bpm_edict_roll
+	add = 2
+	min = 8
+}
+
+# Not above this, it is a great failure
+aoe_bpm_edict_great_failure_value = {
+	value = var:aoe_bpm_edict_roll
+	subtract = 2
+	min = 2
+}
+
+### NEGOTIATION ---------------------------------
+
+bpm_law_sway_military_concessions_effect_value = {
+	value = 30
+}
+
+# Scope: interest group. Above 0 they are won over. Strong supporters are from the start, others need a push.
+bpm_negotiation_support = {
+	value = 0
+	if = {
+		limit = {
+			owner = { has_variable = aoe_bpm_edict_law }
+		}
+		add = {
+			value = aoe_bpm_edict_ig_stance_value
+			multiply = 25
+			desc = "bpm_negotiation_from_law_support"
+		}
+		add = {
+			value = -25
+			desc = "bpm_negotiation_from_inertia"
+		}
+		# Promised a bigger army, now or for an earlier edict
+		if = {
+			limit = {
+				is_interest_group_type = ig_armed_forces
+				OR = {
+					has_variable = bpm_military_concessions_sway_used
+					owner = { has_journal_entry = je_bpm_concession_military }
+				}
+			}
+			add = {
+				value = bpm_law_sway_military_concessions_effect_value
+				desc = "bpm_negotiation_from_military_concessions"
+			}
+		}
+		add = bpm_law_enactment_sway_modifiers_value
+	}
+}
+
+# Scope: country
+aoe_bpm_edict_groups_won_over = {
+	value = 0
+	every_interest_group = {
+		limit = {
+			aoe_bpm_ig_can_vote = yes
+			bpm_negotiation_support > 0
+		}
+		add = 1
+	}
+}

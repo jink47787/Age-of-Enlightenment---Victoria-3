@@ -21,3 +21,9 @@ concept_bpm_state_capacity = {
 concept_bpm_law_sway = {
 	is_loading_tip = yes
 }
+
+# Text for these is in localization/english/aoe_bpm_edict_l_english.yml.
+concept_bpm_codification = {
+	is_loading_tip = yes
+}
+concept_bpm_edict = {}

@@ -6,7 +6,7 @@
 
  # Concept
  concept_bpm_law_sway:0 "Law Sway"
- concept_bpm_law_sway_desc:0 "At the last [Concept('concept_enactment_phase', 'Phase')] of enacting a [concept_law], the [Concept('concept_interest_group', 'Interest Groups')] that are not [concept_marginalized] vote on it, each with the weight of its [concept_clout]. Law Sways win over a group’s vote, in exchange for money, favors or promises.\n\nYou receive #v 30#! @maneuvers! Sway Maneuvers when you start enacting a law and again for each Phase that succeeds. A sway costs #v 1#! for every #v 1%#! of the group’s Clout. Each sway can be used once on each group per law, and unused Maneuvers are lost when the enactment ends."
+ concept_bpm_law_sway_desc:0 "At the last [Concept('concept_enactment_phase', 'Phase')] of enacting a [concept_law], the [Concept('concept_interest_group', 'Interest Groups')] that are not [concept_marginalized] vote on it, each with the weight of its [concept_clout]. Law Sways win over a group’s vote, in exchange for money, favors or promises.\n\nYou receive #v 30#! @maneuvers! Sway Maneuvers when you start enacting a law and again for each Phase that succeeds. A sway costs #v 1#! for every #v 1%#! of the group’s Clout. Each sway can be used once on each group per law, and unused Maneuvers are lost when the enactment ends.\n\nSways can also win groups over for an [concept_bpm_edict] under negotiation, with a single pool of #v 30#! Maneuvers."
 
  # Names
  aoe_bpm_legislature_name:0 "[GetPlayer.GetCustom('aoe_bpm_legislature_name')]"
@@ -35,6 +35,7 @@
 
  bpm_law_voting_requirement_info:0 "[GetPlayer.GetCustom('bpm_law_voting_requirement_info')]"
  bpm_law_voting_requirement_info_legis:0 "This [concept_law] needs more than #v 50%#! of the vote. If it gets less, it suffers an [concept_enactment_setback]."
+ bpm_law_voting_requirement_info_constitutional:0 "This [concept_law] replaces a Constitutional one, so it needs more than #v [GetPlayer.MakeScope.ScriptValue('bpm_law_enactment_vote_threshold')|%1]#! of the vote. If it gets less, it suffers an [concept_enactment_setback]."
  bpm_law_voting_requirement_info_diet_tax:0 "Taxes need the consent of the estates: more than #v 50%#! of the vote. If they get less, the [concept_law] suffers an [concept_enactment_setback]."
  bpm_law_voting_requirement_info_diet_other:0 "The Estate Diet can only refuse taxes. If no more than #v 50%#! vote for another [concept_law], the [GetPlayer.GetCustom('bpm_law_voting_final_phase_vetoer')] can still enact it, which creates [Concept('concept_radical', 'Radicals')] among the [Concept('concept_interest_group', 'Interest Groups')] that voted Nay."
 
@@ -54,7 +55,7 @@
  bpm_law_voting_executive_must_pass_complete_veto:0 "#v never#!"
 
  # Reasons of whoever decides
- bpm_ruler_law_support_from_legislative_vote_fail:0 "From #v $bpm_legislature_adj$ $bpm_legislative_vote_name$#!, no more than #v 50%#! Yea"
+ bpm_ruler_law_support_from_legislative_vote_fail:0 "From #v $bpm_legislature_adj$ $bpm_legislative_vote_name$#!, no more than #v [GetPlayer.MakeScope.ScriptValue('bpm_law_enactment_vote_threshold')|%0]#! Yea"
  bpm_ruler_law_support_from_vote_appointed_by_hos:0 "From #v $bpm_legislature_adj$ $bpm_legislative_vote_name$#! under [GetLawType('law_head_of_state_appointed').GetName]"
  bpm_ruler_law_support_from_vote:0 "From #v $bpm_legislature_adj$ $bpm_legislative_vote_name$#!"
  bpm_ig_law_support_from_ruler_ideology:0 "From [GetPlayer.GetCustom('bpm_law_voting_final_phase_vetoer')]’s own view"
@@ -93,7 +94,7 @@
  bpm_show_hide_law_sways_tooltip:0 "Show or hide the [Concept('concept_bpm_law_sway', 'Law Sways')] for the [concept_law] being enacted.\n$bpm_law_support_sway_maneuvers$"
  bpm_law_support_sway_label:0 "[Concept('concept_bpm_law_sway', 'Sway')] Cost: @maneuvers![InterestGroup.MakeScope.ScriptValue('bpm_law_enactment_sway_cost')|v0]"
  bpm_law_support_sway_maneuvers:0 "Remaining: @maneuvers![GetPlayer.MakeScope.ScriptValue('bpm_law_sway_maneuvers_value')|v0] (#P +[GetPlayer.MakeScope.ScriptValue('bpm_law_sways_per_phase_value')|0]#! per [Concept('concept_enactment_phase', 'Phase')])"
- aoe_bpm_law_sway_item_tooltip:0 "Adds to this group’s Law Vote. Can be used once per [concept_law].\n\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot(InterestGroup.MakeScope).End )]"
+ aoe_bpm_law_sway_item_tooltip:0 "Adds to this group’s support. Can be used once per [concept_law].\n\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot(InterestGroup.MakeScope).End )]"
  aoe_bpm_law_can_afford_sway_tt:0 "We have enough @maneuvers! Sway Maneuvers left"
  aoe_bpm_law_sway_enough_state_capacity_tt:0 "We have at least #v 20#! [Concept('concept_bpm_state_capacity', 'State Capacity')]"
 

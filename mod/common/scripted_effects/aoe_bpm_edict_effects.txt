@@ -1,0 +1,194 @@
+﻿# Edicts: laws issued by the ruler without a vote, from Better Politics Mod 3.0 (bpm_determine_coup_severity in
+# common/scripted_effects/bpm_codification_effects.txt, and bpm_negotiation_effects.txt).
+# Triggers are in common/scripted_triggers/aoe_bpm_codification_triggers.txt, values in common/script_values/aoe_bpm_edict_values.txt,
+# events in events/aoe_bpm_edict_events.txt, the edict button and the negotiation buttons in common/scripted_guis/aoe_bpm_edict_guis.txt.
+# Only countries led by a player issue edicts.
+# Changes from BPM:
+# - The law changes when the result is known, and only if the edict succeeds. (BPM changes it at once and changes it back after a
+#   failure, which would run the effects of AoE's laws twice.)
+# - Signing and failing cost State Capacity.
+# - A negotiation can be cancelled, does not cost 200 Authority, and uses the Law Sways.
+# Country variables: aoe_bpm_edict_law = the law, from the first event until the result is known. aoe_bpm_edict_old_law = the law it
+# replaces. aoe_bpm_edict_final_support = the support when it was signed. aoe_bpm_edict_roll = the roll it has to beat.
+# aoe_bpm_edict_cooldown = 6 months after a result.
+
+### SIGNING ---------------------------------
+
+# Scope: country, with an edict under way
+aoe_bpm_edict_sign = {
+	set_variable = { name = aoe_bpm_edict_final_support value = bpm_codification_decree_support }
+	aoe_bpm_edict_end_negotiation = yes
+	bpm_auth_lose_state_capacity = { AMOUNT = aoe_bpm_edict_sign_cost_value }
+	# The result comes 1 to 9 weeks later
+	random_list = {
+		1 = { trigger_event = { id = aoe_bpm_edict.10 days = 7 } }
+		1 = { trigger_event = { id = aoe_bpm_edict.10 days = 14 } }
+		1 = { trigger_event = { id = aoe_bpm_edict.10 days = 21 } }
+		1 = { trigger_event = { id = aoe_bpm_edict.10 days = 28 } }
+		1 = { trigger_event = { id = aoe_bpm_edict.10 days = 35 } }
+		1 = { trigger_event = { id = aoe_bpm_edict.10 days = 42 } }
+		1 = { trigger_event = { id = aoe_bpm_edict.10 days = 49 } }
+		1 = { trigger_event = { id = aoe_bpm_edict.10 days = 56 } }
+		1 = { trigger_event = { id = aoe_bpm_edict.10 days = 63 } }
+	}
+}
+
+# Scope: country. The result, from the hidden event aoe_bpm_edict.10.
+aoe_bpm_edict_resolve = {
+	set_variable = { name = aoe_bpm_edict_cooldown months = 6 }
+	set_variable = {
+		name = aoe_bpm_edict_old_law
+		value = var:aoe_bpm_edict_law.currently_active_law_in_group
+	}
+
+	if = {
+		limit = { aoe_bpm_edict_can_take_effect = no }
+		trigger_event = { id = aoe_bpm_edict.6 popup = yes }
+	}
+	# Replacing a Law: the roll is 5 to 15, and it can go very well or very badly
+	else_if = {
+		limit = { aoe_bpm_edict_breaks_law = yes }
+		set_variable = {
+			name = aoe_bpm_edict_roll
+			value = {
+				integer_range = { min = 5 max = 15 }
+			}
+		}
+		if = {
+			limit = { var:aoe_bpm_edict_final_support > aoe_bpm_edict_great_success_value }
+			aoe_bpm_edict_take_effect = yes
+			trigger_event = { id = aoe_bpm_edict.4 popup = yes }
+		}
+		else_if = {
+			limit = { var:aoe_bpm_edict_final_support > var:aoe_bpm_edict_roll }
+			aoe_bpm_edict_take_effect = yes
+			trigger_event = { id = aoe_bpm_edict.3 popup = yes }
+		}
+		else_if = {
+			limit = { var:aoe_bpm_edict_final_support > aoe_bpm_edict_great_failure_value }
+			trigger_event = { id = aoe_bpm_edict.2 popup = yes }
+		}
+		else = {
+			trigger_event = { id = aoe_bpm_edict.5 popup = yes }
+		}
+	}
+	# Replacing a custom or another edict: the roll is 0 to 10
+	else = {
+		set_variable = {
+			name = aoe_bpm_edict_roll
+			value = {
+				integer_range = { min = 0 max = 10 }
+			}
+		}
+		if = {
+			limit = { var:aoe_bpm_edict_final_support > var:aoe_bpm_edict_roll }
+			aoe_bpm_edict_take_effect = yes
+			trigger_event = { id = aoe_bpm_edict.3 popup = yes }
+		}
+		else = {
+			trigger_event = { id = aoe_bpm_edict.2 popup = yes }
+		}
+	}
+}
+
+# Scope: country. The law becomes active, as an Edict.
+aoe_bpm_edict_take_effect = {
+	if = {
+		limit = { aoe_bpm_edict_overtakes_enactment = yes }
+		cancel_enactment = yes
+	}
+	var:aoe_bpm_edict_law.type = {
+		save_scope_as = aoe_bpm_edict_type
+	}
+	aoe_bpm_activate_edict = { LAW = scope:aoe_bpm_edict_type }
+}
+
+# Scope: country. The level is set first, see aoe_bpm_codification_on_activated.
+aoe_bpm_activate_edict = {
+	hidden_effect = {
+		bpm_codification_set_decree = { LAW = $LAW$ }
+		set_variable = { name = aoe_bpm_codified_ahead value = $LAW$ }
+	}
+	activate_law = $LAW$
+}
+
+# Scope: country. Names for the texts of the result events, and the end of this edict.
+aoe_bpm_edict_close = {
+	var:aoe_bpm_edict_law ?= {
+		save_scope_as = aoe_bpm_edict_new_law
+	}
+	var:aoe_bpm_edict_old_law ?= {
+		save_scope_as = aoe_bpm_edict_replaced_law
+	}
+	aoe_bpm_edict_clear = yes
+}
+
+# Scope: country
+aoe_bpm_edict_clear = {
+	aoe_bpm_edict_end_negotiation = yes
+	remove_variable = aoe_bpm_edict_law
+	remove_variable = aoe_bpm_edict_old_law
+	remove_variable = aoe_bpm_edict_final_support
+	remove_variable = aoe_bpm_edict_roll
+}
+
+### THE LEGISLATURE ---------------------------------
+
+# Scope: country. One step towards the crown, as an Edict.
+aoe_bpm_edict_weaken_legislature = {
+	if = {
+		limit = { has_law = law_type:law_seperation_of_powers }
+		aoe_bpm_activate_edict = { LAW = law_type:law_diet }
+	}
+	else_if = {
+		limit = { has_law = law_type:law_diet }
+		aoe_bpm_activate_edict = { LAW = law_type:law_advisory_body }
+	}
+}
+
+# Scope: country. One step away from the crown, as a Law.
+aoe_bpm_edict_strengthen_legislature = {
+	if = {
+		limit = { has_law = law_type:law_diet }
+		activate_law = law_type:law_seperation_of_powers
+	}
+	else_if = {
+		limit = { has_law = law_type:law_seperation_of_powers }
+		activate_law = law_type:law_supreme_legislature
+	}
+}
+
+### NEGOTIATION ---------------------------------
+
+# Scope: country, with an edict under way. No law can be put to a vote meanwhile.
+aoe_bpm_edict_start_negotiation = {
+	bpm_clear_law_sway_vars = yes
+	set_variable = { name = bpm_law_sway_maneuvers value = bpm_law_sways_per_phase_value }
+	add_modifier = { name = bpm_in_negotiation }
+}
+
+# Scope: country
+aoe_bpm_edict_end_negotiation = {
+	if = {
+		limit = { has_modifier = bpm_in_negotiation }
+		remove_modifier = bpm_in_negotiation
+		bpm_clear_law_sway_vars = yes
+		remove_variable = bpm_law_sway_maneuvers
+	}
+}
+
+# Scope: country. Monthly: a negotiation ends when it has lost its point, or when nobody plays the country any more.
+aoe_bpm_edict_check_negotiation = {
+	if = {
+		limit = {
+			has_modifier = bpm_in_negotiation
+			OR = {
+				is_player = no
+				enacting_any_law = yes
+				NOT = { has_variable = aoe_bpm_edict_law }
+				has_law = var:aoe_bpm_edict_law.type
+			}
+		}
+		aoe_bpm_edict_clear = yes
+	}
+}

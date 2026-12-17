@@ -1,0 +1,232 @@
+﻿# Law levels and edicts in the Politics panel, from Better Politics Mod 3.0 (GitHub branch 3.0-dev: gui/BPM_politics_panel_types.gui and
+# gui/BPM_politics_panel_constitution.gui).
+# - aoe_bpm_law_level_badge: the level of a law, on its icon in the Laws tab (gui/politics_panel_constitution.gui).
+# - aoe_bpm_edict_button: issue the selected law as an edict, below the Enact button (gui/politics_panel_change_law.gui).
+# - aoe_bpm_edict_negotiation_banner: the edict under negotiation, at the top of the Government tab
+#   (gui/politics_panel_reform_government.gui). The row of each interest group is aoe_bpm_ig_edict_row in
+#   gui/aoe_bpm_law_voting_types.gui.
+# Scripted GUIs: common/scripted_guis/aoe_bpm_edict_guis.txt. Text: localization/english/aoe_bpm_edict_l_english.yml.
+# Changes from BPM: the banner shows the law being replaced, the chance of success and a cancel button, and Laws have a badge too.
+
+types aoe_bpm_edict_types
+{
+	### THE LEVEL OF A LAW
+	type aoe_bpm_law_level_badge = widget {
+		size = { 29 29 }
+
+		icon = {
+			visible = "[GetScriptedGui('bpm_codification_is_traditional_sg').IsShown(GuiScope.SetRoot(Law.MakeScope).End)]"
+			size = { 100% 100% }
+			texture = "gfx/interface/icons/codification_icons/c0.dds"
+			tooltip = "bpm_codification_level_traditional"
+		}
+
+		icon = {
+			visible = "[GetScriptedGui('bpm_codification_is_decree_sg').IsShown(GuiScope.SetRoot(Law.MakeScope).End)]"
+			size = { 100% 100% }
+			texture = "gfx/interface/icons/codification_icons/c1.dds"
+			tooltip = "bpm_codification_level_decree"
+		}
+
+		icon = {
+			visible = "[GetScriptedGui('bpm_codification_is_legal_sg').IsShown(GuiScope.SetRoot(Law.MakeScope).End)]"
+			size = { 100% 100% }
+			texture = "gfx/interface/icons/codification_icons/c2.dds"
+			tooltip = "bpm_codification_level_legal"
+		}
+
+		icon = {
+			visible = "[GetScriptedGui('bpm_codification_is_constitutional_sg').IsShown(GuiScope.SetRoot(Law.MakeScope).End)]"
+			size = { 100% 100% }
+			texture = "gfx/interface/icons/codification_icons/c3.dds"
+			tooltip = "bpm_codification_level_constitutional"
+		}
+	}
+
+	### ISSUE AS EDICT
+	type aoe_bpm_edict_button = button {
+		visible = "[And(Not(Law.IsBeingEnacted), GetScriptedGui('bpm_codification_decree_law').IsShown(GuiScope.SetRoot(Law.MakeScope).End))]"
+		layoutpolicy_horizontal = expanding
+		size = { 0 40 }
+		using = default_button
+		using = confirm_button_sound
+		enabled = "[GetScriptedGui('bpm_codification_decree_law').IsValid(GuiScope.SetRoot(Law.MakeScope).End)]"
+		onclick = "[GetScriptedGui('bpm_codification_decree_law').Execute(GuiScope.SetRoot(Law.MakeScope).End)]"
+		tooltip = "bpm_decree_law_tooltip"
+		using = tooltip_ne
+
+		hbox = {
+			spacing = 5
+
+			expand = {}
+
+			icon = {
+				size = { 28 28 }
+				texture = "gfx/interface/icons/codification_icons/c1.dds"
+			}
+
+			textbox = {
+				align = nobaseline
+				autoresize = yes
+				using = fontsize_large
+				text = "aoe_bpm_edict_button"
+			}
+
+			expand = {}
+		}
+	}
+
+	### AN EDICT UNDER NEGOTIATION
+	type aoe_bpm_edict_negotiation_banner = vbox {
+		visible = "[GetScriptedGui('bpm_negotiation_decree_complete').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		datacontext = "[GetPlayer.MakeScope.Var('aoe_bpm_edict_law').GetLaw]"
+		layoutpolicy_horizontal = expanding
+		layoutpolicy_vertical = preferred
+		margin = { 10 5 }
+
+		vbox = {
+			layoutpolicy_horizontal = expanding
+			layoutpolicy_vertical = preferred
+			margin_bottom = 8
+
+			using = entry_bg_fancy
+
+			widget = {
+				layoutpolicy_horizontal = expanding
+				size = { 0 34 }
+
+				background = {
+					using = default_header_bg
+					using = frame_small_mask_top
+				}
+
+				textbox = {
+					size = { 100% 100% }
+					align = center|nobaseline
+					text = "aoe_bpm_edict_negotiation_title"
+					default_format = "#title"
+					using = fontsize_large
+					elide = right
+				}
+			}
+
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				layoutpolicy_vertical = preferred
+				margin = { 20 8 }
+				spacing = 15
+
+				### The law it replaces
+				hbox = {
+					datacontext = "[GetPlayer.GetActiveLawFromGroup(GetPlayer.MakeScope.Var('aoe_bpm_edict_law').GetLaw.GetGroup.GetKey)]"
+					layoutpolicy_horizontal = expanding
+					layoutpolicy_vertical = preferred
+					spacing = 5
+
+					tooltipwidget = {
+						FancyTooltip_Law = {}
+					}
+
+					law_icon = {
+						size = { 60 60 }
+					}
+
+					textbox = {
+						layoutpolicy_horizontal = expanding
+						size = { 0 30 }
+						align = left|nobaseline
+						text = "LAW"
+						default_format = "#variable"
+						fontsize_min = 12
+						elide = right
+					}
+				}
+
+				icon = {
+					size = { 20 35 }
+					texture = "gfx/interface/politics_view/summary_arrow_right.dds"
+				}
+
+				### The law to be issued
+				hbox = {
+					layoutpolicy_horizontal = expanding
+					layoutpolicy_vertical = preferred
+					spacing = 5
+
+					tooltipwidget = {
+						FancyTooltip_Law = {}
+					}
+
+					law_icon = {
+						size = { 60 60 }
+					}
+
+					textbox = {
+						layoutpolicy_horizontal = expanding
+						size = { 0 30 }
+						align = left|nobaseline
+						text = "LAW"
+						default_format = "#variable"
+						fontsize_min = 12
+						elide = right
+					}
+				}
+
+				### Support
+				vbox = {
+					layoutpolicy_horizontal = expanding
+					layoutpolicy_vertical = preferred
+					margin = { 10 5 }
+					tooltip = "bpm_codification_decree_support_sv_tt"
+
+					background = {
+						using = entry_bg_simple
+					}
+
+					textbox = {
+						layoutpolicy_horizontal = expanding
+						size = { 0 25 }
+						align = left|nobaseline
+						text = "bpm_negotiation_decree_support"
+						fontsize_min = 12
+						elide = right
+					}
+
+					textbox = {
+						layoutpolicy_horizontal = expanding
+						size = { 0 25 }
+						align = left|nobaseline
+						text = "aoe_bpm_edict_sway_maneuvers"
+						fontsize_min = 12
+						elide = right
+					}
+				}
+
+				### Sign or cancel
+				vbox = {
+					layoutpolicy_horizontal = preferred
+					layoutpolicy_vertical = preferred
+					spacing = 5
+
+					button = {
+						using = default_button_primary
+						using = confirm_button_sound
+						size = { 190 34 }
+						text = "aoe_bpm_edict_sign_button"
+						enabled = "[GetScriptedGui('bpm_negotiation_decree_complete').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+						onclick = "[GetScriptedGui('bpm_negotiation_decree_complete').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+						tooltip = "aoe_bpm_edict_sign_button_tooltip"
+					}
+
+					button = {
+						using = default_button
+						size = { 190 34 }
+						text = "aoe_bpm_edict_cancel_button"
+						onclick = "[GetScriptedGui('aoe_bpm_edict_cancel_negotiation_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+						tooltip = "aoe_bpm_edict_cancel_button_tooltip"
+					}
+				}
+			}
+		}
+	}
+}

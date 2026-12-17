@@ -1,0 +1,121 @@
+﻿l_english:
+ # LAW LEVELS AND EDICTS
+ # From Better Politics Mod 3.0 localization/english (BPM_codification_l_english.yml, BPM_negotiation_l_english.yml), rewritten to match
+ # what AoE's version does. Values: common/script_values/aoe_bpm_edict_values.txt. Shown by gui/aoe_bpm_edict_types.gui and
+ # events/aoe_bpm_edict_events.txt.
+
+ # Concepts
+ concept_bpm_codification:0 "Law Level"
+ concept_bpm_codification_desc:0 "Every active [concept_law] has a level that shows how it came about. The higher the level, the harder it is to replace the law by [concept_bpm_edict].\n\n#v Traditional:#! an old custom, or no system at all\n#v Edict:#! issued without a vote\n#v Law:#! passed by a vote, #N -3#! Support for an edict that replaces it\n#v Constitutional:#! #N -6#! Support for an edict that replaces it, and a vote to replace it needs two thirds #P Yea#!"
+ concept_bpm_edict:0 "Edict"
+ concept_bpm_edict_desc:0 "A [concept_law] issued without a vote by whoever signs our laws. Signing one costs #v [GetPlayer.MakeScope.ScriptValue('aoe_bpm_edict_sign_cost_value')|0]#! [concept_bpm_state_capacity], and the result is known within #v 9#! weeks.\n\nWhether it is obeyed depends on its #v Support#!, which comes from our laws, the armed forces and the officials. An edict that replaces a custom or another edict succeeds about #v 45%#! of the time with #v 5#! Support, and about #v 90%#! of the time with #v 10#!. Replacing a Law takes more: #v 10#! Support succeeds about #v 45%#! of the time.\n\nOnce a result is known, the next edict has to wait #v 6#! months."
+
+ # Laws tab: badges
+ bpm_codification_level_traditional:0 "#header Traditional#!\nAn old custom, or no system at all. Nobody voted on it.\n\nReplacing it by [concept_bpm_edict] carries no penalty."
+ bpm_codification_level_decree:0 "#header Edict#!\nIssued without a vote.\n\nReplacing it by another [concept_bpm_edict] carries no penalty."
+ bpm_codification_level_legal:0 "#header Law#!\nPassed by a vote.\n\nAn [concept_bpm_edict] that replaces it has #N -3#! Support, and can go badly wrong."
+ bpm_codification_level_constitutional:0 "#header Constitutional#!\nPart of the constitution.\n\nAn [concept_bpm_edict] that replaces it has #N -6#! Support, and can go badly wrong. A vote to replace it needs two thirds #P Yea#!."
+
+ # Law window: the button
+ aoe_bpm_edict_button:0 "Issue as Edict"
+ bpm_decree_law_tooltip:0 "#header Issue as Edict#!\nReplace [GetPlayer.GetActiveLawFromGroup(Law.GetGroup.GetKey).GetName] with [Law.GetName] without a vote. You will see the Support for the [concept_bpm_edict] before you decide.\n\n[GetScriptedGui('bpm_codification_decree_law').IsValidTooltip( GuiScope.SetRoot(Law.MakeScope).End )]"
+
+ # Conditions
+ aoe_bpm_edict_no_supreme_legislature_tt:0 "We do not have [GetLawType('law_supreme_legislature').GetName], which forbids [Concept('concept_bpm_edict', 'Edicts')]"
+ aoe_bpm_edict_not_enacting_tt:0 "We are not enacting a [concept_law]"
+ aoe_bpm_edict_no_other_tt:0 "We have no other [concept_bpm_edict] under way, and the last result is more than #v 6#! months old"
+ aoe_bpm_edict_signer_approves_tt:0 "The [GetPlayer.GetCustom('bpm_law_voting_final_phase_vetoer')] favors this [concept_law]"
+ aoe_bpm_edict_advisor_approves_tt:0 "The [GetPlayer.GetCustom('bpm_hog_title')] favors this [concept_law]"
+ aoe_bpm_edict_sign_support_tt:0 "Support is at least #v [GetPlayer.MakeScope.ScriptValue('aoe_bpm_edict_sign_support_value')|0]#!"
+ aoe_bpm_edict_sign_rigidity_tt:0 "[concept_bpm_political_stability] is at most #v 33#!"
+ aoe_bpm_edict_prepare_support_tt:0 "Support is at least #v [GetPlayer.MakeScope.ScriptValue('aoe_bpm_edict_prepare_support_value')|0]#!"
+ aoe_bpm_edict_prepare_rigidity_tt:0 "[concept_bpm_political_stability] is at most #v 66#!"
+
+ # Support
+ bpm_negotiation_decree_support:0 "#v Support:#! [GetPlayer.MakeScope.ScriptValue('bpm_codification_decree_support')|+=0], [GetPlayer.MakeScope.ScriptValue('aoe_bpm_edict_success_chance')|v%0] chance of success"
+ bpm_codification_decree_support_sv_tt:0 "#header Support for the Edict: [GetPlayer.MakeScope.ScriptValue('bpm_codification_decree_support')|+=0]#!\n[GetPlayer.MakeScope.GetScriptValueDesc('bpm_codification_decree_support')]\n\nChance of success: [GetPlayer.MakeScope.ScriptValue('aoe_bpm_edict_success_chance')|v%0]"
+ aoe_bpm_edict_support_replaces_law:0 "Replaces a #v Law#!"
+ aoe_bpm_edict_support_replaces_constitutional:0 "Replaces a #v Constitutional#! law"
+ aoe_bpm_edict_support_advisory_body:0 "From [GetLawType('law_advisory_body').GetName]"
+ aoe_bpm_edict_support_separation_of_powers:0 "From [GetLawType('law_seperation_of_powers').GetName]"
+ aoe_bpm_edict_support_autocracy:0 "From [GetPlayer.GetActiveLawFromGroup('lawgroup_distribution_of_power').GetName]"
+ aoe_bpm_edict_support_unified_executive:0 "From [GetLawType('law_unified_executive').GetName]"
+ aoe_bpm_edict_support_speech:0 "From [GetPlayer.GetActiveLawFromGroup('lawgroup_free_speech').GetName]"
+ aoe_bpm_edict_support_local_government:0 "From [GetPlayer.GetActiveLawFromGroup('lawgroup_local_government').GetName]"
+ aoe_bpm_edict_support_armed_forces:0 "From the [GetInterestGroupVariant('ig_armed_forces',GetPlayer).GetNameWithCountryVariant], who enforce it"
+ aoe_bpm_edict_support_noble_officials:0 "From the [GetInterestGroupVariant('ig_landowners',GetPlayer).GetNameWithCountryVariant], who hold the offices"
+ aoe_bpm_edict_support_common_officials:0 "From the [GetInterestGroupVariant('ig_petty_bourgeoisie',GetPlayer).GetNameWithCountryVariant], who hold the offices"
+ aoe_bpm_edict_support_loyal_officials:0 "From loyal officials"
+ aoe_bpm_edict_support_negotiation:0 "From [Concept('concept_interest_group', 'Interest Groups')] won over"
+
+ # Government tab: negotiation
+ aoe_bpm_edict_negotiation_title:0 "Edict under Negotiation"
+ aoe_bpm_edict_sway_maneuvers:0 "Remaining: @maneuvers![GetPlayer.MakeScope.ScriptValue('bpm_law_sway_maneuvers_value')|v0]"
+ aoe_bpm_edict_sign_button:0 "Sign the Edict"
+ aoe_bpm_edict_sign_button_tooltip:0 "#header Sign the Edict#!\n$aoe_bpm_edict_sign_tt$\n\n[GetScriptedGui('bpm_negotiation_decree_complete').IsValidTooltip( GuiScope.SetRoot(GetPlayer.MakeScope).End )]"
+ aoe_bpm_edict_cancel_button:0 "Abandon the Edict"
+ aoe_bpm_edict_cancel_button_tooltip:0 "#header Abandon the Edict#!\nThe negotiation ends and nothing changes. What we gave to the [Concept('concept_interest_group', 'Interest Groups')] so far is not returned."
+ aoe_bpm_edict_ig_support_label:0 "#v Edict:#!"
+ bpm_ig_negotiation_support_tooltip:0 "#header [InterestGroup.GetName]: [InterestGroup.MakeScope.ScriptValue('bpm_negotiation_support')|+=0]#!\nAbove #v 0#! they are won over, which adds #P +1#! Support for the [concept_bpm_edict].\n\n[InterestGroup.MakeScope.GetScriptValueDesc('bpm_negotiation_support')]"
+ aoe_bpm_edict_show_hide_sways_tooltip:0 "Show or hide the [Concept('concept_bpm_law_sway', 'Law Sways')] for the [concept_bpm_edict] under negotiation.\n$aoe_bpm_edict_sway_maneuvers$"
+ bpm_negotiation_from_law_support:0 "From their view of this [concept_law]"
+ bpm_negotiation_from_inertia:0 "From Dislike of Change"
+ bpm_negotiation_from_military_concessions:0 "Was Promised a Bigger Army"
+ bpm_law_sway_military_concessions:0 "#v Expand the Army#!"
+ bpm_law_sway_military_concessions_cost:0 "@warning! The army has to grow by #v 50%#! within #v 2#! years"
+ bpm_law_sway_military_concessions_effect:0 "[GetPlayer.MakeScope.ScriptValue('bpm_law_sway_military_concessions_effect_value')|+=0]"
+ bpm_in_negotiation:0 "Negotiating an Edict"
+
+ # Event: an edict to sign
+ aoe_bpm_edict.1.t:0 "An Edict to Sign"
+ aoe_bpm_edict.1.d:0 "An [concept_bpm_edict] has been laid before the [GetPlayer.GetCustom('bpm_law_voting_final_phase_vetoer')]. It would replace [SCOPE.sLaw('aoe_bpm_edict_replaced_law').GetName] with [SCOPE.sLaw('aoe_bpm_edict_new_law').GetName], and nobody would vote on it.\n\n#v Support:#! [GetPlayer.MakeScope.ScriptValue('bpm_codification_decree_support')|+=0]\n[GetPlayer.MakeScope.GetScriptValueDesc('bpm_codification_decree_support')]\n\n#v Chance of success:#! [GetPlayer.MakeScope.ScriptValue('aoe_bpm_edict_success_chance')|v%0]"
+ aoe_bpm_edict.1.f:0 "The secretary laid the parchment on the desk and held out a pen.\n\n“It wants only a signature,” the secretary said. “Whether it will be obeyed is another matter.”"
+ aoe_bpm_edict.1.a:0 "Sign it now."
+ aoe_bpm_edict.1.b:0 "Let us win some support first."
+ aoe_bpm_edict.1.c:0 "Put it away."
+ aoe_bpm_edict_sign_tt:0 "We lose #v [GetPlayer.MakeScope.ScriptValue('aoe_bpm_edict_sign_cost_value')|0]#! [concept_bpm_state_capacity]. The result will be known within #v 9#! weeks. If the [concept_bpm_edict] fails, we lose another #v [GetPlayer.MakeScope.ScriptValue('aoe_bpm_edict_failure_cost_value')|0]#!."
+ aoe_bpm_edict_breaks_law_tt:0 "@warning! It replaces a #v Law#!, so a lot is at stake. A great success lets us weaken the legislature. A great failure strengthens the legislature, costs #v [GetPlayer.MakeScope.ScriptValue('aoe_bpm_edict_great_failure_cost_value')|0]#! [concept_bpm_state_capacity] and creates [Concept('concept_radical', 'Radicals')]."
+ aoe_bpm_edict_prepare_tt:0 "We can win over [Concept('concept_interest_group', 'Interest Groups')] in the Government tab before signing. Each one adds #P +1#! Support. Until then, no [concept_law] can be put to a vote."
+ aoe_bpm_edict_drop_tt:0 "Nothing changes."
+
+ # Event: failure
+ aoe_bpm_edict.2.t:0 "The Edict Is Ignored"
+ aoe_bpm_edict.2.d:0 "Officers and officials have found one reason after another not to carry out our [concept_bpm_edict]. It has been quietly withdrawn, and [SCOPE.sLaw('aoe_bpm_edict_replaced_law').GetName] stays in force. [SCOPE.sLaw('aoe_bpm_edict_new_law').GetName] will have to wait."
+ aoe_bpm_edict.2.f:0 "One office had lost its copy. Another was waiting for a clarification. A third reported, with the greatest respect, that the matter was well in hand."
+ aoe_bpm_edict.2.a:0 "We will remember this."
+ aoe_bpm_edict_failure_tt:0 "We lose #v [GetPlayer.MakeScope.ScriptValue('aoe_bpm_edict_failure_cost_value')|0]#! [concept_bpm_state_capacity]."
+
+ # Event: success
+ aoe_bpm_edict.3.t:0 "The Edict Is Obeyed"
+ aoe_bpm_edict.3.d:0 "Our [concept_bpm_edict] has been read out in every town, and the officials are carrying it out. [SCOPE.sLaw('aoe_bpm_edict_new_law').GetName] has replaced [SCOPE.sLaw('aoe_bpm_edict_replaced_law').GetName]."
+ aoe_bpm_edict.3.f:0 "The crier read it twice: once for the crowd, and once for those who pretended not to have heard."
+ aoe_bpm_edict.3.a:0 "So be it."
+ aoe_bpm_edict_success_tt:0 "[SCOPE.sLaw('aoe_bpm_edict_new_law').GetName] is in force, as an [concept_bpm_edict]."
+
+ # Event: great success
+ aoe_bpm_edict.4.t:0 "Nobody Dares to Object"
+ aoe_bpm_edict.4.d:0 "[SCOPE.sLaw('aoe_bpm_edict_new_law').GetName] has replaced [SCOPE.sLaw('aoe_bpm_edict_replaced_law').GetName], although that was a Law, and not a single voice was raised against it. There may never be a better time to take more power."
+ aoe_bpm_edict.4.f:0 "The session was closed without a debate. The benches had never been so quiet."
+ aoe_bpm_edict.4.a:0 "Let them feel who rules."
+ aoe_bpm_edict.4.b:0 "Their obedience is enough."
+ aoe_bpm_edict_great_success_tt:0 "We gain #v [GetPlayer.MakeScope.ScriptValue('aoe_bpm_edict_great_success_gain_value')|0]#! [concept_bpm_state_capacity]."
+
+ # Event: great failure
+ aoe_bpm_edict.5.t:0 "The Edict Backfires"
+ aoe_bpm_edict.5.d:0 "Our [concept_bpm_edict] has turned officers, officials and deputies against us at once. It had to be withdrawn, and [SCOPE.sLaw('aoe_bpm_edict_replaced_law').GetName] stays in force. The legislature has used the moment to demand more power, and we are in no position to refuse."
+ aoe_bpm_edict.5.f:0 "Copies of the edict burned in the market square all evening. By morning, nobody would admit to having printed it."
+ aoe_bpm_edict.5.a:0 "We went too far."
+ aoe_bpm_edict_great_failure_tt:0 "We lose #v [GetPlayer.MakeScope.ScriptValue('aoe_bpm_edict_great_failure_cost_value')|0]#! [concept_bpm_state_capacity]."
+
+ # Event: the law has become impossible
+ aoe_bpm_edict.6.t:0 "The Edict Lapses"
+ aoe_bpm_edict.6.d:0 "Much has changed since our [concept_bpm_edict] was signed, and [SCOPE.sLaw('aoe_bpm_edict_new_law').GetName] can no longer come into force this way."
+ aoe_bpm_edict.6.f:0 "The messenger came back with the seal unbroken."
+ aoe_bpm_edict.6.a:0 "Another time, perhaps."
+ aoe_bpm_edict_lapsed_tt:0 "Nothing changes."
+
+ # Journal entry: the promised army
+ je_bpm_concession_military:0 "A Promised Army"
+ je_bpm_concession_military_reason:0 "We promised the [GetInterestGroupVariant('ig_armed_forces',GetPlayer).GetNameWithCountryVariant] a bigger army in exchange for their support for an [concept_bpm_edict]. They expect it within #v 2#! years, and will not take it well if we break our word."
+ je_bpm_concession_military_goal:0 "Grow the army by #v 50%#!"
+ je_bpm_concession_military_status:0 "Progress is counted in [Concept('concept_battalion', 'Battalions')]."

@@ -1,0 +1,207 @@
+﻿# Law levels and edicts, from Better Politics Mod 3.0 (common/scripted_triggers/bpm_codification_triggers.txt and
+# common/scripted_guis/bpm_codification_gui_triggers.txt).
+# Effects are in common/scripted_effects/aoe_bpm_codification_effects.txt and aoe_bpm_edict_effects.txt, values in
+# common/script_values/aoe_bpm_edict_values.txt.
+# Every country keeps the level of its laws in three variable lists of law types: bpm_codification_traditional_laws,
+# bpm_codification_decree_laws (edicts) and bpm_codification_constitutional_laws. A law in none of them is a Law.
+# Changes from BPM:
+# - Law has no list of its own (BPM: a fourth list), so a country without lists simply has Laws.
+# - BPM's lists of which level each law can have are replaced by one check: old customs are always Traditional.
+
+### LEVELS ---------------------------------
+
+# Scope: law. Old customs and "no such system" laws. They are always Traditional, and no edict can bring them back.
+aoe_bpm_law_is_custom = {
+	OR = {
+		type = law_type:law_traditionalism
+		type = law_type:law_lg_local_custom			# Local Custom
+		type = law_type:law_customary_rights		# Customary Rights
+		type = law_type:law_barter_system			# Barter System
+		type = law_type:law_outlawed_dissent		# Traditional Ostracism
+		type = law_type:law_no_ministry				# Plenipotentiaries
+		type = law_type:law_no_home_affairs			# Decentralized
+		type = law_type:law_no_social_security		# Church Alms
+		type = law_type:law_no_schools
+		type = law_type:law_no_health_system
+		type = law_type:law_no_migration_controls
+	}
+}
+
+# Scope: law
+bpm_codification_is_traditional = {
+	type = {
+		save_temporary_scope_as = aoe_bpm_checked_law_type
+	}
+	owner = {
+		is_target_in_variable_list = {
+			name = bpm_codification_traditional_laws
+			target = scope:aoe_bpm_checked_law_type
+		}
+	}
+}
+
+# Scope: law
+bpm_codification_is_decree = {
+	type = {
+		save_temporary_scope_as = aoe_bpm_checked_law_type
+	}
+	owner = {
+		is_target_in_variable_list = {
+			name = bpm_codification_decree_laws
+			target = scope:aoe_bpm_checked_law_type
+		}
+	}
+}
+
+# Scope: law
+bpm_codification_is_constitutional = {
+	type = {
+		save_temporary_scope_as = aoe_bpm_checked_law_type
+	}
+	owner = {
+		is_target_in_variable_list = {
+			name = bpm_codification_constitutional_laws
+			target = scope:aoe_bpm_checked_law_type
+		}
+	}
+}
+
+# Scope: law
+bpm_codification_is_legal = {
+	bpm_codification_is_traditional = no
+	bpm_codification_is_decree = no
+	bpm_codification_is_constitutional = no
+}
+
+# Scope: country. Its laws were made by a legislature, so they start as Laws.
+aoe_bpm_country_is_parliamentary = {
+	OR = {
+		aoe_country_has_voting_laws = yes
+		has_law = law_type:law_magnate_oligarchy
+		has_law = law_type:law_seperation_of_powers
+		has_law = law_type:law_supreme_legislature
+	}
+}
+
+# Scope: country, while enacting a law. The law being replaced is Constitutional, which takes two thirds of the vote.
+bpm_is_changing_constitutional_law = {
+	enacting_any_law = yes
+	currently_enacting_law.currently_active_law_in_group = {
+		bpm_codification_is_constitutional = yes
+	}
+}
+
+### EDICTS ---------------------------------
+# The law an edict is about is kept in the country variable aoe_bpm_edict_law from the first event until the result is known.
+
+# Scope: character. Needs scope:aoe_bpm_wanted_law. They like the law, or do not mind and their interest group likes it.
+aoe_bpm_edict_is_favoured = {
+	OR = {
+		law_stance = {
+			law = scope:aoe_bpm_wanted_law.type
+			value > neutral
+		}
+		AND = {
+			law_stance = {
+				law = scope:aoe_bpm_wanted_law.type
+				value = neutral
+			}
+			interest_group ?= {
+				law_stance = {
+					law = scope:aoe_bpm_wanted_law.type
+					value > neutral
+				}
+			}
+		}
+	}
+}
+
+# Scope: country. Needs scope:aoe_bpm_wanted_law. Whoever signs laws has to want it. With Appointed on Advice that is the ruler
+# and the head of government together.
+aoe_bpm_edict_signer_approves = {
+	trigger_if = {
+		limit = { aoe_bpm_law_acting_hog_decides = yes }
+		custom_tooltip = {
+			text = aoe_bpm_edict_signer_approves_tt
+			var:bpm_acting_hog ?= { aoe_bpm_edict_is_favoured = yes }
+		}
+	}
+	trigger_else_if = {
+		limit = { aoe_bpm_law_hog_decides = yes }
+		custom_tooltip = {
+			text = aoe_bpm_edict_signer_approves_tt
+			var:bpm_headofgov ?= { aoe_bpm_edict_is_favoured = yes }
+		}
+	}
+	trigger_else = {
+		custom_tooltip = {
+			text = aoe_bpm_edict_signer_approves_tt
+			ruler ?= { aoe_bpm_edict_is_favoured = yes }
+		}
+	}
+	trigger_if = {
+		limit = { aoe_bpm_law_ruler_takes_advice = yes }
+		custom_tooltip = {
+			text = aoe_bpm_edict_advisor_approves_tt
+			var:bpm_headofgov ?= { aoe_bpm_edict_is_favoured = yes }
+		}
+	}
+}
+
+# Scope: interest group. They like or dislike the edict's law.
+aoe_bpm_edict_has_stance = {
+	OR = {
+		aoe_bpm_edict_ig_stance_value > 0
+		aoe_bpm_edict_ig_stance_value < 0
+	}
+}
+
+# Scope: country, with an edict under way. It replaces a Law or a Constitutional Law, and no Advisory Body gives it cover.
+aoe_bpm_edict_breaks_law = {
+	NOT = { has_law = law_type:law_advisory_body }
+	var:aoe_bpm_edict_law.currently_active_law_in_group = {
+		bpm_codification_is_traditional = no
+		bpm_codification_is_decree = no
+	}
+}
+
+# Scope: country, with an edict under way
+aoe_bpm_edict_in_negotiation = {
+	has_variable = aoe_bpm_edict_law
+	has_modifier = bpm_in_negotiation
+}
+
+# Scope: country, with an edict under way. Checked again when the result is known, as a lot can happen in nine weeks.
+# Another enactment may have started by then. That could make the game call every other law unavailable, so it is let through.
+aoe_bpm_edict_can_take_effect = {
+	NOT = { has_law = law_type:law_supreme_legislature }
+	NOT = { has_law = var:aoe_bpm_edict_law.type }
+	OR = {
+		enacting_any_law = yes
+		var:aoe_bpm_edict_law = { law_is_available = yes }
+	}
+}
+
+# Scope: country, with an edict under way
+aoe_bpm_edict_is_about_legislature = {
+	var:aoe_bpm_edict_law.type = {
+		save_temporary_scope_as = aoe_bpm_checked_law_type
+	}
+	scope:aoe_bpm_checked_law_type = {
+		is_same_law_group_as = law_type:law_advisory_body
+	}
+}
+
+# Scope: country, with an edict under way, while enacting a law from the same law group
+aoe_bpm_edict_overtakes_enactment = {
+	enacting_any_law = yes
+	currently_enacting_law.type = {
+		save_temporary_scope_as = aoe_bpm_enacting_law_type
+	}
+	var:aoe_bpm_edict_law.type = {
+		save_temporary_scope_as = aoe_bpm_checked_law_type
+	}
+	scope:aoe_bpm_enacting_law_type = {
+		is_same_law_group_as = scope:aoe_bpm_checked_law_type
+	}
+}

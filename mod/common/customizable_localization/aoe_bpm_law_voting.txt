@@ -87,6 +87,12 @@ bpm_law_voting_requirement_info = {
 
 	text = {
 		trigger = {
+			bpm_is_changing_constitutional_law = yes
+		}
+		localization_key = bpm_law_voting_requirement_info_constitutional
+	}
+	text = {
+		trigger = {
 			has_law = law_type:law_diet
 			aoe_bpm_law_is_tax_law = yes
 		}

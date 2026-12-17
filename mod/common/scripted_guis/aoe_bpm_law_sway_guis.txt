@@ -7,6 +7,8 @@
 # - Tax breaks are offered when the country really levies that tax, at least as much as the break takes away. In BPM they
 #   looked at BPM's taxation laws, and the dividends one needed two taxation laws at once.
 # - The public debate is for groups outside the government (BPM: groups that are not "institutional", which AoE lacks).
+# - All but the promised law can also win groups over for an edict under negotiation, and Expand the Army is only for that
+#   (common/scripted_guis/aoe_bpm_edict_guis.txt).
 # - Left out: sways that cut institutions (they come with the Institutions tab), a seat in the cabinet (comes with the cabinet),
 #   prepared concessions, strongarming, and the negotiated amendment (the game's own negotiation offers amendments, and counts
 #   in the vote).
@@ -255,6 +257,7 @@ bpm_promise_sway_gui = {
 		aoe_bpm_law_sway_possible = yes
 		modifier:interest_group_bpm_can_not_promise_laws_to_bool = no
 		owner = {
+			enacting_any_law = yes # not for edicts
 			modifier:country_bpm_can_not_promise_laws_bool = no
 			NOR = {
 				has_variable = bpm_cannot_promise_a_law

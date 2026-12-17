@@ -4,8 +4,9 @@
 # common/scripted_effects/aoe_bpm_law_effects.txt.
 # Changes from BPM:
 # - Laws are checked directly instead of through BPM's country_bpm_*_veto_* modifiers.
-# - Every law needs more than half of the vote. BPM's two thirds for constitutional laws belongs to codification (not in AoE yet).
-# - The Estate Diet (law_diet) has its own rules: its vote only binds on tax laws.
+# - Every law needs more than half of the vote, and replacing a Constitutional Law takes two thirds
+#   (common/scripted_triggers/aoe_bpm_codification_triggers.txt).
+# - The Estate Diet (law_diet) has its own rules: its vote only binds on tax laws and Constitutional Laws.
 
 ### WHO DECIDES - scope: country
 
@@ -38,7 +39,6 @@ aoe_bpm_law_vote_passes = {
 	var:bpm_law_enactment_yea_votes_cached > bpm_law_enactment_vote_threshold
 }
 
-# Taxes: the Taxation law itself and the five tax rates.
 aoe_bpm_law_is_tax_law = {
 	enacting_any_law = yes
 	# The type is saved first, because the game misreads is_same_law_group_as directly inside a .type block
@@ -46,21 +46,27 @@ aoe_bpm_law_is_tax_law = {
 		save_temporary_scope_as = aoe_bpm_enacting_law_type
 	}
 	scope:aoe_bpm_enacting_law_type = {
-		OR = {
-			is_same_law_group_as = law_type:law_universal_taxation
-			is_same_law_group_as = law_type:law_no_land_tax
-			is_same_law_group_as = law_type:law_no_per_capita_tax
-			is_same_law_group_as = law_type:law_no_guild_tax
-			is_same_law_group_as = law_type:law_no_consumption_tax
-			is_same_law_group_as = law_type:law_no_income_tax
-		}
+		aoe_bpm_law_type_is_tax_law = yes
 	}
 }
 
-# The Estate Diet must consent to taxes. On anything else it can only voice its grievances.
+# Scope: law_type. Taxes: the Taxation law itself and the five tax rates.
+aoe_bpm_law_type_is_tax_law = {
+	OR = {
+		is_same_law_group_as = law_type:law_universal_taxation
+		is_same_law_group_as = law_type:law_no_land_tax
+		is_same_law_group_as = law_type:law_no_per_capita_tax
+		is_same_law_group_as = law_type:law_no_guild_tax
+		is_same_law_group_as = law_type:law_no_consumption_tax
+		is_same_law_group_as = law_type:law_no_income_tax
+	}
+}
+
+# The Estate Diet must consent to taxes and to changes of a Constitutional Law. On anything else it can only voice its grievances.
 aoe_bpm_law_diet_only_advises = {
 	has_law = law_type:law_diet
 	aoe_bpm_law_is_tax_law = no
+	bpm_is_changing_constitutional_law = no
 }
 
 # A lost vote that stops the law.
@@ -89,11 +95,15 @@ aoe_bpm_ig_can_vote = {
 	is_marginal = no
 }
 
+# For a vote, or for an edict under negotiation
 aoe_bpm_law_sway_possible = {
 	aoe_bpm_ig_can_vote = yes
 	owner = {
 		is_player = yes
-		enacting_any_law = yes
+		OR = {
+			enacting_any_law = yes
+			aoe_bpm_edict_in_negotiation = yes
+		}
 		has_variable = bpm_law_sway_maneuvers
 	}
 }

@@ -1,0 +1,335 @@
+﻿# Edict events from Better Politics Mod 3.0 (events/bpm_codification_events.txt). Text is in
+# localization/english/aoe_bpm_edict_l_english.yml. Effects are in common/scripted_effects/aoe_bpm_edict_effects.txt.
+# Changes from BPM:
+# - The result is rolled by the hidden event .10 when the wait is over. The law changes then, if the edict succeeded.
+# - Great success: one step towards the crown for the legislature, or State Capacity. (BPM: the country becomes an Autocracy.)
+# - Great failure: one step away from the crown. (BPM: straight to a Supreme Legislature.)
+# - .6 is new: the law has become impossible in the meantime.
+# - BPM's event .100, which ended the cooldown, is gone. The cooldown is a variable that runs out.
+
+namespace = aoe_bpm_edict
+
+# Sign, negotiate or drop it. Fired by bpm_codification_decree_law.
+aoe_bpm_edict.1 = {
+	type = country_event
+	placement = root
+
+	title = aoe_bpm_edict.1.t
+	desc = aoe_bpm_edict.1.d
+	flavor = aoe_bpm_edict.1.f
+
+	event_image = {
+		video = "unspecific_signed_contract"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = {
+		# Triggered by bpm_codification_decree_law
+		has_variable = aoe_bpm_edict_law
+	}
+
+	immediate = {
+		var:aoe_bpm_edict_law = {
+			save_scope_as = aoe_bpm_edict_new_law
+			currently_active_law_in_group = {
+				save_scope_as = aoe_bpm_edict_replaced_law
+			}
+		}
+	}
+
+	# Sign it at once
+	option = {
+		name = aoe_bpm_edict.1.a
+		trigger = {
+			custom_tooltip = {
+				text = aoe_bpm_edict_not_enacting_tt
+				enacting_any_law = no
+			}
+			OR = {
+				custom_tooltip = {
+					text = aoe_bpm_edict_sign_support_tt
+					bpm_codification_decree_support >= aoe_bpm_edict_sign_support_value
+				}
+				custom_tooltip = {
+					text = aoe_bpm_edict_sign_rigidity_tt
+					has_variable = bpm_political_stability
+					var:bpm_political_stability <= 33
+				}
+			}
+		}
+		show_as_unavailable = {
+			always = yes
+		}
+		custom_tooltip = aoe_bpm_edict_sign_tt
+		if = {
+			limit = { aoe_bpm_edict_breaks_law = yes }
+			custom_tooltip = aoe_bpm_edict_breaks_law_tt
+		}
+		hidden_effect = {
+			aoe_bpm_edict_sign = yes
+		}
+	}
+
+	# Win over the interest groups first
+	option = {
+		name = aoe_bpm_edict.1.b
+		trigger = {
+			custom_tooltip = {
+				text = aoe_bpm_edict_not_enacting_tt
+				enacting_any_law = no
+			}
+			OR = {
+				custom_tooltip = {
+					text = aoe_bpm_edict_prepare_support_tt
+					bpm_codification_decree_support >= aoe_bpm_edict_prepare_support_value
+				}
+				custom_tooltip = {
+					text = aoe_bpm_edict_prepare_rigidity_tt
+					has_variable = bpm_political_stability
+					var:bpm_political_stability <= 66
+				}
+			}
+		}
+		show_as_unavailable = {
+			always = yes
+		}
+		custom_tooltip = aoe_bpm_edict_prepare_tt
+		hidden_effect = {
+			aoe_bpm_edict_start_negotiation = yes
+		}
+	}
+
+	# Drop it
+	option = {
+		name = aoe_bpm_edict.1.c
+		default_option = yes
+		custom_tooltip = aoe_bpm_edict_drop_tt
+		hidden_effect = {
+			aoe_bpm_edict_clear = yes
+		}
+	}
+}
+
+# Failure
+aoe_bpm_edict.2 = {
+	type = country_event
+	placement = root
+
+	title = aoe_bpm_edict.2.t
+	desc = aoe_bpm_edict.2.d
+	flavor = aoe_bpm_edict.2.f
+
+	event_image = {
+		video = "unspecific_politicians_arguing"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = {
+		# Triggered by aoe_bpm_edict_resolve
+	}
+
+	immediate = {
+		aoe_bpm_edict_close = yes
+	}
+
+	option = {
+		name = aoe_bpm_edict.2.a
+		default_option = yes
+		custom_tooltip = aoe_bpm_edict_failure_tt
+		hidden_effect = {
+			bpm_auth_lose_state_capacity = { AMOUNT = aoe_bpm_edict_failure_cost_value }
+		}
+	}
+}
+
+# Success
+aoe_bpm_edict.3 = {
+	type = country_event
+	placement = root
+
+	title = aoe_bpm_edict.3.t
+	desc = aoe_bpm_edict.3.d
+	flavor = aoe_bpm_edict.3.f
+
+	event_image = {
+		video = "unspecific_signed_contract"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = {
+		# Triggered by aoe_bpm_edict_resolve
+	}
+
+	immediate = {
+		aoe_bpm_edict_close = yes
+	}
+
+	option = {
+		name = aoe_bpm_edict.3.a
+		default_option = yes
+		custom_tooltip = aoe_bpm_edict_success_tt
+	}
+}
+
+# Great success
+aoe_bpm_edict.4 = {
+	type = country_event
+	placement = root
+
+	title = aoe_bpm_edict.4.t
+	desc = aoe_bpm_edict.4.d
+	flavor = aoe_bpm_edict.4.f
+
+	event_image = {
+		video = "unspecific_ruler_speaking_to_people"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	duration = 3
+
+	trigger = {
+		# Triggered by aoe_bpm_edict_resolve
+	}
+
+	immediate = {
+		if = {
+			limit = { aoe_bpm_edict_is_about_legislature = yes }
+			save_scope_as = aoe_bpm_edict_legislature_done
+		}
+		aoe_bpm_edict_close = yes
+	}
+
+	# The legislature gives way. Not when the edict itself was about the legislature.
+	option = {
+		name = aoe_bpm_edict.4.a
+		trigger = {
+			NOT = { exists = scope:aoe_bpm_edict_legislature_done }
+			OR = {
+				has_law = law_type:law_diet
+				has_law = law_type:law_seperation_of_powers
+			}
+		}
+		custom_tooltip = aoe_bpm_edict_success_tt
+		aoe_bpm_edict_weaken_legislature = yes
+	}
+
+	# Leave it as it is
+	option = {
+		name = aoe_bpm_edict.4.b
+		default_option = yes
+		custom_tooltip = aoe_bpm_edict_success_tt
+		custom_tooltip = aoe_bpm_edict_great_success_tt
+		hidden_effect = {
+			bpm_auth_gain_state_capacity = { AMOUNT = aoe_bpm_edict_great_success_gain_value }
+		}
+	}
+}
+
+# Great failure
+aoe_bpm_edict.5 = {
+	type = country_event
+	placement = root
+
+	title = aoe_bpm_edict.5.t
+	desc = aoe_bpm_edict.5.d
+	flavor = aoe_bpm_edict.5.f
+
+	event_image = {
+		video = "unspecific_politicians_arguing"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	duration = 3
+
+	trigger = {
+		# Triggered by aoe_bpm_edict_resolve
+	}
+
+	immediate = {
+		aoe_bpm_edict_close = yes
+	}
+
+	option = {
+		name = aoe_bpm_edict.5.a
+		default_option = yes
+		custom_tooltip = aoe_bpm_edict_great_failure_tt
+		aoe_bpm_edict_strengthen_legislature = yes
+		add_radicals = {
+			value = medium_radicals
+		}
+		hidden_effect = {
+			bpm_auth_lose_state_capacity = { AMOUNT = aoe_bpm_edict_great_failure_cost_value }
+		}
+	}
+}
+
+# The law has become impossible, or is already in force
+aoe_bpm_edict.6 = {
+	type = country_event
+	placement = root
+
+	title = aoe_bpm_edict.6.t
+	desc = aoe_bpm_edict.6.d
+	flavor = aoe_bpm_edict.6.f
+
+	event_image = {
+		video = "unspecific_politicians_arguing"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = {
+		# Triggered by aoe_bpm_edict_resolve
+	}
+
+	immediate = {
+		aoe_bpm_edict_close = yes
+	}
+
+	option = {
+		name = aoe_bpm_edict.6.a
+		default_option = yes
+		custom_tooltip = aoe_bpm_edict_lapsed_tt
+	}
+}
+
+# The wait is over
+aoe_bpm_edict.10 = {
+	type = country_event
+	placement = root
+	hidden = yes
+
+	trigger = {
+		has_variable = aoe_bpm_edict_law
+		has_variable = aoe_bpm_edict_final_support
+	}
+
+	immediate = {
+		aoe_bpm_edict_resolve = yes
+	}
+}

@@ -1,0 +1,134 @@
+﻿# The levels of laws, from Better Politics Mod 3.0 (common/scripted_effects/bpm_codification_effects.txt and
+# bpm_codification_utilities.txt). Triggers are in common/scripted_triggers/aoe_bpm_codification_triggers.txt, called from
+# common/on_actions/aoe_bpm_codification_on_actions.txt.
+# Changes from BPM:
+# - The effects are used in country scope, with the law type in $LAW$.
+# - Starting levels depend on the country: where a legislature makes the laws they are Laws, elsewhere they are customs and edicts.
+#   (BPM: governance laws are Constitutional, or Traditional before 1848, and everything else is a Law.)
+
+### SETTING A LEVEL ---------------------------------
+
+# Scope: country. Taken off every list, the law is a Law.
+bpm_codification_set_legal = {
+	aoe_bpm_codification_unlist = { LIST = bpm_codification_traditional_laws LAW = $LAW$ }
+	aoe_bpm_codification_unlist = { LIST = bpm_codification_decree_laws LAW = $LAW$ }
+	aoe_bpm_codification_unlist = { LIST = bpm_codification_constitutional_laws LAW = $LAW$ }
+}
+
+# Scope: country
+bpm_codification_set_traditional = {
+	bpm_codification_set_legal = { LAW = $LAW$ }
+	add_to_variable_list = { name = bpm_codification_traditional_laws target = $LAW$ }
+}
+
+# Scope: country
+bpm_codification_set_decree = {
+	bpm_codification_set_legal = { LAW = $LAW$ }
+	add_to_variable_list = { name = bpm_codification_decree_laws target = $LAW$ }
+}
+
+# Scope: country
+bpm_codification_set_constitutional = {
+	bpm_codification_set_legal = { LAW = $LAW$ }
+	add_to_variable_list = { name = bpm_codification_constitutional_laws target = $LAW$ }
+}
+
+aoe_bpm_codification_unlist = {
+	if = {
+		limit = {
+			is_target_in_variable_list = { name = $LIST$ target = $LAW$ }
+		}
+		remove_list_variable = { name = $LIST$ target = $LAW$ }
+	}
+}
+
+### STARTING LEVELS ---------------------------------
+
+# Scope: country. Once per country: at the start, or in the first month of a country that appears later.
+bpm_setup_codification = {
+	if = {
+		limit = {
+			NOT = { has_variable = aoe_bpm_codification_done }
+		}
+		set_variable = aoe_bpm_codification_done
+		save_scope_as = aoe_bpm_codified_country
+		every_active_law = {
+			save_scope_as = aoe_bpm_codified_law
+			type = {
+				save_scope_as = aoe_bpm_codified_type
+			}
+			scope:aoe_bpm_codified_country = {
+				if = {
+					limit = {
+						scope:aoe_bpm_codified_law = { aoe_bpm_law_is_custom = yes }
+					}
+					bpm_codification_set_traditional = { LAW = scope:aoe_bpm_codified_type }
+				}
+				# Laws made by a legislature are Laws
+				else_if = {
+					limit = { aoe_bpm_country_is_parliamentary = yes }
+					bpm_codification_set_legal = { LAW = scope:aoe_bpm_codified_type }
+				}
+				# How the realm is ruled is a matter of custom
+				else_if = {
+					limit = {
+						scope:aoe_bpm_codified_type = { aoe_law_type_is_foundation = yes }
+					}
+					bpm_codification_set_traditional = { LAW = scope:aoe_bpm_codified_type }
+				}
+				# Taxes are agreed with the estates
+				else_if = {
+					limit = {
+						has_law = law_type:law_diet
+						scope:aoe_bpm_codified_type = { aoe_bpm_law_type_is_tax_law = yes }
+					}
+					bpm_codification_set_legal = { LAW = scope:aoe_bpm_codified_type }
+				}
+				else = {
+					bpm_codification_set_decree = { LAW = scope:aoe_bpm_codified_type }
+				}
+			}
+		}
+	}
+}
+
+### CHANGING LAWS ---------------------------------
+
+# Scope: country, while the law it passed still counts as being enacted. What replaces a Constitutional Law is Constitutional too.
+aoe_bpm_codification_on_vote_passed = {
+	if = {
+		limit = { bpm_is_changing_constitutional_law = yes }
+		currently_enacting_law.type = {
+			save_scope_as = aoe_bpm_codified_type
+		}
+		bpm_codification_set_constitutional = { LAW = scope:aoe_bpm_codified_type }
+		set_variable = { name = aoe_bpm_codified_ahead value = scope:aoe_bpm_codified_type }
+	}
+}
+
+# Scope: law. Runs whenever a law becomes active, for any reason. It is a Law, unless an edict or a vote on a Constitutional Law
+# has already set its level (aoe_bpm_codified_ahead).
+aoe_bpm_codification_on_activated = {
+	save_scope_as = aoe_bpm_codified_law
+	type = {
+		save_scope_as = aoe_bpm_codified_type
+	}
+	owner ?= {
+		if = {
+			limit = {
+				has_variable = aoe_bpm_codified_ahead
+				var:aoe_bpm_codified_ahead = scope:aoe_bpm_codified_type
+			}
+			remove_variable = aoe_bpm_codified_ahead
+		}
+		else_if = {
+			limit = {
+				scope:aoe_bpm_codified_law = { aoe_bpm_law_is_custom = yes }
+			}
+			bpm_codification_set_traditional = { LAW = scope:aoe_bpm_codified_type }
+		}
+		else = {
+			bpm_codification_set_legal = { LAW = scope:aoe_bpm_codified_type }
+		}
+	}
+}

@@ -1,0 +1,84 @@
+﻿# The bigger army promised to the Armed Forces while negotiating an edict, from Better Politics Mod 3.0
+# (common/journal_entries/BPM_concession_entries.txt). Added by bpm_military_concessions_sway_gui
+# (common/scripted_guis/aoe_bpm_edict_guis.txt). Text is in localization/english/aoe_bpm_edict_l_english.yml.
+# Changes from BPM:
+# - Written in the game's current format (outcome blocks).
+# - Only the size of the army counts (BPM also asked for very high military wages).
+# - A broken promise angers the Armed Forces. (BPM: a coup that sets up a military junta, a law AoE does not have.)
+# - The Armed Forces do not gain 150% Political Strength meanwhile.
+
+je_bpm_concession_military = {
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	group = je_group_internal_affairs
+
+	activation_description = {
+		always = yes
+	}
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = je_bpm_concession_military_status
+			}
+		}
+	}
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			scope:journal_entry = { is_goal_complete = yes }
+		}
+		effect = {
+			ig:ig_armed_forces ?= {
+				add_modifier = {
+					name = bpm_followed_through_with_promised_content_ig
+					days = short_modifier_time
+				}
+			}
+		}
+	}
+
+	outcome = {
+		header = JOURNAL_ENTRY_TIMEOUT
+		effect_header = JOURNAL_ENTRY_ON_TIMEOUT
+		flags = { timeout }
+		conclusion_desc = JOURNAL_ENTRY_TIMEOUT_CONCLUSION_DESC
+		effect = {
+			ig:ig_armed_forces ?= {
+				add_modifier = {
+					name = bpm_went_back_on_promise_angry_ig
+					months = 24
+					is_decaying = yes
+				}
+			}
+			add_radicals = {
+				value = very_large_radicals
+				interest_group = ig:ig_armed_forces
+			}
+		}
+	}
+
+	# Battalions. The goal is half as many again as at the start.
+	current_value = {
+		value = root.army_size
+	}
+
+	goal_add_value = {
+		value = root.army_size
+		multiply = 0.5
+		ceiling = yes
+		min = 1
+	}
+
+	progressbar = yes
+
+	timeout = 730 # 2 years
+
+	weight = 1000
+
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}

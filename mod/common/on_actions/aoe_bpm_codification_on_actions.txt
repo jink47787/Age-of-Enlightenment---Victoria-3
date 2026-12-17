@@ -1,0 +1,58 @@
+﻿# On-actions for the AoE port of Better Politics Mod 3.0's law levels and edicts (from BPM common/on_actions/
+# bpm_codification_on_actions.txt and bpm_negotiation_caching.txt). Vanilla on-actions are only extended through on_actions lists.
+# Effects are in common/scripted_effects/aoe_bpm_codification_effects.txt and aoe_bpm_edict_effects.txt.
+
+# No root scope
+on_game_started_after_lobby = {
+	on_actions = {
+		aoe_bpm_codification_on_game_started
+	}
+}
+
+aoe_bpm_codification_on_game_started = {
+	effect = {
+		every_country = {
+			bpm_setup_codification = yes
+		}
+	}
+}
+
+# Root = Country
+on_monthly_pulse_country = {
+	on_actions = {
+		aoe_bpm_codification_on_monthly_pulse
+	}
+}
+
+aoe_bpm_codification_on_monthly_pulse = {
+	effect = {
+		bpm_setup_codification = yes # countries that appeared since the start
+		aoe_bpm_edict_check_negotiation = yes
+	}
+}
+
+# Root = Country. The law still counts as being enacted here.
+on_law_enactment_pass = {
+	on_actions = {
+		aoe_bpm_codification_on_law_enactment_pass
+	}
+}
+
+aoe_bpm_codification_on_law_enactment_pass = {
+	effect = {
+		aoe_bpm_codification_on_vote_passed = yes
+	}
+}
+
+# Root = Law
+on_law_activated = {
+	on_actions = {
+		aoe_bpm_codification_on_law_activated
+	}
+}
+
+aoe_bpm_codification_on_law_activated = {
+	effect = {
+		aoe_bpm_codification_on_activated = yes
+	}
+}
