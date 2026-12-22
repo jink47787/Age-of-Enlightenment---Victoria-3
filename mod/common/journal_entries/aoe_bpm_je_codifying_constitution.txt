@@ -1,0 +1,51 @@
+﻿# Formalizing our Traditions, from Better Politics Mod 3.0 (common/journal_entries/BPM_codification_je.txt).
+# Added by aoe_bpm_convention_give_je (common/scripted_effects/aoe_bpm_convention_effects.txt). Text is in
+# localization/english/aoe_bpm_convention_l_english.yml.
+# Changes from BPM:
+# - Written in the game's current format (outcome blocks).
+# - It appears for a player when they call their first constitutional convention. (In BPM nothing ever adds it.)
+# - BPM's conditions on the Clout of the Armed Forces, Landowners and Petty Bourgeoisie are left out: the vote on the draft
+#   already needs their support.
+
+je_bpm_codifying_constitution = {
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	group = je_group_internal_affairs
+
+	activation_description = {
+		always = yes
+	}
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			aoe_bpm_convention_traditions_formalized = yes
+		}
+		effect = {
+			add_loyalists = {
+				strata = middle
+				value = 0.1
+			}
+			add_loyalists = {
+				pop_type = bureaucrats
+				value = 0.15
+			}
+			add_radicals = {
+				pop_type = aristocrats
+				value = 0.05
+			}
+			add_modifier = {
+				name = bpm_constitutional_convention
+				days = very_long_modifier_time
+				is_decaying = yes
+			}
+		}
+	}
+
+	weight = 100
+
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}

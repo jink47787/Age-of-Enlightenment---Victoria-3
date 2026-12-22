@@ -1,6 +1,6 @@
-﻿# On-actions for the AoE port of Better Politics Mod 3.0's law levels and edicts (from BPM common/on_actions/
+﻿# On-actions for the AoE port of Better Politics Mod 3.0's law levels, edicts and constitutional conventions (from BPM common/on_actions/
 # bpm_codification_on_actions.txt and bpm_negotiation_caching.txt). Vanilla on-actions are only extended through on_actions lists.
-# Effects are in common/scripted_effects/aoe_bpm_codification_effects.txt and aoe_bpm_edict_effects.txt.
+# Effects are in common/scripted_effects/aoe_bpm_codification_effects.txt, aoe_bpm_edict_effects.txt and aoe_bpm_convention_effects.txt.
 
 # No root scope
 on_game_started_after_lobby = {
@@ -28,6 +28,7 @@ aoe_bpm_codification_on_monthly_pulse = {
 	effect = {
 		bpm_setup_codification = yes # countries that appeared since the start
 		aoe_bpm_edict_check_negotiation = yes
+		aoe_bpm_convention_monthly = yes
 	}
 }
 

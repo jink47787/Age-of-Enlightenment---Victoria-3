@@ -1,0 +1,158 @@
+﻿# Constitutional conventions, from Better Politics Mod 3.0 (common/scripted_effects/bpm_negotiation_effects.txt).
+# Triggers are in common/scripted_triggers/aoe_bpm_convention_triggers.txt, values in common/script_values/aoe_bpm_convention_values.txt,
+# events in events/aoe_bpm_convention_events.txt, buttons in common/scripted_guis/aoe_bpm_convention_guis.txt.
+# Only countries led by a player hold conventions.
+# Changes from BPM:
+# - The draft is put to a direct vote. (BPM starts the repeatable law Approve the Constitution and gives the interest group leaders
+#   one of four temporary ideologies about it, making them immortal meanwhile.)
+# - Sways can win groups over, from one pool of Sway Maneuvers.
+# - A convention dissolves itself after a year without a vote, and a rejected draft means a year's wait.
+# Country variables: aoe_bpm_convention while it sits, aoe_bpm_convention_time_left (365 days), aoe_bpm_convention_law_count,
+# aoe_bpm_convention_cooldown (2 years after an adopted draft, 1 after a rejected one), aoe_bpm_convention_last_share (the last vote).
+# Interest group variable: aoe_bpm_convention_law_points, their view of the drafted laws.
+
+### CALLING AND ENDING ---------------------------------
+
+# Scope: country. No law can be enacted meanwhile.
+aoe_bpm_convention_start = {
+	set_variable = aoe_bpm_convention
+	set_variable = { name = aoe_bpm_convention_time_left days = 365 }
+	set_variable = { name = aoe_bpm_convention_law_count value = 0 }
+	clear_variable_list = aoe_bpm_convention_laws
+	add_modifier = { name = aoe_bpm_convention_sitting }
+	bpm_clear_law_sway_vars = yes
+	set_variable = { name = bpm_law_sway_maneuvers value = bpm_law_sways_per_phase_value }
+	aoe_bpm_convention_refresh = yes
+	aoe_bpm_convention_give_je = yes
+}
+
+# Scope: country
+aoe_bpm_convention_end = {
+	remove_variable = aoe_bpm_convention
+	remove_variable = aoe_bpm_convention_time_left
+	remove_variable = aoe_bpm_convention_law_count
+	clear_variable_list = aoe_bpm_convention_laws
+	if = {
+		limit = { has_modifier = aoe_bpm_convention_sitting }
+		remove_modifier = aoe_bpm_convention_sitting
+	}
+	bpm_clear_law_sway_vars = yes
+	remove_variable = bpm_law_sway_maneuvers
+	every_interest_group = {
+		remove_variable = aoe_bpm_convention_law_points
+	}
+}
+
+# Scope: country. Formalizing our Traditions, when a player calls their first convention, so that it shows which foundation laws
+# still need to become Constitutional while the draft is made. Not for the Supreme Legislature, which already counts as formalized.
+aoe_bpm_convention_give_je = {
+	if = {
+		limit = {
+			is_player = yes
+			NOT = { has_variable = aoe_bpm_convention_je_given }
+			NOT = { has_journal_entry = je_bpm_codifying_constitution }
+			NOT = { has_law = law_type:law_supreme_legislature }
+		}
+		set_variable = aoe_bpm_convention_je_given
+		add_journal_entry = { type = je_bpm_codifying_constitution }
+	}
+}
+
+### THE DRAFT ---------------------------------
+
+# Scope: country. Each group's view of the drafted laws, kept on the group as var:aoe_bpm_convention_law_points.
+aoe_bpm_convention_refresh = {
+	save_scope_as = aoe_bpm_convention_country
+	every_interest_group = {
+		save_scope_as = aoe_bpm_convention_ig
+		set_variable = { name = aoe_bpm_convention_law_points value = 0 }
+		scope:aoe_bpm_convention_country = {
+			every_in_list = {
+				variable = aoe_bpm_convention_laws
+				save_scope_as = aoe_bpm_convention_law_type
+				scope:aoe_bpm_convention_ig = {
+					change_variable = { name = aoe_bpm_convention_law_points add = aoe_bpm_convention_stance_points }
+				}
+			}
+		}
+	}
+}
+
+# Scope: law, from the window where you pick a law
+aoe_bpm_convention_add = {
+	save_scope_as = aoe_bpm_convention_law
+	owner = {
+		add_to_variable_list = { name = aoe_bpm_convention_laws target = scope:aoe_bpm_convention_law.type }
+		change_variable = { name = aoe_bpm_convention_law_count add = 1 }
+		aoe_bpm_convention_refresh = yes
+	}
+}
+
+# Scope: country, with scope:law_type (from the banner of the convention or the window where you pick a law)
+aoe_bpm_convention_remove = {
+	remove_list_variable = { name = aoe_bpm_convention_laws target = scope:law_type }
+	change_variable = { name = aoe_bpm_convention_law_count add = -1 }
+	aoe_bpm_convention_refresh = yes
+}
+
+### THE VOTE ---------------------------------
+
+# Scope: country, with laws in the draft
+aoe_bpm_convention_hold_vote = {
+	aoe_bpm_convention_refresh = yes
+	set_variable = { name = aoe_bpm_convention_last_share value = aoe_bpm_convention_yea_share }
+	if = {
+		limit = { aoe_bpm_convention_vote_passes = yes }
+		aoe_bpm_convention_adopt = yes
+		set_variable = { name = aoe_bpm_convention_cooldown days = 730 }
+		trigger_event = { id = aoe_bpm_convention.1 popup = yes }
+	}
+	else = {
+		set_variable = { name = aoe_bpm_convention_cooldown days = 365 }
+		trigger_event = { id = aoe_bpm_convention.2 popup = yes }
+	}
+	aoe_bpm_convention_end = yes
+}
+
+# Scope: country. Every drafted law takes effect and becomes Constitutional. The level is set first, see
+# aoe_bpm_codification_on_activated (common/scripted_effects/aoe_bpm_codification_effects.txt).
+aoe_bpm_convention_adopt = {
+	save_scope_as = aoe_bpm_convention_country
+	every_in_list = {
+		variable = aoe_bpm_convention_laws
+		save_scope_as = aoe_bpm_convention_law_type
+		scope:aoe_bpm_convention_country = {
+			bpm_codification_set_constitutional = { LAW = scope:aoe_bpm_convention_law_type }
+			if = {
+				limit = {
+					NOT = { has_law = scope:aoe_bpm_convention_law_type }
+				}
+				add_to_variable_list = { name = aoe_bpm_codified_ahead_laws target = scope:aoe_bpm_convention_law_type }
+				activate_law = scope:aoe_bpm_convention_law_type
+			}
+		}
+	}
+}
+
+### MONTHLY ---------------------------------
+
+# Scope: country. A convention dissolves after a year without a vote, or when nobody plays the country any more.
+aoe_bpm_convention_monthly = {
+	if = {
+		limit = { aoe_bpm_convention_sits = yes }
+		if = {
+			limit = { is_player = no }
+			aoe_bpm_convention_end = yes
+		}
+		else_if = {
+			limit = {
+				NOT = { has_variable = aoe_bpm_convention_time_left }
+			}
+			aoe_bpm_convention_end = yes
+			trigger_event = { id = aoe_bpm_convention.3 popup = yes }
+		}
+		else = {
+			aoe_bpm_convention_refresh = yes
+		}
+	}
+}

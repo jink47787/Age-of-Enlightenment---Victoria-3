@@ -1,5 +1,5 @@
-﻿# AoE: vanilla 1.15 law window (opened by clicking a law in the Laws tab) plus one button, Issue as Edict, from Better Politics Mod 3.0.
-# The change is marked "AoE". Re-apply on top of each new vanilla version.
+﻿# AoE: vanilla 1.15 law window (opened by clicking a law in the Laws tab) plus buttons from Better Politics Mod 3.0: Issue as Edict, and
+# Add to Draft / Remove from Draft for a constitutional convention. The changes are marked "AoE". Re-apply on top of each new vanilla version.
 @law_sides_width = 420
 
 types politics_panel_change_law {
@@ -817,6 +817,9 @@ types politics_panel_change_law {
 			}
 
 			aoe_bpm_edict_button = {}
+
+			# AoE: put the law into the draft of a constitutional convention (gui/aoe_bpm_convention_types.gui)
+			aoe_bpm_convention_draft_buttons = {}
 
 			widget = { size = { 10 10 }}
 

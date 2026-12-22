@@ -1,0 +1,18 @@
+﻿# Constitutional conventions, from Better Politics Mod 3.0 (common/static_modifiers/zz_BPM_modifiers.txt).
+# Changes from BPM:
+# - aoe_bpm_convention_sitting is new: BPM blocks laws with its negotiation modifier, which also costs 200 Authority.
+# - bpm_constitutional_convention leaves out +25% cabinet synergy, as BPM's cabinet is not ported.
+
+# While a convention sits (common/scripted_effects/aoe_bpm_convention_effects.txt)
+aoe_bpm_convention_sitting = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_cannot_start_law_enactment_bool = yes
+}
+
+# Reward of Formalizing our Traditions (common/journal_entries/aoe_bpm_je_codifying_constitution.txt)
+bpm_constitutional_convention = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_rigidity_baseline_add = -20
+	country_authority_mult = 0.1
+	country_bureaucrats_pol_str_mult = 0.5
+}

@@ -95,7 +95,7 @@ aoe_bpm_ig_can_vote = {
 	is_marginal = no
 }
 
-# For a vote, or for an edict under negotiation
+# For a vote, an edict under negotiation or a constitutional convention
 aoe_bpm_law_sway_possible = {
 	aoe_bpm_ig_can_vote = yes
 	owner = {
@@ -103,6 +103,7 @@ aoe_bpm_law_sway_possible = {
 		OR = {
 			enacting_any_law = yes
 			aoe_bpm_edict_in_negotiation = yes
+			aoe_bpm_convention_sits = yes
 		}
 		has_variable = bpm_law_sway_maneuvers
 	}

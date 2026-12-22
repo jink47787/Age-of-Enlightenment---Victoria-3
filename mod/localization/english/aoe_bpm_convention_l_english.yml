@@ -1,0 +1,79 @@
+﻿l_english:
+ # CONSTITUTIONAL CONVENTIONS
+ # From Better Politics Mod 3.0 localization/english (BPM_negotiation_l_english.yml, BPM_codification_l_english.yml), rewritten to match
+ # what AoE's version does. Values: common/script_values/aoe_bpm_convention_values.txt. Shown by gui/aoe_bpm_convention_types.gui,
+ # gui/aoe_bpm_law_voting_types.gui, events/aoe_bpm_convention_events.txt and common/journal_entries/aoe_bpm_je_codifying_constitution.txt.
+
+ concept_bpm_constitutional_convention:0 "Constitutional Convention"
+ concept_bpm_constitutional_convention_desc:0 "A $concept_bpm_constitutional_convention$ drafts a constitution and puts it to a vote. We can call one from the Foundation Laws row while no [concept_law] or [concept_bpm_edict] is under way. While it sits, no [concept_law] can be enacted.\n\nAny law can go into the draft, one per law group, current laws included, but not old customs or laws we could not enact. Each [concept_interest_group] that is not [concept_marginalized] judges the draft by its stance on each law in it, and dislikes change: it needs to like the draft clearly before it votes #P Yea#!, and the more laws in the draft, the stronger its feelings. [concept_bpm_political_stability] above #v 50#! lowers every group’s support, as in a vote on a [concept_law]. [Concept('concept_bpm_law_sway', 'Law Sways')] can win groups over.\n\nThe draft needs more than two thirds of the vote. If it passes, every law in it takes effect at once and becomes #v Constitutional#!: replacing one by vote then needs two thirds #P Yea#!. The next $concept_bpm_constitutional_convention$ can be called #v 2#! years after an adopted draft, or #v 1#! year after a rejected one. A convention dissolves itself after a year without a vote."
+
+ # Conditions
+ aoe_bpm_convention_no_edict_tt:0 "We have no [concept_bpm_edict] under way"
+ aoe_bpm_convention_no_cooldown_tt:0 "No [concept_bpm_constitutional_convention] has voted recently (#v 2#! years after an adopted draft, #v 1#! year after a rejected one)"
+ aoe_bpm_convention_one_per_group_tt:0 "The draft has no other law from the same law group"
+ aoe_bpm_convention_already_constitutional_tt:0 "The law is not already in force as a #v Constitutional#! law"
+ aoe_bpm_convention_draft_empty_tt:0 "The draft has at least one law"
+ aoe_bpm_convention_governance_constitutional_tt:0 "Our law on [GetLawType('law_monarchy').GetGroup.GetName] is #v Constitutional#!"
+ aoe_bpm_convention_executive_constitutional_tt:0 "Our law on [GetLawType('law_head_of_state_appointed').GetGroup.GetName] is #v Constitutional#!"
+ aoe_bpm_convention_legislative_constitutional_tt:0 "Our law on [GetLawType('law_advisory_body').GetGroup.GetName] is #v Constitutional#!"
+
+ # Support of an interest group for the draft
+ aoe_bpm_convention_support_base:0 "Dislike of change"
+ aoe_bpm_convention_support_laws:0 "Their stance on the drafted laws"
+ aoe_bpm_convention_support_laws_against:0 "Their stance on the drafted laws (doubled, as they are against them)"
+ aoe_bpm_convention_support_size:0 "Laws in the draft: #v [GetPlayer.MakeScope.ScriptValue('aoe_bpm_convention_law_count_value')|0]#!"
+ aoe_bpm_convention_ig_support_label:0 "#v Draft:#!"
+ aoe_bpm_convention_ig_support_tooltip:0 "#header [InterestGroup.GetName]: [InterestGroup.MakeScope.ScriptValue('aoe_bpm_convention_ig_support')|+=0]#!\nAbove #v 0#! they vote #P Yea#! on the draft of the [concept_bpm_constitutional_convention], otherwise #N Nay#!.\n\n[InterestGroup.MakeScope.GetScriptValueDesc('aoe_bpm_convention_ig_support')]"
+ aoe_bpm_convention_show_hide_sways_tooltip:0 "Show or hide the [Concept('concept_bpm_law_sway', 'Law Sways')] for the draft of the [concept_bpm_constitutional_convention].\n$aoe_bpm_edict_sway_maneuvers$"
+
+ # Calling a convention (Laws tab)
+ aoe_bpm_convention_call_tooltip:0 "#header Call a Constitutional Convention#!\nA [concept_bpm_constitutional_convention] drafts a constitution and puts it to a vote. While it sits, no [concept_law] can be enacted.\n\n[GetScriptedGui('aoe_bpm_convention_call_gui').IsValidTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+
+ # The banner (Laws tab)
+ aoe_bpm_convention_title:0 "[concept_bpm_constitutional_convention]"
+ aoe_bpm_convention_title_tooltip:0 "No [concept_law] can be enacted while the convention sits. It dissolves itself a year after it was called, unless the draft is put to a vote first."
+ aoe_bpm_convention_draft_empty:0 "The draft is empty. Pick a law in this tab and choose #v Add to Draft#!. One law per law group: current laws can go in too, which makes them #v Constitutional#!."
+ aoe_bpm_convention_draft_law_tooltip:0 "#header [LawType.GetName]#!\n[LawType.GetGroup.GetName]"
+ aoe_bpm_convention_projected_vote:0 "#P Yea#!: #v [GetPlayer.MakeScope.ScriptValue('aoe_bpm_convention_yea_share')|%1]#!"
+ aoe_bpm_convention_vote_needed:0 "Needed: more than two thirds"
+ aoe_bpm_convention_sway_maneuvers:0 "[Concept('concept_bpm_law_sway', 'Law Sways')] left: @maneuvers![GetPlayer.MakeScope.ScriptValue('bpm_law_sway_maneuvers_value')|v0]"
+ aoe_bpm_convention_vote_tooltip:0 "Each [concept_interest_group] that is not [concept_marginalized] votes with its [concept_clout]: #P Yea#! if its Support for the draft is above #v 0#!. The Government tab shows the Support of each group, and there [Concept('concept_bpm_law_sway', 'Law Sways')] can win groups over."
+ aoe_bpm_convention_vote_button:0 "Put to the Vote"
+ aoe_bpm_convention_vote_button_tooltip:0 "#header Put to the Vote#!\nThe draft passes with more than two thirds #P Yea#! (now #v [GetPlayer.MakeScope.ScriptValue('aoe_bpm_convention_yea_share')|%1]#!). If it passes, every law in it takes effect at once and becomes #v Constitutional#!. Either way, the convention ends.\n\n[GetScriptedGui('aoe_bpm_convention_vote_gui').IsValidTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+ aoe_bpm_convention_dissolve_button:0 "Dissolve"
+ aoe_bpm_convention_dissolve_button_tooltip:0 "#header Dissolve the Convention#!\nSend the delegates home without a vote. Our laws stay as they are, and a new convention can be called at once."
+
+ # The window where you pick a law
+ aoe_bpm_convention_add_button:0 "Add to Draft"
+ aoe_bpm_convention_remove_button:0 "Remove from Draft"
+ aoe_bpm_convention_add_tooltip:0 "#header Add to Draft#!\nPut [Law.GetName] into the draft of the [concept_bpm_constitutional_convention]. If the draft passes, it takes effect and becomes #v Constitutional#!.[SelectLocalization(Or(Law.IsActive, And(Law.HasNecessaryTech, Law.HasNecessaryLaws)), 'aoe_bpm_convention_enactable', 'aoe_bpm_convention_not_enactable')]\n\n[GetScriptedGui('aoe_bpm_convention_add_gui').IsValidTooltip(GuiScope.SetRoot(Law.MakeScope).End)]"
+ aoe_bpm_convention_enactable:0 ""
+ aoe_bpm_convention_not_enactable:0 "\n#N We lack the technology or other laws that [Law.GetName] needs.#!"
+ aoe_bpm_convention_remove_tooltip:0 "Take this law out of the draft of the [concept_bpm_constitutional_convention]."
+
+ # Modifiers
+ aoe_bpm_convention_sitting:0 "Constitutional Convention"
+ aoe_bpm_convention_sitting_desc:0 "A [concept_bpm_constitutional_convention] is drafting a constitution. No [concept_law] can be enacted until it ends."
+ bpm_constitutional_convention:0 "Constitution Codified"
+ bpm_constitutional_convention_desc:0 "Our foundation laws are written into a constitution, and the government can rely on them."
+
+ # Formalizing our Traditions
+ je_bpm_codifying_constitution:0 "Formalizing our Traditions"
+ je_bpm_codifying_constitution_reason:0 "Our system of government still rests on custom and precedent rather than written law. Through [Concept('concept_bpm_constitutional_convention', 'Constitutional Conventions')], called from the Foundation Laws row, we can write all our foundation laws into a constitution."
+
+ # Events
+ aoe_bpm_convention.1.t:0 "A New Constitution"
+ aoe_bpm_convention.1.d:0 "The convention has voted on its draft, and #P [GetPlayer.MakeScope.ScriptValue('aoe_bpm_convention_last_share_value')|%0]#! of the vote said Yea. Every law in the draft takes effect at once and is now part of our constitution."
+ aoe_bpm_convention.1.f:0 "The delegates signed one by one, some with a flourish, some with visible reluctance. Outside, the bells began to ring."
+ aoe_bpm_convention.1.a:0 "A new foundation for the state."
+ aoe_bpm_convention_adopted_tt:0 "The drafted laws are in force and #v Constitutional#!: replacing one by vote needs two thirds #P Yea#!. The next [concept_bpm_constitutional_convention] can be called in #v 2#! years."
+ aoe_bpm_convention.2.t:0 "The Draft Is Rejected"
+ aoe_bpm_convention.2.d:0 "Only #N [GetPlayer.MakeScope.ScriptValue('aoe_bpm_convention_last_share_value')|%0]#! of the vote said Yea, short of the two thirds needed. The convention breaks up, and our laws stay as they were."
+ aoe_bpm_convention.2.f:0 "Some delegates walked out before the count was read, each faction blaming the others."
+ aoe_bpm_convention.2.a:0 "We will try again."
+ aoe_bpm_convention_rejected_tt:0 "Nothing changes. The next [concept_bpm_constitutional_convention] can be called in #v 1#! year."
+ aoe_bpm_convention.3.t:0 "The Convention Dissolves"
+ aoe_bpm_convention.3.d:0 "A year has passed without the draft being put to a vote. The delegates have gone home, and our laws stay as they were."
+ aoe_bpm_convention.3.f:0 "The hall stands empty, its benches littered with drafts nobody will read again."
+ aoe_bpm_convention.3.a:0 "So be it."
+ aoe_bpm_convention_dissolved_tt:0 "Nothing changes. A new [concept_bpm_constitutional_convention] can be called at once."

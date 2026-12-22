@@ -46,6 +46,7 @@ bpm_codification_decree_law = {
 		owner = {
 			is_player = yes
 			NOT = { has_law = prev.type }
+			aoe_bpm_convention_sits = no # laws go into the draft instead (common/scripted_guis/aoe_bpm_convention_guis.txt)
 		}
 	}
 	is_valid = {

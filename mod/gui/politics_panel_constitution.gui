@@ -7,7 +7,9 @@
 #    laws in AoE, so they are hidden from the Power Structure column (bpm_foundation_law_check_gui, common/scripted_guis/aoe_bpm_laws_gui.txt).
 #  - BPM's Repeatable Laws column is replaced by AoE's Institutional Framework laws (law_group_category = other, header key OTHER).
 #  - The vote in the banner is bpm_legislative_vote (gui/aoe_bpm_law_voting_types.gui). Every law shows its level (gui/aoe_bpm_edict_types.gui).
-#    The Foundation row leaves out BPM's constitutional drafting button (added with the conventions). The banner's cancel button uses vanilla 1.15's confirmation and tooltip.
+#    The banner's cancel button uses vanilla 1.15's confirmation and tooltip.
+#  - The Foundation row has BPM's button to call a constitutional convention, and the convention has its own banner
+#    (gui/aoe_bpm_convention_types.gui).
 
 types politics_panel_types
 {
@@ -265,44 +267,53 @@ types politics_panel_types
 		hbox = {
 			layoutpolicy_horizontal = preferred
 			layoutpolicy_vertical = preferred
-			margin_top = 0
-			margin_bottom = 8
-			margin_left = 10
-			margin_right = 5
-			datamodel = "[AccessPlayer.AccessActivePowerStructureLaws]"
 
-			item = {
-				hbox = {
-					visible = "[And(GetScriptedGui('bpm_foundation_law_check_gui').IsShown( GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('law_type', Law.GetLawType.MakeScope).End ), And(Not(Law.IsBeingEnacted), Law.AppliesTo(GetPlayer.Self)))]"
-					margin = { 10 3 }
-					layoutpolicy_horizontal = preferred
-					layoutpolicy_vertical = fixed
+			hbox = {
+				layoutpolicy_horizontal = preferred
+				layoutpolicy_vertical = preferred
+				margin_top = 0
+				margin_bottom = 8
+				margin_left = 10
+				margin_right = 5
+				datamodel = "[AccessPlayer.AccessActivePowerStructureLaws]"
 
-					vbox = {
+				item = {
+					hbox = {
+						visible = "[And(GetScriptedGui('bpm_foundation_law_check_gui').IsShown( GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('law_type', Law.GetLawType.MakeScope).End ), And(Not(Law.IsBeingEnacted), Law.AppliesTo(GetPlayer.Self)))]"
+						margin = { 10 3 }
 						layoutpolicy_horizontal = preferred
-						layoutpolicy_vertical = expanding
+						layoutpolicy_vertical = fixed
+
+						vbox = {
+							layoutpolicy_horizontal = preferred
+							layoutpolicy_vertical = expanding
+
+							background = {
+								using = highlighted_square_selection
+							}
+
+							bpm_active_law = {}
+						}
+
+						### HIGHLIGHTED BY LAWS SEARCH
+						background = {
+							visible = "[Law.GetGroup.IsHighlightedBySearch]"
+							using = highlighted_square_selection
+							margin = { -7 3 }
+						}
 
 						background = {
 							using = highlighted_square_selection
+							margin = { -7 0 }
+							margin_top = 0
 						}
-
-						bpm_active_law = {}
-					}
-
-					### HIGHLIGHTED BY LAWS SEARCH
-					background = {
-						visible = "[Law.GetGroup.IsHighlightedBySearch]"
-						using = highlighted_square_selection
-						margin = { -7 3 }
-					}
-
-					background = {
-						using = highlighted_square_selection
-						margin = { -7 0 }
-						margin_top = 0
 					}
 				}
 			}
+
+			# AoE: call a constitutional convention (gui/aoe_bpm_convention_types.gui)
+			aoe_bpm_convention_call_button = {}
+			widget = { size = { 10 10 }}
 		}
 	}
 
@@ -614,6 +625,9 @@ types politics_panel_types
 
 		### CURRENT REFORM
 		bpm_law_enactment_banner = {}
+
+		### CONSTITUTIONAL CONVENTION (gui/aoe_bpm_convention_types.gui)
+		aoe_bpm_convention_banner = {}
 
 		### FOUNDATION LAWS
 		bpm_foundations_law_list = {}

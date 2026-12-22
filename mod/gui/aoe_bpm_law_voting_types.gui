@@ -3,6 +3,7 @@
 # - bpm_legislative_vote: the projected vote, in the banner of the Laws tab (gui/politics_panel_constitution.gui).
 # - aoe_bpm_ig_law_vote_row, bpm_law_sway_menu: Law Vote and Sways of an interest group, in the Government tab.
 # - aoe_bpm_ig_edict_row: the same row for an edict under negotiation (gui/aoe_bpm_edict_types.gui has its banner).
+# - aoe_bpm_ig_convention_row: the same row for the draft of a constitutional convention (gui/aoe_bpm_convention_types.gui has its banner).
 # - aoe_bpm_parties_and_ig_list_details, aoe_bpm_ig_item_details: copies of vanilla 1.15's parties_and_ig_list_details and
 #   ig_item_details (gui/politics_panel_types.gui) with that row and menu added. They have names of their own, so every other
 #   vanilla list stays as it is. Re-apply on top of each new vanilla version. Used by gui/politics_panel_reform_government.gui.
@@ -251,6 +252,31 @@ types aoe_bpm_law_voting_types
 		}
 	}
 
+	### SUPPORT OF AN INTEREST GROUP FOR THE DRAFT OF A CONSTITUTIONAL CONVENTION (Government tab)
+	type aoe_bpm_ig_convention_row = aoe_bpm_ig_law_vote_row {
+		blockoverride "row_visible" {
+			visible = "[And(GetScriptedGui('aoe_bpm_convention_sits_gui').IsShown(GuiScope.SetRoot(InterestGroup.GetCountry.MakeScope).End), Not(InterestGroup.IsMarginal))]"
+		}
+		blockoverride "row_tooltip" {
+			tooltip = "aoe_bpm_convention_ig_support_tooltip"
+		}
+		blockoverride "row_label" {
+			text = "aoe_bpm_convention_ig_support_label"
+		}
+		blockoverride "row_approves" {
+			visible = "[GreaterThan_CFixedPoint(InterestGroup.MakeScope.ScriptValue('aoe_bpm_convention_ig_support'), '(CFixedPoint)0')]"
+		}
+		blockoverride "row_disapproves" {
+			visible = "[LessThanOrEqualTo_CFixedPoint(InterestGroup.MakeScope.ScriptValue('aoe_bpm_convention_ig_support'), '(CFixedPoint)0')]"
+		}
+		blockoverride "row_value" {
+			raw_text = "#v ([InterestGroup.MakeScope.ScriptValue('aoe_bpm_convention_ig_support')|=+0])#!"
+		}
+		blockoverride "row_sways_tooltip" {
+			tooltip = "aoe_bpm_convention_show_hide_sways_tooltip"
+		}
+	}
+
 	### SWAYS OF AN INTEREST GROUP (Government tab)
 	type bpm_law_sway_menu_item = button_standard_list {
 		layoutpolicy_horizontal = expanding
@@ -307,7 +333,7 @@ types aoe_bpm_law_voting_types
 	}
 
 	type bpm_law_sway_menu = vbox {
-		visible = "[And(And(Or(InterestGroup.GetCountry.IsEnactingLaw, GetScriptedGui('bpm_negotiation_decree_complete').IsShown(GuiScope.SetRoot(InterestGroup.GetCountry.MakeScope).End)), Not(InterestGroup.IsMarginal)), GetVariableSystem.Exists(Concatenate('show_law_sways_', InterestGroup.GetNameNoFormatting)))]"
+		visible = "[And(And(Or(InterestGroup.GetCountry.IsEnactingLaw, Or(GetScriptedGui('bpm_negotiation_decree_complete').IsShown(GuiScope.SetRoot(InterestGroup.GetCountry.MakeScope).End), GetScriptedGui('aoe_bpm_convention_sits_gui').IsShown(GuiScope.SetRoot(InterestGroup.GetCountry.MakeScope).End))), Not(InterestGroup.IsMarginal)), GetVariableSystem.Exists(Concatenate('show_law_sways_', InterestGroup.GetNameNoFormatting)))]"
 		layoutpolicy_horizontal = expanding
 		layoutpolicy_vertical = preferred
 		margin = { 20 0 }
@@ -895,6 +921,7 @@ types aoe_bpm_law_voting_types
 
 				aoe_bpm_ig_law_vote_row = {}
 				aoe_bpm_ig_edict_row = {}
+				aoe_bpm_ig_convention_row = {}
 				bpm_law_sway_menu = {}
 			}
 

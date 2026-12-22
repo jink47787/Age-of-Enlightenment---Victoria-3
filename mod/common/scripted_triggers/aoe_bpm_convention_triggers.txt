@@ -1,0 +1,100 @@
+﻿# Constitutional conventions, from Better Politics Mod 3.0 (common/scripted_guis/bpm_negotiation_effect_guis.txt and
+# common/journal_entries/BPM_codification_je.txt).
+# A sitting convention is the country variable aoe_bpm_convention. Its draft is the variable list aoe_bpm_convention_laws (law types).
+# Effects are in common/scripted_effects/aoe_bpm_convention_effects.txt, values in common/script_values/aoe_bpm_convention_values.txt.
+# Changes from BPM:
+# - No limit on Political Rigidity. Instead, Rigidity above 50 lowers support for the draft as in law votes
+#   (common/script_values/aoe_bpm_convention_values.txt). (BPM: Rigidity 40 or less, checked only in Europe.)
+# - No convention while a law is being enacted (BPM cancels the enactment) or while an edict is under way.
+
+### THE CONVENTION ---------------------------------
+
+# Scope: country
+aoe_bpm_convention_sits = {
+	has_variable = aoe_bpm_convention
+}
+
+# Scope: country. Everything needed to call a convention, with tooltips.
+aoe_bpm_convention_can_call = {
+	custom_tooltip = {
+		text = aoe_bpm_edict_not_enacting_tt
+		enacting_any_law = no
+	}
+	custom_tooltip = {
+		text = aoe_bpm_convention_no_edict_tt
+		NOT = { has_variable = aoe_bpm_edict_law }
+	}
+	custom_tooltip = {
+		text = aoe_bpm_convention_no_cooldown_tt
+		NOT = { has_variable = aoe_bpm_convention_cooldown }
+	}
+}
+
+# Scope: country. More than two thirds of the vote say Yea.
+aoe_bpm_convention_vote_passes = {
+	aoe_bpm_convention_yea_share > aoe_bpm_convention_vote_threshold_value
+}
+
+### THE DRAFT ---------------------------------
+
+# Scope: law
+aoe_bpm_convention_has_law = {
+	type = {
+		save_temporary_scope_as = aoe_bpm_checked_draft_type
+	}
+	owner = {
+		is_target_in_variable_list = {
+			name = aoe_bpm_convention_laws
+			target = scope:aoe_bpm_checked_draft_type
+		}
+	}
+}
+
+# Scope: law. A law from the same law group is in the draft already.
+aoe_bpm_convention_has_law_of_group = {
+	type = {
+		save_temporary_scope_as = aoe_bpm_checked_draft_type
+	}
+	owner = {
+		any_in_list = {
+			variable = aoe_bpm_convention_laws
+			is_same_law_group_as = scope:aoe_bpm_checked_draft_type
+		}
+	}
+}
+
+### FORMALIZING OUR TRADITIONS ---------------------------------
+
+# Scope: country. The active law of the group of $LAW$ is Constitutional.
+aoe_bpm_convention_group_is_constitutional = {
+	any_active_law = {
+		type = {
+			save_temporary_scope_as = aoe_bpm_checked_foundation_type
+		}
+		scope:aoe_bpm_checked_foundation_type = {
+			is_same_law_group_as = law_type:$LAW$
+		}
+		bpm_codification_is_constitutional = yes
+	}
+}
+
+# Scope: country. Every foundation law is Constitutional, or the legislature holds all power.
+aoe_bpm_convention_traditions_formalized = {
+	OR = {
+		has_law = law_type:law_supreme_legislature
+		AND = {
+			custom_tooltip = {
+				text = aoe_bpm_convention_governance_constitutional_tt
+				aoe_bpm_convention_group_is_constitutional = { LAW = law_monarchy }
+			}
+			custom_tooltip = {
+				text = aoe_bpm_convention_executive_constitutional_tt
+				aoe_bpm_convention_group_is_constitutional = { LAW = law_head_of_state_appointed }
+			}
+			custom_tooltip = {
+				text = aoe_bpm_convention_legislative_constitutional_tt
+				aoe_bpm_convention_group_is_constitutional = { LAW = law_advisory_body }
+			}
+		}
+	}
+}

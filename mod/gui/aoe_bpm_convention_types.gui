@@ -1,0 +1,279 @@
+﻿# Constitutional conventions in the Politics panel, from Better Politics Mod 3.0 (GitHub branch 3.0-dev:
+# gui/BPM_politics_panel_constitution.gui and gui/BPM_politics_panel_types.gui).
+# - aoe_bpm_convention_call_button: call a convention, on the Foundation Laws row of the Laws tab (gui/politics_panel_constitution.gui).
+# - aoe_bpm_convention_banner: the sitting convention with its draft and the projected vote, at the top of the Laws tab.
+# - aoe_bpm_convention_draft_buttons: add the selected law to the draft or take it out, below the Enact button
+#   (gui/politics_panel_change_law.gui).
+# The support of each interest group is aoe_bpm_ig_convention_row in gui/aoe_bpm_law_voting_types.gui.
+# Scripted GUIs: common/scripted_guis/aoe_bpm_convention_guis.txt. Text: localization/english/aoe_bpm_convention_l_english.yml.
+# Changes from BPM: the button shows the shield of Constitutional Laws instead of the decrees icon, and the banner shows the
+# projected vote and has a button to dissolve the convention.
+
+types aoe_bpm_convention_types
+{
+	### CALL A CONVENTION
+	# As tall as the law entries beside it (bpm_active_law in gui/politics_panel_constitution.gui: 75 high, 3 above and 3 + 8 below).
+	type aoe_bpm_convention_call_button = vbox {
+		visible = "[GetScriptedGui('aoe_bpm_convention_call_gui').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		margin_top = 3
+		margin_bottom = 11
+
+		button = {
+			using = default_button_action
+			using = confirm_button_sound
+			size = { 75 75 }
+			enabled = "[GetScriptedGui('aoe_bpm_convention_call_gui').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			onclick = "[GetScriptedGui('aoe_bpm_convention_call_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			tooltip = "aoe_bpm_convention_call_tooltip"
+			using = tooltip_ne
+
+			icon = {
+				size = { 54 54 }
+				parentanchor = center
+				texture = "gfx/interface/icons/codification_icons/c3.dds"
+			}
+		}
+	}
+
+	### A LAW IN THE DRAFT (context: LawType)
+	# A cell of the grid in the banner, so it has a fixed size and no layout boxes: a vbox as a grid cell sends the layout into an
+	# endless loop (a crash) once there is more than one cell.
+	type aoe_bpm_convention_draft_law = widget {
+		size = { 106 98 }
+
+		widget = {
+			size = { 70 70 }
+			position = { 0 3 }
+			parentanchor = top|hcenter
+			tooltip = "aoe_bpm_convention_draft_law_tooltip"
+
+			icon = {
+				size = { 100% 100% }
+				texture = "gfx/interface/backgrounds/round_frame_dec.dds"
+			}
+
+			icon = {
+				size = { 60% 60% }
+				parentanchor = center
+				texture = "[LawType.GetTexture]"
+			}
+
+			close_button = {
+				size = { 26 26 }
+				parentanchor = top|right
+				tooltip = "aoe_bpm_convention_remove_tooltip"
+				onclick = "[GetScriptedGui('aoe_bpm_convention_remove_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('law_type', LawType.MakeScope).End)]"
+			}
+		}
+
+		textbox = {
+			size = { 100 20 }
+			position = { 0 -3 }
+			parentanchor = bottom|hcenter
+			align = center|nobaseline
+			text = "[LawType.GetName]"
+			fontsize_min = 11
+			elide = right
+		}
+	}
+
+	### A SITTING CONVENTION
+	type aoe_bpm_convention_banner = vbox {
+		visible = "[GetScriptedGui('aoe_bpm_convention_sits_gui').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		layoutpolicy_horizontal = expanding
+		layoutpolicy_vertical = preferred
+		margin_bottom = 8
+
+		using = entry_bg_fancy
+
+		widget = {
+			layoutpolicy_horizontal = expanding
+			size = { 0 34 }
+			tooltip = "aoe_bpm_convention_title_tooltip"
+
+			background = {
+				using = default_header_bg
+				using = frame_small_mask_top
+			}
+
+			textbox = {
+				size = { 100% 100% }
+				align = center|nobaseline
+				text = "aoe_bpm_convention_title"
+				default_format = "#title"
+				using = fontsize_large
+				elide = right
+			}
+		}
+
+		hbox = {
+			layoutpolicy_horizontal = expanding
+			layoutpolicy_vertical = preferred
+			margin = { 20 8 }
+			spacing = 15
+
+			### The draft
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				layoutpolicy_vertical = preferred
+
+				textbox = {
+					visible = "[IsDataModelEmpty(GetPlayer.MakeScope.GetList('aoe_bpm_convention_laws'))]"
+					layoutpolicy_horizontal = expanding
+					size = { 0 60 }
+					align = left|nobaseline
+					multiline = yes
+					text = "aoe_bpm_convention_draft_empty"
+					elide = right
+				}
+
+				dynamicgridbox = {
+					visible = "[Not(IsDataModelEmpty(GetPlayer.MakeScope.GetList('aoe_bpm_convention_laws')))]"
+					datamodel = "[GetPlayer.MakeScope.GetList('aoe_bpm_convention_laws')]"
+					flipdirection = yes
+					datamodel_wrap = 5
+
+					item = {
+						aoe_bpm_convention_draft_law = {
+							datacontext = "[Scope.GetLawType]"
+						}
+					}
+				}
+
+				expand = {}
+			}
+
+			### The projected vote
+			vbox = {
+				layoutpolicy_horizontal = preferred
+				layoutpolicy_vertical = preferred
+				margin = { 10 5 }
+				minimumsize = { 230 -1 }
+				tooltip = "aoe_bpm_convention_vote_tooltip"
+
+				background = {
+					using = entry_bg_simple
+				}
+
+				textbox = {
+					layoutpolicy_horizontal = expanding
+					size = { 0 25 }
+					align = left|nobaseline
+					text = "aoe_bpm_convention_projected_vote"
+					fontsize_min = 12
+					elide = right
+				}
+
+				textbox = {
+					layoutpolicy_horizontal = expanding
+					size = { 0 25 }
+					align = left|nobaseline
+					text = "aoe_bpm_convention_vote_needed"
+					fontsize_min = 12
+					elide = right
+				}
+
+				textbox = {
+					layoutpolicy_horizontal = expanding
+					size = { 0 25 }
+					align = left|nobaseline
+					text = "aoe_bpm_convention_sway_maneuvers"
+					fontsize_min = 12
+					elide = right
+				}
+			}
+
+			### Vote or dissolve
+			vbox = {
+				layoutpolicy_horizontal = preferred
+				layoutpolicy_vertical = preferred
+				spacing = 5
+
+				button = {
+					using = default_button_primary
+					using = confirm_button_sound
+					size = { 190 34 }
+					text = "aoe_bpm_convention_vote_button"
+					enabled = "[GetScriptedGui('aoe_bpm_convention_vote_gui').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					onclick = "[GetScriptedGui('aoe_bpm_convention_vote_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					tooltip = "aoe_bpm_convention_vote_button_tooltip"
+				}
+
+				button = {
+					using = default_button
+					size = { 190 34 }
+					text = "aoe_bpm_convention_dissolve_button"
+					onclick = "[GetScriptedGui('aoe_bpm_convention_dissolve_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					tooltip = "aoe_bpm_convention_dissolve_button_tooltip"
+				}
+			}
+		}
+	}
+
+	### ADD TO OR REMOVE FROM THE DRAFT (context: Law)
+	type aoe_bpm_convention_draft_buttons = vbox {
+		layoutpolicy_horizontal = expanding
+
+		button = {
+			visible = "[GetScriptedGui('aoe_bpm_convention_add_gui').IsShown(GuiScope.SetRoot(Law.MakeScope).End)]"
+			layoutpolicy_horizontal = expanding
+			size = { 0 40 }
+			using = default_button
+			using = confirm_button_sound
+			enabled = "[And(Or(Law.IsActive, And(Law.HasNecessaryTech, Law.HasNecessaryLaws)), GetScriptedGui('aoe_bpm_convention_add_gui').IsValid(GuiScope.SetRoot(Law.MakeScope).End))]"
+			onclick = "[GetScriptedGui('aoe_bpm_convention_add_gui').Execute(GuiScope.SetRoot(Law.MakeScope).End)]"
+			tooltip = "aoe_bpm_convention_add_tooltip"
+			using = tooltip_ne
+
+			hbox = {
+				spacing = 5
+
+				expand = {}
+
+				icon = {
+					size = { 28 28 }
+					texture = "gfx/interface/icons/codification_icons/c3.dds"
+				}
+
+				textbox = {
+					align = nobaseline
+					autoresize = yes
+					using = fontsize_large
+					text = "aoe_bpm_convention_add_button"
+				}
+
+				expand = {}
+			}
+		}
+
+		button = {
+			visible = "[GetScriptedGui('aoe_bpm_convention_remove_gui').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('law_type', Law.GetLawType.MakeScope).End)]"
+			layoutpolicy_horizontal = expanding
+			size = { 0 40 }
+			using = default_button
+			onclick = "[GetScriptedGui('aoe_bpm_convention_remove_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('law_type', Law.GetLawType.MakeScope).End)]"
+			tooltip = "aoe_bpm_convention_remove_tooltip"
+			using = tooltip_ne
+
+			hbox = {
+				spacing = 5
+
+				expand = {}
+
+				icon = {
+					size = { 28 28 }
+					texture = "gfx/interface/icons/codification_icons/c3.dds"
+				}
+
+				textbox = {
+					align = nobaseline
+					autoresize = yes
+					using = fontsize_large
+					text = "aoe_bpm_convention_remove_button"
+				}
+
+				expand = {}
+			}
+		}
+	}
+}

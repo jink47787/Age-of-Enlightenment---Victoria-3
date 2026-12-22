@@ -1,0 +1,95 @@
+﻿# Results of a constitutional convention. Better Politics Mod 3.0 has no events for this: its draft goes to the repeatable law
+# Approve the Constitution instead. Text is in localization/english/aoe_bpm_convention_l_english.yml. Fired by
+# aoe_bpm_convention_hold_vote and aoe_bpm_convention_monthly (common/scripted_effects/aoe_bpm_convention_effects.txt).
+
+namespace = aoe_bpm_convention
+
+# The draft is adopted
+aoe_bpm_convention.1 = {
+	type = country_event
+	placement = root
+
+	title = aoe_bpm_convention.1.t
+	desc = aoe_bpm_convention.1.d
+	flavor = aoe_bpm_convention.1.f
+
+	event_image = {
+		video = "unspecific_signed_contract"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = {
+		# Triggered by aoe_bpm_convention_hold_vote
+	}
+
+	option = {
+		name = aoe_bpm_convention.1.a
+		default_option = yes
+		custom_tooltip = aoe_bpm_convention_adopted_tt
+	}
+}
+
+# The draft is rejected
+aoe_bpm_convention.2 = {
+	type = country_event
+	placement = root
+
+	title = aoe_bpm_convention.2.t
+	desc = aoe_bpm_convention.2.d
+	flavor = aoe_bpm_convention.2.f
+
+	event_image = {
+		video = "unspecific_politicians_arguing"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = {
+		# Triggered by aoe_bpm_convention_hold_vote
+	}
+
+	option = {
+		name = aoe_bpm_convention.2.a
+		default_option = yes
+		custom_tooltip = aoe_bpm_convention_rejected_tt
+	}
+}
+
+# A year has passed without a vote
+aoe_bpm_convention.3 = {
+	type = country_event
+	placement = root
+
+	title = aoe_bpm_convention.3.t
+	desc = aoe_bpm_convention.3.d
+	flavor = aoe_bpm_convention.3.f
+
+	event_image = {
+		video = "unspecific_politicians_arguing"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = {
+		# Triggered by aoe_bpm_convention_monthly
+	}
+
+	option = {
+		name = aoe_bpm_convention.3.a
+		default_option = yes
+		custom_tooltip = aoe_bpm_convention_dissolved_tt
+	}
+}

@@ -107,7 +107,7 @@ aoe_bpm_codification_on_vote_passed = {
 }
 
 # Scope: law. Runs whenever a law becomes active, for any reason. It is a Law, unless an edict or a vote on a Constitutional Law
-# has already set its level (aoe_bpm_codified_ahead).
+# (aoe_bpm_codified_ahead) or a constitutional convention (the list aoe_bpm_codified_ahead_laws) has already set its level.
 aoe_bpm_codification_on_activated = {
 	save_scope_as = aoe_bpm_codified_law
 	type = {
@@ -120,6 +120,13 @@ aoe_bpm_codification_on_activated = {
 				var:aoe_bpm_codified_ahead = scope:aoe_bpm_codified_type
 			}
 			remove_variable = aoe_bpm_codified_ahead
+		}
+		else_if = {
+			limit = {
+				has_variable_list = aoe_bpm_codified_ahead_laws
+				is_target_in_variable_list = { name = aoe_bpm_codified_ahead_laws target = scope:aoe_bpm_codified_type }
+			}
+			remove_list_variable = { name = aoe_bpm_codified_ahead_laws target = scope:aoe_bpm_codified_type }
 		}
 		else_if = {
 			limit = {

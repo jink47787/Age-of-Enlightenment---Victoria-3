@@ -1,0 +1,114 @@
+﻿# Constitutional conventions, from Better Politics Mod 3.0 (common/scripted_guis/bpm_negotiation_effect_guis.txt).
+# Used by the Laws tab (gui/politics_panel_constitution.gui), the window where you pick a law (gui/politics_panel_change_law.gui)
+# and the Government tab (gui/aoe_bpm_law_voting_types.gui). The interface is in gui/aoe_bpm_convention_types.gui.
+# Changes from BPM:
+# - Laws that are old customs or "no such system" cannot be drafted, nor a current law that is already Constitutional.
+# - The draft is put to a direct vote, and a convention can be dissolved without a vote.
+
+### CALLING A CONVENTION ---------------------------------
+
+aoe_bpm_convention_call_gui = {
+	scope = country
+	is_shown = {
+		is_player = yes
+		aoe_bpm_convention_sits = no
+	}
+	is_valid = {
+		aoe_bpm_convention_can_call = yes
+	}
+	effect = {
+		aoe_bpm_convention_start = yes
+	}
+}
+
+aoe_bpm_convention_sits_gui = {
+	scope = country
+	is_shown = {
+		is_player = yes
+		aoe_bpm_convention_sits = yes
+	}
+}
+
+### THE DRAFT ---------------------------------
+
+# Whether the law can be enacted at all (technology, other laws) is checked by the interface, as in BPM.
+aoe_bpm_convention_add_gui = {
+	scope = law
+	is_shown = {
+		aoe_bpm_law_is_custom = no
+		owner = {
+			is_player = yes
+			aoe_bpm_convention_sits = yes
+		}
+		aoe_bpm_convention_has_law = no
+	}
+	is_valid = {
+		type = {
+			save_temporary_scope_as = aoe_bpm_draft_candidate_type
+		}
+		custom_tooltip = {
+			text = aoe_bpm_convention_one_per_group_tt
+			aoe_bpm_convention_has_law_of_group = no
+		}
+		custom_tooltip = {
+			text = aoe_bpm_convention_already_constitutional_tt
+			OR = {
+				owner = {
+					NOT = { has_law = scope:aoe_bpm_draft_candidate_type }
+				}
+				bpm_codification_is_constitutional = no
+			}
+		}
+	}
+	effect = {
+		aoe_bpm_convention_add = yes
+	}
+}
+
+# Needs scope:law_type
+aoe_bpm_convention_remove_gui = {
+	scope = country
+	is_shown = {
+		is_player = yes
+		aoe_bpm_convention_sits = yes
+		is_target_in_variable_list = {
+			name = aoe_bpm_convention_laws
+			target = scope:law_type
+		}
+	}
+	effect = {
+		aoe_bpm_convention_remove = yes
+	}
+}
+
+### ENDING A CONVENTION ---------------------------------
+
+aoe_bpm_convention_vote_gui = {
+	scope = country
+	is_shown = {
+		is_player = yes
+		aoe_bpm_convention_sits = yes
+	}
+	is_valid = {
+		# The count, not the list: an empty draft has no list, and checking the size of a missing list is an error.
+		custom_tooltip = {
+			text = aoe_bpm_convention_draft_empty_tt
+			has_variable = aoe_bpm_convention_law_count
+			var:aoe_bpm_convention_law_count >= 1
+		}
+	}
+	effect = {
+		aoe_bpm_convention_hold_vote = yes
+	}
+}
+
+aoe_bpm_convention_dissolve_gui = {
+	scope = country
+	is_shown = {
+		is_player = yes
+		aoe_bpm_convention_sits = yes
+	}
+	effect = {
+		aoe_bpm_convention_end = yes
+	}
+}

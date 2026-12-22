@@ -1,0 +1,186 @@
+﻿# Support for a draft constitution, from Better Politics Mod 3.0 (bpm_draft_support and bpm_negotiation_support_raw in
+# common/script_values/bpm_negotiation_values.txt). Triggers are in common/scripted_triggers/aoe_bpm_convention_triggers.txt,
+# effects in common/scripted_effects/aoe_bpm_convention_effects.txt.
+# Changes from BPM:
+# - Left out: BPM's bonuses from its 1848 revolutions, which AoE does not have, and its extra penalty for long drafts, whose
+#   condition is never true in BPM.
+# - Sways count, after the size of the draft, and so does Political Rigidity above 50, as in law votes. (BPM only allows a convention
+#   at Rigidity 40 or less.)
+# - The draft is put to a direct vote that needs more than two thirds of Clout. (BPM: the repeatable law Approve the Constitution.)
+
+### LIMITS ---------------------------------
+
+aoe_bpm_convention_vote_threshold_value = {
+	value = 0.6666
+}
+
+### SUPPORT ---------------------------------
+
+# Scope: interest group, needs scope:aoe_bpm_convention_law_type. What they think of one drafted law.
+aoe_bpm_convention_stance_points = {
+	value = 0
+	if = {
+		limit = {
+			law_stance = {
+				law = scope:aoe_bpm_convention_law_type
+				value = strongly_approve
+			}
+		}
+		add = 50
+	}
+	else_if = {
+		limit = {
+			law_stance = {
+				law = scope:aoe_bpm_convention_law_type
+				value = approve
+			}
+		}
+		add = 25
+	}
+	else_if = {
+		limit = {
+			law_stance = {
+				law = scope:aoe_bpm_convention_law_type
+				value = disapprove
+			}
+		}
+		add = -25
+	}
+	else_if = {
+		limit = {
+			law_stance = {
+				law = scope:aoe_bpm_convention_law_type
+				value = strongly_disapprove
+			}
+		}
+		add = -50
+	}
+}
+
+# Scope: country. The more laws in the draft, the stronger every group feels about it.
+aoe_bpm_convention_size_mult = {
+	value = 1
+	if = {
+		limit = {
+			has_variable = aoe_bpm_convention_law_count
+			var:aoe_bpm_convention_law_count >= 9
+		}
+		add = 0.5
+	}
+	else_if = {
+		limit = {
+			has_variable = aoe_bpm_convention_law_count
+			var:aoe_bpm_convention_law_count >= 7
+		}
+		add = 0.4
+	}
+	else_if = {
+		limit = {
+			has_variable = aoe_bpm_convention_law_count
+			var:aoe_bpm_convention_law_count >= 5
+		}
+		add = 0.3
+	}
+	else_if = {
+		limit = {
+			has_variable = aoe_bpm_convention_law_count
+			var:aoe_bpm_convention_law_count >= 3
+		}
+		add = 0.2
+	}
+	else_if = {
+		limit = {
+			has_variable = aoe_bpm_convention_law_count
+			var:aoe_bpm_convention_law_count >= 1
+		}
+		add = 0.1
+	}
+}
+
+# Scope: interest group. Support for the draft. Above 0 they vote Yea.
+# var:aoe_bpm_convention_law_points is their view of the drafted laws, kept up to date by aoe_bpm_convention_refresh.
+aoe_bpm_convention_ig_support = {
+	value = 0
+	if = {
+		limit = {
+			owner = { aoe_bpm_convention_sits = yes }
+		}
+		add = {
+			value = -50
+			desc = "aoe_bpm_convention_support_base"
+		}
+		if = {
+			limit = {
+				has_variable = aoe_bpm_convention_law_points
+				var:aoe_bpm_convention_law_points < 0
+			}
+			add = {
+				value = var:aoe_bpm_convention_law_points
+				multiply = 2
+				desc = "aoe_bpm_convention_support_laws_against"
+			}
+		}
+		else_if = {
+			limit = {
+				has_variable = aoe_bpm_convention_law_points
+				var:aoe_bpm_convention_law_points > 0
+			}
+			add = {
+				value = var:aoe_bpm_convention_law_points
+				desc = "aoe_bpm_convention_support_laws"
+			}
+		}
+		multiply = {
+			value = owner.aoe_bpm_convention_size_mult
+			desc = "aoe_bpm_convention_support_size"
+		}
+		add = bpm_law_enactment_sway_modifiers_value
+		# Political Rigidity, as in law votes (bpm_ig_law_support_total_value, common/script_values/aoe_bpm_law_values.txt)
+		if = {
+			limit = {
+				owner = {
+					has_variable = bpm_political_stability
+					var:bpm_political_stability > 50
+				}
+			}
+			add = {
+				value = owner.var:bpm_political_stability
+				multiply = -0.1
+				desc = "bpm_ig_law_support_from_stability"
+			}
+		}
+	}
+}
+
+### THE VOTE ---------------------------------
+
+# Scope: country. Share of the vote for the draft: the Clout of the groups that are not marginal and support it.
+aoe_bpm_convention_yea_share = {
+	value = 0
+	every_interest_group = {
+		limit = {
+			aoe_bpm_ig_can_vote = yes
+			aoe_bpm_convention_ig_support > 0
+		}
+		add = ig_clout
+	}
+	divide = bpm_law_enactment_non_marginal_votes
+}
+
+# Scope: country. The share the last vote got, for the texts of the result events.
+aoe_bpm_convention_last_share_value = {
+	value = 0
+	if = {
+		limit = { has_variable = aoe_bpm_convention_last_share }
+		add = var:aoe_bpm_convention_last_share
+	}
+}
+
+# Scope: country. Laws in the draft.
+aoe_bpm_convention_law_count_value = {
+	value = 0
+	if = {
+		limit = { has_variable = aoe_bpm_convention_law_count }
+		add = var:aoe_bpm_convention_law_count
+	}
+}
