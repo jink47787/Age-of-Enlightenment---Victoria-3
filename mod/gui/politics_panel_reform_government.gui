@@ -1,6 +1,7 @@
 ﻿# AoE: vanilla 1.15 Government tab plus the head of government from Better Politics Mod 3.0. Changes are marked "AoE".
 # Scripted GUIs: common/scripted_guis/aoe_bpm_government_gui.txt. Text: localization/english/aoe_bpm_government_l_english.yml.
-# Vanilla's Reform Government button stays until the cabinet replaces it.
+# Vanilla's Reform Government button stays: BPM's cabinet and form-government window are not ported, as game 1.16 brings its
+# own cabinets.
 # AoE: the interest group lists show each group's Law Vote and Sways (gui/aoe_bpm_law_voting_types.gui), and an edict under
 # negotiation has a banner at the top (gui/aoe_bpm_edict_types.gui).
 types politics_panel_types

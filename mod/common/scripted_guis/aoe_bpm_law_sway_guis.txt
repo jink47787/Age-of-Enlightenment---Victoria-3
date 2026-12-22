@@ -9,7 +9,7 @@
 # - The public debate is for groups outside the government (BPM: groups that are not "institutional", which AoE lacks).
 # - All but the promised law can also win groups over for an edict under negotiation, and Expand the Army is only for that
 #   (common/scripted_guis/aoe_bpm_edict_guis.txt).
-# - Left out: sways that cut institutions (they come with the Institutions tab), a seat in the cabinet (comes with the cabinet),
+# - Left out: sways that cut institutions (they come in a later phase), a seat in the cabinet (BPM's cabinet is not ported),
 #   prepared concessions, strongarming, and the negotiated amendment (the game's own negotiation offers amendments, and counts
 #   in the vote).
 

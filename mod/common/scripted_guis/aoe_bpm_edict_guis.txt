@@ -5,7 +5,7 @@
 # Changes from BPM:
 # - The ruler only has to like the law. (BPM also asked for a supporter in government.)
 # - A negotiation can be cancelled, and signing needs the ruler's support until the end.
-# - Making someone head of government as a concession waits for the cabinet.
+# - Left out: making someone head of government as a concession (it needs BPM's cabinet, which is not ported).
 
 ### BADGES ---------------------------------
 

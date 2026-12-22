@@ -238,8 +238,8 @@ bpm_choose_hog_parlelec = {
 	}
 }
 
-# The AI appoints the most prominent candidate of the strongest interest group in government. Kept apart so that the
-# cabinet can replace it later.
+# The AI appoints the most prominent candidate of the strongest interest group in government. Kept apart so that it is easy
+# to replace when game 1.16 brings its own head of government.
 aoe_bpm_ai_appoint_hog = {
 	if = {
 		limit = {
