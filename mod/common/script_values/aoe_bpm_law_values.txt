@@ -48,6 +48,9 @@ bpm_law_sway_entrench_privileges_effect_value = {
 bpm_law_sway_public_debate_effect_value = {
 	value = 5
 }
+bpm_law_sway_decrease_institution_effect_value = {
+	value = 10
+}
 bpm_law_sway_tax_break_effect_value = {
 	value = 10
 }
@@ -99,6 +102,13 @@ bpm_law_enactment_sway_modifiers_value = {
 		add = {
 			value = bpm_law_sway_public_debate_effect_value
 			desc = "bpm_law_sway_public_debate_used"
+		}
+	}
+	if = {
+		limit = { has_variable = bpm_decrease_home_affairs_sway_used }
+		add = {
+			value = bpm_law_sway_decrease_institution_effect_value
+			desc = "bpm_law_sway_decrease_home_affairs_used"
 		}
 	}
 	if = {

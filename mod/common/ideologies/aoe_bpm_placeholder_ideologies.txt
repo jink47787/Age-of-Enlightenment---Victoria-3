@@ -1,0 +1,51 @@
+﻿# Placeholders from Better Politics Mod 3.0 (common/ideologies/bpm_placeholder_ig_ideologies.txt): beliefs without any view, for a class group
+# that has no belief on a topic. Every group lists the twelve topics in the order below, so that their icons line up.
+# Nobility, Land and Taxes are topics BPM does not have.
+
+ideology_gov_placeholder = {
+	icon = "gfx/interface/icons/ideology_icons/gov_ideology/placeholder.dds"
+}
+
+ideology_exe_placeholder = {
+	icon = "gfx/interface/icons/ideology_icons/exe_ideology/placeholder.dds"
+}
+
+ideology_dop_placeholder = {
+	icon = "gfx/interface/icons/ideology_icons/dop_ideology/placeholder.dds"
+}
+
+ideology_sta_placeholder = {
+	icon = "gfx/interface/icons/ideology_icons/sta_ideology/placeholder.dds"
+}
+
+ideology_eco_placeholder = {
+	icon = "gfx/interface/icons/ideology_icons/eco_ideology/placeholder.dds"
+}
+
+ideology_wel_placeholder = {
+	icon = "gfx/interface/icons/ideology_icons/wel_ideology/placeholder.dds"
+}
+
+ideology_cit_placeholder = {
+	icon = "gfx/interface/icons/ideology_icons/cit_ideology/placeholder.dds"
+}
+
+ideology_rel_placeholder = {
+	icon = "gfx/interface/icons/ideology_icons/rel_ideology/placeholder.dds"
+}
+
+ideology_mil_placeholder = {
+	icon = "gfx/interface/icons/ideology_icons/mil_ideology/placeholder.dds"
+}
+
+ideology_nob_placeholder = {
+	icon = "gfx/interface/icons/ideology_icons/nob_ideology/placeholder.dds"
+}
+
+ideology_lan_placeholder = {
+	icon = "gfx/interface/icons/ideology_icons/lan_ideology/placeholder.dds"
+}
+
+ideology_tax_placeholder = {
+	icon = "gfx/interface/icons/ideology_icons/tax_ideology/placeholder.dds"
+}

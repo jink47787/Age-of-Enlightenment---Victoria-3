@@ -45,6 +45,7 @@ REPLACE:law_serfdom = {
 
 	modifier = {
 		interest_group_ig_landowners_pol_str_mult = 0.25
+		interest_group_ig_lesser_nobility_pol_str_mult = 0.25
 		state_peasants_internal_migration_disallowed_bool = yes
 		state_peasants_mass_migration_disallowed_bool = yes
 		state_minimum_incorporated_subsistence_arable_land_add = 0.75
@@ -101,6 +102,7 @@ REPLACE:law_manorialism = {
 
 	modifier = {
 		interest_group_ig_landowners_pol_str_mult = 0.15
+		interest_group_ig_lesser_nobility_pol_str_mult = 0.15
 		state_minimum_incorporated_subsistence_arable_land_add = 0.5
 		building_minimum_incorporated_subsistence_employment_add = 0.5
 	}

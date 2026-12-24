@@ -174,7 +174,7 @@ bpm_codification_decree_support = {
 			}
 		}
 
-		# The officials have to carry it out. Nobles hold hereditary and lifetime offices.
+		# The officials have to carry it out. Nobles hold hereditary and lifetime offices (Greater and Lesser Nobility count half each).
 		if = {
 			limit = {
 				OR = {
@@ -190,7 +190,20 @@ bpm_codification_decree_support = {
 				}
 				add = {
 					value = ig:ig_landowners.aoe_bpm_edict_ig_stance_value
+					divide = 2
 					desc = "aoe_bpm_edict_support_noble_officials"
+				}
+			}
+			if = {
+				limit = {
+					ig:ig_lesser_nobility ?= {
+						aoe_bpm_edict_has_stance = yes
+					}
+				}
+				add = {
+					value = ig:ig_lesser_nobility.aoe_bpm_edict_ig_stance_value
+					divide = 2
+					desc = "aoe_bpm_edict_support_lesser_noble_officials"
 				}
 			}
 		}

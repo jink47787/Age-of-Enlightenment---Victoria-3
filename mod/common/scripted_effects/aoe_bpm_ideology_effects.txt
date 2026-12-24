@@ -1,0 +1,92 @@
+﻿# The order of an interest group's beliefs. From Better Politics Mod 3.0 (common/scripted_effects/bpm_ideology_utils.txt).
+# The game shows beliefs in the order they were given, so a belief swapped in by script lands at the end and the icons of the group no
+# longer line up with those of the others. Run aoe_bpm_reorder_ideologies (scope: interest group) after every such swap.
+# A new belief has to be added to its topic below. The topics have the order of the lists in common/interest_groups/zzzz_aoe_bpm_*.txt.
+
+aoe_bpm_re_add_ideology = {
+	if = {
+		limit = { has_ideology = ideology:$IDEOLOGY$ }
+		remove_ideology = $IDEOLOGY$
+		add_ideology = $IDEOLOGY$
+	}
+}
+
+aoe_bpm_reorder_ideologies = {
+	hidden_effect = {
+		# Government
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_gov_placeholder }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_gov_moderate_monarchist }
+
+		# Executive
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_exe_placeholder }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_exe_institutional }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_exe_noble_counsel }
+
+		# Power
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_dop_placeholder }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_dop_traditional_power }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_dop_oligarch }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_dop_noble_estates }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_dop_state_power }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_dop_moderate_parliamentarian }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_dop_plutocrat }
+
+		# State
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_sta_placeholder }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_sta_security_state }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_sta_decentralized_state }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_sta_institutional_state }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_sta_limited_state }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_sta_minimal_state }
+
+		# Economy
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_eco_placeholder }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_eco_artisan }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_eco_laissez_faire }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_eco_moral_economy }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_eco_estate_economy }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_eco_home_market }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_eco_village_economy }
+
+		# Welfare
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_wel_placeholder }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_wel_religious_welfare }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_wel_public_welfare }
+
+		# Citizenship
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_cit_placeholder }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_cit_burgher_culture }
+
+		# Religion
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_rel_placeholder }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_rel_radical_moralist }
+
+		# Military
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_mil_placeholder }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_mil_institutional_militarist }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_mil_aristocratic_militarist }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_mil_service_nobility }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_mil_plutocratic_militarist }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_mil_antimilitarist }
+
+		# Nobility
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_nob_placeholder }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_nob_blood_nobility }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_nob_service_nobility }
+
+		# Land
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_lan_placeholder }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_lan_manorial_estates }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_lan_country_gentry }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_lan_free_peasantry }
+
+		# Taxes
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_tax_placeholder }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_tax_noble_exemption }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_tax_state_revenue }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_tax_burgher }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_tax_merchant }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_tax_village }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_tax_commons }
+	}
+}

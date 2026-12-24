@@ -10,9 +10,11 @@
 # - All but the promised law can also win groups over for an edict under negotiation, and Expand the Army is only for that
 #   (common/scripted_guis/aoe_bpm_edict_guis.txt). The same sways, without Expand the Army, work on the draft of a constitutional
 #   convention (common/script_values/aoe_bpm_convention_values.txt).
-# - Left out: sways that cut institutions (they come in a later phase), a seat in the cabinet (BPM's cabinet is not ported),
-#   prepared concessions, strongarming, and the negotiated amendment (the game's own negotiation offers amendments, and counts
-#   in the vote).
+# - Cutting Home Affairs is also for groups that dislike the Internal Security law, whichever law that is (BPM: only trade unions,
+#   radicals and socialists, under a National Guard or Secret Police).
+# - Left out: cutting the police (AoE has no policing laws, they are part of Internal Security), suffrage and centralization (the
+#   game has no such institutions), a seat in the cabinet (BPM's cabinet is not ported), prepared concessions, strongarming, and
+#   the negotiated amendment (the game's own negotiation offers amendments, and counts in the vote).
 
 bpm_assert_authority_sway_gui = {
 	scope = interest_group
@@ -136,6 +138,27 @@ bpm_public_debate_sway_gui = {
 			clamp_variable = { name = bpm_political_stability min = 0 max = 100 }
 		}
 		aoe_bpm_law_use_sway = { SWAY = bpm_public_debate_sway_used }
+	}
+}
+
+bpm_decrease_home_affairs_sway_gui = {
+	scope = interest_group
+	is_shown = {
+		aoe_bpm_law_sway_possible = yes
+		NOT = { has_variable = bpm_decrease_home_affairs_sway_used }
+		aoe_bpm_ig_wants_less_home_affairs = yes
+	}
+	is_valid = {
+		aoe_bpm_law_can_afford_sway = yes
+	}
+	effect = {
+		owner = {
+			change_institution_investment_level = {
+				institution = institution_home_affairs
+				investment = -1
+			}
+		}
+		aoe_bpm_law_use_sway = { SWAY = bpm_decrease_home_affairs_sway_used }
 	}
 }
 

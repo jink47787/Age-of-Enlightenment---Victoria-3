@@ -117,6 +117,7 @@ bpm_has_acting_hog = {
 	OR = {
 		has_modifier = modifier_acting_hog
 		has_modifier = modifier_acting_hog_landowners
+		has_modifier = modifier_acting_hog_lesser_nobility
 		has_modifier = modifier_acting_hog_devout
 		has_modifier = modifier_acting_hog_petty_bourgeoisie
 		has_modifier = modifier_acting_hog_industrialists

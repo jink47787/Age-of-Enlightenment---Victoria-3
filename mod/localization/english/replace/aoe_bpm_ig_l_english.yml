@@ -1,0 +1,22 @@
+﻿l_english:
+ # The class interest groups, named after those of Better Politics Mod 3.0. The keys are those of the base game.
+ ig_armed_forces:0 "Military Interests"
+ ig_armed_forces_desc:0 "Officers, soldiers and everyone who lives off the army. They want glory, regular pay and a say in who gets the commands."
+ ig_devout:0 "Church Interests"
+ ig_devout_desc:0 "Bishops, abbots, ulema and parish priests, and the faithful who listen to them. They defend the privileges of the established faith and its hold on schools, charity and morals."
+ ig_landowners:0 "Greater Nobility"
+ ig_landowners_desc:0 "The great houses of the realm: dukes and princes, owners of whole counties, at home at court and used to being consulted. They mean to keep it that way."
+ ig_petty_bourgeoisie:0 "Bureaucratic Interests"
+ ig_petty_bourgeoisie_desc:0 "Secretaries, councillors, tax officials and judges who live by their offices. Governments come and go, but the paperwork stays with them."
+ ig_intelligentsia:0 "Professional Interests"
+ ig_intelligentsia_desc:0 "Guild masters, shopkeepers, lawyers, physicians and clerks. They stand by their charters and fair rules of trade, and fear both the great companies above them and the crowd below."
+ ig_industrialists:0 "Commercial Interests"
+ ig_industrialists_desc:0 "Merchants, bankers, shipowners and manufacturers with money to invest. They back whatever keeps goods and capital moving, and their own hands free."
+ ig_rural_folk:0 "Village Interests"
+ ig_rural_folk_desc:0 "Farmers, tenants and peasants, and the village elders who speak for them. They want their land, their customs and to be left in peace."
+ ig_trade_unions:0 "Urban Commons"
+ ig_trade_unions_desc:0 "Journeymen, dockers, servants and day labourers of the towns. They have few rights and no patience with dear bread, and they are never far from the palace gates."
+
+ # Title of a group's tooltip and window. The base game (customized_tooltips_l_english.yml) puts every word but the first in lower case.
+ INTEREST_GROUP_TOOLTIP_OTHER_COUNTRY_NAME:0 "[InterestGroup.GetCountry.GetAdjective] [InterestGroup.GetNameNoFormatting]"
+ INTEREST_GROUP_TOOLTIP_PLAYER_COUNTRY_NAME:0 "[InterestGroup.GetNameNoFormatting]"

@@ -1,0 +1,48 @@
+﻿# The Lesser Nobility can have Traditionalist leaders, like the other groups on the lists of the base game
+# (common/scripted_triggers/00_victoria_scripted_triggers.txt).
+
+REPLACE:ideology_traditionalist_valid_trigger = {
+	OR = {
+		is_interest_group_type = ig_rural_folk
+		is_interest_group_type = ig_trade_unions
+		is_interest_group_type = ig_armed_forces
+		is_interest_group_type = ig_petty_bourgeoisie
+		is_interest_group_type = ig_landowners
+		is_interest_group_type = ig_lesser_nobility
+		is_interest_group_type = ig_devout
+	}
+	trigger_if = {
+		limit = {
+			c:BIC ?= owner
+		}
+		NOR = {
+			is_interest_group_type = ig_trade_unions
+			is_interest_group_type = ig_rural_folk
+			is_interest_group_type = ig_petty_bourgeoisie
+			is_interest_group_type = ig_landowners
+			is_interest_group_type = ig_devout
+			is_interest_group_type = ig_intelligentsia
+		}
+	}
+}
+
+REPLACE:ideology_traditionalist_minoritarian_valid_trigger = {
+	OR = {
+		is_interest_group_type = ig_rural_folk
+		is_interest_group_type = ig_trade_unions
+		is_interest_group_type = ig_armed_forces
+		is_interest_group_type = ig_petty_bourgeoisie
+		is_interest_group_type = ig_landowners
+		is_interest_group_type = ig_lesser_nobility
+		is_interest_group_type = ig_devout
+	}
+	trigger_if = {
+		limit = {
+			c:BIC ?= owner
+		}
+		NOR = {
+			is_interest_group_type = ig_armed_forces
+			is_interest_group_type = ig_industrialists
+		}
+	}
+}

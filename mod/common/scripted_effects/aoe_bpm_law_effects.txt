@@ -367,6 +367,7 @@ bpm_clear_law_sway_vars = {
 		remove_variable = bpm_blackmail_leader_sway_used
 		remove_variable = bpm_entrench_privileges_sway_used
 		remove_variable = bpm_public_debate_sway_used
+		remove_variable = bpm_decrease_home_affairs_sway_used
 		remove_variable = bpm_tax_break_rich_sway_used
 		remove_variable = bpm_tax_break_middle_sway_used
 		remove_variable = bpm_tax_break_poor_sway_used

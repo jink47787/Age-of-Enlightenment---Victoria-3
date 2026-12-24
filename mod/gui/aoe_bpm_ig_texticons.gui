@@ -1,0 +1,21 @@
+﻿# Text icon of the Lesser Nobility (@lesser_nobility!), like those of the other interest groups in gui/texticons.gui of the base game.
+texticon = {
+	icon = lesser_nobility
+
+	iconsize = {
+		offset = { 0 7 }
+		fontsize = 22
+		texture = "gfx/interface/icons/ig_icons/lesser_nobility_30.dds"
+	}
+}
+
+# The heart in front of an interest group's Approval (@bpm_heart!), from Better Politics Mod 3.0 (gui/BPM_modded_texticons.gui)
+texticon = {
+	icon = bpm_heart
+
+	iconsize = {
+		offset = { 0 5 }
+		fontsize = 28
+		texture = "gfx/interface/icons/bpm_icons/ig_relations_30.dds"
+	}
+}

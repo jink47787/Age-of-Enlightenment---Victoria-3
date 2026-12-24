@@ -23,6 +23,7 @@
  bpm_state_capacity_target_from_radicals:0 "[Concept('concept_radical', 'Radicals')]"
  bpm_state_capacity_target_from_decrees:0 "[Concept('concept_decree', 'Decrees')]"
  bpm_state_capacity_target_from_aristocrat_unhappy:0 "Unhappy [GetInterestGroupVariant('ig_landowners',GetPlayer).GetNameWithCountryVariant]"
+ bpm_state_capacity_target_from_lesser_nobility_unhappy:0 "Unhappy [GetInterestGroupVariant('ig_lesser_nobility',GetPlayer).GetNameWithCountryVariant]"
  bpm_state_capacity_target_from_bureaucratic_unhappy:0 "Unhappy [GetInterestGroupVariant('ig_petty_bourgeoisie',GetPlayer).GetNameWithCountryVariant]"
  bpm_state_capacity_target_from_military_unhappy:0 "Unhappy [GetInterestGroupVariant('ig_armed_forces',GetPlayer).GetNameWithCountryVariant]"
 
@@ -43,8 +44,8 @@
  country_bpm_auth_state_capacity_trend_positive_mult_desc:0 "How fast [concept_bpm_state_capacity] rises when it is below its target."
  country_bpm_auth_state_capacity_loss_from_radicals_add:0 "[concept_bpm_state_capacity] lost per 1% [Concept('concept_radical', 'Radicals')]"
  country_bpm_auth_state_capacity_loss_from_radicals_add_desc:0 "How much the target of our [concept_bpm_state_capacity] falls for every 1% of our population that is radical."
- country_bpm_auth_state_capacity_loss_from_aristocrat_ig:0 "[concept_bpm_state_capacity] lost while the [GetInterestGroupVariant('ig_landowners',GetPlayer).GetNameWithCountryVariant] are unhappy"
- country_bpm_auth_state_capacity_loss_from_aristocrat_ig_desc:0 "How much the target of our [concept_bpm_state_capacity] falls while this [concept_interest_group] is unhappy."
+ country_bpm_auth_state_capacity_loss_from_aristocrat_ig:0 "[concept_bpm_state_capacity] lost while the [GetInterestGroupVariant('ig_landowners',GetPlayer).GetNameWithCountryVariant] and the [GetInterestGroupVariant('ig_lesser_nobility',GetPlayer).GetNameWithCountryVariant] are unhappy"
+ country_bpm_auth_state_capacity_loss_from_aristocrat_ig_desc:0 "How much the target of our [concept_bpm_state_capacity] falls while both of these [concept_interest_groups] are unhappy. Each of them counts for half."
  country_bpm_auth_state_capacity_loss_from_bureaucratic_ig:0 "[concept_bpm_state_capacity] lost while the [GetInterestGroupVariant('ig_petty_bourgeoisie',GetPlayer).GetNameWithCountryVariant] are unhappy"
  country_bpm_auth_state_capacity_loss_from_bureaucratic_ig_desc:0 "How much the target of our [concept_bpm_state_capacity] falls while this [concept_interest_group] is unhappy."
  country_bpm_auth_state_capacity_loss_from_military_ig:0 "[concept_bpm_state_capacity] lost while the [GetInterestGroupVariant('ig_armed_forces',GetPlayer).GetNameWithCountryVariant] are unhappy"

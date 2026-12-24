@@ -4,9 +4,11 @@
 # - aoe_bpm_ig_law_vote_row, bpm_law_sway_menu: Law Vote and Sways of an interest group, in the Government tab.
 # - aoe_bpm_ig_edict_row: the same row for an edict under negotiation (gui/aoe_bpm_edict_types.gui has its banner).
 # - aoe_bpm_ig_convention_row: the same row for the draft of a constitutional convention (gui/aoe_bpm_convention_types.gui has its banner).
-# - aoe_bpm_parties_and_ig_list_details, aoe_bpm_ig_item_details: copies of vanilla 1.15's parties_and_ig_list_details and
-#   ig_item_details (gui/politics_panel_types.gui) with that row and menu added. They have names of their own, so every other
-#   vanilla list stays as it is. Re-apply on top of each new vanilla version. Used by gui/politics_panel_reform_government.gui.
+# - aoe_bpm_parties_and_ig_list_details: copy of vanilla 1.15's parties_and_ig_list_details (gui/politics_panel_types.gui) that uses
+#   the card below. Re-apply on top of each new vanilla version. Used by gui/politics_panel_reform_government.gui.
+# - aoe_bpm_ig_item_details: BPM's card of an interest group (ig_item_details), with that row and menu. Without BPM's Organization,
+#   factions and extremist icons. Emptied beliefs are hidden (common/scripted_guis/aoe_bpm_ideology_guis.txt).
+#   Both have names of their own, so every other vanilla list stays as it is.
 # Scripted GUIs: common/scripted_guis/aoe_bpm_law_sway_guis.txt and aoe_bpm_edict_guis.txt. Values:
 # common/script_values/aoe_bpm_law_values.txt and aoe_bpm_edict_values.txt.
 # Text: localization/english/aoe_bpm_law_l_english.yml.
@@ -403,6 +405,13 @@ types aoe_bpm_law_voting_types
 		}
 
 		bpm_law_sway_menu_item = {
+			blockoverride "sway_datacontext" { datacontext = "[GetScriptedGui('bpm_decrease_home_affairs_sway_gui')]" }
+			blockoverride "sway_effect" { text = "bpm_law_sway_decrease_institution_effect" }
+			blockoverride "sway_name" { text = "bpm_law_sway_decrease_home_affairs" }
+			blockoverride "sway_cost" { text = "bpm_law_sway_decrease_home_affairs_cost" }
+		}
+
+		bpm_law_sway_menu_item = {
 			blockoverride "sway_datacontext" { datacontext = "[GetScriptedGui('bpm_tax_break_rich_sway_gui')]" }
 			blockoverride "sway_effect" { text = "bpm_law_sway_tax_break_rich_effect" }
 			blockoverride "sway_name" { text = "bpm_law_sway_tax_break_rich" }
@@ -614,13 +623,14 @@ types aoe_bpm_law_voting_types
 	}
 
 	type aoe_bpm_ig_item_details = vbox {
+		visible = "[Or( GreaterThanOrEqualTo_CFixedPoint(InterestGroup.GetClout, '(CFixedPoint)0.001'), InterestGroup.IsInGovernment )]"
 		layoutpolicy_horizontal = expanding
 		layoutpolicy_vertical = preferred
 
 		background = {
-			texture = "gfx/interface/tooltip/tooltip_title_bg.dds"
+			texture = "gfx/interface/masks/fade_horizontal_center.dds"
 			color = "[InterestGroup.GetColor]"
-			alpha = 0.2
+			alpha = 0.3
 
 			modify_texture = {
 				using = texture_velvet
@@ -646,12 +656,11 @@ types aoe_bpm_law_voting_types
 					tooltip = "[AddLocalizationIf(InterestGroup.IsInsurrectionary, 'REFORM_GOVERNMENT_MOVE_TO_GOVERNMENT_BUTTON_TOOLTIP')]"
 
 					blockoverride "icon_size" {
-						size = { 35 90 }
+						size = { 35 80 }
 					}
 				}
 			}
 
-			# AoE: vanilla's row, with the law vote and the sways below it
 			vbox = {
 				layoutpolicy_horizontal = expanding
 				layoutpolicy_vertical = preferred
@@ -659,31 +668,61 @@ types aoe_bpm_law_voting_types
 				hbox = {
 					layoutpolicy_horizontal = expanding
 					layoutpolicy_vertical = preferred
-					margin_bottom = 10
-
-					widget = { size = { 15 15 }}
+					minimumsize = { -1 70 }
+					spacing = 2
+					margin_bottom = 2
 
 					### IG BUTTON
-					ig_button = {
-						block "ig_button_size" {
-							size = { 60 60 }
+					widget = {
+						size = { 90 60 }
+
+						ig_button = {
+							block "ig_button_size" {
+								size = { 60 60 }
+							}
+							using = tooltip_ws
+							parentanchor = center
+							blockoverride "in_government_icon" {}
 						}
-						using = tooltip_ws
-						blockoverride "in_government_icon" {}
+
+						### LEADING IG
+						icon = {
+							visible = "[InterestGroup.IsLeadingGovernment]"
+							parentanchor = top|left
+							size = { 32 32 }
+							texture = "gfx/interface/icons/generic_icons/leading_interest_group_icon.dds"
+							tooltip = "LEADING_IG"
+						}
+
+						### REVOLUTION
+						icon = {
+							visible = "[InterestGroup.IsInsurrectionary]"
+							parentanchor = bottom|left
+							size = { 32 32 }
+							texture = "gfx/interface/icons/politics_icons/radicalized.dds"
+							tooltip = "RADICAL_IG_TOOLTIP"
+						}
+
+						icon = {
+							visible = "[InterestGroup.IsInsurrectionary]"
+							parentanchor = bottom|right
+							size = { 32 32 }
+							texture = "gfx/interface/icons/politics_icons/revolution.dds"
+							tooltip = "REVOLUTION_IG_TOOLTIP"
+						}
 					}
 
 					### CENTER INFO
 					vbox = {
-						layoutpolicy_horizontal = preferred
+						layoutpolicy_horizontal = expanding
 						layoutpolicy_vertical = preferred
-						margin = { 10 0 }
 
-						### HEADER ( icons / name / clout )
+						### HEADER ( party / name / population / clout )
 						hbox = {
-							layoutpolicy_horizontal = preferred
+							layoutpolicy_horizontal = expanding
 							layoutpolicy_vertical = preferred
 							spacing = 5
-							margin = { 0 5 }
+							margin = { 0 2 }
 
 							background = {
 								using = dark_area
@@ -696,67 +735,81 @@ types aoe_bpm_law_voting_types
 								}
 							}
 
-							### LEADING IG
-							icon = {
-								texture = "gfx/interface/icons/generic_icons/leading_interest_group_icon.dds"
-								size = { 35 35 }
-								visible = "[InterestGroup.IsLeadingGovernment]"
-								tooltip = "LEADING_IG"
-							}
-							### REVOLUTION
-							icon = {
-								visible = "[InterestGroup.IsInsurrectionary]"
-								size = { 35 35 }
-								texture = "gfx/interface/icons/politics_icons/radicalized.dds"
-								tooltip = "RADICAL_IG_TOOLTIP"
+							widget = {
+								size = { 30 30 }
+
+								icon = {
+									visible = "[InterestGroup.GetParty.IsValid]"
+									parentanchor = center
+									size = { 28 28 }
+									texture = "[InterestGroup.GetParty.GetIcon]"
+									tooltip = "[InterestGroup.GetPartyAffiliationTooltip]"
+								}
+
+								icon = {
+									visible = "[Not(InterestGroup.GetParty.IsValid)]"
+									parentanchor = center
+									size = { 28 28 }
+									texture = "gfx/interface/icons/generic_icons/undecided_icon.dds"
+									tooltip = "[InterestGroup.GetPartyAffiliationTooltip]"
+								}
 							}
 
-							icon = {
-								visible = "[InterestGroup.IsInsurrectionary]"
-								size = { 35 35 }
-								texture = "gfx/interface/icons/politics_icons/revolution.dds"
-								tooltip = "REVOLUTION_IG_TOOLTIP"
-							}
-
-							### NAME
 							textbox = {
-								#layoutpolicy_horizontal = expanding
+								layoutpolicy_horizontal = expanding
 								size = { 0 30 }
 								raw_text = "#v [InterestGroup.GetNameNoFormatting]#!"
 								align = left|nobaseline
-								autoresize = yes
 								using = fontsize_large
-								block "highlight_name" {}
+								fontsize_min = 14
 								elide = right
+								block "highlight_name" {}
 							}
 
-							button_icon_goto = {
-								size = { 25 25 }
-								onclick = "[InformationPanelBar.OpenInterestGroupPanel(InterestGroup.AccessSelf)]"
-								tooltip = "GO_TO_BUTTON_INTEREST_GROUP"
-								block "goto_visibility" {}
+							### POPULATION
+							vbox = {
+								layoutpolicy_vertical = preferred
+								tooltip = "TOOLTIP_POPULATION"
+
+								aoe_bpm_ig_bar_label = {}
+
+								bar_horizontal = {
+									size = { 120 10 }
+
+									blockoverride "values" {
+										min = 0
+										max = "[AccessPlayer.GetMaxCloutOrPopulationPercentage]"
+										value = "[FixedPointToFloat(InterestGroup.GetPopulationInCountryAsPercentage)]"
+										invertprogress = yes
+									}
+									blockoverride "marker_widgetanchor" {
+										widgetanchor = left
+										mirror = horizontal
+									}
+									blockoverride "color" {
+										color = "[InterestGroup.GetColor]"
+									}
+								}
 							}
 
-							expand = {}
+							vertical_divider_full = {}
 
 							### CLOUT
 							vbox = {
 								layoutpolicy_vertical = preferred
-								spacing = 4
 								using = clout_tooltip_with_graph
 
-								textbox = {
-									layoutpolicy_horizontal = preferred
-									size = { 0 20 }
-									align = right|nobaseline
-									margin_right = 2
-									text = "[InterestGroup.GetClout|%1]"
-									default_format = "#variable"
-									using = fontsize_large
+								aoe_bpm_ig_bar_label = {
+									blockoverride "bar_label_icon" {
+										texture = "gfx/interface/icons/generic_icons/government_building_icon.dds"
+									}
+									blockoverride "bar_label_text" {
+										text = "[InterestGroup.GetClout|%1]"
+									}
 								}
 
 								bar_horizontal = {
-									size = { 150 10 }
+									size = { 120 10 }
 
 									blockoverride "values" {
 										min = 0
@@ -773,78 +826,72 @@ types aoe_bpm_law_voting_types
 									}
 								}
 							}
-
-							icon = {
-								visible = "[InterestGroup.GetParty.IsValid]"
-								texture = "[InterestGroup.GetParty.GetIcon]"
-								size = { 30 30 }
-								tooltip = "[InterestGroup.GetPartyAffiliationTooltip]"
-							}
-
-							icon = {
-								visible = "[Not(InterestGroup.GetParty.IsValid)]"
-								texture = "gfx/interface/icons/generic_icons/undecided_icon.dds"
-								size = { 30 30 }
-								tooltip = "[InterestGroup.GetPartyAffiliationTooltip]"
-							}
 						}
 
-						### BOTTOM PART
+						### APPROVAL AND BELIEFS
 						hbox = {
-							layoutpolicy_horizontal = preferred
+							layoutpolicy_horizontal = expanding
 							layoutpolicy_vertical = preferred
-							margin_top = 10
 
-							fixedgridbox = {
-								name = "traits_box"
-								flipdirection = yes
-								datamodel = "[InterestGroup.AccessTraits]"
-								addcolumn = 38
-								addrow = 40
+							textbox = {
+								margin_left = 10
+								margin_bottom = 5
+								margin_top = 5
+								autoresize = yes
+								minimumsize = { 60 0 }
+								align = left|nobaseline
+								raw_text = "#v @bpm_heart! [InterestGroup.GetApprovalValue|=+]#!"
+								tooltip = "IG_APPROVAL_BREAKDOWN"
+								using = tooltip_ne
+							}
+
+							expand = {}
+
+							# Beliefs on top of the one per topic, such as Pro-Slavery
+							hbox = {
+								name = "extra_ideologies_box"
+								spacing = 5
+								margin_right = 10
+								datamodel = "[InterestGroup.AccessIntrinsicIdeologies]"
 
 								item = {
 									widget = {
-										size = { 36 40 }
+										size = { 26 23 }
+										datacontext = "[GetScriptedGui('bpm_ideology_visibility_gui_temporary')]"
+										visible = "[ScriptedGui.IsShown( GuiScope.SetRoot(InterestGroup.GetCountry.MakeScope).AddScope('ideology', Ideology.MakeScope).End )]"
+
 										icon = {
 											parentanchor = center
-											texture = "[InterestGroupTrait.GetTexture]"
-											enabled = "[InterestGroupTrait.IsEnabled(InterestGroup.Self)]"
+											size = { 32 32 }
+											texture = "[Ideology.GetTexture]"
+											using = tooltip_above
+
 											tooltipwidget = {
-												FancyTooltip_InterestGroupTrait = {}
+												FancyTooltip_Ideology = {}
 											}
-											using = tooltip_ne
-											size = { 33 44 }
-											alpha = "[TransparentIfFalse(InterestGroupTrait.IsEnabled(InterestGroup.Self))]"
 										}
 									}
 								}
 							}
 
-							textbox = {
-								layoutpolicy_horizontal = expanding
-								align = left|nobaseline
-								margin_left = 10
-								size = { 0 25 }
-								elide = right
-								raw_text = "[InterestGroup.GetApprovalRating] #bold ([InterestGroup.GetApprovalValue|=+])#!"
-								tooltip = "IG_APPROVAL_BREAKDOWN"
-								using = tooltip_ne
-							}
-
-							### IDEOLOGIES
-							dynamicgridbox = {
-								flipdirection = yes
+							# One belief per topic, or its placeholder
+							hbox = {
 								name = "ideologies_box"
+								spacing = 5
+								margin_right = 5
 								datamodel = "[InterestGroup.AccessIntrinsicIdeologies]"
 
 								item = {
 									widget = {
-										size = { 37 35 }
+										size = { 26 23 }
+										datacontext = "[GetScriptedGui('bpm_ideology_visibility_gui')]"
+										visible = "[ScriptedGui.IsShown( GuiScope.SetRoot(InterestGroup.GetCountry.MakeScope).AddScope('ideology', Ideology.MakeScope).End )]"
 
 										icon = {
-											size = { 35 35 }
-											using = tooltip_ne
+											parentanchor = center
+											size = { 32 32 }
 											texture = "[Ideology.GetTexture]"
+											using = tooltip_above
 
 											tooltipwidget = {
 												FancyTooltip_Ideology = {}
@@ -854,60 +901,32 @@ types aoe_bpm_law_voting_types
 								}
 							}
 						}
-
-						hbox = {
-							margin_top = 10
-							layoutpolicy_horizontal = expanding
-
-							expand = {}
-
-							textbox = {
-								visible = "[Not(StringIsEmpty(InterestGroup.GetWillJoinPartyDesc))]"
-								layoutpolicy_horizontal = expanding
-								size = { 0 30 }
-								text = "WILL_JOIN_PARTY"
-								using = tooltip_se
-								fontsize_min = 14
-								elide = right
-								tooltip = "[InterestGroup.GetWillJoinPartyTooltip]"
-							}
-
-							hbox = {
-								visible = "[Not(IsDataModelEmpty(InterestGroup.GetAgitators))]"
-								layoutpolicy_horizontal = expanding
-								maximumsize = { 80 -1 }
-
-								expand = {}
-
-								dynamicgridbox = {
-									flipdirection = yes
-									datamodel = "[InterestGroup.GetAgitators]"
-
-									item = {
-										character_portrait_small = {}
-									}
-								}
-							}
-						}
 					}
 
 					### LEADER
 					widget = {
-						size = { 90 90 }
+						size = { 75 65 }
 
-						character_portrait_medium = {
+						character_portrait_base_head = {
 							datacontext = "[InterestGroup.AccessLeader]"
-							parentanchor = vcenter
-							using = tooltip_ne
+							parentanchor = top|left
+							size = { 65 65 }
+							using = tooltip_above
 							blockoverride "show_hat" {}
 							blockoverride "highlight" {}
-							blockoverride "ig_button" {}
+							blockoverride "rank_icon" {}
+							blockoverride "portrait_size" {
+								size = { 70 70 }
+							}
+							blockoverride "icon_size" {
+								size = { 0 0 }
+							}
 						}
 
 						icon = {
-							size = { 35 35 }
 							datacontext = "[InterestGroup.AccessLeader.GetIdeology]"
 							parentanchor = bottom|right
+							size = { 35 35 }
 							texture = "[Ideology.GetTexture]"
 
 							tooltipwidget = {
@@ -916,9 +935,10 @@ types aoe_bpm_law_voting_types
 						}
 					}
 
-					widget = { size = { 15 15 }}
+					widget = { size = { 5 5 }}
 				}
 
+				# AoE: the law vote and the sways keep a line of their own, so the beliefs stay in view (BPM puts the vote in their place)
 				aoe_bpm_ig_law_vote_row = {}
 				aoe_bpm_ig_edict_row = {}
 				aoe_bpm_ig_convention_row = {}
@@ -933,9 +953,36 @@ types aoe_bpm_law_voting_types
 					onclick = "[ReformGovernment.UnstageInterestGroup(InterestGroup.AccessSelf)]"
 
 					blockoverride "icon_size" {
-						size = { 35 90 }
+						size = { 35 80 }
 					}
 				}
+			}
+		}
+	}
+
+	### NUMBER ABOVE A BAR OF THE CARD
+	type aoe_bpm_ig_bar_label = widget {
+		size = { 120 20 }
+
+		icon = {
+			parentanchor = left|vcenter
+			position = { 25 0 }
+			size = { 20 20 }
+			block "bar_label_icon" {
+				texture = "gfx/interface/icons/generic_icons/population.dds"
+			}
+		}
+
+		textbox = {
+			parentanchor = right|vcenter
+			size = { 70 20 }
+			align = right|nobaseline
+			default_format = "#variable"
+			using = fontsize_large
+			fontsize_min = 14
+			elide = right
+			block "bar_label_text" {
+				text = "[InterestGroup.GetPopulation|v1*]"
 			}
 		}
 	}

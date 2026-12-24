@@ -1,0 +1,26 @@
+﻿# Whether an interest group screen shows a belief, and where. From Better Politics Mod 3.0 (common/scripted_guis/bpm_ideology_visibility_gui.txt).
+# The lists are filled in common/history/global/aoe_bpm_hidden_ideologies.txt.
+
+bpm_ideology_visibility_gui = {
+	scope = country
+	saved_scopes = {
+		ideology
+	}
+
+	is_shown = {
+		NOT = { is_target_in_global_variable_list = { name = bpm_vanilla_ideologies target = scope:ideology } }
+		NOT = { is_target_in_global_variable_list = { name = bpm_extra_ideologies target = scope:ideology } }
+	}
+}
+
+# Beliefs that only some countries have, on top of the one per topic. Shown in front of the others, so that the topics stay lined up.
+bpm_ideology_visibility_gui_temporary = {
+	scope = country
+	saved_scopes = {
+		ideology
+	}
+
+	is_shown = {
+		is_target_in_global_variable_list = { name = bpm_extra_ideologies target = scope:ideology }
+	}
+}

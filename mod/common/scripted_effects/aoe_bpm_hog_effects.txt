@@ -456,6 +456,12 @@ add_acting_hog_modifier = {
 	}
 	else_if = {
 		limit = {
+			scope:acting_hog_scope ?= { interest_group ?= { is_interest_group_type = ig_lesser_nobility } }
+		}
+		add_modifier = { name = modifier_acting_hog_lesser_nobility }
+	}
+	else_if = {
+		limit = {
 			scope:acting_hog_scope ?= { interest_group ?= { is_interest_group_type = ig_devout } }
 		}
 		add_modifier = { name = modifier_acting_hog_devout }
@@ -515,6 +521,7 @@ aoe_bpm_remove_modifier_if_present = {
 bpm_remove_acting_hog_modifier = {
 	aoe_bpm_remove_modifier_if_present = { MODIFIER = modifier_acting_hog }
 	aoe_bpm_remove_modifier_if_present = { MODIFIER = modifier_acting_hog_landowners }
+	aoe_bpm_remove_modifier_if_present = { MODIFIER = modifier_acting_hog_lesser_nobility }
 	aoe_bpm_remove_modifier_if_present = { MODIFIER = modifier_acting_hog_devout }
 	aoe_bpm_remove_modifier_if_present = { MODIFIER = modifier_acting_hog_petty_bourgeoisie }
 	aoe_bpm_remove_modifier_if_present = { MODIFIER = modifier_acting_hog_industrialists }

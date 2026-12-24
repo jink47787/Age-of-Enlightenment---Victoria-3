@@ -10,7 +10,7 @@
 	c:ACH ?= {
 		create_character = {
 			ruler = yes
-			interest_group = ig_petty_bourgeoisie
+			interest_group = ig_industrialists
 			ideology = ideology_moderate
 			traits = { reserved }
 		}
@@ -678,7 +678,7 @@
 	c:FRM ?= {
 		create_character = {
 			ruler = yes
-			interest_group = ig_petty_bourgeoisie
+			interest_group = ig_industrialists
 			ideology = ideology_moderate
 			traits = { tactful }
 		}
@@ -2165,7 +2165,7 @@
 			historical = yes
 			ruler = yes
 			birth_date = 1626.1.1
-			interest_group = ig_petty_bourgeoisie
+			interest_group = ig_industrialists
 			ideology = ideology_moderate
 			traits = { tactful }
 		}

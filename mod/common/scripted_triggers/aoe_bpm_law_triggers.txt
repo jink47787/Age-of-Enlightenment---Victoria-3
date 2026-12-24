@@ -120,6 +120,7 @@ aoe_bpm_ig_is_upper_class = {
 	OR = {
 		is_interest_group_type = ig_industrialists
 		is_interest_group_type = ig_landowners
+		is_interest_group_type = ig_lesser_nobility
 	}
 }
 
@@ -139,6 +140,57 @@ aoe_bpm_ig_wants_building_contracts = {
 		is_interest_group_type = ig_petty_bourgeoisie
 		is_interest_group_type = ig_trade_unions
 		is_interest_group_type = ig_devout
+	}
+}
+
+# Home Affairs can be cut, and the group wants that: trade unions and groups led by radicals or socialists (BPM's list), unless the
+# law is Courts & Sovereign Councils or the country is a Council Republic, and any group that dislikes the Internal Security law.
+aoe_bpm_ig_wants_less_home_affairs = {
+	owner = {
+		institution_investment_level = { institution = institution_home_affairs value > 1 }
+	}
+	OR = {
+		AND = {
+			owner = {
+				NOR = {
+					has_law = law_type:law_courts_and_sovereign_councils
+					has_law = law_type:law_council_republic
+				}
+			}
+			OR = {
+				is_interest_group_type = ig_trade_unions
+				leader ?= {
+					OR = {
+						has_ideology = ideology:ideology_radical
+						has_ideology = ideology:ideology_state_socialist
+						has_ideology = ideology:ideology_communist_leader
+						has_ideology = ideology:ideology_vanguardist
+						has_ideology = ideology:ideology_anarchist
+					}
+				}
+			}
+		}
+		aoe_bpm_ig_dislikes_internal_security_law = yes
+	}
+}
+
+aoe_bpm_ig_dislikes_internal_security_law = {
+	save_temporary_scope_as = aoe_bpm_security_ig
+	owner = {
+		any_active_law = {
+			type = {
+				save_temporary_scope_as = aoe_bpm_security_law_type
+			}
+			scope:aoe_bpm_security_law_type = {
+				is_same_law_group_as = law_type:law_national_guard
+			}
+			scope:aoe_bpm_security_ig = {
+				law_stance = {
+					law = scope:aoe_bpm_security_law_type
+					value < neutral
+				}
+			}
+		}
 	}
 }
 

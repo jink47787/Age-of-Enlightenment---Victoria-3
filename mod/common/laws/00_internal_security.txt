@@ -17,6 +17,7 @@ law_no_home_affairs = {
 
 	modifier = {
 		interest_group_ig_landowners_pol_str_mult = 0.25
+		interest_group_ig_lesser_nobility_pol_str_mult = 0.25
 		state_bureaucracy_population_base_cost_factor_mult = -0.33
 		country_bpm_auth_state_capacity_loss_from_radicals_add = 0.25
 	}
@@ -54,7 +55,7 @@ law_courts_and_sovereign_councils = {
 		country_authority_mult = -0.05	# a percentage, so it can never push authority below zero
 		country_revolution_progress_mult = 0.05
 		country_secession_progress_mult = 0.05
-		interest_group_ig_petty_bourgeoisie_pol_str_mult = 0.025
+		interest_group_ig_intelligentsia_pol_str_mult = 0.025
 	}
 
 	ai_enact_weight_modifier = { #Petitions
@@ -151,7 +152,7 @@ law_national_guard = {
 
 	institution = institution_home_affairs
 	institution_modifier = {
-		interest_group_ig_petty_bourgeoisie_pol_str_mult = 0.05
+		interest_group_ig_intelligentsia_pol_str_mult = 0.05
 		state_conscription_rate_add = 0.003
 		political_movement_radicalism_add = -0.03
 		state_harvest_condition_flood_impact_mult = -0.05

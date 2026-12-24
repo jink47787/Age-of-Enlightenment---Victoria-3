@@ -58,6 +58,7 @@
  # ACTING HEAD OF GOVERNMENT
  modifier_acting_hog:0 "Acting Head of Government"
  modifier_acting_hog_landowners:0 "$modifier_acting_hog$"
+ modifier_acting_hog_lesser_nobility:0 "$modifier_acting_hog$"
  modifier_acting_hog_devout:0 "$modifier_acting_hog$"
  modifier_acting_hog_petty_bourgeoisie:0 "$modifier_acting_hog$"
  modifier_acting_hog_industrialists:0 "$modifier_acting_hog$"

@@ -35,7 +35,7 @@ bpm_state_capacity_target = {
 	}
 
 	# UNHAPPY INTEREST GROUPS (which ones matter depends on the laws)
-	if = {
+	if = { # Greater and Lesser Nobility, half each
 		limit = {
 			modifier:country_bpm_auth_state_capacity_loss_from_aristocrat_ig > 0
 			ig:ig_landowners ?= { ig_approval <= unhappy }
@@ -43,6 +43,18 @@ bpm_state_capacity_target = {
 		subtract = {
 			desc = "bpm_state_capacity_target_from_aristocrat_unhappy"
 			value = modifier:country_bpm_auth_state_capacity_loss_from_aristocrat_ig
+			divide = 2
+		}
+	}
+	if = {
+		limit = {
+			modifier:country_bpm_auth_state_capacity_loss_from_aristocrat_ig > 0
+			ig:ig_lesser_nobility ?= { ig_approval <= unhappy }
+		}
+		subtract = {
+			desc = "bpm_state_capacity_target_from_lesser_nobility_unhappy"
+			value = modifier:country_bpm_auth_state_capacity_loss_from_aristocrat_ig
+			divide = 2
 		}
 	}
 	if = {

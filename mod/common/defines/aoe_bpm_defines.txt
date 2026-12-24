@@ -1,6 +1,8 @@
 ﻿# Defines for the AoE port of Better Politics Mod 3.0 (common/defines/BPM_defines.txt).
 
 NPolitics = {
+	MARGINAL_IG_THRESHOLD = 0.02					# An interest group needs more Clout than this to count in politics (vanilla 0.05)
+	MARGINAL_IG_CUTOFF = 0.015						# and stops counting when it drops below this (vanilla 0.04)
 	IG_SUPPRESSION_COST = 300						# The amount of AUT it costs to Suppress a movement (vanilla 200)
 	MOVEMENT_RADICALISM_FROM_SUPPRESSION = 0.25		# Suppressed movements become this much more radical (vanilla 0)
 	MOVEMENT_RADICALISM_FROM_BOLSTERING = -0.1		# Bolstered movements become this much less radical (vanilla 0)

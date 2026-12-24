@@ -32,8 +32,8 @@
  aoe_bpm_edict_prepare_rigidity_tt:0 "[concept_bpm_political_stability] is at most #v 66#!"
 
  # Support
- bpm_negotiation_decree_support:0 "#v Support:#! [GetPlayer.MakeScope.ScriptValue('bpm_codification_decree_support')|+=0], [GetPlayer.MakeScope.ScriptValue('aoe_bpm_edict_success_chance')|v%0] chance of success"
- bpm_codification_decree_support_sv_tt:0 "#header Support for the Edict: [GetPlayer.MakeScope.ScriptValue('bpm_codification_decree_support')|+=0]#!\n[GetPlayer.MakeScope.GetScriptValueDesc('bpm_codification_decree_support')]\n\nChance of success: [GetPlayer.MakeScope.ScriptValue('aoe_bpm_edict_success_chance')|v%0]"
+ bpm_negotiation_decree_support:0 "#v Support:#! [GetPlayer.MakeScope.ScriptValue('bpm_codification_decree_support')|+=1], [GetPlayer.MakeScope.ScriptValue('aoe_bpm_edict_success_chance')|v%0] chance of success"
+ bpm_codification_decree_support_sv_tt:0 "#header Support for the Edict: [GetPlayer.MakeScope.ScriptValue('bpm_codification_decree_support')|+=1]#!\n[GetPlayer.MakeScope.GetScriptValueDesc('bpm_codification_decree_support')]\n\nChance of success: [GetPlayer.MakeScope.ScriptValue('aoe_bpm_edict_success_chance')|v%0]"
  aoe_bpm_edict_support_replaces_law:0 "Replaces a #v Law#!"
  aoe_bpm_edict_support_replaces_constitutional:0 "Replaces a #v Constitutional#! law"
  aoe_bpm_edict_support_advisory_body:0 "From [GetLawType('law_advisory_body').GetName]"
@@ -44,6 +44,7 @@
  aoe_bpm_edict_support_local_government:0 "From [GetPlayer.GetActiveLawFromGroup('lawgroup_local_government').GetName]"
  aoe_bpm_edict_support_armed_forces:0 "From the [GetInterestGroupVariant('ig_armed_forces',GetPlayer).GetNameWithCountryVariant], who enforce it"
  aoe_bpm_edict_support_noble_officials:0 "From the [GetInterestGroupVariant('ig_landowners',GetPlayer).GetNameWithCountryVariant], who hold the offices"
+ aoe_bpm_edict_support_lesser_noble_officials:0 "From the [GetInterestGroupVariant('ig_lesser_nobility',GetPlayer).GetNameWithCountryVariant], who hold the offices"
  aoe_bpm_edict_support_common_officials:0 "From the [GetInterestGroupVariant('ig_petty_bourgeoisie',GetPlayer).GetNameWithCountryVariant], who hold the offices"
  aoe_bpm_edict_support_loyal_officials:0 "From loyal officials"
  aoe_bpm_edict_support_negotiation:0 "From [Concept('concept_interest_group', 'Interest Groups')] won over"
@@ -68,7 +69,7 @@
 
  # Event: an edict to sign
  aoe_bpm_edict.1.t:0 "An Edict to Sign"
- aoe_bpm_edict.1.d:0 "An [concept_bpm_edict] has been laid before the [GetPlayer.GetCustom('bpm_law_voting_final_phase_vetoer')]. It would replace [SCOPE.sLaw('aoe_bpm_edict_replaced_law').GetName] with [SCOPE.sLaw('aoe_bpm_edict_new_law').GetName], and nobody would vote on it.\n\n#v Support:#! [GetPlayer.MakeScope.ScriptValue('bpm_codification_decree_support')|+=0]\n[GetPlayer.MakeScope.GetScriptValueDesc('bpm_codification_decree_support')]\n\n#v Chance of success:#! [GetPlayer.MakeScope.ScriptValue('aoe_bpm_edict_success_chance')|v%0]"
+ aoe_bpm_edict.1.d:0 "An [concept_bpm_edict] has been laid before the [GetPlayer.GetCustom('bpm_law_voting_final_phase_vetoer')]. It would replace [SCOPE.sLaw('aoe_bpm_edict_replaced_law').GetName] with [SCOPE.sLaw('aoe_bpm_edict_new_law').GetName], and nobody would vote on it.\n\n#v Support:#! [GetPlayer.MakeScope.ScriptValue('bpm_codification_decree_support')|+=1]\n[GetPlayer.MakeScope.GetScriptValueDesc('bpm_codification_decree_support')]\n\n#v Chance of success:#! [GetPlayer.MakeScope.ScriptValue('aoe_bpm_edict_success_chance')|v%0]"
  aoe_bpm_edict.1.f:0 "The secretary laid the parchment on the desk and held out a pen.\n\n“It wants only a signature,” the secretary said. “Whether it will be obeyed is another matter.”"
  aoe_bpm_edict.1.a:0 "Sign it now."
  aoe_bpm_edict.1.b:0 "Let us win some support first."
