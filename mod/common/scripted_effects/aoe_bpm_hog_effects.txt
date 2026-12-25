@@ -502,6 +502,36 @@ add_acting_hog_modifier = {
 		}
 		add_modifier = { name = modifier_acting_hog_rural_folk }
 	}
+	else_if = {
+		limit = {
+			scope:acting_hog_scope ?= { interest_group ?= { is_interest_group_type = ig_absolutists } }
+		}
+		add_modifier = { name = modifier_acting_hog_absolutists }
+	}
+	else_if = {
+		limit = {
+			scope:acting_hog_scope ?= { interest_group ?= { is_interest_group_type = ig_traditionalists } }
+		}
+		add_modifier = { name = modifier_acting_hog_traditionalists }
+	}
+	else_if = {
+		limit = {
+			scope:acting_hog_scope ?= { interest_group ?= { is_interest_group_type = ig_constitutionalists } }
+		}
+		add_modifier = { name = modifier_acting_hog_constitutionalists }
+	}
+	else_if = {
+		limit = {
+			scope:acting_hog_scope ?= { interest_group ?= { is_interest_group_type = ig_reformers } }
+		}
+		add_modifier = { name = modifier_acting_hog_reformers }
+	}
+	else_if = {
+		limit = {
+			scope:acting_hog_scope ?= { interest_group ?= { is_interest_group_type = ig_radicals } }
+		}
+		add_modifier = { name = modifier_acting_hog_radicals }
+	}
 	else = {
 		add_modifier = { name = modifier_acting_hog }
 	}
@@ -529,4 +559,9 @@ bpm_remove_acting_hog_modifier = {
 	aoe_bpm_remove_modifier_if_present = { MODIFIER = modifier_acting_hog_intelligentsia }
 	aoe_bpm_remove_modifier_if_present = { MODIFIER = modifier_acting_hog_armed_forces }
 	aoe_bpm_remove_modifier_if_present = { MODIFIER = modifier_acting_hog_rural_folk }
+	aoe_bpm_remove_modifier_if_present = { MODIFIER = modifier_acting_hog_absolutists }
+	aoe_bpm_remove_modifier_if_present = { MODIFIER = modifier_acting_hog_traditionalists }
+	aoe_bpm_remove_modifier_if_present = { MODIFIER = modifier_acting_hog_constitutionalists }
+	aoe_bpm_remove_modifier_if_present = { MODIFIER = modifier_acting_hog_reformers }
+	aoe_bpm_remove_modifier_if_present = { MODIFIER = modifier_acting_hog_radicals }
 }

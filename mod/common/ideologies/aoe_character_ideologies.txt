@@ -4,7 +4,7 @@
 # Weights follow vanilla: base value, a bonus for the main IG, +12 per law group with a strongly disapproved law in force,
 # -8 per law group with a strongly approved law in force.
 
-ideology_aoe_parliamentarian = { # Parliamentarian; IGs: Landowners, Lesser Nobility, Industrialists, Intelligentsia, Petite Bourgeoisie
+ideology_aoe_parliamentarian = { # Parliamentarian; IGs: Landowners, Lesser Nobility, Industrialists, Intelligentsia, Petite Bourgeoisie, Constitutionalists
 	icon = "gfx/interface/icons/ideology_icons/ideology_leader/aoe_parliamentarian.dds"
 
 	character_ideology = yes
@@ -45,6 +45,7 @@ ideology_aoe_parliamentarian = { # Parliamentarian; IGs: Landowners, Lesser Nobi
 			is_interest_group_type = ig_industrialists
 			is_interest_group_type = ig_intelligentsia
 			is_interest_group_type = ig_petty_bourgeoisie
+			is_interest_group_type = ig_constitutionalists
 		}
 	}
 
@@ -66,6 +67,7 @@ ideology_aoe_parliamentarian = { # Parliamentarian; IGs: Landowners, Lesser Nobi
 				is_interest_group_type = ig_industrialists
 				is_interest_group_type = ig_intelligentsia
 				is_interest_group_type = ig_petty_bourgeoisie
+				is_interest_group_type = ig_constitutionalists
 			}
 		}
 	}
@@ -262,7 +264,7 @@ ideology_aoe_parliamentarian = { # Parliamentarian; IGs: Landowners, Lesser Nobi
 	}
 }
 
-ideology_aoe_cameralist = { # Cameralist; IGs: Intelligentsia, Petite Bourgeoisie, Industrialists, Landowners
+ideology_aoe_cameralist = { # Cameralist; IGs: Intelligentsia, Petite Bourgeoisie, Industrialists, Landowners, Absolutists, Reformers
 	icon = "gfx/interface/icons/ideology_icons/ideology_leader/aoe_cameralist.dds"
 
 	character_ideology = yes
@@ -309,6 +311,8 @@ ideology_aoe_cameralist = { # Cameralist; IGs: Intelligentsia, Petite Bourgeoisi
 			is_interest_group_type = ig_petty_bourgeoisie
 			is_interest_group_type = ig_industrialists
 			is_interest_group_type = ig_landowners
+			is_interest_group_type = ig_absolutists
+			is_interest_group_type = ig_reformers
 		}
 	}
 
@@ -330,6 +334,8 @@ ideology_aoe_cameralist = { # Cameralist; IGs: Intelligentsia, Petite Bourgeoisi
 				is_interest_group_type = ig_petty_bourgeoisie
 				is_interest_group_type = ig_industrialists
 				is_interest_group_type = ig_landowners
+				is_interest_group_type = ig_absolutists
+				is_interest_group_type = ig_reformers
 			}
 		}
 	}
@@ -484,7 +490,7 @@ ideology_aoe_cameralist = { # Cameralist; IGs: Intelligentsia, Petite Bourgeoisi
 	}
 }
 
-ideology_aoe_physiocrat = { # Physiocrat; IGs: Landowners, Lesser Nobility, Intelligentsia
+ideology_aoe_physiocrat = { # Physiocrat; IGs: Landowners, Lesser Nobility, Intelligentsia, Reformers
 	icon = "gfx/interface/icons/ideology_icons/ideology_leader/aoe_physiocrat.dds"
 
 	character_ideology = yes
@@ -530,6 +536,7 @@ ideology_aoe_physiocrat = { # Physiocrat; IGs: Landowners, Lesser Nobility, Inte
 			is_interest_group_type = ig_landowners
 			is_interest_group_type = ig_lesser_nobility
 			is_interest_group_type = ig_intelligentsia
+			is_interest_group_type = ig_reformers
 		}
 	}
 
@@ -549,6 +556,7 @@ ideology_aoe_physiocrat = { # Physiocrat; IGs: Landowners, Lesser Nobility, Inte
 				is_interest_group_type = ig_landowners
 				is_interest_group_type = ig_lesser_nobility
 				is_interest_group_type = ig_intelligentsia
+				is_interest_group_type = ig_reformers
 			}
 		}
 	}
@@ -772,7 +780,7 @@ ideology_aoe_physiocrat = { # Physiocrat; IGs: Landowners, Lesser Nobility, Inte
 	}
 }
 
-ideology_aoe_mercantilist = { # Mercantilist; IGs: Industrialists, Intelligentsia
+ideology_aoe_mercantilist = { # Mercantilist; IGs: Industrialists, Intelligentsia, Absolutists, Constitutionalists
 	icon = "gfx/interface/icons/ideology_icons/ideology_leader/aoe_mercantilist.dds"
 
 	character_ideology = yes
@@ -813,6 +821,8 @@ ideology_aoe_mercantilist = { # Mercantilist; IGs: Industrialists, Intelligentsi
 		OR = {
 			is_interest_group_type = ig_industrialists
 			is_interest_group_type = ig_intelligentsia
+			is_interest_group_type = ig_absolutists
+			is_interest_group_type = ig_constitutionalists
 		}
 	}
 
@@ -831,6 +841,8 @@ ideology_aoe_mercantilist = { # Mercantilist; IGs: Industrialists, Intelligentsi
 			OR = {
 				is_interest_group_type = ig_industrialists
 				is_interest_group_type = ig_intelligentsia
+				is_interest_group_type = ig_absolutists
+				is_interest_group_type = ig_constitutionalists
 			}
 		}
 	}
@@ -985,7 +997,7 @@ ideology_aoe_mercantilist = { # Mercantilist; IGs: Industrialists, Intelligentsi
 	}
 }
 
-ideology_aoe_devout_revivalist = { # Devout Revivalist; IGs: Devout, Rural Folk, Petite Bourgeoisie
+ideology_aoe_devout_revivalist = { # Devout Revivalist; IGs: Devout, Rural Folk, Petite Bourgeoisie, Traditionalists
 	icon = "gfx/interface/icons/ideology_icons/ideology_leader/aoe_devout_revivalist.dds"
 
 	character_ideology = yes
@@ -1023,6 +1035,7 @@ ideology_aoe_devout_revivalist = { # Devout Revivalist; IGs: Devout, Rural Folk,
 			is_interest_group_type = ig_devout
 			is_interest_group_type = ig_rural_folk
 			is_interest_group_type = ig_petty_bourgeoisie
+			is_interest_group_type = ig_traditionalists
 		}
 	}
 
@@ -1041,6 +1054,7 @@ ideology_aoe_devout_revivalist = { # Devout Revivalist; IGs: Devout, Rural Folk,
 				is_interest_group_type = ig_devout
 				is_interest_group_type = ig_rural_folk
 				is_interest_group_type = ig_petty_bourgeoisie
+				is_interest_group_type = ig_traditionalists
 			}
 		}
 	}
@@ -1174,7 +1188,7 @@ ideology_aoe_devout_revivalist = { # Devout Revivalist; IGs: Devout, Rural Folk,
 	}
 }
 
-ideology_aoe_patrician = { # Patrician; IGs: Industrialists, Intelligentsia, Landowners
+ideology_aoe_patrician = { # Patrician; IGs: Industrialists, Intelligentsia, Landowners, Constitutionalists
 	icon = "gfx/interface/icons/ideology_icons/ideology_leader/aoe_patrician.dds"
 
 	character_ideology = yes
@@ -1216,6 +1230,7 @@ ideology_aoe_patrician = { # Patrician; IGs: Industrialists, Intelligentsia, Lan
 			is_interest_group_type = ig_industrialists
 			is_interest_group_type = ig_intelligentsia
 			is_interest_group_type = ig_landowners
+			is_interest_group_type = ig_constitutionalists
 		}
 	}
 
@@ -1235,6 +1250,7 @@ ideology_aoe_patrician = { # Patrician; IGs: Industrialists, Intelligentsia, Lan
 				is_interest_group_type = ig_industrialists
 				is_interest_group_type = ig_intelligentsia
 				is_interest_group_type = ig_landowners
+				is_interest_group_type = ig_constitutionalists
 			}
 		}
 	}
@@ -1719,7 +1735,7 @@ ideology_aoe_sarmatian_traditionalist = { # Sarmatian Traditionalist; IGs: Lando
 	}
 }
 
-ideology_aoe_cabinet_statesman = { # Cabinet Statesman; IGs: Landowners, Lesser Nobility, Armed Forces, Intelligentsia, Petite Bourgeoisie
+ideology_aoe_cabinet_statesman = { # Cabinet Statesman; IGs: Landowners, Lesser Nobility, Armed Forces, Intelligentsia, Petite Bourgeoisie, Absolutists, Constitutionalists
 	icon = "gfx/interface/icons/ideology_icons/ideology_leader/aoe_cabinet_statesman.dds"
 
 	character_ideology = yes
@@ -1752,6 +1768,8 @@ ideology_aoe_cabinet_statesman = { # Cabinet Statesman; IGs: Landowners, Lesser 
 			is_interest_group_type = ig_armed_forces
 			is_interest_group_type = ig_intelligentsia
 			is_interest_group_type = ig_petty_bourgeoisie
+			is_interest_group_type = ig_absolutists
+			is_interest_group_type = ig_constitutionalists
 		}
 	}
 
@@ -1772,6 +1790,8 @@ ideology_aoe_cabinet_statesman = { # Cabinet Statesman; IGs: Landowners, Lesser 
 				is_interest_group_type = ig_armed_forces
 				is_interest_group_type = ig_intelligentsia
 				is_interest_group_type = ig_petty_bourgeoisie
+				is_interest_group_type = ig_absolutists
+				is_interest_group_type = ig_constitutionalists
 			}
 		}
 	}
@@ -1884,7 +1904,7 @@ ideology_aoe_cabinet_statesman = { # Cabinet Statesman; IGs: Landowners, Lesser 
 	}
 }
 
-ideology_aoe_philosophe = { # Philosophe; IGs: Intelligentsia, Industrialists
+ideology_aoe_philosophe = { # Philosophe; IGs: Intelligentsia, Industrialists, Reformers, Radicals
 	icon = "gfx/interface/icons/ideology_icons/ideology_leader/aoe_philosophe.dds"
 
 	character_ideology = yes
@@ -1922,6 +1942,8 @@ ideology_aoe_philosophe = { # Philosophe; IGs: Intelligentsia, Industrialists
 		OR = {
 			is_interest_group_type = ig_intelligentsia
 			is_interest_group_type = ig_industrialists
+			is_interest_group_type = ig_reformers
+			is_interest_group_type = ig_radicals
 		}
 	}
 
@@ -1940,6 +1962,8 @@ ideology_aoe_philosophe = { # Philosophe; IGs: Intelligentsia, Industrialists
 			OR = {
 				is_interest_group_type = ig_intelligentsia
 				is_interest_group_type = ig_industrialists
+				is_interest_group_type = ig_reformers
+				is_interest_group_type = ig_radicals
 			}
 		}
 	}
@@ -2148,7 +2172,7 @@ ideology_aoe_philosophe = { # Philosophe; IGs: Intelligentsia, Industrialists
 	}
 }
 
-ideology_aoe_regalist = { # Regalist; IGs: Landowners, Lesser Nobility, Intelligentsia, Petite Bourgeoisie, Devout
+ideology_aoe_regalist = { # Regalist; IGs: Landowners, Lesser Nobility, Intelligentsia, Petite Bourgeoisie, Devout, Absolutists, Traditionalists
 	icon = "gfx/interface/icons/ideology_icons/ideology_leader/aoe_regalist.dds"
 
 	character_ideology = yes
@@ -2189,6 +2213,8 @@ ideology_aoe_regalist = { # Regalist; IGs: Landowners, Lesser Nobility, Intellig
 			is_interest_group_type = ig_intelligentsia
 			is_interest_group_type = ig_petty_bourgeoisie
 			is_interest_group_type = ig_devout
+			is_interest_group_type = ig_absolutists
+			is_interest_group_type = ig_traditionalists
 		}
 	}
 
@@ -2209,6 +2235,8 @@ ideology_aoe_regalist = { # Regalist; IGs: Landowners, Lesser Nobility, Intellig
 				is_interest_group_type = ig_intelligentsia
 				is_interest_group_type = ig_petty_bourgeoisie
 				is_interest_group_type = ig_devout
+				is_interest_group_type = ig_absolutists
+				is_interest_group_type = ig_traditionalists
 			}
 		}
 	}

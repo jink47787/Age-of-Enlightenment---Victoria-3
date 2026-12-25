@@ -24,3 +24,15 @@ bpm_ideology_visibility_gui_temporary = {
 		is_target_in_global_variable_list = { name = bpm_extra_ideologies target = scope:ideology }
 	}
 }
+
+# The Marginalized heading of the interest group list. Groups without any followers have no card there, so they do not count.
+aoe_bpm_marginal_groups_gui = {
+	scope = country
+
+	is_shown = {
+		any_interest_group = {
+			ig_counts_as_marginal = yes
+			ig_clout >= 0.001
+		}
+	}
+}

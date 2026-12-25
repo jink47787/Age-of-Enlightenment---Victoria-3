@@ -38,7 +38,7 @@
 		effect_starting_politics_merchant_republic = yes
 		effect_starting_economy_traditional = yes
 		effect_starting_church_state_church = yes
-		activate_law = law_type:law_parliamentary_republic
+		activate_law = law_type:law_presidential_republic
 		activate_law = law_type:law_landed_voting
 		activate_law = law_type:law_slavery_banned
 		activate_law = law_type:law_light_mercantilism
@@ -221,6 +221,7 @@
 		effect_starting_politics_merchant_republic = yes
 		effect_starting_economy_traditional = yes
 		effect_starting_church_state_church = yes
+		activate_law = law_type:law_unified_executive
 		activate_law = law_type:law_slavery_banned
 		activate_law = law_type:law_light_mercantilism
 		activate_law = law_type:law_supreme_legislature
@@ -771,7 +772,7 @@
 		effect_starting_politics_merchant_republic = yes
 		effect_starting_economy_traditional = yes
 		effect_starting_church_independent_church = yes
-		activate_law = law_type:law_parliamentary_republic
+		activate_law = law_type:law_presidential_republic
 		activate_law = law_type:law_landed_voting
 		activate_law = law_type:law_slavery_banned
 		activate_law = law_type:law_light_mercantilism
@@ -827,7 +828,7 @@
 		effect_starting_politics_merchant_republic = yes
 		effect_starting_economy_traditional = yes
 		effect_starting_church_state_church = yes
-		activate_law = law_type:law_parliamentary_republic
+		activate_law = law_type:law_presidential_republic
 		activate_law = law_type:law_landed_voting
 		activate_law = law_type:law_slavery_banned
 		activate_law = law_type:law_light_mercantilism
@@ -931,7 +932,7 @@
 		effect_starting_politics_merchant_republic = yes
 		effect_starting_economy_proto_capitalist = yes
 		effect_starting_church_state_church = yes
-		activate_law = law_type:law_parliamentary_republic
+		activate_law = law_type:law_presidential_republic
 		activate_law = law_type:law_landed_voting
 		activate_law = law_type:law_slavery_banned
 		activate_law = law_type:law_light_mercantilism
@@ -1005,7 +1006,7 @@
 		effect_starting_politics_merchant_republic = yes
 		effect_starting_economy_proto_capitalist = yes
 		effect_starting_church_independent_church = yes
-		activate_law = law_type:law_parliamentary_republic
+		activate_law = law_type:law_presidential_republic
 		activate_law = law_type:law_wealth_voting
 		activate_law = law_type:law_slavery_banned
 		activate_law = law_type:law_light_mercantilism
@@ -1111,7 +1112,7 @@
 		effect_starting_politics_merchant_republic = yes
 		effect_starting_economy_proto_capitalist = yes
 		effect_starting_church_state_church = yes
-		activate_law = law_type:law_parliamentary_republic
+		activate_law = law_type:law_presidential_republic
 		activate_law = law_type:law_landed_voting
 		activate_law = law_type:law_slavery_banned
 		activate_law = law_type:law_light_mercantilism
@@ -1690,7 +1691,7 @@
 		effect_starting_politics_merchant_republic = yes
 		effect_starting_economy_traditional = yes
 		effect_starting_church_state_church = yes
-		activate_law = law_type:law_parliamentary_republic
+		activate_law = law_type:law_presidential_republic
 		activate_law = law_type:law_landed_voting
 		activate_law = law_type:law_slavery_banned
 		activate_law = law_type:law_light_mercantilism
@@ -1701,7 +1702,7 @@
 		effect_starting_politics_merchant_republic = yes
 		effect_starting_economy_traditional = yes
 		effect_starting_church_independent_church = yes
-		activate_law = law_type:law_parliamentary_republic
+		activate_law = law_type:law_presidential_republic
 		activate_law = law_type:law_oligarchy
 		activate_law = law_type:law_slavery_banned
 		activate_law = law_type:law_light_mercantilism
@@ -2704,6 +2705,7 @@
 		effect_starting_politics_merchant_republic = yes
 		effect_starting_economy_traditional = yes
 		effect_starting_church_independent_church = yes
+		activate_law = law_type:law_unified_executive
 		activate_law = law_type:law_slavery_banned
 		activate_law = law_type:law_light_mercantilism
 		activate_law = law_type:law_diet
@@ -3369,7 +3371,7 @@
 		effect_starting_politics_parliamentary = yes
 		effect_starting_economy_free_peasant = yes
 		effect_starting_church_state_church = yes
-		activate_law = law_type:law_parliamentary_republic
+		activate_law = law_type:law_presidential_republic
 		activate_law = law_type:law_wealth_voting
 		activate_law = law_type:law_slavery_banned
 		activate_law = law_type:law_light_mercantilism
@@ -3593,6 +3595,7 @@
 		effect_starting_politics_merchant_republic = yes
 		effect_starting_economy_traditional = yes
 		effect_starting_church_state_church = yes
+		activate_law = law_type:law_unified_executive
 		activate_law = law_type:law_slavery_banned
 		activate_law = law_type:law_light_mercantilism
 		activate_law = law_type:law_supreme_legislature
@@ -3609,7 +3612,7 @@
 		effect_starting_politics_merchant_republic = yes
 		effect_starting_economy_traditional = yes
 		effect_starting_church_independent_church = yes
-		activate_law = law_type:law_parliamentary_republic
+		activate_law = law_type:law_presidential_republic
 		activate_law = law_type:law_landed_voting
 		activate_law = law_type:law_slavery_banned
 		activate_law = law_type:law_light_mercantilism
@@ -3855,7 +3858,7 @@
 		effect_starting_politics_traditional = yes
 		effect_starting_economy_free_peasant = yes
 		effect_starting_church_independent_church = yes
-		activate_law = law_type:law_parliamentary_republic
+		activate_law = law_type:law_presidential_republic
 		activate_law = law_type:law_landed_voting
 		activate_law = law_type:law_slavery_banned
 		activate_law = law_type:law_light_mercantilism

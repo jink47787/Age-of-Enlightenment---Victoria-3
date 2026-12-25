@@ -1,4 +1,4 @@
-﻿# Text icon of the Lesser Nobility (@lesser_nobility!), like those of the other interest groups in gui/texticons.gui of the base game.
+﻿# Text icons of the new interest groups (@lesser_nobility! and so on), like those of the other interest groups in gui/texticons.gui of the base game.
 texticon = {
 	icon = lesser_nobility
 
@@ -6,6 +6,56 @@ texticon = {
 		offset = { 0 7 }
 		fontsize = 22
 		texture = "gfx/interface/icons/ig_icons/lesser_nobility_30.dds"
+	}
+}
+
+texticon = {
+	icon = absolutists
+
+	iconsize = {
+		offset = { 0 7 }
+		fontsize = 22
+		texture = "gfx/interface/icons/ig_icons/absolutists_30.dds"
+	}
+}
+
+texticon = {
+	icon = traditionalists
+
+	iconsize = {
+		offset = { 0 7 }
+		fontsize = 22
+		texture = "gfx/interface/icons/ig_icons/traditionalists_30.dds"
+	}
+}
+
+texticon = {
+	icon = constitutionalists
+
+	iconsize = {
+		offset = { 0 7 }
+		fontsize = 22
+		texture = "gfx/interface/icons/ig_icons/constitutionalists_30.dds"
+	}
+}
+
+texticon = {
+	icon = reformers
+
+	iconsize = {
+		offset = { 0 7 }
+		fontsize = 22
+		texture = "gfx/interface/icons/ig_icons/reformers_30.dds"
+	}
+}
+
+texticon = {
+	icon = radicals
+
+	iconsize = {
+		offset = { 0 7 }
+		fontsize = 22
+		texture = "gfx/interface/icons/ig_icons/radicals_30.dds"
 	}
 }
 

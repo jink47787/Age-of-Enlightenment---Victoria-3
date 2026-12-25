@@ -125,6 +125,11 @@ bpm_has_acting_hog = {
 		has_modifier = modifier_acting_hog_intelligentsia
 		has_modifier = modifier_acting_hog_armed_forces
 		has_modifier = modifier_acting_hog_rural_folk
+		has_modifier = modifier_acting_hog_absolutists
+		has_modifier = modifier_acting_hog_traditionalists
+		has_modifier = modifier_acting_hog_constitutionalists
+		has_modifier = modifier_acting_hog_reformers
+		has_modifier = modifier_acting_hog_radicals
 	}
 }
 

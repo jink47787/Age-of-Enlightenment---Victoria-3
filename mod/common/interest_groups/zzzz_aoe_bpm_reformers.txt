@@ -1,0 +1,486 @@
+﻿# The Reformers, an ideological interest group: enlightened reform from above. In the style of Better Politics Mod 3.0
+# (common/interest_groups/zzzzz_BPM_*.txt): a belief on every topic, and followers from many professions.
+# It has no followers before the country knows Rationalism (aoe_bpm_reformers_exist, common/scripted_triggers/aoe_bpm_ig_triggers.txt).
+# Registered in common/modifier_type_definitions/aoe_bpm_ig_modifier_types.txt, gui/aoe_bpm_ig_texticons.gui and localization/english/aoe_bpm_ig_l_english.yml.
+
+ig_reformers = {
+	color = hsv{ 0.15 0.95 0.95 }
+	texture = "gfx/interface/icons/ig_icons/reformers.dds"
+	layer = "revolution_dynamic_intelligentsia"
+	index = 12
+
+	ideologies = {
+		ideology_gov_limited_monarchist
+		ideology_exe_institutional
+		ideology_dop_rule_of_reason
+		ideology_sta_effective_state
+		ideology_eco_physiocrat
+		ideology_wel_enlightened_schools
+		ideology_cit_merit
+		ideology_rel_enlightened
+		ideology_mil_reformed_army
+		ideology_nob_open_nobility
+		ideology_lan_free_the_serfs
+		ideology_tax_single_tax
+	}
+
+	character_ideologies = {
+		ideology_moderate
+		ideology_reformer
+	}
+
+	enable = {
+		always = yes
+	}
+
+	# Deprecated; use on_enable effect to assign traits instead
+	traits = {
+		ig_trait_farmers_markets
+		ig_trait_avant_garde
+		ig_trait_social_criticism
+	}
+
+	on_enable = {
+		ig:ig_reformers ?= {
+			set_ig_trait = ig_trait:ig_trait_social_criticism
+			set_ig_trait = ig_trait:ig_trait_avant_garde
+			set_ig_trait = ig_trait:ig_trait_farmers_markets
+		}
+	}
+	on_disable = {}
+
+	priority_cultures = {}
+
+	on_character_ig_membership = {}
+
+	pop_potential = {
+		owner ?= { aoe_bpm_reformers_exist = yes }
+		OR = {
+			is_pop_type = aristocrats
+			is_pop_type = clergymen
+			is_pop_type = officers
+			is_pop_type = bureaucrats
+			is_pop_type = capitalists
+			is_pop_type = academics
+			is_pop_type = engineers
+			is_pop_type = clerks
+			is_pop_type = shopkeepers
+			is_pop_type = machinists
+			is_pop_type = farmers
+		}
+	}
+
+	pop_weight = {
+		value = 0
+
+		add = {
+			desc = "POP_ARISTOCRATS"
+			if = {
+				limit = {
+					is_pop_type = aristocrats
+				}
+				value = 40
+			}
+		}
+
+		add = {
+			desc = "POP_CLERGYMEN"
+			if = {
+				limit = {
+					is_pop_type = clergymen
+				}
+				value = 30
+			}
+		}
+
+		add = {
+			desc = "POP_OFFICERS"
+			if = {
+				limit = {
+					is_pop_type = officers
+				}
+				value = 40
+			}
+		}
+
+		add = {
+			desc = "POP_BUREAUCRATS"
+			if = {
+				limit = {
+					is_pop_type = bureaucrats
+				}
+				value = 90
+			}
+		}
+
+		add = {
+			desc = "POP_CAPITALISTS"
+			if = {
+				limit = {
+					is_pop_type = capitalists
+				}
+				value = 60
+			}
+		}
+
+		add = {
+			desc = "POP_ACADEMICS"
+			if = {
+				limit = {
+					is_pop_type = academics
+				}
+				value = 150
+			}
+		}
+
+		add = {
+			desc = "POP_ENGINEERS"
+			if = {
+				limit = {
+					is_pop_type = engineers
+				}
+				value = 90
+			}
+		}
+
+		add = {
+			desc = "POP_CLERKS"
+			if = {
+				limit = {
+					is_pop_type = clerks
+				}
+				value = 50
+			}
+		}
+
+		add = {
+			desc = "POP_SHOPKEEPERS"
+			if = {
+				limit = {
+					is_pop_type = shopkeepers
+				}
+				value = 40
+			}
+		}
+
+		add = {
+			desc = "POP_MACHINISTS"
+			if = {
+				limit = {
+					is_pop_type = machinists
+				}
+				value = 20
+			}
+		}
+
+		add = {
+			desc = "POP_FARMERS"
+			if = {
+				limit = {
+					is_pop_type = farmers
+				}
+				value = 10
+			}
+		}
+
+		multiply = {
+			desc = "AOE_BPM_LITERACY_ATTRACTION"
+			value = literacy_rate
+			multiply = 2
+			max = 1
+		}
+
+		multiply = {
+			desc = "AOE_BPM_RIGIDITY_ATTRACTION"
+			value = aoe_bpm_ig_attraction_unsettled
+		}
+
+		multiply = {
+			desc = "AOE_BPM_RULER_ATTRACTION"
+			value = aoe_bpm_ig_attraction_ruler
+		}
+
+		multiply = {
+			desc = "LEADER_POPULARITY"
+			scope:interest_group ?= {
+				leader ?= {
+					value = popularity
+					multiply = 0.0025
+					add = 1
+					max = 1.25
+					min = 0.75
+				}
+			}
+		}
+		if = {
+			limit = {
+				scope:interest_group ?= {
+					is_in_government = yes
+				}
+			}
+			multiply = {
+				desc = "IN_GOVERNMENT_ATTRACTION"
+				value = 1
+				add = scope:interest_group.modifier:interest_group_in_government_attraction_mult
+				min = 0
+			}
+		}
+
+		if = {
+			limit = {
+				scope:interest_group ?= {
+					is_in_government = yes
+				}
+			}
+			multiply = { # Up to 2x, against 1.25x for the class groups
+				desc = "POP_LOYALISTS"
+				value = pop_loyalist_fraction
+				add = 1
+			}
+		}
+		if = {
+			limit = {
+				scope:interest_group ?= {
+					is_in_government = no
+				}
+			}
+			multiply = { # Up to 2x, against 1.25x for the class groups
+				desc = "POP_RADICALS"
+				value = pop_radical_fraction
+				add = 1
+			}
+		}
+	}
+
+	monarch_weight = {
+		value = 1.0
+		# None from a group without followers
+		if = {
+			limit = {
+				owner = { aoe_bpm_reformers_exist = no }
+			}
+			multiply = {
+				value = 0
+			}
+		}
+		# Monarch is not likely to adopt a marginal IG
+		if = {
+			limit = {
+				ig_counts_as_marginal = yes
+			}
+			multiply = {
+				value = 0.1
+			}
+		}
+		# Monarch is more likely to adopt a Powerful IG
+		if = {
+			limit = {
+				is_powerful = yes
+			}
+			multiply = {
+				value = 2
+			}
+		}
+	}
+
+	agitator_weight = {
+		value = 1.0
+		# None from a group without followers
+		if = {
+			limit = {
+				owner = { aoe_bpm_reformers_exist = no }
+			}
+			multiply = {
+				value = 0
+			}
+		}
+		else_if = {
+			limit = {
+				owner.ig:ig_reformers ?= {
+					ig_counts_as_marginal = yes
+				}
+			}
+			multiply = {
+				value = 0
+			}
+		}
+	}
+
+	commander_weight = {
+		value = 0.5
+		# None from a group without followers
+		if = {
+			limit = {
+				owner = { aoe_bpm_reformers_exist = no }
+			}
+			multiply = {
+				value = 0
+			}
+		}
+		else_if = {
+			limit = {
+				owner.ig:ig_reformers ?= {
+					ig_counts_as_marginal = yes
+				}
+			}
+			multiply = {
+				value = 0
+			}
+		}
+	}
+
+	magnate_weight = {
+		value = 0.25
+		# None from a group without followers
+		if = {
+			limit = {
+				owner = { aoe_bpm_reformers_exist = no }
+			}
+			multiply = {
+				value = 0
+			}
+		}
+		else_if = {
+			limit = {
+				owner.ig:ig_reformers ?= {
+					ig_counts_as_marginal = yes
+				}
+			}
+			multiply = {
+				value = 0
+			}
+		}
+	}
+
+	executive_weight = {
+		value = 0.5
+		# None from a group without followers
+		if = {
+			limit = {
+				owner = { aoe_bpm_reformers_exist = no }
+			}
+			multiply = {
+				value = 0
+			}
+		}
+		else_if = {
+			limit = {
+				owner.ig:ig_reformers ?= {
+					ig_counts_as_marginal = yes
+				}
+			}
+			multiply = {
+				value = 0
+			}
+		}
+
+		# The company owning BIC should not get non-industrialist executives
+		if = {
+			limit = {
+				exists = scope:company
+				exists = c:BIC
+				c:BIC ?= {
+					exists = owning_company
+					owning_company = scope:company
+				}
+			}
+			multiply = {
+				value = 0
+			}
+		}
+	}
+
+	noble_chance = {
+		value = 0.3
+	}
+
+	female_commander_chance = {
+		value = 0.0
+	}
+
+	female_executive_chance = {
+		value = 0.0
+	}
+
+	female_monarch_chance = {
+		value = 0.05
+	}
+
+	female_politician_chance = {
+		value = 0.0
+
+
+		if = {
+			limit = {
+				owner = {
+					has_law_or_variant = law_type:law_womens_suffrage
+				}
+				law_stance = {
+					law = law_type:law_womens_suffrage
+					value >= approve
+				}
+			}
+			add = {
+				value = 0.02
+			}
+		}
+	}
+
+	female_agitator_chance = {
+		value = 0.01
+
+		if = {
+			limit = {
+				owner = {
+					has_law_or_variant = law_type:law_women_own_property
+				}
+
+			}
+			add = {
+				value = 0.01
+			}
+		}
+
+		if = {
+			limit = {
+				owner = {
+					has_law_or_variant = law_type:law_women_in_the_workplace
+				}
+
+			}
+			add = {
+				value = 0.01
+			}
+		}
+
+		if = {
+			limit = {
+				owner = {
+					has_law_or_variant = law_type:law_womens_suffrage
+				}
+
+			}
+			add = {
+				value = 0.01
+			}
+		}
+	}
+
+	# Multiplier applied to the weight for an appropriate commander will be selected from the character pool to lead the IG
+	# root = interest group
+	commander_leader_weight = {
+		value = 0.5
+	}
+
+	# Multiplier applied to the weight for an appropriate magnate will be selected from the character pool to lead the IG
+	# root = interest group
+	magnate_leader_weight = {
+		value = 0.5
+	}
+
+	# Multiplier applied to the weight for an appropriate executive will be selected from the character pool to lead the IG
+	# root = interest group
+	executive_leader_weight = {
+		value = 0.5
+	}
+}

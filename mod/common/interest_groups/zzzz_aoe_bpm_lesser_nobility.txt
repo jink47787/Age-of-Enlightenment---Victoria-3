@@ -47,7 +47,10 @@ ig_lesser_nobility = {
 		}
 		if = { # Junkers
 			limit = {
-				c:PRU ?= this
+				OR = {
+					c:PRU ?= this
+					c:BRA ?= this # becomes Prussia
+				}
 			}
 			ig:ig_lesser_nobility ?= {
 				set_interest_group_name = ig_junkers
@@ -63,7 +66,10 @@ ig_lesser_nobility = {
 		}
 		else_if = { # Landed Gentry
 			limit = {
-				c:GBR ?= this
+				OR = {
+					c:GBR ?= this
+					c:ENG ?= this # becomes Great Britain
+				}
 			}
 			ig:ig_lesser_nobility ?= {
 				set_interest_group_name = ig_landed_gentry

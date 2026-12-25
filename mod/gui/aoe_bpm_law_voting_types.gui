@@ -584,7 +584,7 @@ types aoe_bpm_law_voting_types
 			### MARGINAL IGs
 			section_header_button = {
 				name = "tutorial_highlight_marginalized_title"
-				visible = "[Not(IsDataModelEmpty(AccessPlayer.AccessMarginalInterestGroups))]"
+				visible = "[GetScriptedGui('aoe_bpm_marginal_groups_gui').IsShown(GuiScope.SetRoot(AccessPlayer.MakeScope).End)]"
 
 				blockoverride "layout" {
 					size = { 0 38 }

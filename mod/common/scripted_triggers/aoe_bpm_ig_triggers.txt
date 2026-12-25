@@ -1,4 +1,4 @@
-﻿# The Lesser Nobility can have Traditionalist leaders, like the other groups on the lists of the base game
+﻿# The Lesser Nobility and the ideological groups on the lists of the base game that say which groups can have a leader with an ideology
 # (common/scripted_triggers/00_victoria_scripted_triggers.txt).
 
 REPLACE:ideology_traditionalist_valid_trigger = {
@@ -10,6 +10,7 @@ REPLACE:ideology_traditionalist_valid_trigger = {
 		is_interest_group_type = ig_landowners
 		is_interest_group_type = ig_lesser_nobility
 		is_interest_group_type = ig_devout
+		is_interest_group_type = ig_traditionalists
 	}
 	trigger_if = {
 		limit = {
@@ -35,6 +36,7 @@ REPLACE:ideology_traditionalist_minoritarian_valid_trigger = {
 		is_interest_group_type = ig_landowners
 		is_interest_group_type = ig_lesser_nobility
 		is_interest_group_type = ig_devout
+		is_interest_group_type = ig_traditionalists
 	}
 	trigger_if = {
 		limit = {
@@ -45,4 +47,74 @@ REPLACE:ideology_traditionalist_minoritarian_valid_trigger = {
 			is_interest_group_type = ig_industrialists
 		}
 	}
+}
+
+REPLACE:ideology_royalist_valid_trigger = {
+	OR = {
+		is_interest_group_type = ig_absolutists
+		is_interest_group_type = ig_traditionalists
+		is_interest_group_type = ig_devout
+		is_interest_group_type = ig_rural_folk
+		is_interest_group_type = ig_petty_bourgeoisie
+		is_interest_group_type = ig_armed_forces
+		AND = {
+			is_interest_group_type = ig_intelligentsia
+			NOT = {
+				has_ideology = ideology:ideology_republican
+			}
+		}
+	}
+}
+
+REPLACE:ideology_republican_leader_valid_trigger = {
+	OR = {
+		is_interest_group_type = ig_radicals
+		is_interest_group_type = ig_trade_unions
+		is_interest_group_type = ig_armed_forces
+		is_interest_group_type = ig_petty_bourgeoisie
+		is_interest_group_type = ig_industrialists
+		AND = {
+			is_interest_group_type = ig_intelligentsia
+			NOT = {
+				has_ideology = ideology:ideology_republican
+			}
+		}
+	}
+}
+
+REPLACE:ideology_radical_valid_trigger = {
+	OR = {
+		is_interest_group_type = ig_radicals
+		is_interest_group_type = ig_rural_folk
+		is_interest_group_type = ig_intelligentsia
+		is_interest_group_type = ig_trade_unions
+		is_interest_group_type = ig_petty_bourgeoisie
+		is_interest_group_type = ig_industrialists
+	}
+}
+
+### WHETHER A COUNTRY HAS AN IDEOLOGICAL GROUP - scope: country
+# Their followers and characters depend on these (common/interest_groups/zzzz_aoe_bpm_*.txt).
+
+aoe_bpm_absolutists_exist = {
+	NOT = { is_country_type = decentralized }
+}
+
+aoe_bpm_traditionalists_exist = {
+	NOT = { is_country_type = decentralized }
+}
+
+aoe_bpm_constitutionalists_exist = {
+	NOT = { is_country_type = decentralized }
+	has_technology_researched = democracy
+}
+
+aoe_bpm_reformers_exist = {
+	NOT = { is_country_type = decentralized }
+	has_technology_researched = rationalism
+}
+
+aoe_bpm_radicals_exist = {
+	NOT = { is_country_type = decentralized }
+	has_technology_researched = egalitarianism
 }

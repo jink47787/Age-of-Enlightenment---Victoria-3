@@ -66,6 +66,11 @@
  modifier_acting_hog_intelligentsia:0 "$modifier_acting_hog$"
  modifier_acting_hog_armed_forces:0 "$modifier_acting_hog$"
  modifier_acting_hog_rural_folk:0 "$modifier_acting_hog$"
+ modifier_acting_hog_absolutists:0 "$modifier_acting_hog$"
+ modifier_acting_hog_traditionalists:0 "$modifier_acting_hog$"
+ modifier_acting_hog_constitutionalists:0 "$modifier_acting_hog$"
+ modifier_acting_hog_reformers:0 "$modifier_acting_hog$"
+ modifier_acting_hog_radicals:0 "$modifier_acting_hog$"
 
  hog_regency.1.t:0 "The Child $bpm_hog_title_default_contextless$"
  hog_regency.1.d:0 "The title of $bpm_hog_title_default_contextless$ has passed to [SCOPE.sCharacter('hog_scope').GetFullName], who has yet to reach the age of majority. The task of selecting an Acting $bpm_hog_title_default_contextless$ has fallen to the sitting government."

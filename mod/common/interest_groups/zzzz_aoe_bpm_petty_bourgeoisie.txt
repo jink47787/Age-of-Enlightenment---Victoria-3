@@ -86,7 +86,10 @@ REPLACE:ig_petty_bourgeoisie = {
 			}
 			else_if = {
 				limit = {
-					owner = { c:GBR ?= this }
+					OR = {
+						owner = { c:GBR ?= this }
+						owner = { c:ENG ?= this } # AoE: becomes Great Britain
+					}
 				}
 				set_ig_trait = ig_trait:ig_trait_bah_humbug
 				set_ig_trait = ig_trait:ig_trait_civil_service

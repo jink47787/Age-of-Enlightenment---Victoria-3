@@ -5,21 +5,30 @@
 #   law_answers_to_legislature -> law_ceremonial_monarch      law_no_separate_hog  -> law_unified_executive
 #   law_appointed_by_hos       -> law_head_of_state_appointed  law_appointed_on_advice: same name.
 # Changes from BPM:
-#   - Governments are checked with has_law_or_variant, so AoE's law_colonial_administration (a variant of law_monarchy) is
-#     handled like a monarchy. BPM's "not colonial administration" check for presidential republics is dropped: in AoE that
-#     law is in the same group, so it can never apply.
+#   - AoE's law_colonial_administration is handled like a monarchy. BPM's "not colonial administration" check for presidential
+#     republics is dropped: in AoE that law is in the same group, so it can never apply.
 #   - Voting is checked with aoe_country_has_voting_laws (common/scripted_triggers/aoe_bpm_foundation_triggers.txt).
 #   - Left out: BPM's Tokugawa (law_bakufu) case and its je_bpm_constitutional_restrictions journal entry.
 #   - Left out: BPM's legislative power laws. This runs after common/history/countries, so setting them here would overwrite
 #     the start laws chosen there (law_diet for most countries).
 #   - Monarchies without voting keep a unified executive only if their history gives them one, because Autocracy with a unified
 #     executive counts as absolutist (aoe_absolutist_monarchy). BPM decides this with the romanticism technology.
+#   - Added: a Republic with a Supreme Legislature counts as a parliamentary republic. AoE has only one law for republics
+#     (law_presidential_republic), and Venice, Genoa, Switzerland and most free cities start with it. Augsburg and Ulm have a
+#     Supreme Legislature too, but keep the unified executive that their history gives them.
 #   - Added: governments BPM leaves unset (chiefdom, theocracy, council republic, corporate state, social monarchy) get a
 #     unified executive.
 bpm_setup_foundation_laws = {
 	if = {
 		limit = {
-			has_law_or_variant = law_type:law_parliamentary_republic
+			OR = {
+				has_law_or_variant = law_type:law_parliamentary_republic
+				AND = {
+					has_law_or_variant = law_type:law_presidential_republic
+					has_law_or_variant = law_type:law_supreme_legislature
+					NOT = { has_law = law_type:law_unified_executive }
+				}
+			}
 		}
 		activate_law = law_type:law_ceremonial_monarch
 	}
@@ -31,7 +40,10 @@ bpm_setup_foundation_laws = {
 	}
 	else_if = {
 		limit = {
-			has_law_or_variant = law_type:law_monarchy
+			OR = {
+				has_law_or_variant = law_type:law_monarchy
+				has_law = law_type:law_colonial_administration
+			}
 		}
 		if = {
 			limit = {

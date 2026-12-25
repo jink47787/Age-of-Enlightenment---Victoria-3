@@ -1,0 +1,55 @@
+﻿# What draws Pops to the ideological interest groups (common/interest_groups/zzzz_aoe_bpm_*.txt), besides their profession.
+# Scope: pop, with scope:interest_group. Political Rigidity is the country variable bpm_political_stability (0-100, around 70 at first).
+
+# Absolutists and Traditionalists: from 0.5 without any Political Rigidity to 1.5 at 100
+aoe_bpm_ig_attraction_rigid = {
+	value = 70 # until the variable is set
+	if = {
+		limit = {
+			owner = { has_variable = bpm_political_stability }
+		}
+		value = owner.var:bpm_political_stability
+	}
+	divide = 100
+	add = 0.5
+}
+
+# Constitutionalists, Reformers and Radicals: the other way round
+aoe_bpm_ig_attraction_unsettled = {
+	value = 2
+	subtract = aoe_bpm_ig_attraction_rigid
+}
+
+# The group of the ruler, while nobody votes and Political Rigidity is above 50: 1.6 at 70, 4 at 100.
+# From Better Politics Mod 3.0 (ig_attraction_to_ruler_ideology_from_stability, common/script_values/bpm_ig_attraction_values.txt), without
+# its cases for regents and for a head of government who answers to the legislature.
+aoe_bpm_ig_attraction_ruler = {
+	value = 1
+	if = {
+		limit = {
+			owner = {
+				has_variable = bpm_political_stability
+				var:bpm_political_stability > 50
+				country_has_voting_franchise = no
+				ruler ?= {
+					interest_group ?= scope:interest_group
+				}
+			}
+		}
+		value = owner.var:bpm_political_stability
+		divide = 100
+		if = {
+			limit = {
+				owner = { var:bpm_political_stability > 66 }
+			}
+			add = {
+				value = owner.var:bpm_political_stability
+				divide = 100
+				subtract = 0.66
+				multiply = 3
+			}
+		}
+		multiply = 2
+	}
+	min = 1
+}

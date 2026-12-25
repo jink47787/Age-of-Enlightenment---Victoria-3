@@ -16,11 +16,18 @@ aoe_bpm_reorder_ideologies = {
 		# Government
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_gov_placeholder }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_gov_moderate_monarchist }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_gov_absolute_monarchist }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_gov_throne_and_altar }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_gov_limited_monarchist }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_gov_radical_republican }
 
 		# Executive
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_exe_placeholder }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_exe_institutional }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_exe_noble_counsel }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_exe_answerable_ministers }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_exe_peoples_ministers }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_exe_peoples_executive }
 
 		# Power
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_dop_placeholder }
@@ -30,6 +37,9 @@ aoe_bpm_reorder_ideologies = {
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_dop_state_power }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_dop_moderate_parliamentarian }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_dop_plutocrat }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_dop_royal_power }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_dop_rule_of_reason }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_dop_radical_democrat }
 
 		# State
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_sta_placeholder }
@@ -38,6 +48,8 @@ aoe_bpm_reorder_ideologies = {
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_sta_institutional_state }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_sta_limited_state }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_sta_minimal_state }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_sta_effective_state }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_sta_citizen_state }
 
 		# Economy
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_eco_placeholder }
@@ -47,19 +59,34 @@ aoe_bpm_reorder_ideologies = {
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_eco_estate_economy }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_eco_home_market }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_eco_village_economy }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_eco_cameralist }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_eco_old_customs }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_eco_open_commerce }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_eco_physiocrat }
 
 		# Welfare
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_wel_placeholder }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_wel_religious_welfare }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_wel_public_welfare }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_wel_crown_welfare }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_wel_parish_and_charity }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_wel_enlightened_schools }
 
 		# Citizenship
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_cit_placeholder }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_cit_burgher_culture }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_cit_crown_service }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_cit_order_of_estates }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_cit_merit }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_cit_equal_citizens }
 
 		# Religion
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_rel_placeholder }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_rel_radical_moralist }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_rel_crown_church }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_rel_toleration }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_rel_enlightened }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_rel_radical_secularist }
 
 		# Military
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_mil_placeholder }
@@ -68,17 +95,27 @@ aoe_bpm_reorder_ideologies = {
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_mil_service_nobility }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_mil_plutocratic_militarist }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_mil_antimilitarist }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_mil_blue_water }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_mil_reformed_army }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_mil_citizen_army }
 
 		# Nobility
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_nob_placeholder }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_nob_blood_nobility }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_nob_service_nobility }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_nob_royal_favour }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_nob_open_nobility }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_nob_no_privilege }
 
 		# Land
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_lan_placeholder }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_lan_manorial_estates }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_lan_country_gentry }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_lan_free_peasantry }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_lan_royal_domain }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_lan_secure_property }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_lan_free_the_serfs }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_lan_land_to_the_people }
 
 		# Taxes
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_tax_placeholder }
@@ -88,5 +125,34 @@ aoe_bpm_reorder_ideologies = {
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_tax_merchant }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_tax_village }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_tax_commons }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_tax_old_levies }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_tax_by_consent }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_tax_single_tax }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_tax_equal_tax }
+	}
+}
+
+# Scope: country. The Radicals oppose a Unified Executive under a crown, but strongly support it in a republic.
+# Runs when a law becomes active, at the start of the game and once a month (common/on_actions/aoe_bpm_ig_on_actions.txt).
+aoe_bpm_update_radical_executive = {
+	ig:ig_radicals ?= {
+		if = {
+			limit = {
+				owner = { bpm_country_is_republic = yes }
+				has_ideology = ideology:ideology_exe_peoples_ministers
+			}
+			remove_ideology = ideology_exe_peoples_ministers
+			add_ideology = ideology_exe_peoples_executive
+			aoe_bpm_reorder_ideologies = yes
+		}
+		else_if = {
+			limit = {
+				owner = { bpm_country_is_republic = no }
+				has_ideology = ideology:ideology_exe_peoples_executive
+			}
+			remove_ideology = ideology_exe_peoples_executive
+			add_ideology = ideology_exe_peoples_ministers
+			aoe_bpm_reorder_ideologies = yes
+		}
 	}
 }

@@ -2,7 +2,7 @@
 # Based on common/interest_groups/00_landowners.txt of the base game (1.15). Changed: the beliefs, who can join and how strongly
 # (pop_potential, pop_weight), and a few names in on_enable. The belief swaps in on_enable only move emptied beliefs around,
 # so that the events of the base game find what they expect.
-# Britain and Poland also swap their Power belief there. Junkers, Gentry Assembly and Landed Gentry are names of the Lesser Nobility now.
+# England, Britain and Poland also swap their Power belief there. Junkers, Gentry Assembly and Landed Gentry are names of the Lesser Nobility now.
 
 REPLACE:ig_landowners = {
 	color = hsv{ 0.63 0.40 0.69 }
@@ -69,6 +69,7 @@ REPLACE:ig_landowners = {
 				limit = {
 					OR = {
 						owner = { c:PRU ?= this}
+						owner = { c:BRA ?= this } # AoE: Brandenburg becomes Prussia
 						AND = {
 							owner = { c:NGF ?= this}
 							c:NGF ?= { was_formed_from = PRU }
@@ -146,7 +147,10 @@ REPLACE:ig_landowners = {
 		}
 		else_if = { # Junkers
 			limit = {
-				c:PRU ?= this
+				OR = {
+					c:PRU ?= this
+					c:BRA ?= this # AoE: becomes Prussia
+				}
 			}
 			ig:ig_landowners ?= {
 				remove_ideology = ideology_paternalistic
@@ -183,7 +187,10 @@ REPLACE:ig_landowners = {
 		}
 		else_if = { # Landed Gentry
 			limit = {
-				c:GBR ?= this
+				OR = {
+					c:GBR ?= this
+					c:ENG ?= this # AoE: becomes Great Britain
+				}
 			}
 			ig:ig_landowners ?= {
 				remove_ideology = ideology_paternalistic

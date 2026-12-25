@@ -1,4 +1,4 @@
-﻿# Modifier types of the Lesser Nobility (common/interest_groups/zzzz_aoe_bpm_lesser_nobility.txt), like those of the other interest groups
+﻿# Modifier types of the new interest groups (common/interest_groups/zzzz_aoe_bpm_*.txt), like those of the other interest groups
 # in common/modifier_type_definitions/00_modifier_types.txt of the base game.
 
 interest_group_ig_lesser_nobility_pol_str_mult = {
@@ -19,6 +19,136 @@ interest_group_ig_lesser_nobility_approval_add = {
 }
 
 interest_group_ig_lesser_nobility_pop_attraction_mult = {
+	decimals = 0
+	color = neutral
+	percent = yes
+	game_data = {
+		ai_value = 0
+	}
+}
+
+interest_group_ig_absolutists_pol_str_mult = {
+	decimals = 0
+	color = neutral
+	percent = yes
+	game_data = {
+		ai_value = 0
+	}
+}
+
+interest_group_ig_absolutists_approval_add = {
+	decimals = 0
+	color = good
+	game_data = {
+		ai_value = 0
+	}
+}
+
+interest_group_ig_absolutists_pop_attraction_mult = {
+	decimals = 0
+	color = neutral
+	percent = yes
+	game_data = {
+		ai_value = 0
+	}
+}
+
+interest_group_ig_traditionalists_pol_str_mult = {
+	decimals = 0
+	color = neutral
+	percent = yes
+	game_data = {
+		ai_value = 0
+	}
+}
+
+interest_group_ig_traditionalists_approval_add = {
+	decimals = 0
+	color = good
+	game_data = {
+		ai_value = 0
+	}
+}
+
+interest_group_ig_traditionalists_pop_attraction_mult = {
+	decimals = 0
+	color = neutral
+	percent = yes
+	game_data = {
+		ai_value = 0
+	}
+}
+
+interest_group_ig_constitutionalists_pol_str_mult = {
+	decimals = 0
+	color = neutral
+	percent = yes
+	game_data = {
+		ai_value = 0
+	}
+}
+
+interest_group_ig_constitutionalists_approval_add = {
+	decimals = 0
+	color = good
+	game_data = {
+		ai_value = 0
+	}
+}
+
+interest_group_ig_constitutionalists_pop_attraction_mult = {
+	decimals = 0
+	color = neutral
+	percent = yes
+	game_data = {
+		ai_value = 0
+	}
+}
+
+interest_group_ig_reformers_pol_str_mult = {
+	decimals = 0
+	color = neutral
+	percent = yes
+	game_data = {
+		ai_value = 0
+	}
+}
+
+interest_group_ig_reformers_approval_add = {
+	decimals = 0
+	color = good
+	game_data = {
+		ai_value = 0
+	}
+}
+
+interest_group_ig_reformers_pop_attraction_mult = {
+	decimals = 0
+	color = neutral
+	percent = yes
+	game_data = {
+		ai_value = 0
+	}
+}
+
+interest_group_ig_radicals_pol_str_mult = {
+	decimals = 0
+	color = neutral
+	percent = yes
+	game_data = {
+		ai_value = 0
+	}
+}
+
+interest_group_ig_radicals_approval_add = {
+	decimals = 0
+	color = good
+	game_data = {
+		ai_value = 0
+	}
+}
+
+interest_group_ig_radicals_pop_attraction_mult = {
 	decimals = 0
 	color = neutral
 	percent = yes

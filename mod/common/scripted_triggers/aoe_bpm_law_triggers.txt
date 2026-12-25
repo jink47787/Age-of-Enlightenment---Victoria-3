@@ -143,7 +143,7 @@ aoe_bpm_ig_wants_building_contracts = {
 	}
 }
 
-# Home Affairs can be cut, and the group wants that: trade unions and groups led by radicals or socialists (BPM's list), unless the
+# Home Affairs can be cut, and the group wants that: trade unions, the Radicals and groups led by radicals or socialists (BPM's list), unless the
 # law is Courts & Sovereign Councils or the country is a Council Republic, and any group that dislikes the Internal Security law.
 aoe_bpm_ig_wants_less_home_affairs = {
 	owner = {
@@ -159,6 +159,7 @@ aoe_bpm_ig_wants_less_home_affairs = {
 			}
 			OR = {
 				is_interest_group_type = ig_trade_unions
+				is_interest_group_type = ig_radicals
 				leader ?= {
 					OR = {
 						has_ideology = ideology:ideology_radical

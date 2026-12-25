@@ -69,3 +69,38 @@ modifier_acting_hog_rural_folk = {
 	country_law_enactment_speed_mult = -0.15
 	interest_group_ig_rural_folk_pol_str_mult = 0.25
 }
+
+modifier_acting_hog_absolutists = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	country_legitimacy_base_add = -10
+	country_law_enactment_speed_mult = -0.15
+	interest_group_ig_absolutists_pol_str_mult = 0.25
+}
+
+modifier_acting_hog_traditionalists = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	country_legitimacy_base_add = -10
+	country_law_enactment_speed_mult = -0.15
+	interest_group_ig_traditionalists_pol_str_mult = 0.25
+}
+
+modifier_acting_hog_constitutionalists = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	country_legitimacy_base_add = -10
+	country_law_enactment_speed_mult = -0.15
+	interest_group_ig_constitutionalists_pol_str_mult = 0.25
+}
+
+modifier_acting_hog_reformers = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	country_legitimacy_base_add = -10
+	country_law_enactment_speed_mult = -0.15
+	interest_group_ig_reformers_pol_str_mult = 0.25
+}
+
+modifier_acting_hog_radicals = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	country_legitimacy_base_add = -10
+	country_law_enactment_speed_mult = -0.15
+	interest_group_ig_radicals_pol_str_mult = 0.25
+}

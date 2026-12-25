@@ -292,6 +292,7 @@ bpm_ig_law_support_total_value = {
 						has_law_or_variant = law_type:law_autocracy
 						has_law_or_variant = law_type:law_presidential_republic
 						has_law_or_variant = law_type:law_monarchy
+						has_law = law_type:law_colonial_administration
 					}
 				}
 			}

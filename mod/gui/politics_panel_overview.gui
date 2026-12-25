@@ -1293,7 +1293,9 @@ types politics_panel_types
 									datamodel = "[Country.AccessAllInterestGroups]"
 
 									item = {
-										ig_item_loyalists_and_radicals = {}
+										ig_item_loyalists_and_radicals = {
+											visible = "[GreaterThanOrEqualTo_CFixedPoint(InterestGroup.GetClout, '(CFixedPoint)0.001')]" # groups without followers, such as the Radicals at first
+										}
 									}
 								}
 							}
@@ -2239,10 +2241,16 @@ types politics_panel_types
 										}
 									}
 
-									### IG FILTERS
-									hbox = {
-										margin_top = 15
-										spacing = 5
+									### IG FILTERS (two rows, as there are more groups than in the base game)
+									widget = {
+										size = { 1 15 }
+									}
+
+									fixedgridbox = {
+										addcolumn = 80
+										addrow = 80
+										datamodel_wrap = 7
+										flipdirection = yes
 
 										datamodel = "[AccessPlayer.AccessAllInterestGroups]"
 

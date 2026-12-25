@@ -1,8 +1,8 @@
 ﻿# Beliefs of the class interest groups, one per topic, in the style of Better Politics Mod 3.0 (common/ideologies/bpm_*_ig_ideologies.txt).
 # Each group holds at most one belief per topic, so two beliefs of a group never judge the same law.
 # Laws that are switched off (never visible, only for decentralized countries, or in a disabled law group) are not listed.
-# The game judges a law that has a parent law by the stance on the parent and ignores its own line. That is why some hidden parents are
-# still listed (law_serfdom, law_mercantilism, the old school, health and migration laws): they carry the stance on the AoE laws under them.
+# The game judges a law that has a parent law by the stance on the parent, so only the parent is listed. That is why some hidden parents are
+# here (law_serfdom, law_mercantilism, the old school, health and migration laws): they carry the stance on the AoE laws under them.
 # A group without a belief on a topic holds the placeholder of that topic: aoe_bpm_placeholder_ideologies.txt.
 # Nobility, Land and Taxes are topics BPM does not have. Which group holds which belief: common/interest_groups/zzzz_aoe_bpm_*.txt.
 
@@ -14,7 +14,6 @@ ideology_gov_moderate_monarchist = {
 
 	lawgroup_governance_principles = {
 		law_monarchy = strongly_approve
-		law_elective_monarchy = approve
 		law_theocracy = approve
 		law_colonial_administration = neutral
 		law_presidential_republic = neutral
@@ -29,10 +28,8 @@ ideology_dop_traditional_power = {
 
 	lawgroup_distribution_of_power = {
 		law_autocracy = strongly_approve
-		law_bakufu = strongly_approve
 		law_landed_voting = strongly_approve
 		law_oligarchy = approve
-		law_magnate_oligarchy = approve
 		law_wealth_voting = disapprove
 		law_census_voting = disapprove
 		law_universal_suffrage = strongly_disapprove
@@ -47,7 +44,6 @@ ideology_dop_traditional_power = {
 
 	lawgroup_bureaucracy = {
 		law_hereditary_bureaucrats = strongly_approve
-		law_crownland_diets = strongly_approve
 		law_lifetime_appointed = approve
 		law_appointed_bureaucrats = neutral
 		law_elected_bureaucrats = strongly_disapprove
@@ -59,12 +55,10 @@ ideology_dop_oligarch = {
 	priority = 1000
 
 	lawgroup_distribution_of_power = {
-		law_magnate_oligarchy = strongly_approve
 		law_landed_voting = strongly_approve
 		law_oligarchy = approve
 		law_wealth_voting = approve
 		law_autocracy = neutral
-		law_bakufu = neutral
 		law_census_voting = disapprove
 		law_universal_suffrage = strongly_disapprove
 	}
@@ -78,7 +72,6 @@ ideology_dop_oligarch = {
 
 	lawgroup_bureaucracy = {
 		law_hereditary_bureaucrats = strongly_approve
-		law_crownland_diets = strongly_approve
 		law_lifetime_appointed = approve
 		law_appointed_bureaucrats = neutral
 		law_elected_bureaucrats = strongly_disapprove
@@ -92,9 +85,7 @@ ideology_dop_noble_estates = {
 	lawgroup_distribution_of_power = {
 		law_landed_voting = strongly_approve
 		law_autocracy = neutral
-		law_bakufu = neutral
 		law_oligarchy = neutral
-		law_magnate_oligarchy = disapprove
 		law_wealth_voting = disapprove
 		law_census_voting = disapprove
 		law_universal_suffrage = strongly_disapprove
@@ -109,7 +100,6 @@ ideology_dop_noble_estates = {
 
 	lawgroup_bureaucracy = {
 		law_hereditary_bureaucrats = approve
-		law_crownland_diets = approve
 		law_lifetime_appointed = approve
 		law_appointed_bureaucrats = neutral
 		law_elected_bureaucrats = disapprove
@@ -123,8 +113,6 @@ ideology_dop_state_power = {
 	lawgroup_distribution_of_power = {
 		law_autocracy = approve
 		law_oligarchy = approve
-		law_bakufu = neutral
-		law_magnate_oligarchy = neutral
 		law_wealth_voting = neutral
 		law_census_voting = neutral
 		law_landed_voting = disapprove
@@ -142,7 +130,6 @@ ideology_dop_state_power = {
 		law_appointed_bureaucrats = strongly_approve
 		law_lifetime_appointed = approve
 		law_hereditary_bureaucrats = disapprove
-		law_crownland_diets = disapprove
 		law_elected_bureaucrats = strongly_disapprove
 	}
 }
@@ -156,9 +143,7 @@ ideology_dop_moderate_parliamentarian = {
 		law_census_voting = approve
 		law_universal_suffrage = neutral
 		law_autocracy = disapprove
-		law_bakufu = disapprove
 		law_oligarchy = disapprove
-		law_magnate_oligarchy = disapprove
 		law_landed_voting = disapprove
 	}
 
@@ -174,7 +159,6 @@ ideology_dop_moderate_parliamentarian = {
 		law_elected_bureaucrats = approve
 		law_lifetime_appointed = neutral
 		law_hereditary_bureaucrats = strongly_disapprove
-		law_crownland_diets = strongly_disapprove
 	}
 }
 
@@ -185,11 +169,9 @@ ideology_dop_plutocrat = {
 	lawgroup_distribution_of_power = {
 		law_wealth_voting = strongly_approve
 		law_oligarchy = approve
-		law_magnate_oligarchy = approve
 		law_landed_voting = neutral
 		law_census_voting = neutral
 		law_autocracy = disapprove
-		law_bakufu = disapprove
 		law_universal_suffrage = disapprove
 	}
 
@@ -205,7 +187,6 @@ ideology_dop_plutocrat = {
 		law_lifetime_appointed = neutral
 		law_elected_bureaucrats = neutral
 		law_hereditary_bureaucrats = disapprove
-		law_crownland_diets = disapprove
 	}
 }
 
@@ -408,10 +389,7 @@ ideology_cit_burgher_culture = {
 	lawgroup_migration = {
 		law_migration_controls = approve
 		law_closed_borders = approve
-		law_urban_freedom = approve
-		law_serf_retrieval = neutral
 		law_no_migration_controls = strongly_disapprove
-		law_open_migration = strongly_disapprove
 	}
 }
 
@@ -574,11 +552,7 @@ ideology_eco_artisan = {
 	lawgroup_trade_policy = {
 		law_mercantilism = approve
 		law_protectionism = approve
-		law_heavy_mercantilism = approve
-		law_light_mercantilism = approve
 		law_isolationism = disapprove
-		law_canton_system = disapprove
-		law_sakoku = disapprove
 	}
 
 	lawgroup_guild_system = {
@@ -612,12 +586,8 @@ ideology_eco_laissez_faire = {
 	priority = 1000
 
 	lawgroup_trade_policy = {
-		law_light_mercantilism = strongly_approve
 		law_protectionism = disapprove
-		law_heavy_mercantilism = disapprove
 		law_isolationism = strongly_disapprove
-		law_canton_system = strongly_disapprove
-		law_sakoku = strongly_disapprove
 	}
 
 	lawgroup_guild_system = {
@@ -652,11 +622,7 @@ ideology_eco_moral_economy = {
 
 	lawgroup_trade_policy = {
 		law_protectionism = approve
-		law_light_mercantilism = neutral
-		law_heavy_mercantilism = disapprove
 		law_isolationism = strongly_disapprove
-		law_canton_system = strongly_disapprove
-		law_sakoku = strongly_disapprove
 	}
 
 	lawgroup_guild_system = {
@@ -730,26 +696,16 @@ ideology_wel_religious_welfare = {
 
 	lawgroup_education_system = {
 		law_religious_schools = strongly_approve
-		law_ecclesiastical_universities = strongly_approve
-		law_aristocratic_tutorage = neutral
 		law_private_schools = disapprove
-		law_state_sponsored_universities = disapprove
 		law_public_schools = strongly_disapprove
-		law_national_curriculum = strongly_disapprove
 	}
 
 	lawgroup_health_system = {
-		law_charity_hospitals = strongly_approve
 		law_charitable_health_system = approve
-		law_lazaretto_sanitation = approve
-		law_local_sanitation = neutral
-		law_husbandry_remedies = neutral
-		law_free_pratique = disapprove
 	}
 
 	lawgroup_welfare = {
 		law_no_social_security = strongly_approve
-		law_chiefs_distribute_aid = approve
 		law_poor_laws = approve
 		law_wage_subsidies = disapprove
 		law_old_age_pension = disapprove
@@ -762,29 +718,19 @@ ideology_wel_public_welfare = {
 
 	lawgroup_education_system = {
 		law_public_schools = strongly_approve
-		law_national_curriculum = strongly_approve
-		law_ecclesiastical_universities = neutral
 		law_no_schools = disapprove
 		law_private_schools = disapprove
-		law_aristocratic_tutorage = disapprove
-		law_state_sponsored_universities = disapprove
 	}
 
 	lawgroup_health_system = {
 		law_charitable_health_system = approve
-		law_lazaretto_sanitation = approve
-		law_charity_hospitals = approve
 		law_no_health_system = disapprove
 		law_private_health_insurance = disapprove
-		law_local_sanitation = disapprove
-		law_husbandry_remedies = disapprove
-		law_free_pratique = strongly_disapprove
 	}
 
 	lawgroup_welfare = {
 		law_old_age_pension = strongly_approve
 		law_poor_laws = approve
-		law_chiefs_distribute_aid = neutral
 		law_no_social_security = disapprove
 		law_wage_subsidies = strongly_disapprove
 	}
@@ -849,10 +795,8 @@ ideology_lan_manorial_estates = {
 	priority = 1000
 
 	lawgroup_land_reform = {
-		law_heavy_peasant_burden = strongly_approve
 		law_serfdom = approve
 		law_tenant_farmers = approve
-		law_symbolic_lordship = approve
 		law_commercialized_agriculture = neutral
 		law_peasant_proprietorship = strongly_disapprove
 	}
@@ -873,8 +817,6 @@ ideology_lan_country_gentry = {
 		law_tenant_farmers = strongly_approve
 		law_serfdom = approve
 		law_commercialized_agriculture = approve
-		law_heavy_peasant_burden = approve
-		law_symbolic_lordship = approve
 		law_peasant_proprietorship = disapprove
 	}
 
@@ -895,8 +837,6 @@ ideology_lan_free_peasantry = {
 		law_serfdom = disapprove
 		law_tenant_farmers = disapprove
 		law_commercialized_agriculture = disapprove
-		law_symbolic_lordship = disapprove
-		law_heavy_peasant_burden = strongly_disapprove
 	}
 
 	lawgroup_property_rights = {
