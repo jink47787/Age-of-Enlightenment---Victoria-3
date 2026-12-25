@@ -27,6 +27,8 @@ ig_radicals = {
 	character_ideologies = {
 		ideology_radical
 		ideology_republican_leader
+		ideology_aoe_philosophe
+		ideology_abolitionist
 	}
 
 	enable = {

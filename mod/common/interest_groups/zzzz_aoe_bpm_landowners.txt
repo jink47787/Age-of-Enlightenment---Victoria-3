@@ -32,6 +32,10 @@ REPLACE:ig_landowners = {
 	character_ideologies = {
 		ideology_moderate
 		ideology_traditionalist
+		ideology_aoe_patrician
+		ideology_aoe_cabinet_statesman
+		ideology_aoe_parliamentarian
+		ideology_aoe_sarmatian_traditionalist # only in Poland
 	}
 
 	enable = {
@@ -69,7 +73,7 @@ REPLACE:ig_landowners = {
 				limit = {
 					OR = {
 						owner = { c:PRU ?= this}
-						owner = { c:BRA ?= this } # AoE: Brandenburg becomes Prussia
+						owner = { c:BRN ?= this } # AoE: Brandenburg becomes Prussia
 						AND = {
 							owner = { c:NGF ?= this}
 							c:NGF ?= { was_formed_from = PRU }
@@ -149,7 +153,7 @@ REPLACE:ig_landowners = {
 			limit = {
 				OR = {
 					c:PRU ?= this
-					c:BRA ?= this # AoE: becomes Prussia
+					c:BRN ?= this # AoE: becomes Prussia
 				}
 			}
 			ig:ig_landowners ?= {

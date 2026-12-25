@@ -322,10 +322,10 @@ ideology_aoe_cameralist = { # Cameralist; IGs: Intelligentsia, Petite Bourgeoisi
 			has_role_of_type = agitator
 			owner ?= {
 				has_law_or_variant = law_type:law_noble_liability
-				has_law_or_variant = law_type:law_light_mercantilism
+				has_law = law_type:law_light_mercantilism
 				has_law_or_variant = law_type:law_free_enterprise
 				has_law_or_variant = law_type:law_regulated_prices
-				has_law_or_variant = law_type:law_open_migration
+				has_law = law_type:law_open_migration
 			}
 		}
 		interest_group ?= {
@@ -382,7 +382,7 @@ ideology_aoe_cameralist = { # Cameralist; IGs: Intelligentsia, Petite Bourgeoisi
 		if = {
 			limit = {
 				owner ?= {
-					has_law_or_variant = law_type:law_light_mercantilism
+					has_law = law_type:law_light_mercantilism
 				}
 			}
 			subtract = {
@@ -415,7 +415,7 @@ ideology_aoe_cameralist = { # Cameralist; IGs: Intelligentsia, Petite Bourgeoisi
 		if = {
 			limit = {
 				owner ?= {
-					has_law_or_variant = law_type:law_open_migration
+					has_law = law_type:law_open_migration
 				}
 			}
 			subtract = {
@@ -450,7 +450,7 @@ ideology_aoe_cameralist = { # Cameralist; IGs: Intelligentsia, Petite Bourgeoisi
 		if = {
 			limit = {
 				owner ?= {
-					has_law_or_variant = law_type:law_light_mercantilism
+					has_law = law_type:law_light_mercantilism
 				}
 			}
 			subtract = {
@@ -480,7 +480,7 @@ ideology_aoe_cameralist = { # Cameralist; IGs: Intelligentsia, Petite Bourgeoisi
 		if = {
 			limit = {
 				owner ?= {
-					has_law_or_variant = law_type:law_open_migration
+					has_law = law_type:law_open_migration
 				}
 			}
 			subtract = {
@@ -591,7 +591,7 @@ ideology_aoe_physiocrat = { # Physiocrat; IGs: Landowners, Lesser Nobility, Inte
 		if = {
 			limit = {
 				owner ?= {
-					has_law_or_variant = law_type:law_heavy_peasant_burden
+					has_law = law_type:law_heavy_peasant_burden
 				}
 			}
 			add = {
@@ -603,7 +603,7 @@ ideology_aoe_physiocrat = { # Physiocrat; IGs: Landowners, Lesser Nobility, Inte
 			limit = {
 				owner ?= {
 					OR = {
-						has_law_or_variant = law_type:law_heavy_mercantilism
+						has_law = law_type:law_heavy_mercantilism
 						has_law_or_variant = law_type:law_isolationism
 					}
 				}
@@ -697,7 +697,7 @@ ideology_aoe_physiocrat = { # Physiocrat; IGs: Landowners, Lesser Nobility, Inte
 		if = {
 			limit = {
 				owner ?= {
-					has_law_or_variant = law_type:law_heavy_peasant_burden
+					has_law = law_type:law_heavy_peasant_burden
 				}
 			}
 			add = {
@@ -708,7 +708,7 @@ ideology_aoe_physiocrat = { # Physiocrat; IGs: Landowners, Lesser Nobility, Inte
 			limit = {
 				owner ?= {
 					OR = {
-						has_law_or_variant = law_type:law_heavy_mercantilism
+						has_law = law_type:law_heavy_mercantilism
 						has_law_or_variant = law_type:law_isolationism
 					}
 				}
@@ -831,7 +831,7 @@ ideology_aoe_mercantilist = { # Mercantilist; IGs: Industrialists, Intelligentsi
 		NAND = {
 			has_role_of_type = agitator
 			owner ?= {
-				has_law_or_variant = law_type:law_heavy_mercantilism
+				has_law = law_type:law_heavy_mercantilism
 				has_law_or_variant = law_type:law_monopolies_allowed
 				has_law_or_variant = law_type:law_commercialism
 				has_law_or_variant = law_type:law_professional_navy
@@ -889,7 +889,7 @@ ideology_aoe_mercantilist = { # Mercantilist; IGs: Industrialists, Intelligentsi
 		if = {
 			limit = {
 				owner ?= {
-					has_law_or_variant = law_type:law_heavy_mercantilism
+					has_law = law_type:law_heavy_mercantilism
 				}
 			}
 			subtract = {
@@ -957,7 +957,7 @@ ideology_aoe_mercantilist = { # Mercantilist; IGs: Industrialists, Intelligentsi
 		if = {
 			limit = {
 				owner ?= {
-					has_law_or_variant = law_type:law_heavy_mercantilism
+					has_law = law_type:law_heavy_mercantilism
 				}
 			}
 			subtract = {
@@ -1044,9 +1044,9 @@ ideology_aoe_devout_revivalist = { # Devout Revivalist; IGs: Devout, Rural Folk,
 		NAND = {
 			has_role_of_type = agitator
 			owner ?= {
-				has_law_or_variant = law_type:law_ecclesiastical_universities
+				has_law = law_type:law_ecclesiastical_universities
 				has_law_or_variant = law_type:law_no_social_security
-				has_law_or_variant = law_type:law_charity_hospitals
+				has_law = law_type:law_charity_hospitals
 			}
 		}
 		interest_group ?= {
@@ -1078,7 +1078,7 @@ ideology_aoe_devout_revivalist = { # Devout Revivalist; IGs: Devout, Rural Folk,
 		if = {
 			limit = {
 				owner ?= {
-					has_law_or_variant = law_type:law_national_curriculum
+					has_law = law_type:law_national_curriculum
 				}
 			}
 			add = {
@@ -1101,7 +1101,7 @@ ideology_aoe_devout_revivalist = { # Devout Revivalist; IGs: Devout, Rural Folk,
 		if = {
 			limit = {
 				owner ?= {
-					has_law_or_variant = law_type:law_ecclesiastical_universities
+					has_law = law_type:law_ecclesiastical_universities
 				}
 			}
 			subtract = {
@@ -1123,7 +1123,7 @@ ideology_aoe_devout_revivalist = { # Devout Revivalist; IGs: Devout, Rural Folk,
 		if = {
 			limit = {
 				owner ?= {
-					has_law_or_variant = law_type:law_charity_hospitals
+					has_law = law_type:law_charity_hospitals
 				}
 			}
 			subtract = {
@@ -1138,7 +1138,7 @@ ideology_aoe_devout_revivalist = { # Devout Revivalist; IGs: Devout, Rural Folk,
 		if = {
 			limit = {
 				owner ?= {
-					has_law_or_variant = law_type:law_national_curriculum
+					has_law = law_type:law_national_curriculum
 				}
 			}
 			add = {
@@ -1158,7 +1158,7 @@ ideology_aoe_devout_revivalist = { # Devout Revivalist; IGs: Devout, Rural Folk,
 		if = {
 			limit = {
 				owner ?= {
-					has_law_or_variant = law_type:law_ecclesiastical_universities
+					has_law = law_type:law_ecclesiastical_universities
 				}
 			}
 			subtract = {
@@ -1178,7 +1178,7 @@ ideology_aoe_devout_revivalist = { # Devout Revivalist; IGs: Devout, Rural Folk,
 		if = {
 			limit = {
 				owner ?= {
-					has_law_or_variant = law_type:law_charity_hospitals
+					has_law = law_type:law_charity_hospitals
 				}
 			}
 			subtract = {
@@ -1474,8 +1474,8 @@ ideology_aoe_sarmatian_traditionalist = { # Sarmatian Traditionalist; IGs: Lando
 		NAND = {
 			has_role_of_type = agitator
 			owner ?= {
-				has_law_or_variant = law_type:law_elective_monarchy
-				has_law_or_variant = law_type:law_magnate_oligarchy
+				has_law = law_type:law_elective_monarchy
+				has_law = law_type:law_magnate_oligarchy
 				has_law_or_variant = law_type:law_equal_nobility
 				has_law_or_variant = law_type:law_diet
 				has_law_or_variant = law_type:law_strat_aristo
@@ -1570,7 +1570,7 @@ ideology_aoe_sarmatian_traditionalist = { # Sarmatian Traditionalist; IGs: Lando
 		if = {
 			limit = {
 				owner ?= {
-					has_law_or_variant = law_type:law_elective_monarchy
+					has_law = law_type:law_elective_monarchy
 				}
 			}
 			subtract = {
@@ -1581,7 +1581,7 @@ ideology_aoe_sarmatian_traditionalist = { # Sarmatian Traditionalist; IGs: Lando
 		if = {
 			limit = {
 				owner ?= {
-					has_law_or_variant = law_type:law_magnate_oligarchy
+					has_law = law_type:law_magnate_oligarchy
 				}
 			}
 			subtract = {
@@ -1685,7 +1685,7 @@ ideology_aoe_sarmatian_traditionalist = { # Sarmatian Traditionalist; IGs: Lando
 		if = {
 			limit = {
 				owner ?= {
-					has_law_or_variant = law_type:law_elective_monarchy
+					has_law = law_type:law_elective_monarchy
 				}
 			}
 			subtract = {
@@ -1695,7 +1695,7 @@ ideology_aoe_sarmatian_traditionalist = { # Sarmatian Traditionalist; IGs: Lando
 		if = {
 			limit = {
 				owner ?= {
-					has_law_or_variant = law_type:law_magnate_oligarchy
+					has_law = law_type:law_magnate_oligarchy
 				}
 			}
 			subtract = {
@@ -1955,7 +1955,7 @@ ideology_aoe_philosophe = { # Philosophe; IGs: Intelligentsia, Industrialists, R
 				has_law_or_variant = law_type:law_total_separation
 				has_law_or_variant = law_type:law_freedom_of_religion
 				has_law_or_variant = law_type:law_protected_speech
-				has_law_or_variant = law_type:law_state_sponsored_universities
+				has_law = law_type:law_state_sponsored_universities
 			}
 		}
 		interest_group ?= {
@@ -2026,7 +2026,7 @@ ideology_aoe_philosophe = { # Philosophe; IGs: Intelligentsia, Industrialists, R
 		if = {
 			limit = {
 				owner ?= {
-					has_law_or_variant = law_type:law_ecclesiastical_universities
+					has_law = law_type:law_ecclesiastical_universities
 				}
 			}
 			add = {
@@ -2071,7 +2071,7 @@ ideology_aoe_philosophe = { # Philosophe; IGs: Intelligentsia, Industrialists, R
 		if = {
 			limit = {
 				owner ?= {
-					has_law_or_variant = law_type:law_state_sponsored_universities
+					has_law = law_type:law_state_sponsored_universities
 				}
 			}
 			subtract = {
@@ -2122,7 +2122,7 @@ ideology_aoe_philosophe = { # Philosophe; IGs: Intelligentsia, Industrialists, R
 		if = {
 			limit = {
 				owner ?= {
-					has_law_or_variant = law_type:law_ecclesiastical_universities
+					has_law = law_type:law_ecclesiastical_universities
 				}
 			}
 			add = {
@@ -2162,7 +2162,7 @@ ideology_aoe_philosophe = { # Philosophe; IGs: Intelligentsia, Industrialists, R
 		if = {
 			limit = {
 				owner ?= {
-					has_law_or_variant = law_type:law_state_sponsored_universities
+					has_law = law_type:law_state_sponsored_universities
 				}
 			}
 			subtract = {
@@ -2224,7 +2224,7 @@ ideology_aoe_regalist = { # Regalist; IGs: Landowners, Lesser Nobility, Intellig
 			has_role_of_type = agitator
 			owner ?= {
 				has_law_or_variant = law_type:law_cesaropapism
-				has_law_or_variant = law_type:law_state_sponsored_universities
+				has_law = law_type:law_state_sponsored_universities
 				has_law_or_variant = law_type:law_universal_taxation
 			}
 		}
@@ -2294,7 +2294,7 @@ ideology_aoe_regalist = { # Regalist; IGs: Landowners, Lesser Nobility, Intellig
 		if = {
 			limit = {
 				owner ?= {
-					has_law_or_variant = law_type:law_state_sponsored_universities
+					has_law = law_type:law_state_sponsored_universities
 				}
 			}
 			subtract = {
@@ -2350,7 +2350,7 @@ ideology_aoe_regalist = { # Regalist; IGs: Landowners, Lesser Nobility, Intellig
 		if = {
 			limit = {
 				owner ?= {
-					has_law_or_variant = law_type:law_state_sponsored_universities
+					has_law = law_type:law_state_sponsored_universities
 				}
 			}
 			subtract = {

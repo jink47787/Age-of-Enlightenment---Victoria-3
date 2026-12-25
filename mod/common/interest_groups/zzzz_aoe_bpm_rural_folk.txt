@@ -30,7 +30,9 @@ REPLACE:ig_rural_folk = {
 
 	character_ideologies = {
 		ideology_moderate
-		ideology_pacifist
+		ideology_land_reformer
+		ideology_aoe_devout_revivalist
+		ideology_traditionalist
 	}
 
 	enable = {

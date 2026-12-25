@@ -1,3 +1,5 @@
 ﻿l_english:
  # Renamed vanilla character ideologies (CHARACTER IDEOLOGIES sheet)
  ideology_modernizer_leader: "Statist"
+ ideology_luddite: "Guildsman"
+ ideology_luddite_desc: "Guildsmen defend the old guilds: their charters, their fixed prices and the work of the master's own hands. They want neither open trades nor large workshops."

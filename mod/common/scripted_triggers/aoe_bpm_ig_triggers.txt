@@ -93,6 +93,52 @@ REPLACE:ideology_radical_valid_trigger = {
 	}
 }
 
+# Also the Radicals
+REPLACE:ideology_abolitionist_valid_trigger = {
+	OR = {
+		is_interest_group_type = ig_radicals
+		is_interest_group_type = ig_trade_unions
+		is_interest_group_type = ig_intelligentsia
+		is_interest_group_type = ig_petty_bourgeoisie
+		is_interest_group_type = ig_industrialists
+		is_interest_group_type = ig_devout
+		is_interest_group_type = ig_armed_forces
+	}
+}
+
+# Also the Reformers
+REPLACE:ideology_humanitarian_royalist_valid_trigger = {
+	OR = {
+		is_interest_group_type = ig_reformers
+		is_interest_group_type = ig_intelligentsia
+		is_interest_group_type = ig_trade_unions
+	}
+}
+
+# The Guildsman, also for the Urban Commons
+REPLACE:ideology_luddite_valid_trigger = {
+	OR = {
+		is_interest_group_type = ig_trade_unions
+		is_interest_group_type = ig_rural_folk
+		is_interest_group_type = ig_devout
+		is_interest_group_type = ig_petty_bourgeoisie
+	}
+}
+
+# Also the Military Interests
+REPLACE:ideology_jingoist_leader_valid_trigger = {
+	NOT = {
+		is_interest_group_type = ig_rural_folk
+	}
+}
+
+# Only in theocracies, no longer for every Church
+REPLACE:ideology_theocrat_valid_trigger = {
+	owner ?= {
+		has_law_or_variant = law_type:law_theocracy
+	}
+}
+
 ### WHETHER A COUNTRY HAS AN IDEOLOGICAL GROUP - scope: country
 # Their followers and characters depend on these (common/interest_groups/zzzz_aoe_bpm_*.txt).
 

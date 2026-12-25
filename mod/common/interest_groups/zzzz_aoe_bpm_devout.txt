@@ -31,6 +31,9 @@ REPLACE:ig_devout = {
 	character_ideologies = {
 		ideology_moderate
 		ideology_traditionalist
+		ideology_aoe_devout_revivalist
+		ideology_aoe_regalist
+		ideology_theocrat # only in theocracies
 	}
 
 	enable = {
@@ -756,22 +759,25 @@ REPLACE:ig_devout = {
 				value = 2
 			}
 		}
-		# More likely with State Religion
+		# More likely with a Sovereign Church or Cesaropapism
 		if = {
 			limit = {
 				owner = {
-					has_law_or_variant = law_type:law_state_religion
+					OR = {
+						has_law_or_variant = law_type:law_sovereign_rel_authority
+						has_law_or_variant = law_type:law_cesaropapism
+					}
 				}
 			}
 			multiply = {
 				value = 2
 			}
 		}
-		# Less likely without State Religion
+		# Less likely with Total Separation
 		if = {
 			limit = {
 				owner = {
-					NOT = { has_law_or_variant = law_type:law_state_religion }
+					has_law_or_variant = law_type:law_total_separation
 				}
 			}
 			multiply = {

@@ -31,13 +31,11 @@ REPLACE:ig_intelligentsia = {
 
 	character_ideologies = {
 		ideology_moderate
-		ideology_republican_leader
-		ideology_radical
+		ideology_aoe_philosophe
+		ideology_aoe_physiocrat
+		ideology_aoe_parliamentarian
 		ideology_reformer
-		ideology_sovereignist_leader
-		ideology_despotic_utopian
-		ideology_humanitarian
-		ideology_utopian
+		ideology_republican_leader
 	}
 
 	enable = {

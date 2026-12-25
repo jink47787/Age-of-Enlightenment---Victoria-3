@@ -27,6 +27,9 @@ ig_constitutionalists = {
 	character_ideologies = {
 		ideology_moderate
 		ideology_aoe_parliamentarian
+		ideology_aoe_patrician
+		ideology_liberal_leader
+		ideology_aoe_mercantilist
 	}
 
 	enable = {

@@ -30,11 +30,10 @@ REPLACE:ig_petty_bourgeoisie = {
 
 	character_ideologies = {
 		ideology_moderate
-		ideology_traditionalist
-		ideology_jingoist_leader
-		ideology_protectionist
-		ideology_sovereignist_leader
-		ideology_despotic_utopian
+		ideology_aoe_cameralist
+		ideology_aoe_regalist
+		ideology_aoe_cabinet_statesman
+		ideology_modernizer_leader
 	}
 
 	enable = {

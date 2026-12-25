@@ -188,11 +188,7 @@ ideology_traditionalist = { # Average Progressiveness - -70
 		law_lax_edo_system = strongly_disapprove
 	}
 
-	country_trigger = {
-		NOT = {
-			c:FRA ?= this
-		}
-	}
+	# AoE: the base game bars France here (country_trigger); France of 1700 has them too
 
 	interest_group_leader_trigger = {
 		ideology_traditionalist_valid_trigger = yes
@@ -1171,6 +1167,13 @@ ideology_republican_leader = { # Average Progressiveness - 75
 		law_lifetime_appointed = disapprove
 		law_appointed_bureaucrats = approve
 		law_elected_bureaucrats = strongly_approve
+	}
+
+	country_trigger = {
+		OR = { # AoE: not before the idea of equality, unless the country is a republic already
+			has_technology_researched = egalitarianism
+			bpm_country_is_republic = yes
+		}
 	}
 
 	interest_group_leader_trigger = {
@@ -3744,9 +3747,8 @@ ideology_royalist = { # Average Progressiveness - 0
 
 	country_trigger = {
 		# no monarchists in countries with strong republican tradition
-		# no generic monarchists in France
 		NOR = {
-			c:FRA ?= this
+			# AoE: France of 1700 has them too (the base game bars c:FRA here)
 			AND = {
 				any_interest_group = {
 					has_ideology = ideology:ideology_republican_paternalistic
@@ -6982,7 +6984,7 @@ ideology_theocrat = { # Average Progressiveness - -37.5
 				has_law_or_variant = law_type:law_theocracy
 				has_law_or_variant = law_type:law_sovereign_rel_authority
 				has_law_or_variant = law_type:law_criminilized_apostasy
-				has_law_or_variant = law_type:law_ecclesiastical_universities
+				has_law = law_type:law_ecclesiastical_universities
 				has_law_or_variant = law_type:law_outlawed_dissent
 			}
 		}
@@ -7223,7 +7225,7 @@ ideology_market_liberal = { # Average Progressiveness - 3.57
 				has_law_or_variant = law_type:law_capitalism
 				has_law_or_variant = law_type:law_monopolies_unallowed
 				has_law_or_variant = law_type:law_commercialized_agriculture
-				has_law_or_variant = law_type:law_open_migration
+				has_law = law_type:law_open_migration
 			}
 		}
 		interest_group ?= {
@@ -7253,7 +7255,7 @@ ideology_market_liberal = { # Average Progressiveness - 3.57
 			limit = {
 				owner ?= {
 					OR = {
-						has_law_or_variant = law_type:law_heavy_mercantilism
+						has_law = law_type:law_heavy_mercantilism
 						has_law_or_variant = law_type:law_isolationism
 					}
 				}
@@ -7302,7 +7304,7 @@ ideology_market_liberal = { # Average Progressiveness - 3.57
 		if = {
 			limit = {
 				owner ?= {
-					has_law_or_variant = law_type:law_serf_retrieval
+					has_law = law_type:law_serf_retrieval
 				}
 			}
 			add = {
@@ -7349,7 +7351,7 @@ ideology_market_liberal = { # Average Progressiveness - 3.57
 		if = {
 			limit = {
 				owner ?= {
-					has_law_or_variant = law_type:law_open_migration
+					has_law = law_type:law_open_migration
 				}
 			}
 			subtract = {
@@ -7533,7 +7535,7 @@ ideology_market_liberal = { # Average Progressiveness - 3.57
 			limit = {
 				owner ?= {
 					OR = {
-						has_law_or_variant = law_type:law_heavy_mercantilism
+						has_law = law_type:law_heavy_mercantilism
 						has_law_or_variant = law_type:law_isolationism
 					}
 				}
@@ -7578,7 +7580,7 @@ ideology_market_liberal = { # Average Progressiveness - 3.57
 		if = {
 			limit = {
 				owner ?= {
-					has_law_or_variant = law_type:law_serf_retrieval
+					has_law = law_type:law_serf_retrieval
 				}
 			}
 			add = {
@@ -7621,7 +7623,7 @@ ideology_market_liberal = { # Average Progressiveness - 3.57
 		if = {
 			limit = {
 				owner ?= {
-					has_law_or_variant = law_type:law_open_migration
+					has_law = law_type:law_open_migration
 				}
 			}
 			subtract = {
@@ -7757,7 +7759,7 @@ ideology_market_liberal = { # Average Progressiveness - 3.57
 	}
 }
 
-ideology_luddite = { # Average Progressiveness - -33.33
+ideology_luddite = { # AoE: named Guildsman, needs no technology. # Average Progressiveness - -33.33
 	icon = "gfx/interface/icons/ideology_icons/ideology_leader/luddite.dds"
 
 	character_ideology = yes
@@ -7790,10 +7792,6 @@ ideology_luddite = { # Average Progressiveness - -33.33
 		law_isolationism = neutral
 	}
 
-	country_trigger = {
-		has_technology_researched = romanticism
-	}
-
 	interest_group_leader_trigger = {
 		ideology_luddite_valid_trigger = yes
 	}
@@ -7818,6 +7816,16 @@ ideology_luddite = { # Average Progressiveness - -33.33
 		value = {
 			add = 10 # this is not very likely
 			desc = "base_value"
+		}
+
+		if = { # AoE: the guildsmen of the towns
+			limit = {
+				is_interest_group_type = ig_trade_unions
+			}
+			add = {
+				value = 90
+				desc = "ig_trade_unions"
+			}
 		}
 
 		if = { # Likely if angry as Rural Folk
@@ -8719,7 +8727,7 @@ ideology_humanitarian = { # Average Progressiveness - 66.66
 			owner ?= {
 				# AoE: agitators of this ideology need at least one strongly approved law missing (from the sheet)
 				has_law_or_variant = law_type:law_freedom_of_religion
-				has_law_or_variant = law_type:law_charity_hospitals
+				has_law = law_type:law_charity_hospitals
 				has_law_or_variant = law_type:law_old_age_pension
 			}
 		}
@@ -8786,7 +8794,7 @@ ideology_humanitarian = { # Average Progressiveness - 66.66
 		if = {
 			limit = {
 				owner ?= {
-					has_law_or_variant = law_type:law_charity_hospitals
+					has_law = law_type:law_charity_hospitals
 				}
 			}
 			subtract = {
@@ -8963,7 +8971,7 @@ ideology_humanitarian = { # Average Progressiveness - 66.66
 		if = {
 			limit = {
 				owner ?= {
-					has_law_or_variant = law_type:law_charity_hospitals
+					has_law = law_type:law_charity_hospitals
 				}
 			}
 			subtract = {
@@ -10967,7 +10975,7 @@ ideology_humanitarian_royalist = { # Average Progressiveness - 55
 	}
 
 	country_trigger = {
-		has_technology_researched = feminism
+		has_technology_researched = rationalism # AoE: feminism comes too late
 	}
 
 	interest_group_leader_trigger = {
@@ -10982,7 +10990,7 @@ ideology_humanitarian_royalist = { # Average Progressiveness - 55
 				has_law_or_variant = law_type:law_monarchy
 				has_law_or_variant = law_type:law_freedom_of_religion
 				has_law_or_variant = law_type:law_centralized_court
-				has_law_or_variant = law_type:law_state_sponsored_universities
+				has_law = law_type:law_state_sponsored_universities
 			}
 		}
 		interest_group ?= {
@@ -11089,7 +11097,7 @@ ideology_humanitarian_royalist = { # Average Progressiveness - 55
 		if = {
 			limit = {
 				owner ?= {
-					has_law_or_variant = law_type:law_state_sponsored_universities
+					has_law = law_type:law_state_sponsored_universities
 				}
 			}
 			subtract = {
@@ -11276,7 +11284,7 @@ ideology_humanitarian_royalist = { # Average Progressiveness - 55
 		if = {
 			limit = {
 				owner ?= {
-					has_law_or_variant = law_type:law_state_sponsored_universities
+					has_law = law_type:law_state_sponsored_universities
 				}
 			}
 			subtract = {
@@ -12023,7 +12031,7 @@ ideology_modernizer_leader = { # Average Progressiveness - 35.71
 			owner ?= {
 				# AoE: agitators of this ideology need at least one strongly approved law missing (from the sheet)
 				has_law_or_variant = law_type:law_division_corps_system
-				has_law_or_variant = law_type:law_state_sponsored_universities
+				has_law = law_type:law_state_sponsored_universities
 				has_law_or_variant = law_type:law_appointed_bureaucrats
 				has_law_or_variant = law_type:law_universal_taxation
 			}

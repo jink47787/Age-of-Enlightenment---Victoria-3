@@ -10,8 +10,9 @@
 	c:ACH ?= {
 		create_character = {
 			ruler = yes
-			interest_group = ig_industrialists
-			ideology = ideology_moderate
+			ig_leader = yes
+			interest_group = ig_landowners
+			ideology = ideology_aoe_patrician
 			traits = { reserved }
 		}
 	}
@@ -129,6 +130,7 @@
 			last_name = aoe_ruler_AUG_last
 			historical = yes
 			ruler = yes
+			ig_leader = yes
 			birth_date = 1663.4.16
 			interest_group = ig_devout
 			ideology = ideology_theocrat
@@ -142,8 +144,8 @@
 			historical = yes
 			ruler = yes
 			birth_date = 1640.6.9
-			interest_group = ig_landowners
-			ideology = ideology_traditionalist
+			interest_group = ig_traditionalists
+			ideology = ideology_royalist
 			traits = { pious }
 		}
 	}
@@ -323,8 +325,8 @@
 			historical = yes
 			ruler = yes
 			birth_date = 1657.7.11
-			interest_group = ig_landowners
-			ideology = ideology_traditionalist
+			interest_group = ig_absolutists
+			ideology = ideology_aoe_cameralist
 			traits = { ambitious }
 		}
 	}
@@ -548,8 +550,9 @@
 	c:DLM ?= {
 		create_character = {
 			ruler = yes
-			interest_group = ig_industrialists
-			ideology = ideology_moderate
+			ig_leader = yes
+			interest_group = ig_landowners
+			ideology = ideology_aoe_patrician
 			traits = { tactful }
 		}
 	}
@@ -579,8 +582,8 @@
 			historical = yes
 			ruler = yes
 			birth_date = 1671.10.11
-			interest_group = ig_landowners
-			ideology = ideology_traditionalist
+			interest_group = ig_absolutists
+			ideology = ideology_royalist
 			traits = { romantic }
 		}
 	}
@@ -590,6 +593,7 @@
 			last_name = aoe_ruler_DON_last
 			historical = yes
 			ruler = yes
+			ig_leader = yes
 			interest_group = ig_armed_forces
 			ideology = ideology_authoritarian
 			traits = { cautious }
@@ -598,8 +602,9 @@
 	c:DOR ?= {
 		create_character = {
 			ruler = yes
-			interest_group = ig_industrialists
-			ideology = ideology_moderate
+			ig_leader = yes
+			interest_group = ig_landowners
+			ideology = ideology_aoe_patrician
 			traits = { persistent }
 		}
 	}
@@ -670,16 +675,17 @@
 			historical = yes
 			ruler = yes
 			birth_date = 1638.9.5
-			interest_group = ig_landowners
-			ideology = ideology_legitimist
+			interest_group = ig_absolutists
+			ideology = ideology_aoe_regalist
 			traits = { imperious }
 		}
 	}
 	c:FRM ?= {
 		create_character = {
 			ruler = yes
-			interest_group = ig_industrialists
-			ideology = ideology_moderate
+			ig_leader = yes
+			interest_group = ig_landowners
+			ideology = ideology_aoe_patrician
 			traits = { tactful }
 		}
 	}
@@ -711,8 +717,8 @@
 			ruler = yes
 			birth_date = 1650.11.14
 			culture = cu:dutch
-			interest_group = ig_landowners
-			ideology = ideology_moderate
+			interest_group = ig_constitutionalists
+			ideology = ideology_aoe_cabinet_statesman
 			traits = { reserved }
 		}
 	}
@@ -738,9 +744,10 @@
 			last_name = aoe_ruler_GEN_last
 			historical = yes
 			ruler = yes
+			ig_leader = yes
 			birth_date = 1644.1.1
-			interest_group = ig_industrialists
-			ideology = ideology_moderate
+			interest_group = ig_landowners
+			ideology = ideology_aoe_patrician
 			traits = { meticulous }
 		}
 	}
@@ -813,8 +820,9 @@
 	c:HAM ?= {
 		create_character = {
 			ruler = yes
-			interest_group = ig_industrialists
-			ideology = ideology_moderate
+			ig_leader = yes
+			interest_group = ig_landowners
+			ideology = ideology_aoe_patrician
 			traits = { meticulous }
 		}
 	}
@@ -1272,16 +1280,17 @@
 	c:LUB ?= {
 		create_character = {
 			ruler = yes
-			interest_group = ig_industrialists
-			ideology = ideology_moderate
+			ig_leader = yes
+			interest_group = ig_landowners
+			ideology = ideology_aoe_patrician
 			traits = { cautious }
 		}
 	}
 	c:LUC ?= {
 		create_character = {
 			ruler = yes
-			interest_group = ig_industrialists
-			ideology = ideology_moderate
+			interest_group = ig_landowners
+			ideology = ideology_aoe_patrician
 			traits = { cautious }
 		}
 	}
@@ -1553,8 +1562,8 @@
 			historical = yes
 			ruler = yes
 			birth_date = 1645.1.1
-			interest_group = ig_landowners
-			ideology = ideology_traditionalist
+			interest_group = ig_absolutists
+			ideology = ideology_authoritarian
 			traits = { cruel }
 		}
 	}
@@ -1643,8 +1652,8 @@
 			historical = yes
 			ruler = yes
 			birth_date = 1641.11.23
-			interest_group = ig_industrialists
-			ideology = ideology_moderate
+			interest_group = ig_landowners
+			ideology = ideology_aoe_patrician
 			traits = { tactful basic_diplomat }
 		}
 	}
@@ -1674,6 +1683,7 @@
 	c:NUR ?= {
 		create_character = {
 			ruler = yes
+			ig_leader = yes
 			interest_group = ig_landowners
 			ideology = ideology_traditionalist
 			traits = { cautious }
@@ -1787,8 +1797,8 @@
 			historical = yes
 			ruler = yes
 			birth_date = 1668.1.1
-			interest_group = ig_landowners
-			ideology = ideology_traditionalist
+			interest_group = ig_traditionalists
+			ideology = ideology_aoe_devout_revivalist
 			traits = { pious }
 		}
 	}
@@ -1834,8 +1844,8 @@
 			historical = yes
 			ruler = yes
 			birth_date = 1648.4.26
-			interest_group = ig_landowners
-			ideology = ideology_traditionalist
+			interest_group = ig_absolutists
+			ideology = ideology_royalist
 			traits = { cautious }
 		}
 	}
@@ -1876,8 +1886,8 @@
 			historical = yes
 			ruler = yes
 			birth_date = 1654.5.4
-			interest_group = ig_landowners
-			ideology = ideology_traditionalist
+			interest_group = ig_absolutists
+			ideology = ideology_royalist
 			traits = { meticulous }
 		}
 	}
@@ -1930,8 +1940,8 @@
 			historical = yes
 			ruler = yes
 			birth_date = 1672.6.9
-			interest_group = ig_landowners
-			ideology = ideology_traditionalist
+			interest_group = ig_absolutists
+			ideology = ideology_modernizer_leader
 			traits = { innovative }
 		}
 	}
@@ -2107,7 +2117,7 @@
 			historical = yes
 			ruler = yes
 			birth_date = 1661.11.6
-			interest_group = ig_landowners
+			interest_group = ig_traditionalists
 			ideology = ideology_traditionalist
 			traits = { compliant sickly }
 		}
@@ -2141,8 +2151,8 @@
 			historical = yes
 			ruler = yes
 			birth_date = 1666.5.14
-			interest_group = ig_landowners
-			ideology = ideology_traditionalist
+			interest_group = ig_absolutists
+			ideology = ideology_aoe_cameralist
 			traits = { ambitious }
 		}
 	}
@@ -2153,8 +2163,8 @@
 			historical = yes
 			ruler = yes
 			birth_date = 1682.6.17
-			interest_group = ig_landowners
-			ideology = ideology_traditionalist
+			interest_group = ig_armed_forces
+			ideology = ideology_jingoist_leader
 			traits = { brave }
 		}
 	}
@@ -2164,9 +2174,10 @@
 			last_name = aoe_ruler_SWI_last
 			historical = yes
 			ruler = yes
+			ig_leader = yes
 			birth_date = 1626.1.1
-			interest_group = ig_industrialists
-			ideology = ideology_moderate
+			interest_group = ig_landowners
+			ideology = ideology_aoe_patrician
 			traits = { tactful }
 		}
 	}
@@ -2268,6 +2279,7 @@
 	c:TRK ?= {
 		create_character = {
 			ruler = yes
+			ig_leader = yes
 			interest_group = ig_armed_forces
 			ideology = ideology_authoritarian
 			traits = { brave }
@@ -2314,7 +2326,7 @@
 			historical = yes
 			ruler = yes
 			birth_date = 1664.2.6
-			interest_group = ig_landowners
+			interest_group = ig_traditionalists
 			ideology = ideology_traditionalist
 			traits = { brave }
 		}
@@ -2326,14 +2338,15 @@
 			historical = yes
 			ruler = yes
 			birth_date = 1642.8.14
-			interest_group = ig_landowners
-			ideology = ideology_traditionalist
+			interest_group = ig_traditionalists
+			ideology = ideology_aoe_devout_revivalist
 			traits = { bigoted }
 		}
 	}
 	c:ULM ?= {
 		create_character = {
 			ruler = yes
+			ig_leader = yes
 			interest_group = ig_landowners
 			ideology = ideology_traditionalist
 			traits = { meticulous }
@@ -2345,9 +2358,10 @@
 			last_name = aoe_ruler_VEN_last
 			historical = yes
 			ruler = yes
+			ig_leader = yes
 			birth_date = 1630.3.28
-			interest_group = ig_industrialists
-			ideology = ideology_moderate
+			interest_group = ig_landowners
+			ideology = ideology_aoe_patrician
 			traits = { tactful }
 		}
 	}
@@ -2489,6 +2503,7 @@
 			last_name = aoe_ruler_ZZH_last
 			historical = yes
 			ruler = yes
+			ig_leader = yes
 			interest_group = ig_armed_forces
 			ideology = ideology_traditionalist
 			traits = { direct }

@@ -31,6 +31,8 @@ REPLACE:ig_armed_forces = {
 	character_ideologies = {
 		ideology_moderate
 		ideology_authoritarian
+		ideology_jingoist_leader
+		ideology_aoe_cabinet_statesman
 	}
 
 	enable = {
@@ -496,13 +498,14 @@ REPLACE:ig_armed_forces = {
 				value = 0.5
 			}
 		}
-		# Less likely without Professional Army or Mass Conscription
+		# Less likely without a Centralized Officer Corps, Regimental Administration or Divisions & Corps
 		if = {
 			limit = {
 				owner = {
 					NOR = {
-						has_law_or_variant = law_type:law_professional_army
-						has_law_or_variant = law_type:law_mass_conscription
+						has_law_or_variant = law_type:law_officer_corps_centred
+						has_law_or_variant = law_type:law_regimental_administration
+						has_law_or_variant = law_type:law_division_corps_system
 					}
 				}
 			}

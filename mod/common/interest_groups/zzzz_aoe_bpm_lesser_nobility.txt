@@ -26,6 +26,10 @@ ig_lesser_nobility = {
 	character_ideologies = {
 		ideology_moderate
 		ideology_traditionalist
+		ideology_aoe_parliamentarian
+		ideology_aoe_physiocrat
+		ideology_aoe_cabinet_statesman
+		ideology_aoe_sarmatian_traditionalist # only in Poland
 	}
 
 	enable = {
@@ -49,7 +53,7 @@ ig_lesser_nobility = {
 			limit = {
 				OR = {
 					c:PRU ?= this
-					c:BRA ?= this # becomes Prussia
+					c:BRN ?= this # becomes Prussia
 				}
 			}
 			ig:ig_lesser_nobility ?= {

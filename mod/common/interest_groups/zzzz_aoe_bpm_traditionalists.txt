@@ -27,6 +27,8 @@ ig_traditionalists = {
 	character_ideologies = {
 		ideology_moderate
 		ideology_traditionalist
+		ideology_royalist
+		ideology_aoe_devout_revivalist
 	}
 
 	enable = {

@@ -27,6 +27,10 @@ ig_absolutists = {
 	character_ideologies = {
 		ideology_moderate
 		ideology_royalist
+		ideology_aoe_cameralist
+		ideology_aoe_regalist
+		ideology_aoe_cabinet_statesman
+		ideology_authoritarian
 	}
 
 	enable = {

@@ -30,6 +30,9 @@ REPLACE:ig_industrialists = {
 
 	character_ideologies = {
 		ideology_moderate
+		ideology_aoe_mercantilist
+		ideology_aoe_patrician
+		ideology_aoe_cameralist
 		ideology_market_liberal
 		ideology_protectionist
 	}

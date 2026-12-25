@@ -31,9 +31,9 @@ REPLACE:ig_trade_unions = {
 
 	character_ideologies = {
 		ideology_moderate
+		ideology_luddite # the Guildsman
 		ideology_reformer
 		ideology_radical
-		ideology_utopian
 	}
 
 	enable = {

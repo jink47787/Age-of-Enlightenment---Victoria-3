@@ -43,6 +43,9 @@
 		activate_law = law_type:law_slavery_banned
 		activate_law = law_type:law_light_mercantilism
 		activate_law = law_type:law_supreme_legislature
+		ig:ig_landowners ?= {
+			add_ruling_interest_group = yes
+		}
 	}
 	c:AFG ?= {
 		effect_starting_technology_tier_5_tech = yes
@@ -237,6 +240,12 @@
 		activate_law = law_type:law_heavy_mercantilism
 		activate_law = law_type:law_courts_and_sovereign_councils
 		activate_law = law_type:law_international_nobility
+		ig:ig_traditionalists ?= {
+			add_ruling_interest_group = yes
+		}
+		ig:ig_landowners ?= {
+			add_ruling_interest_group = yes
+		}
 	}
 	c:AWA ?= {
 		effect_starting_technology_tier_5_tech = yes
@@ -422,6 +431,12 @@
 		activate_law = law_type:law_slavery_banned
 		activate_law = law_type:law_frontier_colonization
 		activate_law = law_type:law_heavy_mercantilism
+		ig:ig_absolutists ?= {
+			add_ruling_interest_group = yes
+		}
+		ig:ig_landowners ?= {
+			add_ruling_interest_group = yes
+		}
 	}
 	c:BRR ?= {
 		effect_starting_technology_tier_5_tech = yes
@@ -777,6 +792,9 @@
 		activate_law = law_type:law_slavery_banned
 		activate_law = law_type:law_light_mercantilism
 		activate_law = law_type:law_supreme_legislature
+		ig:ig_landowners ?= {
+			add_ruling_interest_group = yes
+		}
 	}
 	c:DLT ?= {
 		effect_starting_technology_tier_5_tech = yes
@@ -812,6 +830,12 @@
 		activate_law = law_type:law_heavy_mercantilism
 		activate_law = law_type:law_diet
 		activate_law = law_type:law_unified_executive
+		ig:ig_absolutists ?= {
+			add_ruling_interest_group = yes
+		}
+		ig:ig_landowners ?= {
+			add_ruling_interest_group = yes
+		}
 	}
 	c:DON ?= {
 		effect_starting_technology_tier_4_tech = yes
@@ -833,6 +857,9 @@
 		activate_law = law_type:law_slavery_banned
 		activate_law = law_type:law_light_mercantilism
 		activate_law = law_type:law_supreme_legislature
+		ig:ig_landowners ?= {
+			add_ruling_interest_group = yes
+		}
 	}
 	c:DPR ?= {
 		effect_starting_technology_tier_4_tech = yes
@@ -926,6 +953,12 @@
 		activate_law = law_type:law_centralized_foreign_affairs
 		activate_law = law_type:law_centralized_court
 		activate_law = law_type:law_diet
+		ig:ig_absolutists ?= {
+			add_ruling_interest_group = yes
+		}
+		ig:ig_landowners ?= {
+			add_ruling_interest_group = yes
+		}
 	}
 	c:FRM ?= {
 		effect_starting_technology_tier_4_tech = yes
@@ -937,6 +970,9 @@
 		activate_law = law_type:law_slavery_banned
 		activate_law = law_type:law_light_mercantilism
 		activate_law = law_type:law_supreme_legislature
+		ig:ig_landowners ?= {
+			add_ruling_interest_group = yes
+		}
 	}
 	c:FUL ?= {
 		effect_starting_technology_tier_4_tech = yes
@@ -974,6 +1010,12 @@
 		activate_law = law_type:law_heavy_mercantilism
 		activate_law = law_type:law_professional_navy
 		activate_law = law_type:law_seperation_of_powers
+		ig:ig_constitutionalists ?= {
+			add_ruling_interest_group = yes
+		}
+		ig:ig_landowners ?= {
+			add_ruling_interest_group = yes
+		}
 	}
 	c:GBU ?= {
 		effect_starting_technology_tier_6_tech = yes
@@ -1011,6 +1053,9 @@
 		activate_law = law_type:law_slavery_banned
 		activate_law = law_type:law_light_mercantilism
 		activate_law = law_type:law_supreme_legislature
+		ig:ig_landowners ?= {
+			add_ruling_interest_group = yes
+		}
 	}
 	c:GFL ?= {
 		effect_starting_technology_tier_6_tech = yes
@@ -1117,6 +1162,9 @@
 		activate_law = law_type:law_slavery_banned
 		activate_law = law_type:law_light_mercantilism
 		activate_law = law_type:law_supreme_legislature
+		ig:ig_landowners ?= {
+			add_ruling_interest_group = yes
+		}
 	}
 	c:HAN ?= {
 		effect_starting_technology_tier_4_tech = yes
@@ -1696,6 +1744,9 @@
 		activate_law = law_type:law_slavery_banned
 		activate_law = law_type:law_light_mercantilism
 		activate_law = law_type:law_supreme_legislature
+		ig:ig_landowners ?= {
+			add_ruling_interest_group = yes
+		}
 	}
 	c:LUC ?= {
 		effect_starting_technology_tier_4_tech = yes
@@ -1707,6 +1758,9 @@
 		activate_law = law_type:law_slavery_banned
 		activate_law = law_type:law_light_mercantilism
 		activate_law = law_type:law_supreme_legislature
+		ig:ig_landowners ?= {
+			add_ruling_interest_group = yes
+		}
 	}
 	c:LXA ?= {
 		effect_starting_technology_tier_5_tech = yes
@@ -2007,6 +2061,12 @@
 		activate_law = law_type:law_slave_trade
 		activate_law = law_type:law_light_mercantilism
 		activate_law = law_type:law_diet
+		ig:ig_absolutists ?= {
+			add_ruling_interest_group = yes
+		}
+		ig:ig_landowners ?= {
+			add_ruling_interest_group = yes
+		}
 	}
 	c:MRA ?= {
 		effect_starting_technology_tier_7_tech = yes
@@ -2665,6 +2725,9 @@
 		activate_law = law_type:law_criminilized_apostasy
 		activate_law = law_type:law_professional_navy
 		activate_law = law_type:law_supreme_legislature
+		ig:ig_landowners ?= {
+			add_ruling_interest_group = yes
+		}
 	}
 	c:NGU ?= {
 		effect_starting_technology_tier_5_tech = yes
@@ -2709,6 +2772,12 @@
 		activate_law = law_type:law_slavery_banned
 		activate_law = law_type:law_light_mercantilism
 		activate_law = law_type:law_diet
+		ig:ig_landowners ?= {
+			add_ruling_interest_group = yes
+		}
+		ig:ig_lesser_nobility ?= {
+			add_ruling_interest_group = yes
+		}
 	}
 	c:NVJ ?= {
 		effect_starting_technology_tier_7_tech = yes
@@ -2863,6 +2932,12 @@
 		activate_law = law_type:law_frontier_colonization
 		activate_law = law_type:law_light_mercantilism
 		activate_law = law_type:law_diet
+		ig:ig_traditionalists ?= {
+			add_ruling_interest_group = yes
+		}
+		ig:ig_landowners ?= {
+			add_ruling_interest_group = yes
+		}
 	}
 	c:PLC ?= {
 		effect_starting_technology_tier_4_tech = yes
@@ -2930,6 +3005,12 @@
 		activate_law = law_type:law_autocracy
 		activate_law = law_type:law_frontier_colonization
 		activate_law = law_type:law_heavy_mercantilism
+		ig:ig_absolutists ?= {
+			add_ruling_interest_group = yes
+		}
+		ig:ig_landowners ?= {
+			add_ruling_interest_group = yes
+		}
 	}
 	c:PRK ?= {
 		effect_starting_technology_tier_5_tech = yes
@@ -3003,6 +3084,12 @@
 		activate_law = law_type:law_slave_trade
 		activate_law = law_type:law_diet
 		activate_law = law_type:law_international_nobility
+		ig:ig_absolutists ?= {
+			add_ruling_interest_group = yes
+		}
+		ig:ig_landowners ?= {
+			add_ruling_interest_group = yes
+		}
 	}
 	c:QPW ?= {
 		effect_starting_technology_tier_7_tech = yes
@@ -3079,6 +3166,12 @@
 		activate_law = law_type:law_colonial_resettlement
 		activate_law = law_type:law_heavy_mercantilism
 		activate_law = law_type:law_diet
+		ig:ig_absolutists ?= {
+			add_ruling_interest_group = yes
+		}
+		ig:ig_landowners ?= {
+			add_ruling_interest_group = yes
+		}
 	}
 	c:SAA ?= {
 		effect_starting_technology_tier_4_tech = yes
@@ -3299,6 +3392,12 @@
 		activate_law = law_type:law_frontier_colonization
 		activate_law = law_type:law_heavy_mercantilism
 		activate_law = law_type:law_international_nobility
+		ig:ig_traditionalists ?= {
+			add_ruling_interest_group = yes
+		}
+		ig:ig_landowners ?= {
+			add_ruling_interest_group = yes
+		}
 	}
 	c:SRI ?= {
 		effect_starting_technology_tier_7_tech = yes
@@ -3350,6 +3449,12 @@
 		activate_law = law_type:law_slavery_banned
 		activate_law = law_type:law_light_mercantilism
 		activate_law = law_type:law_diet
+		ig:ig_absolutists ?= {
+			add_ruling_interest_group = yes
+		}
+		ig:ig_landowners ?= {
+			add_ruling_interest_group = yes
+		}
 	}
 	c:SWE ?= {
 		effect_starting_technology_tier_4_tech = yes
@@ -3365,6 +3470,12 @@
 		activate_law = law_type:law_loose_state_hierarchy
 		activate_law = law_type:law_officer_corps_centred
 		
+		ig:ig_armed_forces ?= {
+			add_ruling_interest_group = yes
+		}
+		ig:ig_landowners ?= {
+			add_ruling_interest_group = yes
+		}
 	}
 	c:SWI ?= {
 		effect_starting_technology_tier_4_tech = yes
@@ -3376,6 +3487,9 @@
 		activate_law = law_type:law_slavery_banned
 		activate_law = law_type:law_light_mercantilism
 		activate_law = law_type:law_supreme_legislature
+		ig:ig_landowners ?= {
+			add_ruling_interest_group = yes
+		}
 	}
 	c:SWN ?= {
 		effect_starting_technology_tier_7_tech = yes
@@ -3578,6 +3692,12 @@
 		activate_law = law_type:law_colonial_resettlement
 		activate_law = law_type:law_light_mercantilism
 		activate_law = law_type:law_diet
+		ig:ig_traditionalists ?= {
+			add_ruling_interest_group = yes
+		}
+		ig:ig_landowners ?= {
+			add_ruling_interest_group = yes
+		}
 	}
 	c:TUS ?= {
 		effect_starting_technology_tier_4_tech = yes
@@ -3589,6 +3709,12 @@
 		activate_law = law_type:law_slavery_banned
 		activate_law = law_type:law_light_mercantilism
 		activate_law = law_type:law_diet
+		ig:ig_traditionalists ?= {
+			add_ruling_interest_group = yes
+		}
+		ig:ig_landowners ?= {
+			add_ruling_interest_group = yes
+		}
 	}
 	c:ULM ?= {
 		effect_starting_technology_tier_4_tech = yes
@@ -3618,6 +3744,9 @@
 		activate_law = law_type:law_light_mercantilism
 		activate_law = law_type:law_secret_police
 		activate_law = law_type:law_supreme_legislature
+		ig:ig_landowners ?= {
+			add_ruling_interest_group = yes
+		}
 	}
 	c:VNS ?= {
 		effect_starting_technology_tier_4_tech = yes
@@ -3863,6 +3992,12 @@
 		activate_law = law_type:law_slavery_banned
 		activate_law = law_type:law_light_mercantilism
 		activate_law = law_type:law_supreme_legislature
+		ig:ig_armed_forces ?= {
+			add_ruling_interest_group = yes
+		}
+		ig:ig_landowners ?= {
+			add_ruling_interest_group = yes
+		}
 	}
 	# Caucasus 1700 (hand-made 2026-12-13, Mateusz's go): new countries from the Vic3 Caucasus proposal
 	c:KAK ?= {
