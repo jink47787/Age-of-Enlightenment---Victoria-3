@@ -72,6 +72,12 @@ aoe_darien_siege_assault = { # one-off assault, 6 months, scaled when launched
 aoe_guarantee_the_kirk = { # 10 years, button je_aoe_acts_of_union_guarantee_kirk_button
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
 	interest_group_ig_devout_approval_add = -5
+	interest_group_ig_traditionalists_approval_add = -5
+}
+
+aoe_settlement_hereditary_right = { # 10 years, aoe_formation.7 option a; with aoe_guarantee_the_kirk it makes the Traditionalists Unhappy, which fills the Jacobite war chest
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	interest_group_ig_traditionalists_approval_add = -5
 }
 
 aoe_settlement_consulted_edinburgh = { # 5 years, aoe_formation.7 option b
@@ -161,6 +167,6 @@ aoe_union_border_troops = { # 1 year, aoe_union.17 option a
 # William III's death (events/aoe_formation_events.txt)
 aoe_stadtholderless_era = { # Netherlands, 10 years, aoe_formation.9: the regents rule, the army has no captain-general
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
-	interest_group_ig_industrialists_approval_add = 4
+	interest_group_ig_landowners_approval_add = 4
 	interest_group_ig_armed_forces_approval_add = -4
 }

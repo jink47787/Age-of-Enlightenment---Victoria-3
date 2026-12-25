@@ -220,7 +220,7 @@ aoe_jacobite_create_young_heir = {
 		birth_date = $BIRTH$
 		culture = cu:scottish
 		religion = rel:catholic
-		interest_group = ig_landowners
+		interest_group = ig_absolutists
 		ideology = ideology_aoe_jacobite
 		on_created = { aoe_jacobite_set_up_as_heir = yes }
 	}

@@ -11,7 +11,7 @@ aoe_jacobite_pretender_1_template = { # James II and VII
 	birth_date = 1633.10.14
 	culture = cu:scottish
 	religion = rel:catholic
-	interest_group = ig_landowners
+	interest_group = ig_absolutists
 	ideology = ideology_aoe_jacobite
 	traits = {
 		imperious
@@ -30,7 +30,7 @@ aoe_jacobite_pretender_2_template = { # the Old Pretender; cannot die before 172
 	birth_date = 1688.6.10
 	culture = cu:scottish
 	religion = rel:catholic
-	interest_group = ig_landowners
+	interest_group = ig_absolutists
 	ideology = ideology_aoe_jacobite
 	traits = {
 		reserved
@@ -49,7 +49,7 @@ aoe_jacobite_pretender_3_template = { # the Young Pretender
 	birth_date = 1720.12.31
 	culture = cu:scottish
 	religion = rel:catholic
-	interest_group = ig_landowners
+	interest_group = ig_absolutists
 	ideology = ideology_aoe_jacobite
 	traits = {
 		charismatic
@@ -67,7 +67,7 @@ aoe_jacobite_pretender_4_template = { # Cardinal York; the claim ends with him
 	birth_date = 1725.3.6
 	culture = cu:scottish
 	religion = rel:catholic
-	interest_group = ig_landowners
+	interest_group = ig_absolutists
 	ideology = ideology_aoe_jacobite
 	traits = {
 		pious

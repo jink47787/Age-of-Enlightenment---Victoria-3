@@ -69,14 +69,14 @@ je_aoe_jacobite_war_chest_bar = {
 			limit = {
 				any_country = {
 					aoe_jacobite_is_england = yes
-					ig:ig_landowners ?= {
+					ig:ig_traditionalists ?= {
 						ig_approval <= -5
 						ig_approval > -10
 					}
 				}
 			}
 			add = {
-				desc = "je_aoe_jacobite_war_chest_bar_landowners_unhappy"
+				desc = "je_aoe_jacobite_war_chest_bar_traditionalists_unhappy"
 				value = 0.25
 			}
 		}
@@ -84,38 +84,38 @@ je_aoe_jacobite_war_chest_bar = {
 			limit = {
 				any_country = {
 					aoe_jacobite_is_england = yes
-					ig:ig_landowners ?= { ig_approval <= -10 }
+					ig:ig_traditionalists ?= { ig_approval <= -10 }
 				}
 			}
 			add = {
-				desc = "je_aoe_jacobite_war_chest_bar_landowners_angry"
+				desc = "je_aoe_jacobite_war_chest_bar_traditionalists_angry"
 				value = 0.5
 			}
 		}
 		progress_condition = { # Scotland counts half as much: Unhappy
 			limit = {
 				c:SCO ?= {
-					ig:ig_landowners ?= {
+					ig:ig_traditionalists ?= {
 						ig_approval <= -5
 						ig_approval > -10
 					}
 				}
 			}
 			add = {
-				desc = "je_aoe_jacobite_war_chest_bar_scottish_landowners_unhappy"
+				desc = "je_aoe_jacobite_war_chest_bar_scottish_traditionalists_unhappy"
 				value = 0.13
 			}
 		}
 		progress_condition = { # Scotland: Angry
 			limit = {
 				c:SCO ?= {
-					ig:ig_landowners ?= {
+					ig:ig_traditionalists ?= {
 						ig_approval <= -10
 					}
 				}
 			}
 			add = {
-				desc = "je_aoe_jacobite_war_chest_bar_scottish_landowners_angry"
+				desc = "je_aoe_jacobite_war_chest_bar_scottish_traditionalists_angry"
 				value = 0.25
 			}
 		}

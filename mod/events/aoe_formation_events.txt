@@ -218,8 +218,8 @@ aoe_formation.7 = { # The Act of Settlement: England settles the crown (je_aoe_a
 				female = yes
 				birth_date = 1665.2.6
 				culture = cu:british
-				interest_group = ig_landowners
-				ideology = ideology_moderate
+				interest_group = ig_traditionalists # a Tory at heart
+				ideology = ideology_traditionalist
 				on_created = {
 					set_variable = aoe_queen_anne # dies on 1714.8.1 (aoe_hanoverian_succession in common/on_actions/aoe_formation_on_actions.txt)
 					set_character_immortal = yes
@@ -247,6 +247,10 @@ aoe_formation.7 = { # The Act of Settlement: England settles the crown (je_aoe_a
 				value = large_radicals
 				religion = rel:catholic
 			}
+		}
+		add_modifier = { # squires and country clergy still hold to hereditary right
+			name = aoe_settlement_hereditary_right
+			years = 10
 		}
 		ai_chance = { base = 75 }
 	}
@@ -333,7 +337,8 @@ aoe_formation.9 = { # Netherlands: the Second Stadtholderless Period begins (170
 	option = {
 		name = aoe_formation.9.a
 		default_option = yes
-		activate_law = law_type:law_parliamentary_republic # government type gov_aoe_united_provinces
+		activate_law = law_type:law_presidential_republic # shown as Republic; government type gov_aoe_united_provinces
+		activate_law = law_type:law_ceremonial_monarch # like Venice and Genoa (bpm_setup_foundation_laws)
 		add_modifier = {
 			name = aoe_stadtholderless_era
 			years = 10

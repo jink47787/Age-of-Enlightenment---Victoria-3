@@ -57,12 +57,12 @@ aoe_jacobite_disarming_acts = {
 # A Nest of Jacobites (aoe_jacobite.5): 5 years
 aoe_jacobite_gentlemen_in_the_tower = { # the money was seized
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
-	interest_group_ig_landowners_approval_add = -1
+	interest_group_ig_traditionalists_approval_add = -1
 }
 
 aoe_jacobite_blind_eye = { # mercy was shown
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
-	interest_group_ig_landowners_approval_add = 2
+	interest_group_ig_traditionalists_approval_add = 2
 }
 
 # The pretender sent to England or Great Britain by a supporter: 1 year (aoe_jacobite_pretender_lands)
