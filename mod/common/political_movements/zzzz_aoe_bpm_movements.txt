@@ -1,0 +1,7498 @@
+﻿# The political movements of Age of Enlightenment. They replace those of the base game (1.15.3), from which everything not mentioned below is copied.
+# Their wants are in common/ideologies/zzzz_aoe_bpm_movement_ideologies.txt, their names in localization/english/replace/aoe_bpm_movements_l_english.yml.
+# Changed in all: the beliefs they give to leaders, which characters back them, and one set of wants instead of versions picked when they form.
+# Left out: parts about countries, states and technologies that Age of Enlightenment does not have.
+# Movements that are switched off: zzzz_aoe_bpm_movements_off.txt. The Jacobites have their own file.
+
+# Forms in a monarchy, elective or not, where nobody votes. Also in France, and beside the Constitutional Movement.
+REPLACE:movement_royalist_absolutist = {
+	category = movement_category_ideological
+	ideology = ideology_absolutist_movement
+	character_ideologies = {
+		ideology_royalist
+		ideology_authoritarian
+		ideology_aoe_cabinet_statesman
+	}
+	disband_trigger = {
+		OR = {
+			AND = {
+				NOT = {
+					has_variable = king_in_parliament_possible
+				}
+				country_has_voting_franchise = yes
+			}
+			has_variable = monarchy_stamped_out_var
+			any_political_movement = {
+				OR = {
+					is_political_movement_type = movement_carlist
+					is_political_movement_type = movement_miguelist
+				}
+			}
+			has_law = law_type:law_bakufu
+			has_council_republic_law = yes
+		}
+	}
+	on_disbanded = {
+		if = {
+			limit = {
+				owner ?= {
+					country_has_voting_franchise = yes
+					NOT = {
+						has_variable = monarchy_stamped_out_var
+					}
+					NOT = {
+						has_council_republic_law = yes
+					}
+					NOT = {
+						any_political_movement = {
+							is_political_movement_type = movement_royalist_constitutional
+						}
+					}
+				}
+			}
+			owner ?= {
+				create_political_movement = {
+					type = movement_royalist_constitutional
+				}
+			}
+		}
+		fold_movement_into_anti_communist_movement_effect = yes
+	}
+	creation_trigger = {
+		has_law_or_variant = law_type:law_monarchy
+		country_has_voting_franchise = no
+		NOT = {
+			any_political_movement = {
+				OR = {
+					is_political_movement_type = movement_carlist
+					is_political_movement_type = movement_miguelist
+				}
+			}
+		}
+		NOT = {
+			has_law = law_type:law_bakufu
+		}
+	}
+	creation_weight = {
+		value = 100
+		if = {
+			limit = {
+				owner ?= {
+					any_neighbouring_state = {
+						owner = {
+							prestige > ROOT.owner.prestige
+							any_political_movement = {
+								is_political_movement_type = movement_royalist_absolutist
+							}
+						}
+					}
+				}
+			}
+			multiply = {
+				value = 2
+			}
+		}
+	}
+	on_created = {
+		add_movement_enthusiasm_modifier = yes
+	}
+	character_support_trigger = {
+		OR = {
+			has_ideology = ideology:ideology_royalist
+			has_ideology = ideology:ideology_aoe_cabinet_statesman
+			AND = {
+				has_ideology = ideology:ideology_authoritarian
+				scope:interest_group ?= {
+					law_stance = {
+						law = law_type:law_monarchy
+						value > neutral
+					}
+				}
+			}
+			AND = {
+				scope:interest_group ?= {
+					law_stance = {
+						law = law_type:law_monarchy
+						value > neutral
+					}
+				}
+				NOT = {
+					law_stance = {
+						law = law_type:law_monarchy
+						value < approve
+					}
+					law_stance = {
+						law = law_type:law_autocracy
+						value < approve
+					}
+				}
+			}
+		}
+	}
+	character_support_weight = {
+		value = 200
+		if = {
+			limit = {
+				OR = {
+					has_ideology = ideology:ideology_royalist
+					has_ideology = ideology:ideology_aoe_cabinet_statesman
+				}
+			}
+			multiply = {
+				value = 5
+			}
+		}
+	}
+	pop_support_trigger = {
+		NOT = {
+			is_pop_type = slaves
+		}
+	}
+	pop_support_factors = {
+		movement_support_ruler_popularity
+		movement_support_low_urbanization
+		movement_support_high_literacy
+		movement_support_aristocrats
+		movement_support_farmers
+		movement_support_peasants
+		movement_support_clergymen
+		movement_support_officers
+	}
+	pop_support_weight = {
+		if = {
+			limit = {
+				exists = scope:political_movement
+				scope:political_movement ?= {
+					OR = {
+						is_being_suppressed = yes
+						is_being_bolstered = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					scope:political_movement = {
+						is_being_suppressed = yes
+					}
+				}
+				add = {
+					value = suppression_base_value
+					multiply = {
+						value = -0.5
+						add = owner.modifier:country_suppression_attraction_factor
+					}
+					desc = "concept_suppressed"
+				}
+			}
+			else = {
+				add = {
+					value = bolstering_base_value
+					multiply = {
+						value = 0.5
+						add = owner.modifier:country_bolster_attraction_factor
+					}
+					desc = "concept_bolstered"
+				}
+			}
+		}
+		add = {
+			desc = "URBAN_STATE"
+			value = 0.5
+			subtract = state.state_urbanization_rate
+			multiply = 10
+		}
+		add = {
+			value = 5
+			desc = "POP_BASE_SUPPORT"
+		}
+		if = {
+			limit = {
+				is_pop_type = aristocrats
+			}
+			add = {
+				value = 50
+				desc = "POP_ARISTOCRATS"
+			}
+		}
+		else_if = {
+			limit = {
+				is_pop_type = farmers
+			}
+			add = {
+				value = 20
+				desc = "POP_FARMERS"
+			}
+		}
+		else_if = {
+			limit = {
+				is_pop_type = peasants
+			}
+			add = {
+				value = 20
+				desc = "POP_PEASANTS"
+			}
+		}
+		else_if = {
+			limit = {
+				is_pop_type = clergymen
+			}
+			add = {
+				value = 20
+				desc = "POP_CLERGYMEN"
+			}
+		}
+		else_if = {
+			limit = {
+				is_pop_type = officers
+			}
+			add = {
+				value = 25
+				desc = "POP_OFFICERS"
+			}
+		}
+		else_if = {
+			limit = {
+				is_pop_type = soldiers
+			}
+			add = {
+				value = 10
+				desc = "POP_SOLDIERS"
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_monarchy
+				}
+				owner.ruler ?= {
+					NOT = {
+						has_trait = trait_child
+					}
+					law_stance = {
+						law = law_type:law_autocracy
+						value > neutral
+					}
+				}
+			}
+			multiply = {
+				add = owner.ruler.popularity
+				multiply = 0.01
+				add = 1
+				min = 0.2
+				max = 1.8
+				desc = "RULER_POPULARITY"
+			}
+		}
+		else_if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_monarchy
+				}
+				owner.ruler ?= {
+					has_trait = trait_child
+					law_stance = {
+						law = law_type:law_autocracy
+						value > neutral
+					}
+				}
+			}
+			multiply = {
+				value = 0.75
+				desc = "RULER_IS_CHILD"
+			}
+		}
+		else_if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_monarchy
+				}
+				owner.ruler ?= {
+					law_stance = {
+						law = law_type:law_autocracy
+						value < neutral
+					}
+				}
+			}
+			multiply = {
+				value = 0.75
+				desc = "RULER_IS_LIBERAL"
+			}
+		}
+		multiply = {
+			desc = "POP_LITERACY"
+			value = literacy_rate
+			add = 0.2
+			max = 0.7
+		}
+	}
+	revolution = {
+		weight = {
+			value = 100
+		}
+		state_weight = {
+			value = 1
+			add = scope:clout
+			subtract = state_urbanization_rate
+			if = {
+				limit = {
+					is_capital = yes
+				}
+				if = {
+					limit = {
+						owner ?= {
+							has_law_or_variant = law_type:law_monarchy
+						}
+					}
+					multiply = 10.0
+				}
+				else = {
+					multiply = 0.1
+				}
+			}
+		}
+	}
+	secession = {
+		possible = {
+			political_movement_support >= 0.05
+			scope:clout <= 0
+		}
+		weight = {
+			value = 1000
+		}
+		state_weight = {
+			value = 1
+			subtract = state_urbanization_rate
+			if = {
+				limit = {
+					is_capital = yes
+				}
+				if = {
+					limit = {
+						owner ?= {
+							has_law_or_variant = law_type:law_monarchy
+						}
+					}
+					multiply = 10.0
+				}
+				else = {
+					multiply = 0.1
+				}
+			}
+		}
+	}
+	additional_radicalism_factors = {
+		add = movement_radicalism_royalist_monarchy_abolished
+		if = {
+			limit = {
+				neighboring_country_has_insurrectionary_movement_trigger = {
+					TYPE = movement_royalist_absolutist
+				}
+			}
+			add = {
+				desc = "NEIGHBOURING_COUNTRY_WITH_REVOLUTION"
+				value = 0.15
+			}
+		}
+		add = movement_radicalism_suppressed_after_civil_war
+	}
+}
+
+# Forms in a monarchy where people vote or that knows Democracy, also beside the Absolutist Movement. Own backers.
+REPLACE:movement_royalist_constitutional = {
+	category = movement_category_ideological
+	ideology = ideology_royalist_movement
+	character_ideologies = {
+		ideology_aoe_parliamentarian
+		ideology_liberal_leader
+		ideology_humanitarian_royalist
+	}
+	disband_trigger = {
+		OR = {
+			has_variable = monarchy_stamped_out_var
+			has_council_republic_law = yes
+		}
+	}
+	on_disbanded = {
+		fold_movement_into_anti_communist_movement_effect = yes
+	}
+	creation_trigger = {
+		has_law_or_variant = law_type:law_monarchy
+		OR = {
+			country_has_voting_franchise = yes
+			has_technology_researched = democracy
+		}
+		NOT = {
+			has_law = law_type:law_bakufu
+		}
+	}
+	creation_weight = {
+		value = 100
+		if = {
+			limit = {
+				owner ?= {
+					any_neighbouring_state = {
+						owner = {
+							prestige > ROOT.owner.prestige
+							any_political_movement = {
+								is_political_movement_type = movement_royalist_constitutional
+							}
+						}
+					}
+				}
+			}
+			multiply = {
+				value = 2
+			}
+		}
+	}
+	on_created = {
+		add_movement_enthusiasm_modifier = yes
+	}
+	character_support_trigger = {
+		OR = {
+			has_ideology = ideology:ideology_aoe_parliamentarian
+			has_ideology = ideology:ideology_humanitarian_royalist
+			has_ideology = ideology:ideology_liberal_leader
+		}
+	}
+	character_support_weight = {
+		value = 200
+		if = {
+			limit = {
+				OR = {
+					has_ideology = ideology:ideology_aoe_parliamentarian
+					has_ideology = ideology:ideology_humanitarian_royalist
+				}
+			}
+			multiply = {
+				value = 5
+			}
+		}
+	}
+	pop_support_trigger = {
+		NOT = {
+			is_pop_type = slaves
+		}
+	}
+	pop_support_factors = {
+		movement_support_ruler_popularity
+		movement_support_high_literacy
+		movement_support_capitalists
+		movement_support_academics
+		movement_support_aristocrats
+		movement_support_shopkeepers
+		movement_support_clerks
+	}
+	pop_support_weight = {
+		if = {
+			limit = {
+				exists = scope:political_movement
+				scope:political_movement ?= {
+					OR = {
+						is_being_suppressed = yes
+						is_being_bolstered = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					scope:political_movement = {
+						is_being_suppressed = yes
+					}
+				}
+				add = {
+					value = suppression_base_value
+					multiply = {
+						value = -0.5
+						add = owner.modifier:country_suppression_attraction_factor
+					}
+					desc = "concept_suppressed"
+				}
+			}
+			else = {
+				add = {
+					value = bolstering_base_value
+					multiply = {
+						value = 0.5
+						add = owner.modifier:country_bolster_attraction_factor
+					}
+					desc = "concept_bolstered"
+				}
+			}
+		}
+		add = {
+			value = 12
+			desc = "POP_BASE_SUPPORT"
+		}
+		if = {
+			limit = {
+				is_pop_type = capitalists
+			}
+			add = {
+				value = 60
+				desc = "POP_CAPITALISTS"
+			}
+		}
+		else_if = {
+			limit = {
+				is_pop_type = academics
+			}
+			add = {
+				value = 50
+				desc = "POP_ACADEMICS"
+			}
+		}
+		else_if = {
+			limit = {
+				is_pop_type = aristocrats
+			}
+			add = {
+				value = 40
+				desc = "POP_ARISTOCRATS"
+			}
+		}
+		else_if = {
+			limit = {
+				is_pop_type = shopkeepers
+			}
+			add = {
+				value = 40
+				desc = "POP_SHOPKEEPERS"
+			}
+		}
+		else_if = {
+			limit = {
+				is_pop_type = clerks
+			}
+			add = {
+				value = 30
+				desc = "POP_CLERKS"
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_monarchy
+				}
+				owner.ruler ?= {
+					NOT = {
+						has_trait = trait_child
+					}
+				}
+			}
+			multiply = {
+				add = owner.ruler.popularity
+				multiply = 0.01
+				add = 1
+				min = 0.5
+				max = 1.5
+				desc = "RULER_POPULARITY"
+			}
+		}
+		else_if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_monarchy
+				}
+				owner.ruler ?= {
+					has_trait = trait_child
+				}
+			}
+			multiply = {
+				value = 0.75
+				desc = "RULER_IS_CHILD"
+			}
+		}
+		multiply = {
+			desc = "POP_LITERACY"
+			value = literacy_rate
+			add = 0.2
+		}
+	}
+	revolution = {
+		possible = {
+			political_movement_support >= 0.05
+		}
+		weight = {
+			value = 100
+		}
+		state_weight = {
+			value = 1
+			add = scope:clout
+			subtract = {
+				value = state_urbanization_rate
+				multiply = 0.5
+			}
+			if = {
+				limit = {
+					is_capital = yes
+				}
+				if = {
+					limit = {
+						owner ?= {
+							has_law_or_variant = law_type:law_monarchy
+						}
+					}
+					multiply = 10.0
+				}
+				else = {
+					multiply = 0.1
+				}
+			}
+		}
+	}
+	secession = {
+		possible = {
+			political_movement_support >= 0.05
+			scope:clout <= 0
+		}
+		weight = {
+			value = 1000
+		}
+		state_weight = {
+			value = 1
+			subtract = {
+				value = state_urbanization_rate
+				multiply = 0.5
+			}
+			if = {
+				limit = {
+					is_capital = yes
+				}
+				if = {
+					limit = {
+						owner ?= {
+							has_law_or_variant = law_type:law_monarchy
+						}
+					}
+					multiply = 10.0
+				}
+				else = {
+					multiply = 0.1
+				}
+			}
+		}
+	}
+	additional_radicalism_factors = {
+		add = movement_radicalism_royalist_monarchy_abolished
+		if = {
+			limit = {
+				neighboring_country_has_insurrectionary_movement_trigger = {
+					TYPE = movement_royalist_constitutional
+				}
+			}
+			add = {
+				desc = "NEIGHBOURING_COUNTRY_WITH_REVOLUTION"
+				value = 0.15
+			}
+		}
+		add = movement_radicalism_suppressed_after_civil_war
+	}
+}
+
+# Forms once the country knows Democracy.
+REPLACE:movement_liberal = {
+	category = movement_category_ideological
+	ideology = ideology_liberal_movement
+	character_ideologies = {
+		ideology_liberal_leader
+		ideology_market_liberal
+		ideology_aoe_philosophe
+	}
+	disband_trigger = {
+		has_council_republic_law = yes
+	}
+	on_disbanded = {
+		fold_movement_into_anti_communist_movement_effect = yes
+	}
+	creation_trigger = {
+		has_technology_researched = democracy
+	}
+	creation_weight = {
+		value = 100
+		if = {
+			limit = {
+				has_law_or_variant = law_type:law_monarchy
+				country_has_voting_franchise = no
+			}
+			multiply = {
+				value = 0.1
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					any_neighbouring_state = {
+						owner = {
+							prestige > ROOT.owner.prestige
+							any_political_movement = {
+								is_political_movement_type = movement_liberal
+							}
+						}
+					}
+				}
+			}
+			multiply = {
+				value = 2
+			}
+		}
+	}
+	on_created = {
+		add_movement_enthusiasm_modifier = yes
+	}
+	character_support_trigger = {
+		OR = {
+			has_ideology = ideology:ideology_liberal_leader
+			has_ideology = ideology:ideology_market_liberal
+			has_ideology = ideology:ideology_aoe_philosophe
+			has_ideology = ideology:ideology_republican_leader
+			has_ideology = ideology:ideology_radical
+			has_ideology = ideology:ideology_reformer
+			has_ideology = ideology:ideology_humanitarian_royalist
+			has_ideology = ideology:ideology_modernizer_leader
+		}
+	}
+	character_support_weight = {
+		value = 200
+		if = {
+			limit = {
+				OR = {
+					has_ideology = ideology:ideology_liberal_leader
+					has_ideology = ideology:ideology_market_liberal
+				}
+			}
+			multiply = {
+				value = 5
+			}
+		}
+	}
+	pop_support_trigger = {
+		NOT = {
+			is_pop_type = slaves
+		}
+	}
+	pop_support_factors = {
+		movement_support_je_hungarian_revolution
+		movement_support_high_urbanization
+		movement_support_high_literacy
+		movement_support_capitalists
+		movement_support_aristocrats
+		movement_support_shopkeepers
+		movement_support_academics
+		movement_support_bureaucrats
+		movement_support_clerks
+	}
+	pop_support_weight = {
+		if = {
+			limit = {
+				exists = scope:political_movement
+				scope:political_movement ?= {
+					OR = {
+						is_being_suppressed = yes
+						is_being_bolstered = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					scope:political_movement = {
+						is_being_suppressed = yes
+					}
+				}
+				add = {
+					value = suppression_base_value
+					multiply = {
+						value = -0.5
+						add = owner.modifier:country_suppression_attraction_factor
+					}
+					desc = "concept_suppressed"
+				}
+			}
+			else = {
+				add = {
+					value = bolstering_base_value
+					multiply = {
+						value = 0.5
+						add = owner.modifier:country_bolster_attraction_factor
+					}
+					desc = "concept_bolstered"
+				}
+			}
+		}
+		add = {
+			value = 3
+			desc = "POP_BASE_SUPPORT"
+		}
+		add = {
+			desc = "URBAN_STATE"
+			value = 10
+			multiply = state.state_urbanization_rate
+		}
+		if = {
+			limit = {
+				strata = upper
+			}
+			if = {
+				limit = {
+					is_pop_type = capitalists
+				}
+				add = {
+					value = 50
+					desc = "POP_CAPITALISTS"
+				}
+			}
+			else_if = {
+				limit = {
+					is_pop_type = aristocrats
+				}
+				if = {
+					limit = {
+						culture = cu:hungarian
+						owner ?= {
+							has_journal_entry = je_hungarian_revolution
+						}
+					}
+					add = {
+						value = 25
+						desc = "je_hungarian_revolution"
+					}
+				}
+				else = {
+					add = {
+						value = 6
+						desc = "POP_ARISTOCRATS"
+					}
+				}
+			}
+			else = {
+				add = {
+					value = 9
+					desc = "UPPER_NO_ICON"
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				strata = middle
+			}
+			if = {
+				limit = {
+					is_pop_type = shopkeepers
+				}
+				add = {
+					value = 20
+					desc = "POP_SHOPKEEPERS"
+				}
+			}
+			else_if = {
+				limit = {
+					is_pop_type = academics
+				}
+				add = {
+					value = 35
+					desc = "POP_ACADEMICS"
+				}
+			}
+			else_if = {
+				limit = {
+					is_pop_type = bureaucrats
+				}
+				add = {
+					value = 15
+					desc = "POP_BUREAUCRATS"
+				}
+			}
+			else = {
+				add = {
+					value = 13
+					desc = "MIDDLE_NO_ICON"
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				strata = lower
+			}
+			if = {
+				limit = {
+					is_pop_type = clerks
+				}
+				add = {
+					value = 9
+					desc = "POP_CLERKS"
+				}
+			}
+			else_if = {
+				limit = {
+					is_pop_type = peasants
+				}
+				add = {
+					value = 0
+					desc = "POP_PEASANTS"
+				}
+			}
+			else = {
+				add = {
+					value = 3
+					desc = "LOWER_NO_ICON"
+				}
+			}
+		}
+		multiply = {
+			desc = "POP_LITERACY"
+			value = literacy_rate
+			add = 0.10
+		}
+	}
+	revolution = {
+		possible = {
+			political_movement_support >= 0.05
+		}
+		weight = {
+			value = 100
+		}
+		state_weight = {
+			value = state_urbanization_rate
+			add = {
+				value = this.turmoil
+				divide = 2
+			}
+			subtract = this.loyalists
+		}
+	}
+	secession = {
+		possible = {
+			political_movement_support >= 0.05
+			scope:clout <= 0
+		}
+		weight = {
+			value = 1000
+		}
+		state_weight = {
+			value = state_urbanization_rate
+			add = {
+				value = this.turmoil
+				divide = 2
+			}
+			subtract = this.loyalists
+		}
+	}
+	additional_radicalism_factors = {
+		add = movement_radicalism_lack_of_suffrage
+		add = movement_radicalism_schools_funding
+		if = {
+			limit = {
+				owner ?= {
+					has_journal_entry = je_devorismo
+				}
+			}
+			add = {
+				value = 0.2
+				desc = "je_devorismo"
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					country_has_voting_franchise = yes
+					electoral_confidence < 0.9
+				}
+			}
+			add = {
+				value = 1
+				subtract = owner.electoral_confidence
+				divide = 5
+				multiply = {
+					value = 1
+					add = owner.modifier:country_electoral_confidence_impact_mult
+				}
+				desc = "low_electoral_confidence"
+			}
+		}
+		if = {
+			limit = {
+				neighboring_country_has_insurrectionary_movement_trigger = {
+					TYPE = movement_liberal
+				}
+			}
+			add = {
+				desc = "NEIGHBOURING_COUNTRY_WITH_REVOLUTION"
+				value = 0.15
+			}
+		}
+		add = movement_radicalism_suppressed_after_civil_war
+	}
+}
+
+# Forms once the country knows Egalitarianism, and ends when it is a Republic with Universal Suffrage.
+REPLACE:movement_radical = {
+	category = movement_category_ideological
+	ideology = ideology_radical_movement
+	character_ideologies = {
+		ideology_radical
+		ideology_republican_leader
+		ideology_aoe_philosophe
+	}
+	creation_trigger = {
+		has_technology_researched = egalitarianism
+		NAND = {
+			has_law_or_variant = law_type:law_presidential_republic
+			has_law_or_variant = law_type:law_universal_suffrage
+		}
+	}
+	disband_trigger = {
+		has_law_or_variant = law_type:law_presidential_republic
+		has_law_or_variant = law_type:law_universal_suffrage
+	}
+	on_disbanded = {
+		fold_movement_into_anti_communist_movement_effect = yes
+	}
+	creation_weight = {
+		value = 100
+		if = {
+			limit = {
+				has_law_or_variant = law_type:law_monarchy
+				country_has_voting_franchise = no
+			}
+			multiply = {
+				value = 2
+			}
+		}
+		if = {
+			limit = {
+				country_has_voting_franchise = yes
+			}
+			multiply = {
+				value = 0.25
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					any_neighbouring_state = {
+						owner = {
+							prestige > ROOT.owner.prestige
+							any_political_movement = {
+								is_political_movement_type = movement_radical
+							}
+						}
+					}
+				}
+			}
+			multiply = {
+				value = 2
+			}
+		}
+	}
+	on_created = {
+		add_movement_enthusiasm_modifier = yes
+	}
+	character_support_trigger = {
+		OR = {
+			has_ideology = ideology:ideology_radical
+			has_ideology = ideology:ideology_republican_leader
+			has_ideology = ideology:ideology_aoe_philosophe
+		}
+	}
+	character_support_weight = {
+		value = 200
+		if = {
+			limit = {
+				OR = {
+					has_ideology = ideology:ideology_radical
+					has_ideology = ideology:ideology_republican_leader
+				}
+			}
+			multiply = {
+				value = 5
+			}
+		}
+	}
+	pop_support_trigger = {
+		NOR = {
+			is_pop_type = aristocrats
+			is_pop_type = slaves
+			AND = {
+				is_pop_type = clergymen
+				religion = owner.religion
+			}
+		}
+	}
+	pop_support_factors = {
+		movement_support_country_is_autocratic
+		movement_support_high_urbanization
+		movement_support_high_literacy
+		movement_support_radicalization
+		movement_support_capitalists
+		movement_support_shopkeepers
+		movement_support_academics
+		movement_support_bureaucrats
+		movement_support_clerks
+		movement_support_machinists
+		movement_support_peasants
+	}
+	pop_support_weight = {
+		if = {
+			limit = {
+				exists = scope:political_movement
+				scope:political_movement ?= {
+					OR = {
+						is_being_suppressed = yes
+						is_being_bolstered = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					scope:political_movement = {
+						is_being_suppressed = yes
+					}
+				}
+				add = {
+					value = suppression_base_value
+					multiply = {
+						value = -0.5
+						add = owner.modifier:country_suppression_attraction_factor
+					}
+					desc = "concept_suppressed"
+				}
+			}
+			else = {
+				add = {
+					value = bolstering_base_value
+					multiply = {
+						value = 0.5
+						add = owner.modifier:country_bolster_attraction_factor
+					}
+					desc = "concept_bolstered"
+				}
+			}
+		}
+		add = {
+			desc = "URBAN_STATE"
+			value = 10
+			multiply = state.state_urbanization_rate
+		}
+		if = {
+			limit = {
+				strata = upper
+			}
+			if = {
+				limit = {
+					is_pop_type = capitalists
+				}
+				add = {
+					value = 6
+					desc = "POP_CAPITALISTS"
+				}
+			}
+			else = {
+				add = {
+					value = 3
+					desc = "UPPER_NO_ICON"
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				strata = middle
+			}
+			if = {
+				limit = {
+					is_pop_type = shopkeepers
+				}
+				add = {
+					value = 25
+					desc = "POP_SHOPKEEPERS"
+				}
+			}
+			else_if = {
+				limit = {
+					is_pop_type = academics
+				}
+				add = {
+					value = 80
+					desc = "POP_ACADEMICS"
+				}
+			}
+			else_if = {
+				limit = {
+					is_pop_type = bureaucrats
+				}
+				add = {
+					value = 12
+					desc = "POP_BUREAUCRATS"
+				}
+			}
+			else = {
+				add = {
+					value = 6
+					desc = "MIDDLE_NO_ICON"
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				strata = lower
+			}
+			if = {
+				limit = {
+					is_pop_type = clerks
+				}
+				add = {
+					value = 18
+					desc = "POP_CLERKS"
+				}
+			}
+			else_if = {
+				limit = {
+					is_pop_type = machinists
+				}
+				add = {
+					value = 21
+					desc = "POP_MACHINISTS"
+				}
+			}
+			else_if = {
+				limit = {
+					is_pop_type = laborers
+				}
+				add = {
+					value = 15
+					desc = "POP_LABORERS"
+				}
+			}
+			else_if = {
+				limit = {
+					is_pop_type = peasants
+				}
+				add = {
+					value = 2
+					desc = "POP_PEASANTS"
+				}
+			}
+			else = {
+				add = {
+					value = 9
+					desc = "LOWER_NO_ICON"
+				}
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					country_has_voting_franchise = no
+				}
+			}
+			multiply = {
+				value = 1.25
+				desc = "COUNTRY_IS_AUTOCRATIC"
+			}
+		}
+		else_if = {
+			limit = {
+				owner ?= {
+					OR = {
+						has_law_or_variant = law_type:law_census_voting
+						has_law_or_variant = law_type:law_universal_suffrage
+					}
+				}
+			}
+			multiply = {
+				value = 0.75
+				desc = "COUNTRY_IS_DEMOCRATIC"
+			}
+		}
+		multiply = {
+			desc = "POP_LITERACY"
+			value = literacy_rate
+			add = 0.10
+		}
+		multiply = {
+			desc = "POP_RADICALS"
+			value = pop_radical_fraction
+			add = 1
+		}
+	}
+	revolution = {
+		possible = {
+			political_movement_support >= 0.05
+		}
+		weight = {
+			value = 100
+		}
+		state_weight = {
+			value = state_urbanization_rate
+			add = scope:clout
+			add = {
+				value = this.turmoil
+				divide = 2
+			}
+			subtract = this.loyalists
+		}
+	}
+	secession = {
+		possible = {
+			political_movement_support >= 0.05
+			scope:clout <= 0
+		}
+		weight = {
+			value = 1000
+		}
+		state_weight = {
+			value = state_urbanization_rate
+			add = {
+				value = this.turmoil
+				divide = 2
+			}
+			subtract = this.loyalists
+		}
+	}
+	additional_radicalism_factors = {
+		add = movement_radicalism_schools_funding
+		owner = {
+			if = {
+				limit = {
+					has_institution = institution_police
+				}
+				add = {
+					value = "institution_investment_level(institution_police)"
+					subtract = 2
+					multiply = 0.05
+					desc = "INSTITUTION_FUNDING_LEVEL_police"
+				}
+			}
+			else = {
+				add = {
+					value = -0.1
+					desc = "NO_INSTITUTION_police"
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_law_or_variant = law_type:law_universal_suffrage
+					}
+				}
+				add = {
+					desc = "NO_UNIVERSAL_SUFFRAGE"
+					value = 0.135
+					multiply = {
+						value = owner.modifier:state_expected_sol_from_literacy
+						multiply = 0.10
+						add = 0.5
+					}
+					min = 0.15
+				}
+			}
+			if = {
+				limit = {
+					has_journal_entry = je_russian_revolution
+				}
+				add = {
+					desc = "russian_revolution_radicalism"
+					value = 0.15
+				}
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					country_has_voting_franchise = yes
+					electoral_confidence < 0.9
+				}
+			}
+			add = {
+				value = 1
+				subtract = owner.electoral_confidence
+				divide = 5
+				desc = "low_electoral_confidence"
+			}
+		}
+		if = {
+			limit = {
+				neighboring_country_has_insurrectionary_movement_trigger = {
+					TYPE = movement_radical
+				}
+			}
+			add = {
+				desc = "NEIGHBOURING_COUNTRY_WITH_REVOLUTION"
+				value = 0.15
+			}
+		}
+		add = movement_radicalism_suppressed_after_civil_war
+	}
+}
+
+# The Enlightenment Movement. Forms once the country knows Academia and its Professional Interests are not marginal.
+REPLACE:movement_modernizer = {
+	category = movement_category_ideological
+	ideology = ideology_modernizer_movement_1
+	character_ideologies = {
+		ideology_aoe_philosophe
+		ideology_aoe_cameralist
+		ideology_aoe_physiocrat
+		ideology_modernizer_leader
+		ideology_reformer
+	}
+	creation_trigger = {
+		has_technology_researched = academia
+		ig:ig_intelligentsia ?= {
+			ig_counts_as_marginal = no
+		}
+	}
+	creation_weight = {
+		value = 100
+		if = {
+			limit = {
+				owner ?= {
+					any_neighbouring_state = {
+						owner = {
+							prestige > ROOT.owner.prestige
+							any_political_movement = {
+								is_political_movement_type = movement_modernizer
+							}
+						}
+					}
+				}
+			}
+			multiply = {
+				value = 2
+			}
+		}
+	}
+	on_created = {
+		add_movement_enthusiasm_modifier = yes
+	}
+	disband_trigger = {
+		has_council_republic_law = yes
+	}
+	on_disbanded = {
+		fold_movement_into_anti_communist_movement_effect = yes
+	}
+	character_support_trigger = {
+		OR = {
+			has_ideology = ideology:ideology_aoe_philosophe
+			has_ideology = ideology:ideology_aoe_cameralist
+			has_ideology = ideology:ideology_aoe_physiocrat
+			has_ideology = ideology:ideology_modernizer_leader
+			has_ideology = ideology:ideology_reformer
+			has_ideology = ideology:ideology_market_liberal
+			has_ideology = ideology:ideology_abolitionist
+		}
+	}
+	character_support_weight = {
+		value = 200
+		if = {
+			limit = {
+				OR = {
+					has_ideology = ideology:ideology_aoe_philosophe
+					has_ideology = ideology:ideology_aoe_cameralist
+					has_ideology = ideology:ideology_aoe_physiocrat
+					has_ideology = ideology:ideology_modernizer_leader
+					has_ideology = ideology:ideology_reformer
+				}
+			}
+			multiply = {
+				value = 5
+			}
+		}
+	}
+	pop_support_trigger = {
+		NOR = {
+			is_pop_type = clergymen
+			is_pop_type = peasants
+			is_pop_type = slaves
+		}
+	}
+	pop_support_factors = {
+		movement_support_je_hungarian_revolution
+		movement_support_high_urbanization
+		movement_support_high_literacy
+		movement_support_capitalists
+		movement_support_aristocrats
+		movement_support_officers
+		movement_support_academics
+		movement_support_bureaucrats
+		movement_support_engineers
+		movement_support_clerks
+		movement_support_soldiers
+		movement_support_lost_wars
+		movement_support_backwardsness
+	}
+	pop_support_weight = {
+		if = {
+			limit = {
+				exists = scope:political_movement
+				scope:political_movement ?= {
+					OR = {
+						is_being_suppressed = yes
+						is_being_bolstered = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					scope:political_movement = {
+						is_being_suppressed = yes
+					}
+				}
+				add = {
+					value = suppression_base_value
+					multiply = {
+						value = -0.5
+						add = owner.modifier:country_suppression_attraction_factor
+					}
+					desc = "concept_suppressed"
+				}
+			}
+			else = {
+				add = {
+					value = bolstering_base_value
+					multiply = {
+						value = 0.5
+						add = owner.modifier:country_bolster_attraction_factor
+					}
+					desc = "concept_bolstered"
+				}
+			}
+		}
+		add = {
+			desc = "URBAN_STATE"
+			value = 10
+			multiply = state.state_urbanization_rate
+		}
+		if = {
+			limit = {
+				strata = upper
+			}
+			if = {
+				limit = {
+					is_pop_type = capitalists
+				}
+				add = {
+					value = 15
+					desc = "POP_CAPITALISTS"
+				}
+			}
+			if = {
+				limit = {
+					is_pop_type = aristocrats
+				}
+				if = {
+					limit = {
+						owner ?= {
+							OR = {
+								has_journal_entry = je_great_reformer
+								has_journal_entry = je_tp_tsar_great_reform
+							}
+						}
+					}
+					add = {
+						value = 25
+						desc = "POP_ARISTOCRATS"
+					}
+				}
+				else_if = {
+					limit = {
+						culture = cu:hungarian
+						owner ?= {
+							has_journal_entry = je_hungarian_revolution
+						}
+					}
+					add = {
+						value = 25
+						desc = "je_hungarian_revolution"
+					}
+				}
+				else = {
+					add = {
+						value = 10
+						desc = "POP_ARISTOCRATS"
+					}
+				}
+			}
+			if = {
+				limit = {
+					owner = {
+						has_variable = wargoal_enforced_by_recognized_power
+					}
+				}
+				add = {
+					value = 15
+					desc = "wargoal_pressed_by_recognized_power_tt"
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				strata = middle
+			}
+			if = {
+				limit = {
+					is_pop_type = officers
+				}
+				add = {
+					value = 15
+					desc = "POP_OFFICERS"
+				}
+			}
+			else_if = {
+				limit = {
+					is_pop_type = academics
+				}
+				add = {
+					value = 25
+					desc = "POP_ACADEMICS"
+				}
+			}
+			else_if = {
+				limit = {
+					is_pop_type = bureaucrats
+				}
+				add = {
+					value = 15
+					desc = "POP_BUREAUCRATS"
+				}
+			}
+			else_if = {
+				limit = {
+					is_pop_type = engineers
+				}
+				add = {
+					value = 25
+					desc = "POP_BUREAUCRATS"
+				}
+			}
+			else = {
+				add = {
+					value = 10
+					desc = "MIDDLE_NO_ICON"
+				}
+			}
+			if = {
+				limit = {
+					owner = {
+						has_variable = wargoal_enforced_by_recognized_power
+					}
+				}
+				add = {
+					value = 10
+					desc = "wargoal_pressed_by_recognized_power_tt"
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				strata = lower
+			}
+			if = {
+				limit = {
+					is_pop_type = clerks
+				}
+				add = {
+					value = 9
+					desc = "POP_CLERKS"
+				}
+			}
+			else_if = {
+				limit = {
+					is_pop_type = soldiers
+				}
+				add = {
+					value = 6
+					desc = "POP_SOLDIERS"
+				}
+			}
+			else = {
+				add = {
+					value = 3
+					desc = "LOWER_NO_ICON"
+				}
+			}
+		}
+		multiply = {
+			value = 0.011
+			multiply = pop_acceptance
+			desc = "ACCEPTANCE"
+		}
+		multiply = {
+			desc = "POP_LITERACY"
+			value = literacy_rate
+			add = 0.10
+		}
+		multiply = {
+			desc = "BACKWARDSNESS"
+			value = 1
+			add = {
+				value = years_since_game_start
+				divide = 100
+			}
+		}
+	}
+	revolution = {
+		possible = {
+			political_movement_support >= 0.05
+		}
+		weight = {
+			value = 100
+		}
+		state_weight = {
+			value = state_urbanization_rate
+			add = scope:clout
+			add = {
+				value = this.turmoil
+				divide = 2
+			}
+			subtract = this.loyalists
+		}
+	}
+	secession = {
+		possible = {
+			political_movement_support >= 0.05
+			scope:clout <= 0
+		}
+		weight = {
+			value = 1000
+		}
+		state_weight = {
+			value = state_urbanization_rate
+			add = {
+				value = this.turmoil
+				divide = 2
+			}
+			subtract = this.loyalists
+		}
+	}
+	additional_radicalism_factors = {
+		if = {
+			limit = {
+				owner = {
+					has_variable = wargoal_enforced_by_recognized_power
+				}
+			}
+			add = {
+				desc = "wargoal_pressed_by_recognized_power_tt"
+				value = 0.10
+			}
+		}
+		if = {
+			limit = {
+				owner = {
+					has_technology_researched = nationalism
+					is_country_type = unrecognized
+				}
+			}
+			add = {
+				desc = "unrecognized"
+				value = 0.10
+			}
+		}
+		if = {
+			limit = {
+				neighboring_country_has_insurrectionary_movement_trigger = {
+					TYPE = movement_modernizer
+				}
+			}
+			add = {
+				desc = "NEIGHBOURING_COUNTRY_WITH_REVOLUTION"
+				value = 0.15
+			}
+		}
+		add = movement_radicalism_suppressed_after_civil_war
+	}
+}
+
+# The Traditionalist Movement. Forms against the laws it strongly opposes and against the Enlightenment, Liberal and Radical movements. Own backers.
+REPLACE:movement_reactionary = {
+	category = movement_category_ideological
+	ideology = ideology_reactionary_movement
+	character_ideologies = {
+		ideology_traditionalist
+		ideology_royalist
+	}
+	creation_trigger = {
+		OR = {
+			has_law_or_variant = law_type:law_supreme_legislature
+			has_law_or_variant = law_type:law_middling_sort_represented
+			has_law_or_variant = law_type:law_elected_bureaucrats
+			has_law_or_variant = law_type:law_lg_state_subserviant
+			has_law_or_variant = law_type:law_universal_taxation
+			any_political_movement = {
+				OR = {
+					is_political_movement_type = movement_modernizer
+					is_political_movement_type = movement_liberal
+					is_political_movement_type = movement_radical
+				}
+			}
+		}
+		NOT = {
+			any_political_movement = {
+				OR = {
+					is_political_movement_type = movement_legitimist
+					is_political_movement_type = movement_carlist
+					is_political_movement_type = movement_miguelist
+				}
+			}
+		}
+	}
+	creation_weight = {
+		value = 100
+		if = {
+			limit = {
+				owner ?= {
+					any_neighbouring_state = {
+						owner = {
+							prestige > ROOT.owner.prestige
+							any_political_movement = {
+								is_political_movement_type = movement_reactionary
+							}
+						}
+					}
+				}
+			}
+			multiply = {
+				value = 2
+			}
+		}
+	}
+	on_created = {
+		add_movement_enthusiasm_modifier = yes
+	}
+	disband_trigger = {
+		OR = {
+			any_political_movement = {
+				OR = {
+					is_political_movement_type = movement_legitimist
+					is_political_movement_type = movement_carlist
+					is_political_movement_type = movement_miguelist
+				}
+			}
+			has_council_republic_law = yes
+		}
+	}
+	on_disbanded = {
+		fold_movement_into_anti_communist_movement_effect = yes
+	}
+	character_support_trigger = {
+		OR = {
+			has_ideology = ideology:ideology_traditionalist
+			has_ideology = ideology:ideology_luddite
+			has_ideology = ideology:ideology_royalist
+			has_ideology = ideology:ideology_authoritarian
+			has_ideology = ideology:ideology_protectionist
+			has_ideology = ideology:ideology_jingoist_leader
+		}
+	}
+	character_support_weight = {
+		value = 200
+		if = {
+			limit = {
+				OR = {
+					has_ideology = ideology:ideology_traditionalist
+					has_ideology = ideology:ideology_luddite
+				}
+			}
+			multiply = {
+				value = 5
+			}
+		}
+	}
+	pop_support_trigger = {
+		NOT = {
+			is_pop_type = slaves
+		}
+	}
+	pop_support_factors = {
+		movement_support_high_literacy
+		movement_support_high_acceptance
+		movement_support_aristocrats
+		movement_support_clergymen
+		movement_support_farmers
+		movement_support_peasants
+	}
+	pop_support_weight = {
+		if = {
+			limit = {
+				exists = scope:political_movement
+				scope:political_movement ?= {
+					OR = {
+						is_being_suppressed = yes
+						is_being_bolstered = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					scope:political_movement = {
+						is_being_suppressed = yes
+					}
+				}
+				add = {
+					value = suppression_base_value
+					multiply = {
+						value = -0.5
+						add = owner.modifier:country_suppression_attraction_factor
+					}
+					desc = "concept_suppressed"
+				}
+			}
+			else = {
+				add = {
+					value = bolstering_base_value
+					multiply = {
+						value = 0.5
+						add = owner.modifier:country_bolster_attraction_factor
+					}
+					desc = "concept_bolstered"
+				}
+			}
+		}
+		add = {
+			value = 3
+			desc = "POP_BASE_SUPPORT"
+		}
+		if = {
+			limit = {
+				is_pop_type = aristocrats
+			}
+			add = {
+				value = 60
+				desc = "POP_ARISTOCRATS"
+			}
+		}
+		else_if = {
+			limit = {
+				is_pop_type = clergymen
+			}
+			add = {
+				value = 40
+				desc = "POP_CLERGYMEN"
+			}
+		}
+		else_if = {
+			limit = {
+				is_pop_type = farmers
+			}
+			add = {
+				value = 25
+				desc = "POP_FARMERS"
+			}
+		}
+		else_if = {
+			limit = {
+				is_pop_type = peasants
+			}
+			add = {
+				value = 20
+				desc = "POP_PEASANTS"
+			}
+		}
+		multiply = {
+			desc = "POP_LITERACY"
+			value = literacy_rate
+			add = 0.10
+		}
+		multiply = {
+			value = 0.012
+			multiply = pop_acceptance
+			desc = "ACCEPTANCE"
+		}
+	}
+	revolution = {
+		possible = {
+			political_movement_support >= 0.05
+		}
+		weight = {
+			value = 100
+		}
+		state_weight = {
+			value = 0.5
+			add = scope:clout
+		}
+	}
+	secession = {
+		possible = {
+			political_movement_support >= 0.05
+			scope:clout <= 0
+		}
+		weight = {
+			value = 1000
+		}
+	}
+	additional_radicalism_factors = {
+		owner ?= {
+			add = {
+				value = country_turmoil
+				multiply = 0.5
+				desc = "COUNTRY_TURMOIL"
+			}
+			if = {
+				limit = {
+					has_journal_entry = je_russian_revolution
+				}
+				add = {
+					desc = "russian_revolution_radicalism"
+					value = 0.15
+				}
+			}
+		}
+		if = {
+			limit = {
+				neighboring_country_has_insurrectionary_movement_trigger = {
+					TYPE = movement_reactionary
+				}
+			}
+			add = {
+				desc = "NEIGHBOURING_COUNTRY_WITH_REVOLUTION"
+				value = 0.15
+			}
+		}
+		add = movement_radicalism_suppressed_after_civil_war
+	}
+}
+
+# Forms as in the base game.
+REPLACE:movement_land_reform = {
+	category = movement_category_ideological
+	law_enactment_radicalism_multiplier = 1.5
+	active_law_radicalism_multiplier = 1.5
+	ideology = ideology_land_reformer_movement
+	character_ideologies = {
+		ideology_land_reformer
+		ideology_aoe_devout_revivalist
+	}
+	creation_trigger = {
+		has_technology_researched = enclosure
+		NOR = {
+			has_law_or_variant = law_type:law_peasant_proprietorship
+			has_law_or_variant = law_type:law_collectivized_agriculture
+		}
+		pop_type_percent_country = {
+			target = pop_type:peasants
+			value > 0.25
+		}
+	}
+	creation_weight = {
+		value = 100
+		if = {
+			limit = {
+				owner ?= {
+					any_neighbouring_state = {
+						owner = {
+							prestige > ROOT.owner.prestige
+							any_political_movement = {
+								is_political_movement_type = movement_land_reform
+							}
+						}
+					}
+				}
+			}
+			multiply = {
+				value = 2
+			}
+		}
+	}
+	on_created = {
+		add_movement_enthusiasm_modifier = yes
+	}
+	character_support_trigger = {
+		OR = {
+			has_ideology = ideology:ideology_land_reformer
+			has_ideology = ideology:ideology_aoe_devout_revivalist
+			has_ideology = ideology:ideology_luddite
+			has_ideology = ideology:ideology_abolitionist
+			is_interest_group_type = ig_rural_folk
+		}
+	}
+	character_support_weight = {
+		value = 50
+		if = {
+			limit = {
+				has_ideology = ideology:ideology_land_reformer
+			}
+			multiply = {
+				value = 10
+			}
+		}
+		else_if = {
+			limit = {
+				OR = {
+					has_ideology = ideology:ideology_aoe_devout_revivalist
+					has_ideology = ideology:ideology_luddite
+				}
+			}
+			multiply = {
+				value = 5
+			}
+		}
+		if = {
+			limit = {
+				scope:interest_group ?= {
+					is_interest_group_type = ig_rural_folk
+				}
+			}
+			multiply = {
+				value = 2
+			}
+		}
+	}
+	pop_support_trigger = {
+		NOR = {
+			is_pop_type = aristocrats
+			is_pop_type = slaves
+		}
+	}
+	pop_support_factors = {
+		movement_support_low_urbanization
+		movement_support_high_literacy
+		movement_support_below_expected_sol
+		movement_support_farmers
+		movement_support_laborers
+		movement_support_peasants
+	}
+	pop_support_weight = {
+		if = {
+			limit = {
+				exists = scope:political_movement
+				scope:political_movement ?= {
+					OR = {
+						is_being_suppressed = yes
+						is_being_bolstered = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					scope:political_movement = {
+						is_being_suppressed = yes
+					}
+				}
+				add = {
+					value = suppression_base_value
+					multiply = {
+						value = -0.5
+						add = owner.modifier:country_suppression_attraction_factor
+					}
+					desc = "concept_suppressed"
+				}
+			}
+			else = {
+				add = {
+					value = bolstering_base_value
+					multiply = {
+						value = 0.5
+						add = owner.modifier:country_bolster_attraction_factor
+					}
+					desc = "concept_bolstered"
+				}
+			}
+		}
+		if = {
+			limit = {
+				strata = middle
+			}
+			multiply = {
+				value = 0.5
+				desc = "MIDDLE_NO_ICON"
+			}
+			if = {
+				limit = {
+					is_pop_type = farmers
+				}
+				add = {
+					value = 6
+					desc = "POP_FARMERS"
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				strata = lower
+			}
+			if = {
+				limit = {
+					is_pop_type = laborers
+				}
+				add = {
+					value = 6
+					desc = "POP_LABORERS"
+				}
+			}
+			else_if = {
+				limit = {
+					is_pop_type = peasants
+				}
+				add = {
+					value = 25
+					desc = "POP_PEASANTS"
+				}
+			}
+			else = {
+				add = {
+					value = 6
+					desc = "LOWER_NO_ICON"
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						is_pop_type = peasants
+					}
+					OR = {
+						pop_employment_building_group = bg_agriculture
+						pop_employment_building_group = bg_ranching
+						pop_employment_building_group = bg_plantations
+						pop_employment_building_group = bg_logging
+						pop_employment_building_group = bg_fishing
+						pop_employment_building_group = bg_whaling
+						pop_employment_building_group = bg_manor_houses
+					}
+				}
+				multiply = {
+					value = 1.25
+					desc = "RURAL_POP"
+				}
+			}
+		}
+		add = {
+			desc = "URBAN_STATE"
+			value = 0.5
+			subtract = state.state_urbanization_rate
+			multiply = 10
+		}
+		if = {
+			limit = {
+				standard_of_living < state.average_expected_sol
+			}
+			add = {
+				desc = "IS_BELOW_EXPECTED_SOL"
+				value = state.average_expected_sol
+				subtract = standard_of_living
+				max = 10
+			}
+		}
+		else_if = {
+			limit = {
+				standard_of_living > state.average_expected_sol
+			}
+			add = {
+				desc = "IS_ABOVE_EXPECTED_SOL"
+				value = state.average_expected_sol
+				subtract = standard_of_living
+				min = -5
+			}
+		}
+		multiply = {
+			desc = "POP_LITERACY"
+			value = literacy_rate
+			add = 0.25
+			max = 1.1
+		}
+		multiply = {
+			desc = "POP_RADICALS"
+			value = pop_radical_fraction
+			divide = 4
+			add = 1
+		}
+	}
+	revolution = {
+		possible = {
+			political_movement_support >= 0.05
+		}
+		weight = {
+			value = 100
+		}
+		state_weight = {
+			value = 1
+			add = scope:clout
+			subtract = state_urbanization_rate
+		}
+	}
+	secession = {
+		possible = {
+			political_movement_support >= 0.05
+			OR = {
+				scope:clout <= 0
+				AND = {
+					scope:clout > 0
+					scope:clout < 0.15
+					owner ?= {
+						country_has_voting_franchise = no
+						NOT = {
+							any_interest_group = {
+								is_in_government = yes
+								law_stance = {
+									law = law_type:law_peasant_proprietorship
+									value > neutral
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		weight = {
+			value = 1000
+		}
+		state_weight = {
+			value = 1.5
+			subtract = state_urbanization_rate
+		}
+	}
+	additional_radicalism_factors = {
+		if = {
+			limit = {
+				neighboring_country_has_insurrectionary_movement_trigger = {
+					TYPE = movement_land_reform
+				}
+			}
+			add = {
+				desc = "NEIGHBOURING_COUNTRY_WITH_REVOLUTION"
+				value = 0.15
+			}
+		}
+		owner ?= {
+			if = {
+				limit = {
+					has_journal_entry = je_russian_revolution
+				}
+				add = {
+					desc = "russian_revolution_radicalism"
+					value = 0.15
+				}
+			}
+		}
+		add = movement_radicalism_suppressed_after_civil_war
+	}
+}
+
+# The Devout Movement of the state religion. Forms as in the base game.
+REPLACE:movement_religious_majority = {
+	category = movement_category_religious
+	ideology = ideology_traditionalist_movement
+	character_ideologies = {
+		ideology_traditionalist
+		ideology_aoe_devout_revivalist
+		ideology_theocrat
+	}
+	can_cause_obstinance = yes
+	creation_trigger = {
+		NOT = {
+			has_law_or_variant = law_type:law_state_atheism
+		}
+	}
+	creation_weight = {
+		value = 100
+		if = {
+			limit = {
+				owner ?= {
+					any_political_movement = {
+						OR = {
+							is_political_movement_type = movement_legitimist
+							is_political_movement_type = movement_carlist
+							is_political_movement_type = movement_miguelist
+						}
+					}
+				}
+			}
+			multiply = {
+				value = 0.05
+			}
+		}
+	}
+	on_created = { }
+	disband_trigger = {
+		OR = {
+			scope:political_movement ?= {
+				religion = {
+					NOT = {
+						is_state_religion = root
+					}
+				}
+			}
+			has_council_republic_law = yes
+		}
+	}
+	on_disbanded = {
+		fold_movement_into_anti_communist_movement_effect = yes
+	}
+	religion_selection_trigger = {
+		is_state_religion = scope:country
+	}
+	religion_selection_weight = {
+		value = 100
+	}
+	character_support_trigger = {
+		religion = scope:religion
+		OR = {
+			is_interest_group_type = ig_devout
+			has_ideology = ideology:ideology_traditionalist
+			has_ideology = ideology:ideology_aoe_devout_revivalist
+			has_ideology = ideology:ideology_theocrat
+		}
+	}
+	character_support_weight = {
+		value = 100
+		if = {
+			limit = {
+				scope:interest_group ?= {
+					is_interest_group_type = ig_devout
+				}
+			}
+			multiply = {
+				value = 2
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					has_ideology = ideology:ideology_traditionalist
+					has_ideology = ideology:ideology_aoe_devout_revivalist
+					has_ideology = ideology:ideology_theocrat
+				}
+			}
+			multiply = {
+				value = 5
+			}
+		}
+	}
+	pop_support_trigger = {
+		religion = scope:religion
+	}
+	pop_support_factors = {
+		movement_support_low_urbanization
+		movement_support_low_literacy
+		movement_support_clergymen
+		movement_support_aristocrats
+		movement_support_peasants
+		movement_support_corporatism_tech
+	}
+	pop_support_weight = {
+		if = {
+			limit = {
+				exists = scope:political_movement
+				scope:political_movement ?= {
+					OR = {
+						is_being_suppressed = yes
+						is_being_bolstered = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					scope:political_movement = {
+						is_being_suppressed = yes
+					}
+				}
+				add = {
+					value = suppression_base_value
+					multiply = {
+						value = -0.5
+						add = owner.modifier:country_suppression_attraction_factor
+					}
+					desc = "concept_suppressed"
+				}
+			}
+			else = {
+				add = {
+					value = bolstering_base_value
+					multiply = {
+						value = 0.5
+						add = owner.modifier:country_bolster_attraction_factor
+					}
+					desc = "concept_bolstered"
+				}
+			}
+		}
+		add = {
+			desc = "URBAN_STATE"
+			value = 0.5
+			subtract = state.state_urbanization_rate
+			multiply = 10
+		}
+		add = {
+			value = 10
+			desc = "POP_BASE_SUPPORT"
+		}
+		if = {
+			limit = {
+				is_pop_type = clergymen
+			}
+			add = {
+				value = 45
+				desc = "POP_CLERGYMEN"
+			}
+		}
+		else_if = {
+			limit = {
+				is_pop_type = aristocrats
+			}
+			add = {
+				value = 15
+				desc = "POP_ARISTOCRATS"
+			}
+		}
+		else_if = {
+			limit = {
+				is_pop_type = peasants
+			}
+			add = {
+				value = 10
+				desc = "POP_PEASANTS"
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					is_pop_type = clergymen
+				}
+			}
+			add = {
+				desc = "POP_LITERACY"
+				this = {
+					value = literacy_rate
+					multiply = -2
+				}
+			}
+		}
+		if = {
+			limit = {
+				pop_acceptance < acceptance_status_5
+			}
+			multiply = {
+				desc = "POP_ACCEPTANCE"
+				value = pop_acceptance
+				divide = 100
+				add = 0.25
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_technology_researched = corporatism
+				}
+			}
+			multiply = {
+				value = 1.5
+				desc = "CORPORATISM_TECH"
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					any_political_movement = {
+						OR = {
+							is_political_movement_type = movement_legitimist
+							is_political_movement_type = movement_carlist
+							is_political_movement_type = movement_miguelist
+						}
+					}
+				}
+			}
+			multiply = {
+				value = 0.05
+			}
+		}
+	}
+	revolution = {
+		weight = {
+			value = 100
+		}
+		interest_group_can_join = {
+			leader = {
+				religion = scope:political_movement.religion
+			}
+		}
+		state_weight = {
+			value = 1
+			if = {
+				limit = {
+					religion_percent_state = {
+						target = scope:political_movement.religion
+						value >= 0.75
+					}
+				}
+				add = 75
+			}
+			else_if = {
+				limit = {
+					religion_percent_state = {
+						target = scope:political_movement.religion
+						value >= 0.5
+					}
+				}
+				add = 50
+			}
+			else_if = {
+				limit = {
+					religion_percent_state = {
+						target = scope:political_movement.religion
+						value >= 0.25
+					}
+				}
+				add = 25
+			}
+			else_if = {
+				limit = {
+					religion_percent_state = {
+						target = scope:political_movement.religion
+						value >= 0.1
+					}
+				}
+				add = 10
+			}
+		}
+	}
+	secession = {
+		can_secede_during_revolution = yes
+		possible = {
+			political_movement_support >= 0.05
+			scope:clout <= 0
+		}
+		weight = {
+			value = 1000
+		}
+		interest_group_can_join = {
+			leader = {
+				religion = scope:political_movement.religion
+			}
+		}
+		state_weight = {
+			value = 0
+			if = {
+				limit = {
+					religion_percent_state = {
+						target = scope:political_movement.religion
+						value >= 0.75
+					}
+				}
+				add = 250
+			}
+			else_if = {
+				limit = {
+					religion_percent_state = {
+						target = scope:political_movement.religion
+						value >= 0.5
+					}
+				}
+				add = 150
+			}
+			else_if = {
+				limit = {
+					religion_percent_state = {
+						target = scope:political_movement.religion
+						value >= 0.25
+					}
+				}
+				add = 50
+			}
+			else_if = {
+				limit = {
+					religion_percent_state = {
+						target = scope:political_movement.religion
+						value >= 0.1
+					}
+				}
+				add = 10
+			}
+		}
+	}
+	additional_radicalism_factors = {
+		if = {
+			limit = {
+				owner.ruler ?= {
+					NOT = {
+						religion = root.religion
+					}
+				}
+			}
+			add = {
+				value = 0.1
+				desc = "RULER_WRONG_RELIGION"
+			}
+		}
+		add = {
+			value = "owner.average_sol"
+			subtract = "owner.average_sol_for_religion(scope:religion)"
+			multiply = 0.05
+			max = 0.5
+			min = 0
+			desc = "STANDARD_OF_LIVING_FOR_RELIGION"
+		}
+		if = {
+			limit = {
+				religion = rel:catholic
+			}
+			add = movement_radicalism_poor_papal_relations
+		}
+		add = movement_radicalism_neighboring_religious_revolution
+		add = movement_radicalism_suppressed_after_civil_war
+	}
+}
+
+# Forms as in the base game.
+REPLACE:movement_religious_minority = {
+	category = movement_category_religious
+	ideology = ideology_traditionalist_minoritarian_movement
+	character_ideologies = {
+		ideology_traditionalist_minoritarian
+	}
+	can_cause_obstinance = yes
+	creation_trigger = { }
+	creation_weight = {
+		value = 200
+	}
+	on_created = { }
+	disband_trigger = {
+		scope:political_movement ?= {
+			religion = {
+				is_state_religion = root
+			}
+			root = {
+				religion_percent_country = {
+					target = scope:political_movement.religion
+					value <= 0.08
+				}
+			}
+		}
+	}
+	on_disbanded = { }
+	religion_selection_trigger = {
+		NOT = {
+			is_state_religion = scope:country
+		}
+		NOT = {
+			rel:atheist = this
+		}
+		scope:country = {
+			religion_percent_country = {
+				target = root
+				value >= 0.1
+			}
+		}
+	}
+	religion_selection_weight = {
+		value = 100
+	}
+	character_support_trigger = {
+		religion = scope:religion
+		OR = {
+			AND = {
+				owner ?= {
+					has_law_or_variant = law_type:law_state_atheism
+				}
+				OR = {
+					has_ideology = ideology:ideology_traditionalist
+					has_ideology = ideology:ideology_theocrat
+				}
+			}
+			has_ideology = ideology:ideology_traditionalist_minoritarian
+		}
+	}
+	character_support_weight = {
+		value = 200
+		if = {
+			limit = {
+				scope:interest_group ?= {
+					is_interest_group_type = ig_devout
+				}
+			}
+			multiply = {
+				value = 2
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					AND = {
+						owner ?= {
+							has_law_or_variant = law_type:law_state_atheism
+						}
+						OR = {
+							has_ideology = ideology:ideology_traditionalist
+							has_ideology = ideology:ideology_theocrat
+						}
+					}
+					has_ideology = ideology:ideology_traditionalist_minoritarian
+				}
+			}
+			multiply = {
+				value = 5
+			}
+		}
+		else_if = {
+			limit = {
+				NOT = {
+					scope:interest_group ?= {
+						is_interest_group_type = ig_devout
+					}
+				}
+				OR = {
+					has_progressive_ideology = yes
+					has_socialist_ideology = yes
+				}
+			}
+			multiply = 0.05
+		}
+	}
+	pop_support_trigger = {
+		religion = scope:religion
+	}
+	pop_support_factors = {
+		movement_support_poverty
+		movement_support_low_literacy
+		movement_support_religious_discrimination
+		movement_support_clergymen
+		movement_support_aristocrats
+		movement_support_peasants
+		movement_support_corporatism_tech
+	}
+	pop_support_weight = {
+		if = {
+			limit = {
+				exists = scope:political_movement
+				scope:political_movement ?= {
+					OR = {
+						is_being_suppressed = yes
+						is_being_bolstered = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					scope:political_movement = {
+						is_being_suppressed = yes
+					}
+				}
+				add = {
+					value = suppression_base_value
+					multiply = {
+						value = -0.5
+						add = owner.modifier:country_suppression_attraction_factor
+					}
+					desc = "concept_suppressed"
+				}
+			}
+			else = {
+				add = {
+					value = bolstering_base_value
+					multiply = {
+						value = 0.5
+						add = owner.modifier:country_bolster_attraction_factor
+					}
+					desc = "concept_bolstered"
+				}
+			}
+		}
+		add = {
+			value = 10
+			desc = "POP_BASE_SUPPORT"
+		}
+		if = {
+			limit = {
+				standard_of_living < state.average_expected_sol
+			}
+			add = {
+				desc = "POP_POVERTY"
+				value = state.average_expected_sol
+				subtract = standard_of_living
+				max = 10
+			}
+		}
+		if = {
+			limit = {
+				is_pop_type = clergymen
+			}
+			add = {
+				value = 45
+				desc = "POP_CLERGYMEN"
+			}
+		}
+		else_if = {
+			limit = {
+				is_pop_type = aristocrats
+			}
+			add = {
+				value = 10
+				desc = "POP_ARISTOCRATS"
+			}
+		}
+		else_if = {
+			limit = {
+				is_pop_type = peasants
+			}
+			add = {
+				value = 10
+				desc = "POP_PEASANTS"
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					is_pop_type = clergymen
+				}
+			}
+			add = {
+				desc = "POP_LITERACY"
+				this = {
+					value = literacy_rate
+					multiply = -2
+				}
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					OR = {
+						c:RUS ?= this
+						c:PRU ?= this
+						c:AUS ?= this
+					}
+				}
+				culture = cu:polish
+			}
+			multiply = {
+				desc = "POP_POLISH_NATIONALISM"
+				value = 0.05
+			}
+		}
+		if = {
+			limit = {
+				state = {
+					state_religious_acceptance = {
+						target = PREV.religion
+						value < religious_acceptance_high
+					}
+				}
+			}
+			add = {
+				desc = "POP_RELIGIOUS_DISCRIMINATION"
+				value = 100
+				subtract = pop_acceptance
+				divide = 10
+			}
+		}
+		else = {
+			multiply = {
+				desc = "POP_ACCEPTANCE"
+				value = 0.25
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_technology_researched = corporatism
+				}
+			}
+			multiply = {
+				value = 1.5
+				desc = "CORPORATISM_TECH"
+			}
+		}
+		if = {
+			limit = {
+				owner = {
+					any_political_movement = {
+						is_political_movement_type = movement_cultural_minority
+						this.culture ?= root.culture
+					}
+				}
+			}
+			if = {
+				limit = {
+					owner = {
+						cultural_acceptance_base = {
+							target = root.culture
+							value <= acceptance_status_1
+						}
+					}
+				}
+				multiply = 0.1
+			}
+			else_if = {
+				limit = {
+					owner = {
+						cultural_acceptance_base = {
+							target = root.culture
+							value <= acceptance_status_2
+						}
+					}
+				}
+				multiply = 0.25
+			}
+			else_if = {
+				limit = {
+					owner = {
+						cultural_acceptance_base = {
+							target = root.culture
+							value <= acceptance_status_3
+						}
+					}
+				}
+				multiply = 0.5
+			}
+		}
+	}
+	secession = {
+		can_secede_during_revolution = yes
+		possible = {
+			owner ?= {
+				any_scope_state = {
+					religion_percent_state = {
+						target = root.religion
+						value >= 0.10
+					}
+				}
+			}
+		}
+		weight = {
+			value = 1000
+		}
+		interest_group_can_join = {
+			leader = {
+				religion = scope:political_movement.religion
+			}
+		}
+		state_weight = {
+			value = 0
+			if = {
+				limit = {
+					is_capital = no
+					religion_percent_state = {
+						target = scope:political_movement.religion
+						value >= 0.05
+					}
+				}
+				add = {
+					value = -1
+					add = "this.religion_percent_state(scope:political_movement.religion)"
+					add = {
+						value = this.turmoil
+						multiply = 0.5
+					}
+					add = {
+						value = this.obstinance
+						multiply = 5
+					}
+					multiply = 100
+				}
+			}
+		}
+		target_fraction_of_states = {
+			value = political_movement_identity_support
+			add = scope:clout
+			multiply = 3
+			min = 0.15
+			max = 0.75
+		}
+	}
+	additional_radicalism_factors = {
+		add = {
+			value = "owner.average_sol"
+			subtract = "owner.average_sol_for_religion(scope:religion)"
+			multiply = 0.05
+			max = 0.5
+			min = 0
+			desc = "STANDARD_OF_LIVING_FOR_RELIGION"
+		}
+		subtract = {
+			value = 0.5
+			subtract = political_movement_identity_support
+			min = 0
+			desc = "LOW_MOVEMENT_IDENTITY_SUPPORT"
+		}
+		if = {
+			limit = {
+				religion = rel:catholic
+			}
+			add = movement_radicalism_poor_papal_relations
+		}
+		add = movement_radicalism_neighboring_religious_revolution
+		add = movement_radicalism_simultaneous_insurrections
+		add = movement_radicalism_suppressed_after_civil_war
+	}
+}
+
+# Forms as in the base game, but not for Cossacks, who have their own movement.
+REPLACE:movement_cultural_minority = {
+	category = movement_category_cultural
+	ideology = ideology_pluralist_movement_1
+	character_ideologies = {
+		ideology_traditionalist_minoritarian
+		ideology_aoe_parliamentarian
+	}
+	can_cause_obstinance = yes
+	creation_trigger = { }
+	creation_weight = {
+		value = 100
+		if = {
+			limit = {
+				owner ?= {
+					has_technology_researched = nationalism
+				}
+			}
+			multiply = {
+				value = 2
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_variable = failed_tanzimat
+				}
+			}
+			multiply = {
+				value = 2
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_journal_entry = je_springtime_of_the_peoples
+				}
+			}
+			multiply = {
+				value = 2
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_journal_entry = je_great_eastern_crisis
+				}
+			}
+			multiply = {
+				value = 2
+			}
+		}
+	}
+	on_created = { }
+	disband_trigger = {
+		scope:political_movement ?= {
+			OR = {
+				culture = {
+					is_primary_culture_of = root
+				}
+				root = {
+					AND = {
+						NOT = {
+							any_scope_state = {
+								state_region = {
+									is_homeland = scope:political_movement.culture
+								}
+								culture_percent_state = {
+									target = scope:political_movement.culture
+									value >= 0.18
+								}
+							}
+						}
+						OR = {
+							culture_percent_country = {
+								target = scope:political_movement.culture
+								value <= 0.08
+							}
+							cultural_acceptance_base = {
+								target = scope:political_movement.culture
+								value > acceptance_status_2
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	culture_selection_trigger = {
+		NOT = {
+			cu:cossack = this
+		}
+		NOT = {
+			is_primary_culture_of = scope:country
+		}
+		OR = {
+			culture_current_fervor >= 10
+			scope:country = {
+				any_scope_diplomatic_pact = {
+					is_diplomatic_action_type = support_separatism
+					second_country = prev
+					"diplomatic_pact_other_country(scope:country)" = {
+						country_has_primary_culture = root
+					}
+				}
+			}
+		}
+		scope:country = {
+			OR = {
+				any_scope_state = {
+					state_region = {
+						is_homeland = root
+					}
+					culture_percent_state = {
+						target = root
+						value >= 0.2
+					}
+				}
+				AND = {
+					culture_percent_country = {
+						target = root
+						value >= 0.1
+					}
+					cultural_acceptance_base = {
+						target = root
+						value <= acceptance_status_2
+					}
+				}
+			}
+		}
+	}
+	culture_selection_weight = {
+		value = 100
+		if = {
+			limit = {
+				scope:country = {
+					any_scope_diplomatic_pact = {
+						is_diplomatic_action_type = support_separatism
+						second_country = prev
+						"diplomatic_pact_other_country(scope:country)" = {
+							country_has_primary_culture = root
+						}
+					}
+				}
+			}
+			multiply = 3
+		}
+	}
+	character_support_trigger = {
+		OR = {
+			culture = scope:culture
+			has_ideology = ideology:ideology_humanitarian_royalist
+			has_ideology = ideology:ideology_reformer
+		}
+		NOT = {
+			has_variable = anti_nationalist_var
+		}
+	}
+	character_support_weight = {
+		value = 50
+		if = {
+			limit = {
+				OR = {
+					has_ideology = ideology:ideology_traditionalist_minoritarian
+					has_ideology = ideology:ideology_aoe_parliamentarian
+				}
+			}
+			multiply = {
+				value = 10
+			}
+		}
+		else_if = {
+			limit = {
+				OR = {
+					has_ideology = ideology:ideology_humanitarian_royalist
+					has_ideology = ideology:ideology_reformer
+				}
+			}
+			multiply = {
+				value = 5
+			}
+		}
+	}
+	pop_support_trigger = {
+		culture = scope:culture
+	}
+	pop_support_factors = {
+		movement_support_national_awakening
+		movement_support_cultural_fervor
+		movement_support_cultural_discrimination
+		movement_support_je_sick_man_main
+		movement_support_je_matter_of_hungary
+		movement_support_aristocrats_polish
+		movement_support_academics
+		movement_support_clergymen
+		movement_support_clerks
+		movement_support_soldiers
+		movement_support_nationalism_tech
+		movement_support_pan_nationalism_tech
+		movement_support_support_separatism_action
+	}
+	pop_support_weight = {
+		if = {
+			limit = {
+				exists = scope:political_movement
+				scope:political_movement ?= {
+					OR = {
+						is_being_suppressed = yes
+						is_being_bolstered = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					scope:political_movement = {
+						is_being_suppressed = yes
+					}
+				}
+				add = {
+					value = suppression_base_value
+					multiply = {
+						value = -0.5
+						add = owner.modifier:country_suppression_attraction_factor
+					}
+					desc = "concept_suppressed"
+				}
+			}
+			else = {
+				add = {
+					value = bolstering_base_value
+					multiply = {
+						value = 0.5
+						add = owner.modifier:country_bolster_attraction_factor
+					}
+					desc = "concept_bolstered"
+				}
+			}
+		}
+		if = {
+			limit = {
+				strata = upper
+			}
+			if = {
+				limit = {
+					is_pop_type = aristocrats
+				}
+				if = {
+					limit = {
+						culture = cu:polish
+						state ?= {
+							OR = {
+								has_variable = lingering_plc_resistance
+								has_variable = christ_of_nations_target
+							}
+						}
+					}
+					add = {
+						value = 50
+						desc = "POP_POLISH_ARISTOCRATS"
+					}
+				}
+				else_if = {
+					limit = {
+						culture = cu:hungarian
+						owner ?= {
+							has_journal_entry = je_matter_of_hungary
+						}
+					}
+					add = {
+						value = 50
+						desc = "je_matter_of_hungary"
+					}
+				}
+				else = {
+					add = {
+						value = 12
+						desc = "POP_ARISTOCRATS"
+					}
+				}
+			}
+			else = {
+				add = {
+					value = 18
+					desc = "UPPER_NO_ICON"
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				strata = middle
+			}
+			if = {
+				limit = {
+					is_pop_type = academics
+				}
+				add = {
+					value = 40
+					desc = "POP_ACADEMICS"
+				}
+			}
+			else_if = {
+				limit = {
+					is_pop_type = clergymen
+				}
+				if = {
+					limit = {
+						NOT = {
+							this.religion = owner.religion
+						}
+					}
+					add = {
+						value = 40
+						desc = "POP_CLERGYMEN"
+					}
+				}
+				else = {
+					add = {
+						value = 15
+						desc = "POP_CLERGYMEN"
+					}
+				}
+			}
+			if = {
+				limit = {
+					is_pop_type = shopkeepers
+				}
+				add = {
+					value = 25
+					desc = "POP_SHOPKEEPERS"
+				}
+			}
+			else_if = {
+				limit = {
+					is_pop_type = soldiers
+				}
+				add = {
+					value = 20
+					desc = "POP_OFFICERS"
+				}
+			}
+			else = {
+				add = {
+					value = 15
+					desc = "MIDDLE_NO_ICON"
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				strata = lower
+			}
+			if = {
+				limit = {
+					is_pop_type = clerks
+				}
+				add = {
+					value = 25
+					desc = "POP_CLERKS"
+				}
+			}
+			else_if = {
+				limit = {
+					is_pop_type = soldiers
+				}
+				add = {
+					value = 15
+					desc = "POP_SOLDIERS"
+				}
+			}
+			else_if = {
+				limit = {
+					is_pop_type = peasants
+				}
+				add = {
+					value = 5
+					desc = "POP_PEASANTS"
+				}
+			}
+			else = {
+				add = {
+					value = 10
+					desc = "LOWER_NO_ICON"
+				}
+			}
+		}
+		if = {
+			limit = {
+				standard_of_living < state.average_expected_sol
+			}
+			add = {
+				desc = "POP_POVERTY"
+				value = state.average_expected_sol
+				subtract = standard_of_living
+				max = 10
+			}
+		}
+		if = {
+			limit = {
+				state = {
+					state_cultural_acceptance = {
+						target = PREV.culture
+						value < acceptance_status_5
+					}
+				}
+			}
+			add = {
+				desc = "POP_DISCRIMINATED"
+				value = 100
+				subtract = pop_acceptance
+				divide = 10
+			}
+		}
+		else = {
+			multiply = {
+				desc = "POP_ACCEPTANCE"
+				value = 0.25
+			}
+		}
+		multiply = {
+			desc = "POP_RADICALS"
+			value = pop_radical_fraction
+			add = 1
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_technology_researched = nationalism
+				}
+			}
+			multiply = {
+				value = 1.25
+				desc = "NATIONALISM_TECH"
+			}
+		}
+		multiply = {
+			desc = "POP_CULTURE_FERVOR"
+			value = culture.culture_current_fervor
+			subtract = 15
+			multiply = 0.015
+			add = 1
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_variable = failed_tanzimat
+				}
+				culture = {
+					has_discrimination_trait_group = heritage_group_european
+				}
+			}
+			multiply = {
+				value = 1.25
+				desc = "FAILED_TANZIMAT_REFORMS"
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_journal_entry = je_matter_of_hungary
+				}
+				culture = cu:hungarian
+			}
+			multiply = {
+				value = 1.25
+				desc = "je_matter_of_hungary"
+			}
+		}
+		if = {
+			limit = {
+				culture ?= {
+					culture_has_national_awakening = yes
+				}
+			}
+			multiply = {
+				value = 1.5
+				desc = "POP_ACTIVE_NATIONAL_AWAKENING"
+			}
+		}
+		if = {
+			limit = {
+				owner = {
+					any_scope_diplomatic_pact = {
+						is_diplomatic_action_type = support_separatism
+						second_country = prev
+						"diplomatic_pact_other_country(root.owner)" = {
+							country_has_primary_culture = root.culture
+						}
+					}
+				}
+			}
+			multiply = {
+				desc = "SUPPORT_SEPARATISM_ACTION"
+				value = support_separatism_total_pop_support
+				multiply = 0.01
+				add = 1
+			}
+		}
+	}
+	secession = {
+		can_secede_during_revolution = yes
+		possible = {
+			owner ?= {
+				any_scope_state = {
+					state_region = {
+						is_homeland = root.culture
+					}
+					culture_percent_state = {
+						target = root.culture
+						value >= 0.05
+					}
+				}
+			}
+		}
+		weight = {
+			value = 1000
+		}
+		state_weight = {
+			value = 0
+			if = {
+				limit = {
+					is_capital = no
+					state_region = {
+						is_homeland = scope:political_movement.culture
+					}
+					culture_percent_state = {
+						target = scope:political_movement.culture
+						value >= 0.05
+					}
+				}
+				add = {
+					value = -1
+					add = {
+						value = "this.culture_percent_state(scope:political_movement.culture)"
+						max = 0.5
+					}
+					add = this.turmoil
+					add = {
+						value = this.obstinance
+						multiply = 5
+					}
+					if = {
+						limit = {
+							scope:political_movement = {
+								is_culture_seceding_elsewhere = yes
+							}
+						}
+						add = 0.5
+					}
+					multiply = 100
+				}
+			}
+			if = {
+				limit = {
+					is_isolated_from_market = yes
+				}
+				multiply = 1.5
+			}
+		}
+		interest_group_can_join = {
+			trigger_if = {
+				limit = {
+					owner = {
+						country_is_colonial_or_company = yes
+					}
+				}
+				NOT = {
+					has_ideology = ideology:ideology_colonialist
+				}
+			}
+			trigger_else = {
+				leader = {
+					culture = scope:political_movement.culture
+				}
+			}
+		}
+		target_fraction_of_states = {
+			value = political_movement_identity_support
+			add = scope:clout
+			multiply = 3
+			min = 0.15
+			max = 0.75
+		}
+	}
+	additional_radicalism_factors = {
+		add = {
+			value = "owner.average_sol"
+			subtract = "owner.average_sol_for_culture(scope:culture)"
+			multiply = 0.05
+			max = 0.5
+			min = 0
+			desc = "STANDARD_OF_LIVING_FOR_CULTURE"
+		}
+		if = {
+			limit = {
+				owner = {
+					has_law = law_type:law_subjecthood
+				}
+			}
+			add = {
+				value = 100
+				subtract = "owner.country_average_cultural_acceptance(scope:culture)"
+				divide = 200
+				subtract = 0.10
+				desc = "DISCRIMINATION_LEVEL_subjecthood"
+			}
+		}
+		else = {
+			if = {
+				limit = {
+					owner = {
+						cultural_acceptance_base = {
+							target = scope:culture
+							value <= acceptance_status_1
+						}
+					}
+				}
+				add = {
+					value = 0.3
+					desc = "DISCRIMINATION_LEVEL_violent_hostility"
+				}
+			}
+			else_if = {
+				limit = {
+					owner = {
+						cultural_acceptance_base = {
+							target = scope:culture
+							value <= acceptance_status_2
+						}
+					}
+				}
+				add = {
+					value = 0.2
+					desc = "DISCRIMINATION_LEVEL_cultural_erasure"
+				}
+			}
+			else_if = {
+				limit = {
+					owner = {
+						cultural_acceptance_base = {
+							target = scope:culture
+							value <= acceptance_status_3
+						}
+					}
+				}
+				add = {
+					value = 0.1
+					desc = "DISCRIMINATION_LEVEL_open_prejudice"
+				}
+			}
+		}
+		if = {
+			limit = {
+				owner = {
+					any_scope_diplomatic_pact = {
+						is_diplomatic_action_type = support_separatism
+						second_country = prev
+						"diplomatic_pact_other_country(root.owner)" = {
+							country_has_primary_culture = root.culture
+						}
+					}
+				}
+			}
+			add = {
+				desc = "SUPPORT_SEPARATISM_ACTION"
+				value = support_separatism_radicalism
+			}
+		}
+		subtract = {
+			value = 0.25
+			subtract = political_movement_identity_support
+			min = 0
+			desc = "LOW_MOVEMENT_IDENTITY_SUPPORT"
+		}
+		if = {
+			limit = {
+				owner = {
+					cultural_acceptance_base = {
+						target = scope:culture
+						value <= acceptance_status_4
+					}
+				}
+			}
+			add = {
+				desc = "FERVOR_OF_CULTURE_ACTIVISM"
+				value = scope:culture.culture_current_fervor
+				divide = 400
+			}
+		}
+		if = {
+			limit = {
+				owner = {
+					any_neighbouring_state = {
+						owner = {
+							NOT = {
+								THIS = ROOT.owner
+							}
+							any_political_movement = {
+								culture ?= ROOT.culture
+								is_insurrectionary = yes
+							}
+						}
+					}
+				}
+			}
+			add = {
+				desc = "NEIGHBOURING_COUNTRY_WITH_CULTURE_REVOLUTION"
+				value = 0.15
+			}
+		}
+		if = {
+			limit = {
+				owner = {
+					any_scope_state = {
+						state_region = {
+							is_homeland = scope:culture
+						}
+						culture_percent_state = {
+							target = scope:culture
+							value >= 0.05
+						}
+						is_isolated_from_market = yes
+					}
+				}
+			}
+			add = {
+				value = 0.1
+				desc = "ISOLATED_FROM_MARKET"
+			}
+		}
+		add = movement_radicalism_simultaneous_insurrections
+		add = movement_radicalism_suppressed_after_civil_war
+	}
+}
+
+# Forms as in the base game.
+REPLACE:movement_minority_rights = {
+	category = movement_category_ideological
+	ideology = ideology_pluralist_movement_3
+	character_ideologies = {
+		ideology_aoe_philosophe
+		ideology_reformer
+	}
+	creation_trigger = { }
+	creation_weight = {
+		value = 50
+		if = {
+			limit = {
+				owner ?= {
+					has_technology_researched = nationalism
+				}
+			}
+			multiply = {
+				value = 2
+			}
+		}
+	}
+	character_support_trigger = {
+		trigger_if = {
+			limit = {
+				exists = owner
+			}
+			culture = {
+				NOT = {
+					is_primary_culture_of = owner
+				}
+			}
+		}
+		OR = {
+			has_ideology = ideology:ideology_aoe_philosophe
+			has_ideology = ideology:ideology_reformer
+			has_ideology = ideology:ideology_humanitarian_royalist
+		}
+	}
+	character_support_weight = {
+		value = 50
+		if = {
+			limit = {
+				OR = {
+					has_ideology = ideology:ideology_aoe_philosophe
+					has_ideology = ideology:ideology_reformer
+				}
+			}
+			multiply = {
+				value = 5
+			}
+		}
+	}
+	pop_support_trigger = {
+		culture = {
+			NOT = {
+				is_primary_culture_of = owner
+			}
+		}
+		owner = {
+			cultural_acceptance_base = {
+				target = root.culture
+				value < acceptance_status_5
+			}
+		}
+	}
+	pop_support_factors = {
+		movement_support_high_literacy
+		movement_support_cultural_discrimination
+		movement_support_academics
+		movement_support_clergymen
+		movement_support_clerks
+		movement_support_soldiers
+		movement_support_nationalism_tech
+		movement_support_pan_nationalism_tech
+	}
+	pop_support_weight = {
+		if = {
+			limit = {
+				exists = scope:political_movement
+				scope:political_movement ?= {
+					OR = {
+						is_being_suppressed = yes
+						is_being_bolstered = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					scope:political_movement = {
+						is_being_suppressed = yes
+					}
+				}
+				add = {
+					value = suppression_base_value
+					multiply = {
+						value = -0.5
+						add = owner.modifier:country_suppression_attraction_factor
+					}
+					desc = "concept_suppressed"
+				}
+			}
+			else = {
+				add = {
+					value = bolstering_base_value
+					multiply = {
+						value = 0.5
+						add = owner.modifier:country_bolster_attraction_factor
+					}
+					desc = "concept_bolstered"
+				}
+			}
+		}
+		add = {
+			value = 10
+			desc = "POP_BASE_SUPPORT"
+		}
+		if = {
+			limit = {
+				strata = upper
+			}
+			value = 6
+			desc = "UPPER_NO_ICON"
+		}
+		else_if = {
+			limit = {
+				strata = middle
+			}
+			if = {
+				limit = {
+					is_pop_type = academics
+				}
+				add = {
+					value = 35
+					desc = "POP_ACADEMICS"
+				}
+			}
+			else_if = {
+				limit = {
+					is_pop_type = clergymen
+				}
+				add = {
+					value = 25
+					desc = "POP_CLERGYMEN"
+				}
+			}
+			else = {
+				add = {
+					value = 10
+					desc = "MIDDLE_NO_ICON"
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				strata = lower
+			}
+			if = {
+				limit = {
+					is_pop_type = clerks
+				}
+				add = {
+					value = 10
+					desc = "POP_CLERKS"
+				}
+			}
+			else_if = {
+				limit = {
+					is_pop_type = soldiers
+				}
+				add = {
+					value = 9
+					desc = "POP_SOLDIERS"
+				}
+			}
+			else = {
+				add = {
+					value = 5
+					desc = "LOWER_NO_ICON"
+				}
+			}
+		}
+		if = {
+			limit = {
+				standard_of_living < state.average_expected_sol
+			}
+			add = {
+				desc = "POP_POVERTY"
+				value = state.average_expected_sol
+				subtract = standard_of_living
+				max = 10
+			}
+		}
+		if = {
+			limit = {
+				state = {
+					state_cultural_acceptance = {
+						target = PREV.culture
+						value < acceptance_status_5
+					}
+				}
+			}
+			multiply = {
+				desc = "POP_DISCRIMINATED"
+				value = 100
+				subtract = pop_acceptance
+				divide = 100
+				add = 1
+			}
+		}
+		else = {
+			multiply = {
+				desc = "POP_ACCEPTANCE"
+				value = 0.10
+			}
+		}
+		multiply = {
+			desc = "POP_LITERACY"
+			value = literacy_rate
+			add = 0.15
+		}
+		if = {
+			limit = {
+				owner ?= {
+					OR = {
+						any_political_movement = {
+							is_political_movement_type = movement_cultural_minority
+							culture ?= root.culture
+						}
+						any_scope_state = {
+							state_region = {
+								is_homeland = root.culture
+							}
+							turmoil > 0.25
+						}
+					}
+				}
+			}
+			multiply = {
+				desc = "POP_RADICAL_MOVEMENT_LOSSES"
+				value = 1
+				subtract = {
+					value = pop_radical_fraction
+					multiply = 2
+				}
+				min = 0
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_variable = failed_tanzimat
+				}
+				culture = {
+					has_discrimination_trait_group = heritage_group_european
+				}
+			}
+			multiply = {
+				value = 0.1
+				desc = "FAILED_TANZIMAT_REFORMS"
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_journal_entry = je_matter_of_hungary
+				}
+				culture = cu:hungarian
+			}
+			multiply = {
+				value = 0.1
+				desc = "je_matter_of_hungary"
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_journal_entry = je_springtime_of_the_peoples
+				}
+				culture = {
+					has_discrimination_trait_group = heritage_group_european
+				}
+			}
+			multiply = {
+				value = 0.1
+				desc = "SPRINGTIME_OF_THE_PEOPLES_UNDERWAY"
+			}
+		}
+		if = {
+			limit = {
+				owner = {
+					culture_percent_country = {
+						target = root.culture
+						value <= 0.05
+					}
+					NOT = {
+						any_scope_state = {
+							state_region = {
+								is_homeland = root.culture
+							}
+						}
+					}
+				}
+			}
+			multiply = 2.5
+		}
+	}
+	law_enactment_radicalism_multiplier = 2
+	active_law_radicalism_multiplier = 2
+	additional_radicalism_factors = {
+		if = {
+			limit = {
+				owner = {
+					has_law_or_variant = law_type:law_ethnostate
+				}
+			}
+			add = {
+				value = 0.3
+				desc = "law_ethnostate"
+			}
+		}
+		else_if = {
+			limit = {
+				owner = {
+					has_law_or_variant = law_type:law_national_supremacy
+				}
+			}
+			add = {
+				value = 0.25
+				desc = "law_national_supremacy"
+			}
+		}
+		else_if = {
+			limit = {
+				owner = {
+					has_law_or_variant = law_type:law_racial_segregation
+				}
+			}
+			add = {
+				value = 0.15
+				desc = "law_racial_segregation"
+			}
+		}
+		add = movement_radicalism_suppressed_after_civil_war
+	}
+	revolution = {
+		possible = {
+			political_movement_support >= 0.10
+		}
+		weight = {
+			value = 50
+		}
+		state_weight = {
+			value = 1
+		}
+	}
+}
+
+# Counted among Cossacks alone, by culture: there are no Cossack hosts in Age of Enlightenment. Own backers.
+REPLACE:movement_cossack = {
+	category = movement_category_cultural
+	ideology = ideology_cossack_movement
+	character_ideologies = {
+		ideology_land_reformer
+		ideology_traditionalist_minoritarian
+	}
+	creation_trigger = {
+		any_scope_state = {
+			culture_percent_state = {
+				target = cu:cossack
+				value > 0
+			}
+		}
+	}
+	creation_weight = {
+		value = 100
+		if = {
+			limit = {
+				owner ?= {
+					any_neighbouring_state = {
+						owner = {
+							prestige > ROOT.owner.prestige
+							any_political_movement = {
+								is_political_movement_type = movement_cossack
+							}
+						}
+					}
+				}
+			}
+			multiply = {
+				value = 2
+			}
+		}
+	}
+	culture_selection_trigger = {
+		cu:cossack = this
+	}
+	culture_selection_weight = {
+		value = 100
+	}
+	on_created = {
+		add_movement_enthusiasm_modifier = yes
+	}
+	character_support_trigger = {
+		culture = scope:culture
+	}
+	character_support_weight = {
+		value = 100
+		if = {
+			limit = {
+				OR = {
+					has_ideology = ideology:ideology_land_reformer
+					has_ideology = ideology:ideology_traditionalist_minoritarian
+				}
+			}
+			multiply = {
+				value = 5
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					is_interest_group_type = ig_rural_folk
+					is_interest_group_type = ig_armed_forces
+				}
+			}
+			multiply = {
+				value = 3
+			}
+		}
+	}
+	pop_support_trigger = {
+		culture = scope:culture
+	}
+	pop_support_factors = {
+		movement_support_soldiers
+		movement_support_farmers
+		movement_support_officers
+	}
+	pop_support_weight = {
+		if = {
+			limit = {
+				exists = scope:political_movement
+				scope:political_movement ?= {
+					OR = {
+						is_being_suppressed = yes
+						is_being_bolstered = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					scope:political_movement = {
+						is_being_suppressed = yes
+					}
+				}
+				add = {
+					value = suppression_base_value
+					multiply = {
+						value = -0.5
+						add = owner.modifier:country_suppression_attraction_factor
+					}
+					desc = "concept_suppressed"
+				}
+			}
+			else = {
+				add = {
+					value = bolstering_base_value
+					multiply = {
+						value = 0.5
+						add = owner.modifier:country_bolster_attraction_factor
+					}
+					desc = "concept_bolstered"
+				}
+			}
+		}
+		add = {
+			value = 35
+			desc = "POP_BASE_SUPPORT"
+		}
+		if = {
+			limit = {
+				is_pop_type = soldiers
+			}
+			add = {
+				value = 25
+				desc = "POP_SOLDIERS"
+			}
+		}
+		else_if = {
+			limit = {
+				is_pop_type = farmers
+			}
+			add = {
+				value = 20
+				desc = "POP_FARMERS"
+			}
+		}
+		else_if = {
+			limit = {
+				is_pop_type = officers
+			}
+			add = {
+				value = 15
+				desc = "POP_OFFICERS"
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					NOT = {
+						country_has_primary_culture = cu:cossack
+					}
+				}
+			}
+			multiply = {
+				value = 1.5
+				desc = "COSSACKS_UNDER_NON_COSSACK_COUNTRY"
+			}
+		}
+	}
+	revolution = {
+		possible = {
+			political_movement_support >= 0.05
+		}
+		weight = {
+			value = 100
+		}
+		state_weight = {
+			value = 0
+			if = {
+				limit = {
+					culture_percent_state = {
+						target = cu:cossack
+						value >= 0.1
+					}
+				}
+				add = 0.5
+				add = scope:clout
+			}
+		}
+	}
+	secession = {
+		possible = {
+			OR = {
+				AND = {
+					political_movement_support >= 0.05
+					scope:clout <= 0
+				}
+				owner ?= {
+					NOT = {
+						country_has_primary_culture = cu:cossack
+					}
+				}
+			}
+		}
+		weight = {
+			value = 1000
+		}
+		state_weight = {
+			value = 0
+			if = {
+				limit = {
+					is_capital = no
+					culture_percent_state = {
+						target = cu:cossack
+						value >= 0.1
+					}
+				}
+				add = 0.5
+			}
+		}
+	}
+	additional_radicalism_factors = {
+		if = {
+			limit = {
+				owner ?= {
+					NOT = {
+						country_has_primary_culture = cu:cossack
+					}
+				}
+			}
+			add = {
+				value = 0.15
+				desc = "COSSACKS_UNDER_NON_COSSACK_COUNTRY"
+			}
+		}
+		if = {
+			limit = {
+				neighboring_country_has_insurrectionary_movement_trigger = {
+					TYPE = movement_cossack
+				}
+			}
+			add = {
+				desc = "NEIGHBOURING_COUNTRY_WITH_REVOLUTION"
+				value = 0.15
+			}
+		}
+		add = movement_radicalism_suppressed_after_civil_war
+	}
+}
+
+# Forms once the country knows Egalitarianism (base game: Empiricism).
+REPLACE:movement_anti_slavery = {
+	category = movement_category_ideological
+	can_have_slave_supporters = yes
+	ideology = ideology_anti_slavery_movement
+	character_ideologies = {
+		ideology_abolitionist
+		ideology_aoe_philosophe
+	}
+	disband_trigger = {
+		has_law_or_variant = law_type:law_slavery_banned
+	}
+	on_disbanded = { }
+	creation_trigger = {
+		NOT = {
+			has_law_or_variant = law_type:law_slavery_banned
+		}
+		has_technology_researched = egalitarianism
+	}
+	creation_weight = {
+		value = 100
+		if = {
+			limit = {
+				owner ?= {
+					any_neighbouring_state = {
+						owner = {
+							prestige > ROOT.owner.prestige
+							any_political_movement = {
+								is_political_movement_type = movement_anti_slavery
+							}
+						}
+					}
+				}
+			}
+			multiply = {
+				value = 2
+			}
+		}
+	}
+	on_created = {
+		add_movement_enthusiasm_modifier = yes
+	}
+	character_support_trigger = {
+		OR = {
+			has_ideology = ideology:ideology_abolitionist
+			has_ideology = ideology:ideology_aoe_philosophe
+			has_ideology = ideology:ideology_humanitarian_royalist
+			is_interest_group_type = ig_intelligentsia
+			is_interest_group_type = ig_trade_unions
+		}
+	}
+	character_support_weight = {
+		value = 200
+		if = {
+			limit = {
+				OR = {
+					has_ideology = ideology:ideology_abolitionist
+					has_ideology = ideology:ideology_humanitarian_royalist
+				}
+			}
+			multiply = {
+				value = 5
+			}
+		}
+	}
+	pop_support_factors = {
+		movement_support_high_urbanization
+		movement_support_high_literacy
+		movement_support_capitalists
+		movement_support_academics
+		movement_support_clergymen
+		movement_support_bureaucrats
+		movement_support_clerks
+		movement_support_slaves
+		movement_support_je_acw_countdown
+	}
+	pop_support_weight = {
+		if = {
+			limit = {
+				exists = scope:political_movement
+				scope:political_movement ?= {
+					OR = {
+						is_being_suppressed = yes
+						is_being_bolstered = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					scope:political_movement = {
+						is_being_suppressed = yes
+					}
+				}
+				add = {
+					value = suppression_base_value
+					multiply = {
+						value = -0.5
+						add = owner.modifier:country_suppression_attraction_factor
+					}
+					desc = "concept_suppressed"
+				}
+			}
+			else = {
+				add = {
+					value = bolstering_base_value
+					multiply = {
+						value = 0.5
+						add = owner.modifier:country_bolster_attraction_factor
+					}
+					desc = "concept_bolstered"
+				}
+			}
+		}
+		add = {
+			desc = "URBAN_STATE"
+			value = 3
+			multiply = state.state_urbanization_rate
+		}
+		if = {
+			limit = {
+				strata = upper
+			}
+			if = {
+				limit = {
+					is_pop_type = capitalists
+				}
+				add = {
+					value = 12
+					desc = "POP_CAPITALISTS"
+				}
+			}
+			else = {
+				add = {
+					value = 3
+					desc = "UPPER_NO_ICON"
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				strata = middle
+			}
+			if = {
+				limit = {
+					is_pop_type = academics
+				}
+				add = {
+					value = 30
+					desc = "POP_ACADEMICS"
+				}
+			}
+			else_if = {
+				limit = {
+					is_pop_type = clergymen
+				}
+				add = {
+					value = 30
+					desc = "POP_CLERGYMEN"
+				}
+			}
+			else_if = {
+				limit = {
+					is_pop_type = bureaucrats
+				}
+				add = {
+					value = 15
+					desc = "POP_BUREAUCRATS"
+				}
+			}
+			else = {
+				add = {
+					value = 10
+					desc = "MIDDLE_NO_ICON"
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				strata = lower
+			}
+			if = {
+				limit = {
+					is_pop_type = clerks
+				}
+				add = {
+					value = 15
+					desc = "POP_CLERKS"
+				}
+			}
+			else_if = {
+				limit = {
+					is_pop_type = slaves
+				}
+				add = {
+					value = 50
+					desc = "POP_SLAVES"
+				}
+			}
+			else = {
+				add = {
+					value = 10
+					desc = "LOWER_NO_ICON"
+				}
+			}
+		}
+		if = {
+			limit = {
+				owner = {
+					OR = {
+						has_law_or_variant = law_type:law_legacy_slavery
+						has_law_or_variant = law_type:law_colonial_slavery
+					}
+					OR = {
+						country_has_primary_culture = cu:yankee
+						country_has_primary_culture = cu:dixie
+					}
+				}
+			}
+			multiply = {
+				desc = "SLAVE_STATE"
+				value = 1.0
+				if = {
+					limit = {
+						state = {
+							is_slave_state = yes
+						}
+					}
+					if = {
+						limit = {
+							OR = {
+								is_pop_type = aristocrats
+								is_pop_type = clergymen
+								is_pop_type = officers
+								is_pop_type = farmers
+							}
+						}
+						subtract = 0.95
+					}
+					else = {
+						subtract = 0.75
+					}
+				}
+			}
+		}
+		else = {
+			multiply = {
+				desc = "SLAVE_STATE"
+				value = 1.0
+				if = {
+					limit = {
+						state = {
+							is_slave_state = yes
+						}
+						OR = {
+							is_pop_type = aristocrats
+							is_pop_type = clergymen
+							is_pop_type = officers
+							is_pop_type = farmers
+						}
+					}
+					subtract = 0.5
+				}
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_journal_entry = je_acw_countdown
+				}
+			}
+			multiply = {
+				value = 3.0
+				desc = "je_acw_countdown"
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_colonial_slavery
+				}
+			}
+			if = {
+				limit = {
+					owner ?= {
+						any_political_movement = {
+							OR = {
+								is_political_movement_type = movement_liberal
+								is_political_movement_type = movement_radical
+								is_political_movement_type = movement_labor
+							}
+						}
+					}
+				}
+				multiply = {
+					value = 0.5
+				}
+			}
+			else = {
+				multiply = {
+					value = 0.75
+				}
+			}
+		}
+		multiply = {
+			desc = "POP_LITERACY"
+			value = literacy_rate
+			add = 0.10
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_commitment = law_type:law_slavery_banned
+				}
+			}
+			multiply = {
+				desc = "law_commitment"
+				value = 2.0
+			}
+		}
+		if = {
+			limit = {
+				state = {
+					is_slave_state = no
+				}
+			}
+			multiply = {
+				value = 1
+				add = owner.modifier:state_free_state_pop_support_movement_anti_slavery_mult
+				desc = "state_free_state_pop_support_movement_anti_slavery_mult"
+			}
+		}
+	}
+	revolution = {
+		possible = {
+			political_movement_support >= 0.05
+		}
+		weight = {
+			value = 100
+		}
+		state_weight = {
+			value = 1
+			add = scope:clout
+			if = {
+				limit = {
+					is_slave_state = yes
+					NOT = {
+						has_variable = former_free_state
+					}
+				}
+				if = {
+					limit = {
+						owner ?= {
+							OR = {
+								has_journal_entry = je_acw_countdown
+								OR = {
+									has_law_or_variant = law_type:law_legacy_slavery
+									has_law_or_variant = law_type:law_colonial_slavery
+								}
+								has_variable = slavery_recently_enacted
+							}
+							any_scope_state = {
+								OR = {
+									is_slave_state = no
+									has_variable = former_free_state
+								}
+							}
+						}
+					}
+					multiply = 0.0
+				}
+				else = {
+					multiply = 0.25
+				}
+			}
+			if = {
+				limit = {
+					is_capital = yes
+				}
+				if = {
+					limit = {
+						owner ?= {
+							has_law_or_variant = law_type:law_slavery_banned
+						}
+					}
+					multiply = 10.0
+				}
+				else = {
+					multiply = 0.1
+				}
+			}
+		}
+	}
+	secession = {
+		possible = {
+			political_movement_support >= 0.05
+			OR = {
+				scope:clout <= 0
+				owner = {
+					OR = {
+						has_journal_entry = je_acw_countdown
+						OR = {
+							has_law_or_variant = law_type:law_legacy_slavery
+							has_law_or_variant = law_type:law_colonial_slavery
+						}
+						has_variable = slavery_recently_enacted
+					}
+				}
+			}
+		}
+		weight = {
+			value = 50
+			if = {
+				limit = {
+					OR = {
+						owner ?= {
+							has_journal_entry = je_acw_countdown
+						}
+						scope:clout <= 0
+					}
+				}
+				add = 1000
+			}
+		}
+		state_weight = {
+			value = 1
+			add = scope:clout
+			if = {
+				limit = {
+					is_slave_state = yes
+					NOT = {
+						has_variable = former_free_state
+					}
+				}
+				if = {
+					limit = {
+						owner ?= {
+							OR = {
+								has_journal_entry = je_acw_countdown
+								OR = {
+									has_law_or_variant = law_type:law_legacy_slavery
+									has_law_or_variant = law_type:law_colonial_slavery
+								}
+								has_variable = slavery_recently_enacted
+							}
+							any_scope_state = {
+								OR = {
+									is_slave_state = no
+									has_variable = former_free_state
+								}
+							}
+						}
+					}
+					multiply = 0.0
+				}
+				else = {
+					multiply = 0.25
+				}
+			}
+			if = {
+				limit = {
+					owner ?= {
+						has_journal_entry = je_acw_countdown
+					}
+					state_region = s:STATE_NEW_YORK
+				}
+				multiply = 10.0
+			}
+		}
+	}
+	additional_radicalism_factors = {
+		add = movement_radicalism_ruler_is_pro_slavery
+		if = {
+			limit = {
+				owner ?= {
+					pop_type_percent_country = {
+						target = pop_type:slaves
+						value > 0
+					}
+				}
+			}
+			add = {
+				value = 10
+				subtract = "owner.average_sol_for_slaves"
+				multiply = 0.05
+				max = 0.5
+				min = -0.25
+				desc = "STANDARD_OF_LIVING_FOR_SLAVES"
+			}
+		}
+		add = movement_radicalism_acw_countdown
+		if = {
+			limit = {
+				neighboring_country_has_insurrectionary_movement_trigger = {
+					TYPE = movement_anti_slavery
+				}
+			}
+			add = {
+				desc = "NEIGHBOURING_COUNTRY_WITH_REVOLUTION"
+				value = 0.15
+			}
+		}
+		add = movement_radicalism_suppressed_after_civil_war
+	}
+}
+
+# Forms only where there is an Abolitionist Movement to answer.
+REPLACE:movement_pro_slavery = {
+	category = movement_category_ideological
+	ideology = ideology_pro_slavery_movement
+	character_ideologies = {
+		ideology_slaver
+		ideology_aoe_mercantilist
+	}
+	creation_trigger = {
+		NOT = {
+			has_law_or_variant = law_type:law_slavery_banned
+		}
+		any_political_movement = {
+			is_political_movement_type = movement_anti_slavery
+		}
+	}
+	creation_weight = {
+		value = 100
+		if = {
+			limit = {
+				owner ?= {
+					any_neighbouring_state = {
+						owner = {
+							prestige > ROOT.owner.prestige
+							any_political_movement = {
+								is_political_movement_type = movement_pro_slavery
+							}
+						}
+					}
+				}
+			}
+			multiply = {
+				value = 2
+			}
+		}
+	}
+	on_created = {
+		add_movement_enthusiasm_modifier = yes
+	}
+	character_support_trigger = {
+		trigger_if = {
+			limit = {
+				is_in_exile_pool = yes
+			}
+			OR = {
+				has_ideology = ideology:ideology_slaver
+				has_ideology = ideology:ideology_aoe_mercantilist
+				has_ideology = ideology:ideology_jacksonian_democrat
+			}
+		}
+		trigger_else = {
+			OR = {
+				has_ideology = ideology:ideology_slaver
+				has_ideology = ideology:ideology_aoe_mercantilist
+				has_ideology = ideology:ideology_jacksonian_democrat
+				scope:interest_group ?= {
+					OR = {
+						has_ideology = ideology:ideology_pro_slavery
+						has_ideology = ideology:ideology_pro_slavery_colonial
+					}
+				}
+			}
+		}
+	}
+	character_support_weight = {
+		value = 200
+		if = {
+			limit = {
+				has_ideology = ideology:ideology_slaver
+			}
+			multiply = {
+				value = 5
+			}
+		}
+	}
+	pop_support_trigger = {
+		state = {
+			is_slave_state = yes
+		}
+	}
+	pop_support_factors = {
+		movement_support_slave_state
+		movement_support_high_literacy
+		movement_support_aristocrats
+		movement_support_farmers
+		movement_support_clergymen
+		movement_support_officers
+		movement_support_clergymen
+		movement_support_je_acw_countdown
+	}
+	pop_support_weight = {
+		if = {
+			limit = {
+				exists = scope:political_movement
+				scope:political_movement ?= {
+					OR = {
+						is_being_suppressed = yes
+						is_being_bolstered = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					scope:political_movement = {
+						is_being_suppressed = yes
+					}
+				}
+				add = {
+					value = suppression_base_value
+					multiply = {
+						value = -0.5
+						add = owner.modifier:country_suppression_attraction_factor
+					}
+					desc = "concept_suppressed"
+				}
+			}
+			else = {
+				add = {
+					value = bolstering_base_value
+					multiply = {
+						value = 0.5
+						add = owner.modifier:country_bolster_attraction_factor
+					}
+					desc = "concept_bolstered"
+				}
+			}
+		}
+		add = {
+			value = 9
+			desc = "SLAVE_STATE"
+		}
+		if = {
+			limit = {
+				is_pop_type = aristocrats
+			}
+			add = {
+				value = 45
+				desc = "POP_ARISTOCRATS"
+			}
+		}
+		else_if = {
+			limit = {
+				is_pop_type = farmers
+			}
+			add = {
+				value = 15
+				desc = "POP_FARMERS"
+			}
+		}
+		else_if = {
+			limit = {
+				is_pop_type = clergymen
+			}
+			add = {
+				value = 15
+				desc = "POP_CLERGYMEN"
+			}
+		}
+		else_if = {
+			limit = {
+				is_pop_type = officers
+			}
+			add = {
+				value = 15
+				desc = "POP_OFFICERS"
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_journal_entry = je_acw_countdown
+				}
+			}
+			multiply = {
+				value = 3.0
+				desc = "je_acw_countdown"
+			}
+		}
+		multiply = {
+			desc = "POP_LITERACY"
+			value = literacy_rate
+			add = 0.10
+		}
+	}
+	revolution = {
+		possible = {
+			political_movement_support >= 0.05
+		}
+		weight = {
+			value = 100
+		}
+		state_weight = {
+			value = 1
+			add = scope:clout
+			if = {
+				limit = {
+					is_slave_state = no
+					NOT = {
+						has_variable = former_slave_state
+					}
+				}
+				if = {
+					limit = {
+						owner ?= {
+							OR = {
+								has_journal_entry = je_acw_countdown
+								OR = {
+									has_law_or_variant = law_type:law_legacy_slavery
+									has_law_or_variant = law_type:law_colonial_slavery
+								}
+								has_variable = slavery_recently_abolished
+							}
+							any_scope_state = {
+								OR = {
+									is_slave_state = yes
+									has_variable = former_slave_state
+								}
+							}
+						}
+					}
+					multiply = 0.0
+				}
+				else = {
+					multiply = 0.25
+				}
+			}
+			if = {
+				limit = {
+					is_capital = yes
+				}
+				if = {
+					limit = {
+						owner ?= {
+							NOT = {
+								has_law_or_variant = law_type:law_slavery_banned
+							}
+						}
+					}
+					multiply = 10.0
+				}
+				else = {
+					multiply = 0.1
+				}
+			}
+		}
+	}
+	secession = {
+		possible = {
+			political_movement_support >= 0.05
+			OR = {
+				scope:clout <= 0
+				owner = {
+					OR = {
+						has_journal_entry = je_acw_countdown
+						OR = {
+							has_law_or_variant = law_type:law_legacy_slavery
+							has_law_or_variant = law_type:law_colonial_slavery
+						}
+						has_variable = slavery_recently_abolished
+					}
+				}
+			}
+		}
+		weight = {
+			value = 10
+			if = {
+				limit = {
+					OR = {
+						owner ?= {
+							OR = {
+								has_journal_entry = je_acw_countdown
+								has_law_or_variant = law_type:law_colonial_slavery
+								has_variable = slavery_recently_abolished
+							}
+						}
+						scope:clout <= 0
+					}
+				}
+				add = 1000
+			}
+		}
+		state_weight = {
+			value = 1
+			add = scope:clout
+			if = {
+				limit = {
+					is_slave_state = no
+					NOT = {
+						has_variable = former_slave_state
+					}
+				}
+				if = {
+					limit = {
+						owner ?= {
+							OR = {
+								has_journal_entry = je_acw_countdown
+								OR = {
+									has_law_or_variant = law_type:law_legacy_slavery
+									has_law_or_variant = law_type:law_colonial_slavery
+								}
+								has_variable = slavery_recently_abolished
+							}
+							any_scope_state = {
+								OR = {
+									is_slave_state = yes
+									has_variable = former_slave_state
+								}
+							}
+						}
+					}
+					multiply = 0.0
+				}
+				else = {
+					multiply = 0.25
+				}
+			}
+			if = {
+				limit = {
+					owner ?= {
+						has_journal_entry = je_acw_countdown
+					}
+				}
+				if = {
+					limit = {
+						state_region = s:STATE_MARYLAND
+					}
+					multiply = 0.0
+				}
+				else_if = {
+					limit = {
+						state_region = s:STATE_VIRGINIA
+					}
+					multiply = 10.0
+				}
+			}
+		}
+	}
+	additional_radicalism_factors = {
+		if = {
+			limit = {
+				owner.ruler ?= {
+					OR = {
+						has_ideology = ideology:ideology_abolitionist
+						AND = {
+							NOR = {
+								has_ideology = ideology:ideology_slaver
+								has_ideology = ideology:ideology_jacksonian_democrat
+							}
+							interest_group ?= {
+								has_ideology = ideology:ideology_anti_slavery
+							}
+						}
+					}
+				}
+			}
+			add = {
+				value = 0.1
+				desc = "RULER_IS_ANTI_SLAVERY"
+			}
+		}
+		if = {
+			limit = {
+				owner.army_size > 0
+				owner = {
+					NOR = {
+						has_law_or_variant = law_type:law_slavery_banned
+						has_law_or_variant = law_type:law_colonial_slavery
+					}
+				}
+			}
+			add = {
+				owner = {
+					every_scope_building = {
+						limit = {
+							is_building_type = building_barrack
+							state = {
+								is_slave_state = yes
+							}
+						}
+						add = this.level
+					}
+				}
+				divide = {
+					value = owner.army_size
+					min = 1
+				}
+				subtract = 0.5
+				multiply = -1
+				min = 0
+				max = 0.5
+				desc = "ARMY_FRACTION_IN_SLAVE_STATES"
+			}
+		}
+		if = {
+			limit = {
+				owner.navy_size > 0
+				owner = {
+					NOR = {
+						has_law_or_variant = law_type:law_slavery_banned
+						has_law_or_variant = law_type:law_colonial_slavery
+					}
+				}
+			}
+			add = {
+				owner = {
+					every_scope_building = {
+						limit = {
+							is_building_type = building_naval_administration
+							state = {
+								is_slave_state = yes
+							}
+						}
+						add = this.level
+					}
+				}
+				divide = {
+					value = owner.navy_size
+					min = 1
+				}
+				subtract = 0.5
+				multiply = -0.5
+				min = 0
+				max = 0.25
+				desc = "NAVY_FRACTION_IN_SLAVE_STATES"
+			}
+		}
+		add = movement_radicalism_acw_countdown
+		if = {
+			limit = {
+				neighboring_country_has_insurrectionary_movement_trigger = {
+					TYPE = movement_pro_slavery
+				}
+			}
+			add = {
+				desc = "NEIGHBOURING_COUNTRY_WITH_REVOLUTION"
+				value = 0.15
+			}
+		}
+		add = movement_radicalism_suppressed_after_civil_war
+	}
+}
+
+# Forms as in the base game.
+REPLACE:movement_slave_revolt = {
+	category = movement_category_cultural
+	can_have_slave_supporters = yes
+	active_law_radicalism_multiplier = 1
+	ideology = ideology_slave_revolt_movement
+	character_ideologies = {
+		ideology_abolitionist
+		ideology_aoe_philosophe
+	}
+	disband_trigger = {
+		has_law_or_variant = law_type:law_slavery_banned
+	}
+	on_disbanded = { }
+	creation_trigger = {
+		NOT = {
+			has_law_or_variant = law_type:law_slavery_banned
+		}
+		OR = {
+			pop_type_percent_country = {
+				target = pop_type:slaves
+				value >= 0.15
+			}
+			any_scope_state = {
+				pop_type_percent_state = {
+					target = pop_type:slaves
+					value >= 0.55
+				}
+			}
+		}
+	}
+	creation_weight = {
+		value = 100
+		if = {
+			limit = {
+				owner ?= {
+					any_neighbouring_state = {
+						owner = {
+							prestige > ROOT.owner.prestige
+							any_political_movement = {
+								is_political_movement_type = movement_slave_revolt
+							}
+						}
+					}
+				}
+			}
+			multiply = {
+				value = 2
+			}
+		}
+	}
+	culture_selection_trigger = {
+		scope:country = {
+			OR = {
+				any_scope_state = {
+					state_region = {
+						is_homeland = root
+					}
+					culture_percent_state = {
+						target = root
+						value >= 0.2
+					}
+					any_scope_pop = {
+						culture = root
+						is_pop_type = slaves
+						total_size >= 10000
+					}
+				}
+				AND = {
+					culture_percent_country = {
+						target = root
+						value >= 0.1
+					}
+					cultural_acceptance_base = {
+						target = root
+						value <= acceptance_status_3
+					}
+					any_scope_pop = {
+						culture = root
+						is_pop_type = slaves
+						total_size >= 10000
+					}
+				}
+			}
+		}
+	}
+	culture_selection_weight = {
+		value = 1
+		if = {
+			limit = {
+				scope:country = {
+					any_scope_diplomatic_pact = {
+						is_diplomatic_action_type = support_separatism
+						second_country = prev
+						"diplomatic_pact_other_country(scope:country)" = {
+							country_has_primary_culture = root
+						}
+					}
+				}
+			}
+			add = 50
+		}
+		if = {
+			limit = {
+				culture_is_intuitive_slave_revolt_culture = {
+					COUNTRY = scope:country
+					CULTURE = root
+				}
+			}
+			add = 1000
+		}
+	}
+	on_created = { }
+	character_support_trigger = {
+		OR = {
+			has_ideology = ideology:ideology_abolitionist
+			has_ideology = ideology:ideology_aoe_philosophe
+			has_ideology = ideology:ideology_humanitarian_royalist
+			interest_group ?= {
+				has_ideology = ideology:ideology_anti_slavery
+			}
+		}
+	}
+	character_support_weight = {
+		value = 200
+		if = {
+			limit = {
+				OR = {
+					has_ideology = ideology:ideology_abolitionist
+					has_ideology = ideology:ideology_humanitarian_royalist
+				}
+			}
+			multiply = {
+				value = 5
+			}
+		}
+	}
+	pop_support_trigger = {
+		OR = {
+			culture = scope:culture
+			pop_acceptance <= acceptance_status_3
+			is_pop_type = slaves
+		}
+	}
+	pop_support_factors = {
+		movement_support_national_awakening
+		movement_support_cultural_fervor
+		movement_support_radicalization
+		movement_support_cultural_discrimination
+		movement_support_clergymen
+		movement_support_shopkeepers
+		movement_support_slaves
+		movement_support_peasants
+	}
+	pop_support_weight = {
+		if = {
+			limit = {
+				exists = scope:political_movement
+				scope:political_movement ?= {
+					OR = {
+						is_being_suppressed = yes
+						is_being_bolstered = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					scope:political_movement = {
+						is_being_suppressed = yes
+					}
+				}
+				add = {
+					value = suppression_base_value
+					multiply = {
+						value = -0.5
+						add = owner.modifier:country_suppression_attraction_factor
+					}
+					desc = "concept_suppressed"
+				}
+			}
+			else = {
+				add = {
+					value = bolstering_base_value
+					multiply = {
+						value = 0.5
+						add = owner.modifier:country_bolster_attraction_factor
+					}
+					desc = "concept_bolstered"
+				}
+			}
+		}
+		if = {
+			limit = {
+				strata = middle
+			}
+			if = {
+				limit = {
+					is_pop_type = clergymen
+				}
+				add = {
+					value = 35
+					desc = "POP_CLERGYMEN"
+				}
+			}
+			else_if = {
+				limit = {
+					is_pop_type = shopkeepers
+				}
+				add = {
+					value = 25
+					desc = "POP_SHOPKEEPERS"
+				}
+			}
+			else = {
+				add = {
+					value = 10
+					desc = "MIDDLE_NO_ICON"
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				strata = lower
+			}
+			if = {
+				limit = {
+					is_pop_type = peasants
+				}
+				add = {
+					value = 25
+					desc = "POP_PEASANTS"
+				}
+			}
+			else_if = {
+				limit = {
+					is_pop_type = slaves
+				}
+				add = {
+					value = 100
+					desc = "POP_SLAVES"
+				}
+			}
+			else = {
+				add = {
+					value = 10
+					desc = "LOWER_NO_ICON"
+				}
+			}
+		}
+		multiply = {
+			desc = "POP_LITERACY"
+			value = literacy_rate
+			add = 0.50
+			max = 1.1
+		}
+		multiply = {
+			desc = "POP_RADICALS"
+			value = pop_radical_fraction
+			multiply = 2
+			add = 1
+		}
+		multiply = {
+			desc = "POP_CULTURE_FERVOR"
+			value = culture.culture_current_fervor
+			subtract = 15
+			multiply = 0.015
+			add = 1
+		}
+		if = {
+			limit = {
+				culture ?= {
+					culture_has_national_awakening = yes
+				}
+			}
+			multiply = {
+				value = 1.5
+				desc = "POP_ACTIVE_NATIONAL_AWAKENING"
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_law_commitment = law_type:law_slavery_banned
+				}
+			}
+			multiply = {
+				desc = "law_commitment"
+				value = 2.0
+			}
+		}
+	}
+	revolution = {
+		possible = {
+			OR = {
+				political_movement_support >= 0.05
+				political_movement_identity_support >= 0.10
+			}
+		}
+		weight = {
+			value = 1000
+		}
+		state_weight = {
+			value = 0
+			if = {
+				limit = {
+					pop_type_percent_state = {
+						target = pop_type:slaves
+						value >= 0.01
+					}
+				}
+				add = {
+					value = -1
+					add = {
+						value = "this.pop_type_percent_state(pop_type:slaves)"
+						multiply = 4
+					}
+					add = {
+						value = this.turmoil
+					}
+					multiply = 100
+				}
+			}
+		}
+	}
+	secession = {
+		can_secede_during_revolution = yes
+		possible = {
+			OR = {
+				political_movement_support >= 0.05
+				political_movement_identity_support >= 0.10
+			}
+			scope:clout <= 0
+		}
+		weight = {
+			value = 50
+		}
+		state_weight = {
+			value = 0
+			if = {
+				limit = {
+					pop_type_percent_state = {
+						target = pop_type:slaves
+						value >= 0.01
+					}
+				}
+				add = {
+					value = -1
+					add = {
+						value = "this.pop_type_percent_state(pop_type:slaves)"
+						multiply = 4
+					}
+					add = {
+						value = this.turmoil
+					}
+					multiply = 100
+				}
+			}
+		}
+	}
+	additional_radicalism_factors = {
+		add = movement_radicalism_ruler_is_pro_slavery
+		if = {
+			limit = {
+				owner ?= {
+					pop_type_percent_country = {
+						target = pop_type:slaves
+						value > 0
+					}
+				}
+			}
+			add = {
+				value = 10
+				subtract = "owner.average_sol_for_slaves"
+				multiply = 0.075
+				max = 0.3
+				min = -0.25
+				desc = "STANDARD_OF_LIVING_FOR_SLAVES"
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					neighboring_country_has_insurrectionary_movement_trigger = {
+						TYPE = movement_anti_slavery
+					}
+					neighboring_country_has_insurrectionary_movement_trigger = {
+						TYPE = movement_slave_revolt
+					}
+				}
+			}
+			add = {
+				desc = "NEIGHBOURING_COUNTRY_WITH_REVOLUTION"
+				value = 0.15
+			}
+		}
+		if = {
+			limit = {
+				game_date > 1836.1.1
+				owner = {
+					country_is_colonial_or_company = yes
+				}
+			}
+			if = {
+				limit = {
+					owner.army_power_projection > 0
+				}
+				add = {
+					desc = "ARMY_POWER_PROJECTION_TO_SLAVES_RATIO"
+					value = owner.country_slave_culture_population
+					multiply = 0.0002
+					subtract = {
+						value = 1
+						add = owner.army_power_projection
+						add = {
+							if = {
+								limit = {
+									exists = owner.overlord
+									owner.overlord.army_power_projection > 0
+								}
+								add = {
+									add = owner.overlord.army_power_projection
+									multiply = 0.25
+								}
+							}
+						}
+					}
+					divide = 3500
+					min = -0.50
+					max = 0.75
+				}
+			}
+			else = {
+				add = {
+					desc = "ARMY_POWER_PROJECTION_TO_SLAVES_RATIO"
+					value = 0.75
+				}
+			}
+		}
+		add = movement_radicalism_suppressed_after_civil_war
+	}
+}
+
+# The Patriotic Movement. Needs Nationalism.
+REPLACE:movement_cultural_majority = {
+	category = movement_category_cultural_majority
+	ideology = ideology_ethno_nationalist_movement
+	character_ideologies = {
+		ideology_jingoist_leader
+		ideology_protectionist
+	}
+	can_cause_obstinance = yes
+	creation_trigger = {
+		has_technology_researched = nationalism
+		NOR = {
+			country_has_german_national_movement = yes
+			country_has_italian_national_movement = yes
+			country_has_yugoslav_national_movement = yes
+		}
+	}
+	creation_weight = {
+		value = 100
+	}
+	on_created = { }
+	disband_trigger = {
+		OR = {
+			country_has_german_national_movement = yes
+			country_has_italian_national_movement = yes
+			country_has_yugoslav_national_movement = yes
+		}
+	}
+	character_support_trigger = {
+		culture = {
+			is_primary_culture_of = root.owner
+		}
+		OR = {
+			has_ideology = ideology:ideology_jingoist_leader
+			has_ideology = ideology:ideology_protectionist
+		}
+		NOT = {
+			has_variable = anti_nationalist_var
+		}
+	}
+	character_support_weight = {
+		value = 100
+		if = {
+			limit = {
+				has_ideology = ideology:ideology_jingoist_leader
+			}
+			multiply = {
+				value = 5
+			}
+		}
+	}
+	pop_support_trigger = {
+		culture = {
+			is_primary_culture_of = root.owner
+		}
+	}
+	pop_support_factors = {
+		movement_support_national_awakening
+		movement_support_cultural_fervor
+		movement_support_shopkeepers
+		movement_support_officers
+		movement_support_farmers
+		movement_support_clerks
+		movement_support_soldiers
+		movement_support_peasants
+		movement_support_colonial_settlers
+		movement_support_nationalism_tech
+		movement_support_pan_nationalism_tech
+	}
+	pop_support_weight = {
+		if = {
+			limit = {
+				exists = scope:political_movement
+				scope:political_movement ?= {
+					OR = {
+						is_being_suppressed = yes
+						is_being_bolstered = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					scope:political_movement = {
+						is_being_suppressed = yes
+					}
+				}
+				add = {
+					value = suppression_base_value
+					multiply = {
+						value = -0.5
+						add = owner.modifier:country_suppression_attraction_factor
+					}
+					desc = "concept_suppressed"
+				}
+			}
+			else = {
+				add = {
+					value = bolstering_base_value
+					multiply = {
+						value = 0.5
+						add = owner.modifier:country_bolster_attraction_factor
+					}
+					desc = "concept_bolstered"
+				}
+			}
+		}
+		if = {
+			limit = {
+				strata = upper
+			}
+			add = {
+				value = 10
+				desc = "UPPER_NO_ICON"
+			}
+		}
+		else_if = {
+			limit = {
+				strata = middle
+			}
+			if = {
+				limit = {
+					is_pop_type = shopkeepers
+				}
+				add = {
+					value = 25
+					desc = "POP_SHOPKEEPERS"
+				}
+			}
+			else_if = {
+				limit = {
+					is_pop_type = officers
+				}
+				add = {
+					value = 20
+					desc = "POP_OFFICERS"
+				}
+			}
+			else_if = {
+				limit = {
+					is_pop_type = farmers
+				}
+				add = {
+					value = 15
+					desc = "POP_FARMERS"
+				}
+			}
+			else = {
+				add = {
+					value = 12
+					desc = "MIDDLE_NO_ICON"
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				strata = lower
+			}
+			if = {
+				limit = {
+					is_pop_type = clerks
+				}
+				add = {
+					value = 25
+					desc = "POP_CLERKS"
+				}
+			}
+			else_if = {
+				limit = {
+					is_pop_type = soldiers
+				}
+				add = {
+					value = 20
+					desc = "POP_SOLDIERS"
+				}
+			}
+			else_if = {
+				limit = {
+					is_pop_type = peasants
+				}
+				add = {
+					value = 10
+					desc = "POP_PEASANTS"
+				}
+			}
+			else = {
+				add = {
+					value = 5
+					desc = "LOWER_NO_ICON"
+				}
+			}
+		}
+		if = {
+			limit = {
+				state = {
+					is_incorporated = no
+				}
+			}
+			multiply = {
+				value = 1.5
+				desc = "COLONIAL_SETTLERS"
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_technology_researched = nationalism
+				}
+			}
+			multiply = {
+				value = 1.25
+				desc = "NATIONALISM_TECH"
+			}
+		}
+		multiply = {
+			desc = "POP_CULTURE_FERVOR"
+			value = culture.culture_current_fervor
+			subtract = 15
+			multiply = 0.015
+			add = 1
+		}
+		if = {
+			limit = {
+				culture ?= {
+					culture_has_national_awakening = yes
+				}
+			}
+			multiply = {
+				value = 1.5
+				desc = "POP_ACTIVE_NATIONAL_AWAKENING"
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					any_political_movement = {
+						OR = {
+							is_political_movement_type = movement_reactionary
+							is_political_movement_type = movement_fascist
+						}
+					}
+				}
+			}
+			multiply = {
+				desc = "POP_RADICAL_MOVEMENT_LOSSES"
+				value = 1
+				subtract = pop_radical_fraction
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					any_political_movement = {
+						is_political_movement_type = movement_anti_communist
+					}
+				}
+			}
+			multiply = {
+				value = 0.5
+				desc = "POP_ANTI_COMMUNIST_MOVEMENT_LOSSES"
+			}
+		}
+	}
+	revolution = {
+		possible = {
+			political_movement_support >= 0.05
+		}
+		weight = {
+			value = 100
+		}
+		state_weight = {
+			value = 1
+			if = {
+				limit = {
+					is_capital = no
+					is_homeland_of_country_cultures = owner
+					primary_cultures_percent_state = {
+						target_country = owner
+						value >= 0.05
+					}
+				}
+				add = 10
+				if = {
+					limit = {
+						primary_cultures_percent_state = {
+							target_country = owner
+							value >= 0.75
+						}
+					}
+					add = 1000
+				}
+				else_if = {
+					limit = {
+						primary_cultures_percent_state = {
+							target_country = owner
+							value >= 0.5
+						}
+					}
+					add = 500
+				}
+				else_if = {
+					limit = {
+						primary_cultures_percent_state = {
+							target_country = owner
+							value >= 0.25
+						}
+					}
+					add = 100
+				}
+				else_if = {
+					limit = {
+						primary_cultures_percent_state = {
+							target_country = owner
+							value >= 0.1
+						}
+					}
+					add = 50
+				}
+			}
+		}
+	}
+	secession = {
+		possible = {
+			political_movement_support >= 0.05
+			scope:clout <= 0
+		}
+		weight = {
+			value = 1000
+		}
+		state_weight = {
+			value = 0
+			if = {
+				limit = {
+					is_capital = no
+					is_homeland_of_country_cultures = owner
+					primary_cultures_percent_state = {
+						target_country = owner
+						value >= 0.05
+					}
+				}
+				add = {
+					value = -1
+					add = "this.primary_cultures_percent_state(owner)"
+					add = {
+						value = this.turmoil
+						multiply = 0.5
+					}
+					add = {
+						value = this.obstinance
+						multiply = 5
+					}
+					multiply = 100
+				}
+			}
+		}
+	}
+	additional_radicalism_factors = {
+		add = movement_radicalism_ruler_not_primary_culture
+		add = {
+			value = "owner.average_sol"
+			subtract = "owner.average_sol_for_primary_cultures"
+			multiply = 0.05
+			max = 0.5
+			min = 0
+			desc = "STANDARD_OF_LIVING_FOR_PRIMARY_CULTURES"
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_technology_researched = nationalism
+					any_scope_homeland_state = {
+						NOT = {
+							this.owner ?= {
+								any_primary_culture = {
+									is_primary_culture_of = root.owner
+								}
+							}
+						}
+					}
+				}
+			}
+			add = {
+				owner ?= {
+					every_scope_homeland_state = {
+						limit = {
+							NOT = {
+								this.owner ?= {
+									any_primary_culture = {
+										is_primary_culture_of = root.owner
+									}
+								}
+							}
+						}
+						add = 0.025
+					}
+				}
+				max = 0.25
+				desc = "MOVEMENT_RADICALISM_UNOWNED_HOMELAND_STATES_FACTOR"
+			}
+		}
+		if = {
+			limit = {
+				owner = {
+					any_neighbouring_state = {
+						owner = {
+							NOT = {
+								THIS = ROOT.owner
+							}
+							any_political_movement = {
+								OR = {
+									AND = {
+										is_political_movement_type = movement_cultural_majority
+										prev = {
+											any_primary_culture = {
+												is_primary_culture_of = root.owner
+											}
+										}
+									}
+									AND = {
+										is_political_movement_type = movement_cultural_minority
+										culture ?= {
+											is_primary_culture_of = root.owner
+										}
+									}
+								}
+								is_insurrectionary = yes
+							}
+						}
+					}
+				}
+			}
+			add = {
+				desc = "NEIGHBOURING_COUNTRY_WITH_CULTURE_REVOLUTION"
+				value = 0.15
+			}
+		}
+		add = movement_radicalism_suppressed_after_civil_war
+	}
+}
+
+# Needs Nationalism.
+REPLACE:movement_german_national = {
+	category = movement_category_pan_national
+	ideology = ideology_national_liberal_movement
+	character_ideologies = {
+		ideology_liberal_leader
+		ideology_republican_leader
+		ideology_radical
+	}
+	can_cause_obstinance = yes
+	creation_trigger = {
+		has_technology_researched = nationalism
+		is_in_geographic_region = geographic_region_german_confederation
+		OR = {
+			country_has_primary_culture = cu:north_german
+			country_has_primary_culture = cu:south_german
+		}
+		OR = {
+			cu:north_german.culture_current_fervor > 10
+			cu:south_german.culture_current_fervor > 10
+		}
+	}
+	creation_weight = {
+		value = 100
+		if = {
+			limit = {
+				owner ?= {
+					any_neighbouring_state = {
+						owner = {
+							prestige > ROOT.owner.prestige
+							any_political_movement = {
+								is_political_movement_type = movement_german_national
+							}
+						}
+					}
+				}
+			}
+			multiply = {
+				value = 2
+			}
+		}
+	}
+	on_created = {
+		add_movement_enthusiasm_modifier = yes
+	}
+	on_disbanded = { }
+	character_support_trigger = {
+		culture = {
+			has_discrimination_trait = heritage_germanic
+		}
+	}
+	character_support_weight = {
+		value = 100
+		if = {
+			limit = {
+				OR = {
+					has_ideology = ideology:ideology_ethno_nationalist
+					has_liberal_ideology = yes
+					has_progressive_ideology = yes
+				}
+			}
+			multiply = {
+				value = 5
+			}
+		}
+		else_if = {
+			limit = {
+				has_conservative_ideology = yes
+			}
+			multiply = {
+				value = 0.5
+			}
+		}
+		else_if = {
+			limit = {
+				has_reactionary_ideology = yes
+				NOT = {
+					has_ideology = ideology:ideology_ethno_nationalist
+				}
+			}
+			multiply = {
+				value = 0
+			}
+		}
+	}
+	pop_support_trigger = {
+		culture = {
+			has_discrimination_trait = heritage_germanic
+		}
+	}
+	pop_support_factors = {
+		movement_support_national_awakening
+		movement_support_cultural_fervor
+		movement_support_high_urbanization
+		movement_support_germanic_heritage
+		movement_support_high_literacy
+		movement_support_academics
+		movement_support_clerks
+		movement_support_shopkeepers
+		movement_support_officers
+		movement_support_soldiers
+		movement_support_nationalism_tech
+		movement_support_pan_nationalism_tech
+	}
+	pop_support_weight = {
+		if = {
+			limit = {
+				exists = scope:political_movement
+				scope:political_movement ?= {
+					OR = {
+						is_being_suppressed = yes
+						is_being_bolstered = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					scope:political_movement = {
+						is_being_suppressed = yes
+					}
+				}
+				add = {
+					value = suppression_base_value
+					multiply = {
+						value = -0.5
+						add = owner.modifier:country_suppression_attraction_factor
+					}
+					desc = "concept_suppressed"
+				}
+			}
+			else = {
+				add = {
+					value = bolstering_base_value
+					multiply = {
+						value = 0.5
+						add = owner.modifier:country_bolster_attraction_factor
+					}
+					desc = "concept_bolstered"
+				}
+			}
+		}
+		if = {
+			limit = {
+				strata = upper
+			}
+			if = {
+				limit = {
+					is_pop_type = capitalists
+				}
+				add = {
+					value = 10
+					desc = "POP_CAPITALISTS"
+				}
+			}
+			else = {
+				add = {
+					value = 4
+					desc = "UPPER_NO_ICON"
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				strata = middle
+			}
+			if = {
+				limit = {
+					is_pop_type = academics
+				}
+				add = {
+					value = 35
+					desc = "POP_ACADEMICS"
+				}
+			}
+			if = {
+				limit = {
+					is_pop_type = shopkeepers
+				}
+				add = {
+					value = 25
+					desc = "POP_SHOPKEEPERS"
+				}
+			}
+			else_if = {
+				limit = {
+					is_pop_type = officers
+				}
+				add = {
+					value = 15
+					desc = "POP_OFFICERS"
+				}
+			}
+			else = {
+				add = {
+					value = 12
+					desc = "MIDDLE_NO_ICON"
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				strata = lower
+			}
+			if = {
+				limit = {
+					is_pop_type = clerks
+				}
+				add = {
+					value = 20
+					desc = "POP_CLERKS"
+				}
+			}
+			else_if = {
+				limit = {
+					is_pop_type = soldiers
+				}
+				add = {
+					value = 10
+					desc = "POP_SOLDIERS"
+				}
+			}
+			else = {
+				add = {
+					value = 5
+					desc = "LOWER_NO_ICON"
+				}
+			}
+		}
+		add = {
+			desc = "URBAN_STATE"
+			value = 10
+			multiply = state.state_urbanization_rate
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_technology_researched = nationalism
+				}
+			}
+			multiply = {
+				value = 1.25
+				desc = "NATIONALISM_TECH"
+			}
+		}
+		multiply = {
+			desc = "POP_CULTURE_FERVOR"
+			value = culture.culture_current_fervor
+			subtract = 15
+			multiply = 0.015
+			add = 1
+		}
+		if = {
+			limit = {
+				culture ?= {
+					culture_has_national_awakening = yes
+				}
+			}
+			multiply = {
+				value = 1.5
+				desc = "POP_ACTIVE_NATIONAL_AWAKENING"
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					any_political_movement = {
+						OR = {
+							is_political_movement_type = movement_radical
+							is_political_movement_type = movement_fascist
+						}
+					}
+				}
+			}
+			multiply = {
+				desc = "POP_RADICAL_MOVEMENT_LOSSES"
+				value = 1
+				subtract = pop_radical_fraction
+			}
+		}
+		multiply = {
+			desc = "POP_LITERACY"
+			value = literacy_rate
+			add = 0.10
+		}
+	}
+	revolution = {
+		possible = {
+			political_movement_support >= 0.05
+		}
+		weight = {
+			value = 100
+		}
+		state_weight = {
+			value = 0.25
+			add = scope:clout
+			add = {
+				value = this.turmoil
+				divide = 2
+			}
+			subtract = this.loyalists
+			if = {
+				limit = {
+					NOT = {
+						state_is_homeland_of_german_cultures = yes
+					}
+				}
+				multiply = 0
+			}
+		}
+	}
+	secession = {
+		possible = {
+			owner ?= {
+				has_law_or_variant = law_type:law_subjecthood
+			}
+			political_movement_support >= 0.05
+			scope:clout <= 0
+		}
+		weight = {
+			value = 1000
+		}
+		state_weight = {
+			value = 0.25
+			add = {
+				value = this.turmoil
+				divide = 2
+			}
+			subtract = this.loyalists
+			if = {
+				limit = {
+					NOT = {
+						state_is_homeland_of_german_cultures = yes
+					}
+				}
+				multiply = 0
+			}
+		}
+	}
+	additional_radicalism_factors = {
+		add = movement_radicalism_lack_of_suffrage
+		add = movement_radicalism_ruler_not_primary_culture
+		if = {
+			limit = {
+				owner = {
+					has_journal_entry = je_schleswig_holstein_question
+				}
+			}
+			add = {
+				desc = "UNSOLVED_SCHLESWIG_HOLSTEIN_QUESTION"
+				value = 0.10
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_technology_researched = nationalism
+				}
+			}
+			if = {
+				limit = {
+					owner ?= {
+						is_unification_candidate = GER
+						any_country_in_german_confederation = {
+							is_unification_candidate = GER
+						}
+					}
+				}
+				add = {
+					desc = "RIVAL_GERMAN_UNIFIERS"
+					value = 0.10
+				}
+			}
+			else_if = {
+				limit = {
+					owner ?= {
+						NOT = {
+							is_unification_candidate = GER
+						}
+						any_country_in_german_confederation = {
+							is_unification_candidate = GER
+						}
+					}
+				}
+				add = {
+					desc = "SUPPORT_FOR_UNIFIER"
+					value = 0.10
+				}
+			}
+		}
+		if = {
+			limit = {
+				neighboring_country_has_insurrectionary_movement_trigger = {
+					TYPE = movement_german_national
+				}
+			}
+			add = {
+				desc = "NEIGHBOURING_COUNTRY_WITH_REVOLUTION"
+				value = 0.15
+			}
+		}
+		add = {
+			desc = "FERVOR_OF_GERMAN_CULTURE_ACTIVISM"
+			value = owner.average_german_fervor
+			divide = 400
+		}
+		add = movement_radicalism_suppressed_after_civil_war
+	}
+}
+
+# Needs Nationalism.
+REPLACE:movement_italian_national = {
+	category = movement_category_pan_national
+	ideology = ideology_national_liberal_movement
+	character_ideologies = {
+		ideology_liberal_leader
+		ideology_republican_leader
+		ideology_radical
+	}
+	can_cause_obstinance = yes
+	creation_trigger = {
+		has_technology_researched = nationalism
+		is_in_geographic_region = geographic_region_italy_old
+		OR = {
+			country_has_primary_culture = cu:north_italian
+			country_has_primary_culture = cu:south_italian
+		}
+		NOT = {
+			country_tier = empire
+		}
+		OR = {
+			cu:north_italian.culture_current_fervor > 10
+			cu:south_italian.culture_current_fervor > 10
+		}
+	}
+	creation_weight = {
+		value = 100
+		if = {
+			limit = {
+				owner ?= {
+					any_neighbouring_state = {
+						owner = {
+							prestige > ROOT.owner.prestige
+							any_political_movement = {
+								is_political_movement_type = movement_italian_national
+							}
+						}
+					}
+				}
+			}
+			multiply = {
+				value = 2
+			}
+		}
+	}
+	on_created = {
+		add_movement_enthusiasm_modifier = yes
+	}
+	disband_trigger = {
+		country_tier = empire
+	}
+	on_disbanded = { }
+	character_support_trigger = {
+		culture = {
+			has_discrimination_trait = heritage_italic
+		}
+	}
+	character_support_weight = {
+		value = 100
+		if = {
+			limit = {
+				OR = {
+					has_ideology = ideology:ideology_ethno_nationalist
+					has_liberal_ideology = yes
+					has_progressive_ideology = yes
+				}
+			}
+			multiply = {
+				value = 5
+			}
+		}
+		else_if = {
+			limit = {
+				has_conservative_ideology = yes
+			}
+			multiply = {
+				value = 0.5
+			}
+		}
+		else_if = {
+			limit = {
+				has_reactionary_ideology = yes
+				NOT = {
+					has_ideology = ideology:ideology_ethno_nationalist
+				}
+			}
+			multiply = {
+				value = 0
+			}
+		}
+	}
+	pop_support_trigger = {
+		culture = {
+			has_discrimination_trait = heritage_italic
+		}
+	}
+	pop_support_factors = {
+		movement_support_national_awakening
+		movement_support_cultural_fervor
+		movement_support_high_urbanization
+		movement_support_italic_heritage
+		movement_support_high_literacy
+		movement_support_academics
+		movement_support_clerks
+		movement_support_shopkeepers
+		movement_support_officers
+		movement_support_soldiers
+		movement_support_nationalism_tech
+		movement_support_pan_nationalism_tech
+	}
+	pop_support_weight = {
+		if = {
+			limit = {
+				exists = scope:political_movement
+				scope:political_movement ?= {
+					OR = {
+						is_being_suppressed = yes
+						is_being_bolstered = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					scope:political_movement = {
+						is_being_suppressed = yes
+					}
+				}
+				add = {
+					value = suppression_base_value
+					multiply = {
+						value = -0.5
+						add = owner.modifier:country_suppression_attraction_factor
+					}
+					desc = "concept_suppressed"
+				}
+			}
+			else = {
+				add = {
+					value = bolstering_base_value
+					multiply = {
+						value = 0.5
+						add = owner.modifier:country_bolster_attraction_factor
+					}
+					desc = "concept_bolstered"
+				}
+			}
+		}
+		if = {
+			limit = {
+				strata = upper
+			}
+			if = {
+				limit = {
+					is_pop_type = capitalists
+				}
+				add = {
+					value = 10
+					desc = "POP_CAPITALISTS"
+				}
+			}
+			else = {
+				add = {
+					value = 4
+					desc = "UPPER_NO_ICON"
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				strata = middle
+			}
+			if = {
+				limit = {
+					is_pop_type = academics
+				}
+				add = {
+					value = 35
+					desc = "POP_ACADEMICS"
+				}
+			}
+			if = {
+				limit = {
+					is_pop_type = shopkeepers
+				}
+				add = {
+					value = 25
+					desc = "POP_SHOPKEEPERS"
+				}
+			}
+			else_if = {
+				limit = {
+					is_pop_type = officers
+				}
+				add = {
+					value = 15
+					desc = "POP_OFFICERS"
+				}
+			}
+			else = {
+				add = {
+					value = 12
+					desc = "MIDDLE_NO_ICON"
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				strata = lower
+			}
+			if = {
+				limit = {
+					is_pop_type = clerks
+				}
+				add = {
+					value = 20
+					desc = "POP_CLERKS"
+				}
+			}
+			else_if = {
+				limit = {
+					is_pop_type = soldiers
+				}
+				add = {
+					value = 10
+					desc = "POP_SOLDIERS"
+				}
+			}
+			else = {
+				add = {
+					value = 5
+					desc = "LOWER_NO_ICON"
+				}
+			}
+		}
+		add = {
+			desc = "URBAN_STATE"
+			value = 10
+			multiply = state.state_urbanization_rate
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_technology_researched = nationalism
+				}
+			}
+			multiply = {
+				value = 1.25
+				desc = "NATIONALISM_TECH"
+			}
+		}
+		multiply = {
+			desc = "POP_CULTURE_FERVOR"
+			value = culture.culture_current_fervor
+			subtract = 15
+			multiply = 0.015
+			add = 1
+		}
+		if = {
+			limit = {
+				culture ?= {
+					culture_has_national_awakening = yes
+				}
+			}
+			multiply = {
+				value = 1.5
+				desc = "POP_ACTIVE_NATIONAL_AWAKENING"
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					any_political_movement = {
+						OR = {
+							is_political_movement_type = movement_radical
+							is_political_movement_type = movement_fascist
+						}
+					}
+				}
+			}
+			multiply = {
+				desc = "POP_RADICAL_MOVEMENT_LOSSES"
+				value = 1
+				subtract = pop_radical_fraction
+			}
+		}
+		multiply = {
+			desc = "POP_LITERACY"
+			value = literacy_rate
+			add = 0.10
+		}
+	}
+	revolution = {
+		possible = {
+			political_movement_support >= 0.05
+		}
+		weight = {
+			value = 100
+		}
+		state_weight = {
+			value = 0.25
+			add = scope:clout
+			add = {
+				value = this.turmoil
+				divide = 2
+			}
+			subtract = this.loyalists
+			if = {
+				limit = {
+					NOT = {
+						state_is_homeland_of_italian_cultures = yes
+					}
+				}
+				multiply = 0
+			}
+		}
+	}
+	secession = {
+		possible = {
+			owner ?= {
+				has_law_or_variant = law_type:law_subjecthood
+			}
+			political_movement_support >= 0.05
+			scope:clout <= 0
+		}
+		weight = {
+			value = 1000
+		}
+		state_weight = {
+			value = 0.25
+			add = {
+				value = this.turmoil
+				divide = 2
+			}
+			subtract = this.loyalists
+			if = {
+				limit = {
+					NOT = {
+						state_is_homeland_of_italian_cultures = yes
+					}
+				}
+				multiply = 0
+			}
+		}
+	}
+	additional_radicalism_factors = {
+		add = movement_radicalism_lack_of_suffrage
+		add = movement_radicalism_ruler_not_primary_culture
+		if = {
+			limit = {
+				owner ?= {
+					has_technology_researched = nationalism
+				}
+			}
+			if = {
+				limit = {
+					owner ?= {
+						is_unification_candidate = ITA
+						any_country_in_italy_old = {
+							is_unification_candidate = ITA
+						}
+					}
+				}
+				add = {
+					desc = "RIVAL_ITALIAN_UNIFIERS"
+					value = 0.10
+				}
+			}
+			else_if = {
+				limit = {
+					owner ?= {
+						NOT = {
+							is_unification_candidate = ITA
+						}
+						any_country_in_italy_old = {
+							is_unification_candidate = ITA
+						}
+					}
+				}
+				add = {
+					desc = "SUPPORT_FOR_UNIFIER"
+					value = 0.10
+				}
+			}
+		}
+		if = {
+			limit = {
+				neighboring_country_has_insurrectionary_movement_trigger = {
+					TYPE = movement_italian_national
+				}
+			}
+			add = {
+				desc = "NEIGHBOURING_COUNTRY_WITH_REVOLUTION"
+				value = 0.15
+			}
+		}
+		add = {
+			desc = "FERVOR_OF_ITALIAN_CULTURE_ACTIVISM"
+			value = owner.average_italian_fervor
+			divide = 400
+		}
+		add = movement_radicalism_suppressed_after_civil_war
+	}
+}
+
+# Needs Nationalism.
+REPLACE:movement_yugoslav_national = {
+	category = movement_category_pan_national
+	ideology = ideology_national_liberal_movement
+	character_ideologies = {
+		ideology_liberal_leader
+		ideology_republican_leader
+		ideology_radical
+	}
+	can_cause_obstinance = yes
+	creation_trigger = {
+		has_technology_researched = nationalism
+		is_in_geographic_region = geographic_region_balkans
+		OR = {
+			country_has_primary_culture = cu:croat
+			country_has_primary_culture = cu:serb
+			country_has_primary_culture = cu:bosniak
+			country_has_primary_culture = cu:slovene
+			AND = {
+				country_has_primary_culture = cu:bulgarian
+				has_variable = bul_pursued_greater_yugoslavism
+			}
+		}
+		OR = {
+			cu:croat.culture_current_fervor > 10
+			cu:serb.culture_current_fervor > 10
+			cu:bosniak.culture_current_fervor > 10
+			cu:slovene.culture_current_fervor > 10
+		}
+	}
+	creation_weight = {
+		value = 100
+		if = {
+			limit = {
+				owner ?= {
+					any_neighbouring_state = {
+						owner = {
+							prestige > ROOT.owner.prestige
+							any_political_movement = {
+								is_political_movement_type = movement_yugoslav_national
+							}
+						}
+					}
+				}
+			}
+			multiply = {
+				value = 2
+			}
+		}
+	}
+	on_created = {
+		add_movement_enthusiasm_modifier = yes
+	}
+	on_disbanded = { }
+	character_support_trigger = {
+		culture = {
+			has_discrimination_trait = heritage_south_slavic
+		}
+	}
+	character_support_weight = {
+		value = 100
+		if = {
+			limit = {
+				OR = {
+					has_ideology = ideology:ideology_ethno_nationalist
+					has_liberal_ideology = yes
+					has_progressive_ideology = yes
+				}
+			}
+			multiply = {
+				value = 5
+			}
+		}
+		else_if = {
+			limit = {
+				has_conservative_ideology = yes
+			}
+			multiply = {
+				value = 0.5
+			}
+		}
+		else_if = {
+			limit = {
+				has_reactionary_ideology = yes
+				NOT = {
+					has_ideology = ideology:ideology_ethno_nationalist
+				}
+			}
+			multiply = {
+				value = 0
+			}
+		}
+	}
+	pop_support_trigger = {
+		culture = {
+			has_discrimination_trait = heritage_south_slavic
+		}
+	}
+	pop_support_factors = {
+		movement_support_national_awakening
+		movement_support_cultural_fervor
+		movement_support_high_urbanization
+		movement_support_south_slavic_heritage
+		movement_support_high_literacy
+		movement_support_academics
+		movement_support_clerks
+		movement_support_shopkeepers
+		movement_support_officers
+		movement_support_soldiers
+		movement_support_nationalism_tech
+		movement_support_pan_nationalism_tech
+	}
+	pop_support_weight = {
+		if = {
+			limit = {
+				exists = scope:political_movement
+				scope:political_movement ?= {
+					OR = {
+						is_being_suppressed = yes
+						is_being_bolstered = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					scope:political_movement = {
+						is_being_suppressed = yes
+					}
+				}
+				add = {
+					value = suppression_base_value
+					multiply = {
+						value = -0.5
+						add = owner.modifier:country_suppression_attraction_factor
+					}
+					desc = "concept_suppressed"
+				}
+			}
+			else = {
+				add = {
+					value = bolstering_base_value
+					multiply = {
+						value = 0.5
+						add = owner.modifier:country_bolster_attraction_factor
+					}
+					desc = "concept_bolstered"
+				}
+			}
+		}
+		if = {
+			limit = {
+				strata = upper
+			}
+			if = {
+				limit = {
+					is_pop_type = capitalists
+				}
+				add = {
+					value = 10
+					desc = "POP_CAPITALISTS"
+				}
+			}
+			else = {
+				add = {
+					value = 4
+					desc = "UPPER_NO_ICON"
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				strata = middle
+			}
+			if = {
+				limit = {
+					is_pop_type = academics
+				}
+				add = {
+					value = 35
+					desc = "POP_ACADEMICS"
+				}
+			}
+			if = {
+				limit = {
+					is_pop_type = shopkeepers
+				}
+				add = {
+					value = 25
+					desc = "POP_SHOPKEEPERS"
+				}
+			}
+			else_if = {
+				limit = {
+					is_pop_type = officers
+				}
+				add = {
+					value = 15
+					desc = "POP_OFFICERS"
+				}
+			}
+			else = {
+				add = {
+					value = 12
+					desc = "MIDDLE_NO_ICON"
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				strata = lower
+			}
+			if = {
+				limit = {
+					is_pop_type = clerks
+				}
+				add = {
+					value = 20
+					desc = "POP_CLERKS"
+				}
+			}
+			else_if = {
+				limit = {
+					is_pop_type = soldiers
+				}
+				add = {
+					value = 10
+					desc = "POP_SOLDIERS"
+				}
+			}
+			else = {
+				add = {
+					value = 5
+					desc = "LOWER_NO_ICON"
+				}
+			}
+		}
+		add = {
+			desc = "URBAN_STATE"
+			value = 10
+			multiply = state.state_urbanization_rate
+		}
+		if = {
+			limit = {
+				owner ?= {
+					has_technology_researched = nationalism
+				}
+			}
+			multiply = {
+				value = 1.25
+				desc = "NATIONALISM_TECH"
+			}
+		}
+		multiply = {
+			desc = "POP_CULTURE_FERVOR"
+			value = culture.culture_current_fervor
+			subtract = 15
+			multiply = 0.015
+			add = 1
+		}
+		if = {
+			limit = {
+				culture ?= {
+					culture_has_national_awakening = yes
+				}
+			}
+			multiply = {
+				value = 1.5
+				desc = "POP_ACTIVE_NATIONAL_AWAKENING"
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					any_political_movement = {
+						OR = {
+							is_political_movement_type = movement_radical
+							is_political_movement_type = movement_fascist
+						}
+					}
+				}
+			}
+			multiply = {
+				desc = "POP_RADICAL_MOVEMENT_LOSSES"
+				value = 1
+				subtract = pop_radical_fraction
+			}
+		}
+		multiply = {
+			desc = "POP_LITERACY"
+			value = literacy_rate
+			add = 0.10
+		}
+	}
+	revolution = {
+		possible = {
+			political_movement_support >= 0.05
+		}
+		weight = {
+			value = 100
+		}
+		state_weight = {
+			value = 0.25
+			add = scope:clout
+			add = {
+				value = this.turmoil
+				divide = 2
+			}
+			subtract = this.loyalists
+			if = {
+				limit = {
+					NOT = {
+						state_is_homeland_of_yugoslav_cultures = yes
+					}
+				}
+				multiply = 0
+			}
+		}
+	}
+	secession = {
+		possible = {
+			owner ?= {
+				has_law_or_variant = law_type:law_subjecthood
+			}
+			political_movement_support >= 0.05
+			scope:clout <= 0
+		}
+		weight = {
+			value = 1000
+		}
+		state_weight = {
+			value = 0.25
+			add = {
+				value = this.turmoil
+				divide = 2
+			}
+			subtract = this.loyalists
+			if = {
+				limit = {
+					NOT = {
+						state_is_homeland_of_yugoslav_cultures = yes
+					}
+				}
+				multiply = 0
+			}
+		}
+	}
+	additional_radicalism_factors = {
+		add = movement_radicalism_lack_of_suffrage
+		add = movement_radicalism_ruler_not_primary_culture
+		if = {
+			limit = {
+				owner ?= {
+					has_technology_researched = nationalism
+				}
+			}
+			if = {
+				limit = {
+					owner ?= {
+						is_unification_candidate = YUG
+						any_country_in_balkans = {
+							is_unification_candidate = YUG
+						}
+					}
+				}
+				add = {
+					desc = "RIVAL_YUGOSLAV_UNIFIERS"
+					value = 0.10
+				}
+			}
+			else_if = {
+				limit = {
+					owner ?= {
+						NOT = {
+							is_unification_candidate = YUG
+						}
+						any_country_in_balkans = {
+							is_unification_candidate = YUG
+						}
+					}
+				}
+				add = {
+					desc = "SUPPORT_FOR_UNIFIER"
+					value = 0.10
+				}
+			}
+		}
+		if = {
+			limit = {
+				neighboring_country_has_insurrectionary_movement_trigger = {
+					TYPE = movement_yugoslav_national
+				}
+			}
+			add = {
+				desc = "NEIGHBOURING_COUNTRY_WITH_REVOLUTION"
+				value = 0.15
+			}
+		}
+		add = {
+			desc = "FERVOR_OF_SOUTH_SLAVIC_CULTURE_ACTIVISM"
+			value = owner.average_south_slavic_fervor
+			divide = 400
+		}
+		add = movement_radicalism_suppressed_after_civil_war
+	}
+}
