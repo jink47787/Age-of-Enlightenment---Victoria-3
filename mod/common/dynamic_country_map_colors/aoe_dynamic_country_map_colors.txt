@@ -20,3 +20,14 @@ aoe_swedish_absolutism = { # SP absolute_monarchy colour; otherwise the base col
 		aoe_absolutist_monarchy = yes
 	}
 }
+
+aoe_jacobite_britain = { # after a Jacobite Victory in je_aoe_king_over_the_water (SP GBJ colour); otherwise the base colour 153 0 0
+	color = "aoe_jacobite_britain_red"
+
+	possible = {
+		exists = c:GBR
+		c:GBR ?= THIS
+		has_variable = aoe_jacobite_britain
+		country_has_monarchy_law = yes
+	}
+}

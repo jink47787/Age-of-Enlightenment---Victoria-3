@@ -1,0 +1,77 @@
+﻿# The Stuart pretenders of je_aoe_king_over_the_water (common/journal_entries/00_AoE_JAC_flavour.txt), in order of succession.
+# Created only by script (aoe_jacobite_create_by_line in common/scripted_effects/aoe_jacobite_effects.txt); no agitator_usage, so the game never spawns them itself.
+
+aoe_jacobite_pretender_1_template = { # James II and VII
+	first_name = aoe_jacobite_james_ii
+	last_name = aoe_jacobite_stuart
+	historical = yes
+	noble = yes
+	female = no
+	is_agitator = yes
+	birth_date = 1633.10.14
+	culture = cu:scottish
+	religion = rel:catholic
+	interest_group = ig_landowners
+	ideology = ideology_aoe_jacobite
+	traits = {
+		imperious
+		pious
+		experienced_naval_commander
+	}
+}
+
+aoe_jacobite_pretender_2_template = { # the Old Pretender; cannot die before 1725 (aoe_jacobite_monthly_update)
+	first_name = aoe_jacobite_james_francis_edward
+	last_name = aoe_jacobite_stuart
+	historical = yes
+	noble = yes
+	female = no
+	is_agitator = yes
+	birth_date = 1688.6.10
+	culture = cu:scottish
+	religion = rel:catholic
+	interest_group = ig_landowners
+	ideology = ideology_aoe_jacobite
+	traits = {
+		reserved
+		pious
+		tolerant
+	}
+}
+
+aoe_jacobite_pretender_3_template = { # the Young Pretender
+	first_name = aoe_jacobite_charles_edward
+	last_name = aoe_jacobite_stuart
+	historical = yes
+	noble = yes
+	female = no
+	is_agitator = yes
+	birth_date = 1720.12.31
+	culture = cu:scottish
+	religion = rel:catholic
+	interest_group = ig_landowners
+	ideology = ideology_aoe_jacobite
+	traits = {
+		charismatic
+		reckless
+	}
+}
+
+aoe_jacobite_pretender_4_template = { # Cardinal York; the claim ends with him
+	first_name = aoe_jacobite_henry_benedict
+	last_name = aoe_jacobite_stuart
+	historical = yes
+	noble = yes
+	female = no
+	is_agitator = yes
+	birth_date = 1725.3.6
+	culture = cu:scottish
+	religion = rel:catholic
+	interest_group = ig_landowners
+	ideology = ideology_aoe_jacobite
+	traits = {
+		pious
+		cautious
+		compliant
+	}
+}

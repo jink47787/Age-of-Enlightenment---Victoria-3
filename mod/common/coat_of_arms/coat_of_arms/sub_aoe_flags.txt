@@ -1,18 +1,4 @@
-﻿sub_GBR = {
-	# 1707-1800 flag without the Irish red diagonals
-	pattern = "pattern_solid.tga"
-	color1 = "white"
-	color2 = "white"
-	color3 = "red"
-
-	colored_emblem = {
-		texture = "ce_cross_england_fimbriated.dds"
-		color1 = color2
-		color2 = color3
-	}
-}
-
-FRA = {# France - White semy, greater coa, cherubs - Absolute monarchy 17th-18th c.
+﻿FRA = {# France - White semy, greater coa, cherubs - Absolute monarchy 17th-18th c.
 	pattern = "pattern_solid.tga"
 	color1 = "white"
 	color2 = hsv360 	{	42	80	70	}

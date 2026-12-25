@@ -1,0 +1,394 @@
+﻿# Buttons for je_aoe_king_over_the_water (common/journal_entries/00_AoE_JAC_flavour.txt)
+
+# --- England, Great Britain and Scotland ---
+
+je_aoe_king_over_the_water_invite_button = { # Scotland only; unlike vanilla's invite_exile, no check of laws, Acceptance or can_agitate: his own movement forms once he arrives
+	name = "je_aoe_king_over_the_water_invite_button"
+	desc = "je_aoe_king_over_the_water_invite_button_desc"
+
+	visible = {
+		c:SCO ?= this
+		aoe_jacobite_hosts_pretender = no
+		aoe_jacobite_has_jacobite_ruler = no
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = je_aoe_king_over_the_water_in_exile_tt
+			aoe_jacobite_pretender_in_exile = yes
+		}
+		custom_tooltip = {
+			text = je_aoe_king_over_the_water_adult_tt
+			global_var:aoe_jacobite_pretender ?= { is_adult = yes }
+		}
+		custom_tooltip = {
+			text = je_aoe_king_over_the_water_no_rising_tt
+			aoe_jacobite_rising_under_way = no
+		}
+		empty_agitator_slots >= 1
+	}
+
+	effect = {
+		custom_tooltip = je_aoe_king_over_the_water_invite_tt
+		if = {
+			limit = {
+				c:SCO ?= this
+				is_subject_of = c:ENG
+			}
+			custom_tooltip = je_aoe_king_over_the_water_invite_stance_tt
+		}
+		hidden_effect = { aoe_jacobite_shelter_pretender = yes }
+	}
+
+	ai_chance = { # Scotland while it is Hostile to the union
+		value = 0
+		if = {
+			limit = {
+				c:SCO ?= this
+				aoe_scottish_stance_value <= 1
+			}
+			add = 25
+		}
+	}
+}
+
+je_aoe_king_over_the_water_expel_button = {
+	name = "je_aoe_king_over_the_water_expel_button"
+	desc = "je_aoe_king_over_the_water_expel_button_desc"
+
+	visible = {
+		aoe_jacobite_is_home_country = yes
+		aoe_jacobite_hosts_pretender = yes
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = je_aoe_king_over_the_water_no_rising_tt
+			aoe_jacobite_rising_under_way = no
+		}
+	}
+
+	effect = {
+		custom_tooltip = je_aoe_king_over_the_water_expel_tt
+		if = {
+			limit = {
+				c:SCO ?= this
+				is_subject_of = c:ENG
+			}
+			custom_tooltip = je_aoe_king_over_the_water_expel_stance_tt
+		}
+		if = {
+			limit = { NOT = { exists = c:SCO } }
+			custom_tooltip = je_aoe_king_over_the_water_expel_lock_tt
+		}
+		hidden_effect = {
+			global_var:aoe_jacobite_pretender ?= { aoe_jacobite_send_to_court = yes }
+			aoe_jacobite_lock_sending = yes
+		}
+	}
+
+	ai_chance = {
+		value = 0
+	}
+}
+
+# --- Scotland ---
+
+je_aoe_king_over_the_water_rising_button = {
+	name = "je_aoe_king_over_the_water_rising_button"
+	desc = "je_aoe_king_over_the_water_rising_button_desc"
+
+	visible = {
+		c:SCO ?= this
+		exists = c:ENG
+	}
+
+	possible = {
+		custom_tooltip = { # as a guest, or as king of an independent Scotland after an undecided rising
+			text = je_aoe_king_over_the_water_in_scotland_tt
+			OR = {
+				aoe_jacobite_hosts_pretender = yes
+				AND = {
+					is_subject = no
+					aoe_jacobite_has_jacobite_ruler = yes
+				}
+			}
+		}
+		custom_tooltip = {
+			text = je_aoe_king_over_the_water_adult_tt
+			global_var:aoe_jacobite_pretender ?= { is_adult = yes }
+		}
+		custom_tooltip = {
+			text = je_aoe_king_over_the_water_chest_25_tt
+			scope:journal_entry ?= {
+				"scripted_bar_progress(je_aoe_jacobite_war_chest_bar)" >= 25
+			}
+		}
+		custom_tooltip = {
+			text = je_aoe_king_over_the_water_no_rising_tt
+			aoe_jacobite_rising_under_way = no
+		}
+		custom_tooltip = {
+			text = je_aoe_king_over_the_water_no_lock_tt
+			NOT = { has_global_variable = aoe_jacobite_rising_lock }
+		}
+		has_law_or_variant = law_type:law_monarchy
+		OR = {
+			is_subject = no
+			is_subject_of = c:ENG
+		}
+	}
+
+	effect = {
+		if = {
+			limit = { is_subject = yes }
+			custom_tooltip = je_aoe_king_over_the_water_rising_leave_tt
+		}
+		custom_tooltip = je_aoe_king_over_the_water_rising_war_tt
+		custom_tooltip = je_aoe_king_over_the_water_rising_win_tt
+		custom_tooltip = je_aoe_king_over_the_water_rising_lose_tt
+		aoe_jacobite_receive_war_chest = yes
+		hidden_effect = {
+			scope:journal_entry = { aoe_jacobite_empty_war_chest = yes }
+			set_global_variable = aoe_jacobite_scottish_war
+			if = { # out of England's own wars first
+				limit = { is_at_war = yes }
+				leave_plays_supporting = c:ENG
+			}
+			if = {
+				limit = { is_subject = yes }
+				make_independent = yes
+			}
+			if = {
+				limit = { aoe_jacobite_has_jacobite_ruler = no }
+				aoe_jacobite_crown_pretender = yes
+			}
+			if = {
+				limit = {
+					c:ENG = { has_law_or_variant = law_type:law_monarchy }
+				}
+				create_diplomatic_play = {
+					name = aoe_jacobite_rising_play
+					target_country = c:ENG
+					war = yes
+					type = dp_aoe_jacobite_rising
+					add_war_goal = {
+						holder = c:ENG
+						type = make_personal_union
+						target_country = c:SCO
+						primary_demand = yes
+					}
+				}
+			}
+			else = {
+				create_diplomatic_play = {
+					name = aoe_jacobite_rising_play
+					target_country = c:ENG
+					war = yes
+					type = dp_aoe_jacobite_rising
+				}
+			}
+			aoe_jacobite_announce_rising = yes
+		}
+	}
+
+	ai_chance = { # only with a well-filled war chest
+		value = 0
+		if = {
+			limit = {
+				has_global_variable = aoe_jacobite_chest_value
+				global_var:aoe_jacobite_chest_value >= 75
+			}
+			add = 50
+		}
+	}
+}
+
+# --- England and Great Britain ---
+
+je_aoe_king_over_the_water_disarm_button = { # on until repealed, 5 years between changes; the movement reads the modifier through aoe_jacobite_disarming_acts_in_force
+	name = "je_aoe_king_over_the_water_disarm_button"
+	desc = "je_aoe_king_over_the_water_disarm_button_desc"
+
+	visible = {
+		aoe_jacobite_is_england = yes
+		NOT = { has_modifier = aoe_jacobite_disarming_acts }
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = je_aoe_king_over_the_water_no_disarm_lock_tt
+			NOT = { has_variable = aoe_jacobite_disarming_acts_lock }
+		}
+	}
+
+	effect = {
+		custom_tooltip = je_aoe_king_over_the_water_disarm_tt
+		if = {
+			limit = {
+				c:SCO ?= { aoe_jacobite_subject_of_england = yes }
+			}
+			custom_tooltip = je_aoe_king_over_the_water_disarm_scotland_tt
+		}
+		custom_tooltip = je_aoe_king_over_the_water_disarm_nest_tt
+		add_modifier = { name = aoe_jacobite_disarming_acts }
+		custom_tooltip = je_aoe_king_over_the_water_disarm_lock_tt
+		hidden_effect = {
+			set_variable = { # shared by both buttons
+				name = aoe_jacobite_disarming_acts_lock
+				years = 5
+			}
+		}
+	}
+
+	ai_chance = { # while there is a Jacobite Movement to weaken
+		value = 0
+		if = {
+			limit = { aoe_jacobite_movement_to_disarm = yes }
+			add = 100
+		}
+	}
+}
+
+je_aoe_king_over_the_water_rearm_button = {
+	name = "je_aoe_king_over_the_water_rearm_button"
+	desc = "je_aoe_king_over_the_water_rearm_button_desc"
+
+	visible = {
+		aoe_jacobite_is_england = yes
+		has_modifier = aoe_jacobite_disarming_acts
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = je_aoe_king_over_the_water_no_disarm_lock_tt
+			NOT = { has_variable = aoe_jacobite_disarming_acts_lock }
+		}
+	}
+
+	effect = {
+		custom_tooltip = je_aoe_king_over_the_water_rearm_tt
+		remove_modifier = aoe_jacobite_disarming_acts
+		custom_tooltip = je_aoe_king_over_the_water_rearm_lock_tt
+		hidden_effect = {
+			set_variable = { # shared by both buttons
+				name = aoe_jacobite_disarming_acts_lock
+				years = 5
+			}
+		}
+	}
+
+	ai_chance = { # once the movement is gone
+		value = 0
+		if = {
+			limit = { aoe_jacobite_movement_to_disarm = no }
+			add = 100
+		}
+	}
+}
+
+# --- supporters ---
+
+je_aoe_king_over_the_water_send_button = { # once Scotland is gone, nobody else can bring him in; shown to supporters from the start
+	name = "je_aoe_king_over_the_water_send_button"
+	desc = "je_aoe_king_over_the_water_send_button_desc"
+
+	visible = {
+		has_variable = aoe_jacobite_supporter
+		aoe_jacobite_is_england = no
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = je_aoe_king_over_the_water_scotland_gone_tt
+			NOT = { exists = c:SCO }
+		}
+		custom_tooltip = {
+			text = je_aoe_king_over_the_water_in_exile_tt
+			aoe_jacobite_pretender_in_exile = yes
+		}
+		custom_tooltip = {
+			text = je_aoe_king_over_the_water_adult_tt
+			global_var:aoe_jacobite_pretender ?= { is_adult = yes }
+		}
+		custom_tooltip = {
+			text = je_aoe_king_over_the_water_chest_75_tt
+			scope:journal_entry ?= {
+				"scripted_bar_progress(je_aoe_jacobite_war_chest_bar)" >= 75
+			}
+		}
+		custom_tooltip = {
+			text = je_aoe_king_over_the_water_no_rising_tt
+			aoe_jacobite_rising_under_way = no
+		}
+		custom_tooltip = {
+			text = je_aoe_king_over_the_water_no_send_lock_tt
+			NOT = { has_global_variable = aoe_jacobite_send_lock }
+		}
+	}
+
+	effect = {
+		custom_tooltip = je_aoe_king_over_the_water_send_tt
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = -30 }
+		}
+		else_if = {
+			limit = { exists = c:ENG }
+			change_relations = { country = c:ENG value = -30 }
+		}
+		hidden_effect = { aoe_jacobite_land_pretender = yes }
+	}
+
+	ai_chance = { # rivals, once the war chest is nearly full
+		value = 0
+		if = {
+			limit = {
+				aoe_jacobite_rival_of_england = yes
+				has_global_variable = aoe_jacobite_chest_value
+				global_var:aoe_jacobite_chest_value >= 90
+			}
+			add = 50
+		}
+	}
+}
+
+je_aoe_king_over_the_water_stop_support_button = {
+	name = "je_aoe_king_over_the_water_stop_support_button"
+	desc = "je_aoe_king_over_the_water_stop_support_button_desc"
+
+	visible = {
+		has_variable = aoe_jacobite_supporter
+	}
+
+	possible = {
+		always = yes
+	}
+
+	effect = {
+		custom_tooltip = je_aoe_king_over_the_water_stop_support_tt
+		remove_modifier = aoe_jacobite_supporter
+		hidden_effect = {
+			remove_variable = aoe_jacobite_supporter
+			set_variable = {
+				name = aoe_jacobite_support_lock
+				years = 5
+			}
+			scope:journal_entry = { remove_involved_country = ROOT }
+		}
+	}
+
+	ai_chance = { # deep in debt, or bound to England
+		value = 0
+		if = {
+			limit = {
+				OR = {
+					scaled_debt >= 0.5
+					aoe_jacobite_allied_to_england = yes
+					aoe_jacobite_subject_of_england = yes
+				}
+			}
+			add = 100
+		}
+	}
+}

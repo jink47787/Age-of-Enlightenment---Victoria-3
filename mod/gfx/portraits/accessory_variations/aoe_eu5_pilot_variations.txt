@@ -529,3 +529,29 @@ variation = {
 
 	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_monarch_skirt_7.dds" }
 }
+
+# ---- The Jacobite pretenders: Frederick's suit and coat skirt in red brocade (cloth and motif both red, lace white) ----
+variation = {
+	name = "aoe_stuart_suit"
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_silk_brocade_08"	layout = "aoe_brocade_fabric_layout" }
+		g = { textures = "aoe_silk_brocade_08"	layout = "aoe_brocade_fabric_layout" }
+		b = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		a = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_stuart_suit.dds" }
+}
+variation = {
+	name = "aoe_stuart_skirt"
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_silk_brocade_08"	layout = "aoe_brocade_skirt_layout" }
+		g = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_skirt_layout" }
+		b = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_skirt_layout" }
+		a = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_skirt_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_stuart_skirt.dds" }
+}

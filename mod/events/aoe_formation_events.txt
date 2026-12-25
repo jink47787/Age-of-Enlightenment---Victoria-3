@@ -1,5 +1,6 @@
 ﻿# Country formation popups, fired by common/journal_entries/aoe_formation_journal_entries.txt
 # aoe_formation.3-5: Brandenburg asks Austria for the royal crown (button je_aoe_kingdom_in_prussia_ask_austria_button)
+# aoe_formation.7: the Act of Settlement, England, 12 June 1701 (on_monthly_pulse of je_aoe_acts_of_union)
 # Texts from AoE Remake (Vic2 SP): event 1740009 and decision unite_great_britain
 
 namespace = aoe_formation
@@ -42,7 +43,7 @@ aoe_formation.2 = { # The Acts of Union (SP decision unite_great_britain)
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 
-	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+	icon = "gfx/interface/icons/event_icons/form_great_britain.dds"
 
 	duration = 3
 
@@ -112,7 +113,15 @@ aoe_formation.4 = { # Brandenburg: Austria grants the crown
 	placement = ROOT
 
 	title = aoe_formation.4.t
-	desc = aoe_formation.4.d
+	desc = { # Ducal Prussia is only annexed if it was our subject
+		first_valid = {
+			triggered_desc = {
+				desc = aoe_formation.4.d_annexed
+				trigger = { NOT = { exists = c:DPR } }
+			}
+			desc = aoe_formation.4.d
+		}
+	}
 	flavor = aoe_formation.4.f
 
 	event_image = {
@@ -176,5 +185,158 @@ aoe_formation.6 = { # The Russian Empire (SP decision declere_russian_empire)
 	option = {
 		name = aoe_formation.6.a
 		default_option = yes
+	}
+}
+
+aoe_formation.7 = { # The Act of Settlement: England settles the crown (je_aoe_acts_of_union)
+	type = country_event
+	placement = ROOT
+
+	title = aoe_formation.7.t
+	desc = aoe_formation.7.d
+	flavor = aoe_formation.7.f
+
+	event_image = {
+		video = "unspecific_signed_contract"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/form_great_britain.dds"
+
+	duration = 3
+
+	immediate = { # the Duke of Gloucester (history) dies and Princess Anne becomes heir
+		if = {
+			limit = { heir ?= { has_trait = sickly } }
+			heir = { kill_character = yes }
+			create_character = {
+				first_name = aoe_anne_first
+				last_name = aoe_jacobite_stuart
+				historical = yes
+				noble = yes
+				female = yes
+				birth_date = 1665.2.6
+				culture = cu:british
+				interest_group = ig_landowners
+				ideology = ideology_moderate
+				on_created = {
+					set_variable = aoe_queen_anne # dies on 1714.8.1 (aoe_hanoverian_succession in common/on_actions/aoe_formation_on_actions.txt)
+					set_character_immortal = yes
+					replace_character_roles = { add = { heir } remove_all = yes }
+					save_scope_as = aoe_princess_anne
+					owner ?= { set_heir = scope:aoe_princess_anne }
+				}
+			}
+		}
+	}
+
+	option = { # historical: the Scots were not asked
+		name = aoe_formation.7.a
+		default_option = yes
+		set_variable = aoe_hanoverian_succession # Sophia, then George, heir to Anne; Hanover joins in a personal union when she dies
+		custom_tooltip = aoe_formation.7.a_tt
+		custom_tooltip = aoe_scottish_stance_worse_1_tt
+		hidden_effect = { aoe_scottish_stance_change = { STEPS = -1 } }
+		add_radicals = { # Jacobite anger at the Protestant succession
+			value = large_radicals
+			religion = rel:catholic
+		}
+		c:SCO ?= {
+			add_radicals = {
+				value = large_radicals
+				religion = rel:catholic
+			}
+		}
+		ai_chance = { base = 75 }
+	}
+
+	option = { # no settlement: the Stuarts may yet return
+		name = aoe_formation.7.c
+		custom_tooltip = aoe_scottish_stance_better_1_tt
+		hidden_effect = { aoe_scottish_stance_change = { STEPS = 1 } }
+		custom_tooltip = aoe_formation.7.c_tt
+		hidden_effect = {
+			je:je_aoe_king_over_the_water ?= {
+				add_progress = { value = 15 name = je_aoe_jacobite_war_chest_bar }
+			}
+			set_global_variable = {
+				name = aoe_jacobite_succession_open
+				years = 1
+			}
+		}
+		ai_chance = { base = 5 }
+	}
+}
+
+aoe_formation.8 = { # England: William III dies (8 March 1702, aoe_william_iii_death); the Dutch union ends
+	type = country_event
+	placement = ROOT
+
+	title = aoe_formation.8.t
+	desc = aoe_formation.8.d
+	flavor = aoe_formation.8.f
+
+	event_image = {
+		video = "votp_monarch_holding_court"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/stadtholderless.dds"
+
+	duration = 3
+
+	immediate = {
+		c:NET ?= { save_scope_as = aoe_netherlands_scope }
+	}
+
+	option = {
+		name = aoe_formation.8.a
+		default_option = yes
+		custom_tooltip = aoe_formation.8.a_tt
+		c:NET ?= {
+			save_scope_as = aoe_netherlands_ally
+			ROOT = {
+				create_treaty = { # the Grand Alliance of 1701 outlives the union
+					first_country = ROOT
+					second_country = scope:aoe_netherlands_ally
+					is_draft = no
+					binding_period = { years = 10 }
+					articles_to_create = {
+						{ article = alliance }
+					}
+				}
+			}
+		}
+	}
+}
+
+aoe_formation.9 = { # Netherlands: the Second Stadtholderless Period begins (1702)
+	type = country_event
+	placement = ROOT
+
+	title = aoe_formation.9.t
+	desc = aoe_formation.9.d
+	flavor = aoe_formation.9.f
+
+	event_image = {
+		video = "unspecific_politicians_arguing"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/stadtholderless.dds"
+
+	duration = 3
+
+	option = {
+		name = aoe_formation.9.a
+		default_option = yes
+		activate_law = law_type:law_parliamentary_republic # government type gov_aoe_united_provinces
+		add_modifier = {
+			name = aoe_stadtholderless_era
+			years = 10
+		}
 	}
 }

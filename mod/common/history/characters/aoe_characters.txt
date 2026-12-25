@@ -720,6 +720,22 @@
 			interest_group = ig_constitutionalists
 			ideology = ideology_aoe_cabinet_statesman
 			traits = { reserved }
+			on_created = { # William III lives until his real death, 8 March 1702 (common/on_actions/aoe_formation_on_actions.txt)
+				set_variable = aoe_william_iii
+				set_character_immortal = yes
+			}
+		}
+		create_character = { # Prince William, Duke of Gloucester; dies in aoe_formation.7 (the Act of Settlement)
+			first_name = aoe_gloucester_first
+			last_name = aoe_jacobite_stuart
+			historical = yes
+			heir = yes
+			noble = yes
+			birth_date = 1689.7.24
+			culture = cu:british
+			interest_group = ig_landowners
+			ideology = ideology_moderate
+			traits = { sickly }
 		}
 	}
 	c:GBU ?= {

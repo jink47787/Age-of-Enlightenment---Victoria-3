@@ -1,0 +1,87 @@
+﻿# Script values for the Scottish union JEs (00_AoE_GBR_flavour.txt, 00_AoE_SCO_flavour.txt)
+
+# Scotland's approach to the union, 1 Hostile .. 5 Eager; always Hostile once Scotland is no longer England's subject
+aoe_scottish_stance_value = {
+	value = 2
+	if = {
+		limit = { c:SCO ?= { has_variable = aoe_scottish_stance } }
+		value = c:SCO.var:aoe_scottish_stance
+	}
+	if = { # one step worse while Scotland shelters the Jacobite pretender (je_aoe_king_over_the_water)
+		limit = { c:SCO ?= { aoe_jacobite_hosts_pretender = yes } }
+		subtract = 1
+	}
+	if = {
+		limit = { NOT = { c:SCO ?= { is_subject_of = c:ENG } } }
+		value = 1
+	}
+	min = 1
+}
+
+# Darien relief modifier multiplier for Scotland: 1 + bar/50 (x1.7 at 35, x3 at 100)
+aoe_darien_relief_mult = {
+	value = 35
+	if = {
+		limit = { has_global_variable = aoe_darien_colony_value }
+		value = global_var:aoe_darien_colony_value
+	}
+	divide = 50
+	add = 1
+}
+
+# Darien colonial administration multiplier for Scotland: bar/50 (x0.7 at 35, x2 at 100)
+aoe_darien_colony_mult = {
+	value = 35
+	if = {
+		limit = { has_global_variable = aoe_darien_colony_value }
+		value = global_var:aoe_darien_colony_value
+	}
+	divide = 50
+}
+
+# Darien siege modifier multiplier for Spain: 1 + (100 - bar)/50 (x1.3 at 85, x3 at 0)
+aoe_darien_siege_mult = {
+	value = 100
+	if = {
+		limit = { has_global_variable = aoe_darien_colony_value }
+		subtract = global_var:aoe_darien_colony_value
+	}
+	else = {
+		subtract = 35
+	}
+	divide = 50
+	add = 1
+}
+
+# Queensberry's Purse paid by England (aoe_union.5): 0.5% of England's GDP
+aoe_union_queensberry_purse_cost = {
+	value = root.gdp
+	multiply = 0.005
+	round = yes
+}
+
+# The Equivalent paid by England: 1% of England's GDP (vanilla money_amount_multiplier_very_large is 0.5%)
+aoe_equivalent_cost = { # 50% of England's GDP (Mateusz, 2026-12-25)
+	value = root.gdp
+	multiply = 0.5
+	round = yes
+}
+
+# Darien colony bar as 0-1, for the coloured bar in gui/journal_entry_widgets/aoe_custom_widgets.gui
+aoe_darien_colony_fraction = {
+	value = 0.35
+	if = {
+		limit = { has_global_variable = aoe_darien_colony_value }
+		value = global_var:aoe_darien_colony_value
+		divide = 100
+	}
+}
+
+# x/100 text on the Darien bar (loc key je_aoe_darien_colony_bar_desc)
+aoe_darien_colony_value_sv = {
+	value = 35
+	if = {
+		limit = { has_global_variable = aoe_darien_colony_value }
+		value = global_var:aoe_darien_colony_value
+	}
+}

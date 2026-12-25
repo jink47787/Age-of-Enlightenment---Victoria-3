@@ -337,7 +337,6 @@ REPLACE:je_patagonia = {
 				limit = {
 					OR = {
 						c:CHL ?= this
-						was_formed_from = CHL
 					}
 				}
 				owns_entire_state_region = STATE_ARAUCANIA
@@ -346,7 +345,6 @@ REPLACE:je_patagonia = {
 				limit = {
 					OR = {
 						c:ARG ?= this
-						was_formed_from = ARG
 					}
 				}
 				owns_entire_state_region = STATE_PATAGONIA_SEPTENTRIONAL # AoE: Rio Negro and Neuquen

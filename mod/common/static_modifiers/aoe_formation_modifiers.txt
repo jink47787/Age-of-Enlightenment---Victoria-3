@@ -10,3 +10,157 @@ aoe_acts_of_union_prestige = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
 	country_prestige_add = 20
 }
+
+# Darien scheme (common/journal_entries/00_AoE_SCO_flavour.txt)
+aoe_darien_caledonia_prospers = { # 10 years
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_prestige_add = 10
+	state_capitalists_investment_pool_contribution_add = 0.05
+	state_aristocrats_investment_pool_contribution_add = 0.05
+}
+
+aoe_darien_company_ruined = { # 10 years, 5 if abandoned
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_prestige_add = -10
+	state_capitalists_investment_pool_contribution_add = -0.05
+	state_aristocrats_investment_pool_contribution_add = -0.05
+}
+
+aoe_darien_spanish_triumph = { # 5 years
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_prestige_add = 5
+	interest_group_ig_armed_forces_approval_add = 2
+	interest_group_ig_landowners_approval_add = 2
+}
+
+# Darien costs, applied monthly with a multiplier (aoe_darien_refresh_modifiers)
+aoe_darien_relief = { # Scotland, while sending relief; x1.7 at bar 35 up to x3 at bar 100
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	state_tax_waste_add = 0.10
+	country_bureaucracy_add = -8
+	state_mortality_mult = 0.02
+	country_authority_add = -15
+}
+
+aoe_darien_colonial_administration = { # Scotland, while the Darien JE runs; x bar/50 (x0.7 at 35, x2 at 100)
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_bureaucracy_add = -5
+	country_authority_add = -10
+}
+
+aoe_darien_siege_blockade = { # Spain; x1.3 at bar 85 up to x3 at bar 0
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	country_military_wages_mult = 0.10
+	country_authority_add = -15
+}
+
+aoe_darien_siege_siege = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	country_military_wages_mult = 0.20
+	country_authority_add = -40
+	country_bureaucracy_add = -10
+}
+
+aoe_darien_siege_assault = { # one-off assault, 6 months, scaled when launched
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	country_military_wages_mult = 0.25
+	country_authority_add = -75
+	unit_morale_loss_mult = 0.15
+}
+
+# Union Negotiations (common/journal_entries/00_AoE_GBR_flavour.txt), England
+aoe_guarantee_the_kirk = { # 10 years, button je_aoe_acts_of_union_guarantee_kirk_button
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	interest_group_ig_devout_approval_add = -5
+}
+
+aoe_settlement_consulted_edinburgh = { # 5 years, aoe_formation.7 option b
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_legitimacy_base_add = -10
+	interest_group_ig_landowners_approval_add = -2
+}
+
+# Union events (events/aoe_union_events.txt), England unless noted
+aoe_union_wine_act_tolerated = { # 5 years, aoe_union.1 option a
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	interest_group_ig_industrialists_approval_add = -2
+}
+
+aoe_union_wine_act_opposed = { # 5 years, aoe_union.1 option b
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_prestige_add = 5
+}
+
+aoe_union_act_of_security_assent = { # 10 years, aoe_union.2 option a
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_legitimacy_base_add = -5
+}
+
+aoe_union_fencible_men = { # Scotland, 10 years, aoe_union.2 option a
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	interest_group_ig_armed_forces_pol_str_mult = 0.1
+}
+
+aoe_union_worcester_hangings = { # 5 years, aoe_union.3 option a
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	country_prestige_add = -10
+}
+
+aoe_union_worcester_defiance = { # 5 years, aoe_union.3 option b
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_prestige_add = 5
+}
+
+# Treaty articles, permanent on Great Britain (aoe_union_apply_articles)
+aoe_union_scots_law = { # aoe_union.7
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_bureaucracy_add = -250
+}
+
+aoe_union_land_tax = { # state modifier on Scottish homeland states, aoe_union.9
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	state_tax_waste_add = 0.15
+}
+
+aoe_union_heritable_jurisdictions = { # aoe_union.8; also +25% Jacobite movement support in Scottish homeland states (aoe_jacobite_movement.txt)
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	interest_group_ig_landowners_pol_str_mult = 0.05
+}
+
+aoe_union_jurisdictions_bought_out = { # 5 years, aoe_union.11 option a
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	interest_group_ig_landowners_approval_add = -3
+}
+
+aoe_union_free_trade = { # state modifier on Scottish homeland states, aoe_union.18 (the Glasgow tobacco trade)
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_trade_advantage_mult = 0.25
+	state_trade_capacity_mult = 0.25
+}
+
+aoe_union_merchants_protest = { # 5 years, aoe_union.18 option a
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	interest_group_ig_industrialists_approval_add = -3
+}
+
+aoe_union_darien_address = { # 5 years, aoe_union.13 option a
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_legitimacy_base_add = -15
+}
+
+aoe_union_cockpit_free_trade = { # 5 years, aoe_union.14 option a
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	interest_group_ig_industrialists_approval_add = -3
+}
+
+aoe_union_border_troops = { # 1 year, aoe_union.17 option a
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	country_military_wages_mult = 0.20
+}
+
+# William III's death (events/aoe_formation_events.txt)
+aoe_stadtholderless_era = { # Netherlands, 10 years, aoe_formation.9: the regents rule, the army has no captain-general
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	interest_group_ig_industrialists_approval_add = 4
+	interest_group_ig_armed_forces_approval_add = -4
+}

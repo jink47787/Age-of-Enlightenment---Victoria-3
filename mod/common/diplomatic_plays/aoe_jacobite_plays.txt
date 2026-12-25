@@ -1,0 +1,25 @@
+﻿# Scotland's Jacobite rising (je_aoe_king_over_the_water). Only started by script, as an immediate war.
+dp_aoe_jacobite_rising = {
+	requires_interest_marker = no
+	add_infamy_for_starting_initiator_wargoals = no
+
+	war_goal = aoe_restore_stuarts
+
+	texture = "gfx/interface/icons/war_goals/regime_change.dds"
+
+	selectable_in_lens = {
+		always = no
+	}
+
+	possible = {
+		c:SCO ?= this
+	}
+
+	ai_acceptance_max = 75
+
+	on_weekly_pulse = {}
+
+	on_war_begins = {}
+
+	on_war_end = {}
+}

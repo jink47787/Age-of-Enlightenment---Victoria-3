@@ -1,0 +1,197 @@
+﻿# Jacobite Movement: lives in England, Great Britain and Scotland while je_aoe_king_over_the_water runs, led by the pretender where he is sheltered. Modelled on vanilla movement_carlist.
+# Created at the start by aoe_jacobite.6; it never disbands for low support. England's revolution needs the pretender present.
+# Its revolution in England or Great Britain is the English rising (common/on_actions/aoe_jacobite_on_actions.txt).
+movement_aoe_jacobite = {
+	category = movement_category_ideological
+
+	ideology = ideology_aoe_jacobite_movement
+	character_ideologies = {
+		ideology_aoe_jacobite
+	}
+
+	creation_trigger = {
+		has_global_variable = aoe_jacobite_active
+		aoe_jacobite_is_home_country = yes
+	}
+	creation_weight = {
+		value = 100
+	}
+	on_created = {
+		add_movement_enthusiasm_modifier = yes
+	}
+
+	minimum_support_to_create = 0.005
+	minimum_support_to_maintain = 0 # stays however small it gets
+
+	disband_trigger = { # ends only with the Journal Entry, or outside the three kingdoms
+		OR = {
+			NOT = { has_global_variable = aoe_jacobite_active }
+			owner ?= { aoe_jacobite_is_home_country = no }
+		}
+	}
+
+	character_support_trigger = {
+		has_variable = aoe_jacobite_claimant
+	}
+	character_support_weight = {
+		value = 1000
+	}
+
+	pop_support_trigger = { # Catholics, and Scots who live off the land
+		NOT = { is_pop_type = slaves }
+		OR = {
+			religion = rel:catholic
+			AND = {
+				culture = cu:scottish
+				OR = {
+					is_pop_type = peasants
+					is_pop_type = farmers
+					is_pop_type = aristocrats
+				}
+			}
+		}
+	}
+
+	pop_support_factors = {
+		movement_support_low_urbanization
+		movement_support_aristocrats
+		movement_support_farmers
+		movement_support_peasants
+		movement_support_clergymen
+		movement_support_officers
+	}
+
+	pop_support_weight = {
+		add = {
+			desc = "URBAN_STATE" # more support in rural states, less in urban ones
+			value = 0.5
+			subtract = state.state_urbanization_rate
+			multiply = 10
+		}
+
+		add = {
+			value = 5
+			desc = "POP_BASE_SUPPORT"
+		}
+
+		if = {
+			limit = { is_pop_type = aristocrats }
+			add = {
+				value = 25
+				desc = "POP_ARISTOCRATS"
+			}
+		}
+		else_if = {
+			limit = { is_pop_type = farmers }
+			add = {
+				value = 15
+				desc = "POP_FARMERS"
+			}
+		}
+		else_if = {
+			limit = { is_pop_type = peasants }
+			add = {
+				value = 15
+				desc = "POP_PEASANTS"
+			}
+		}
+		else_if = {
+			limit = { is_pop_type = clergymen }
+			add = {
+				value = 15
+				desc = "POP_CLERGYMEN"
+			}
+		}
+		else_if = {
+			limit = { is_pop_type = officers }
+			add = {
+				value = 15
+				desc = "POP_OFFICERS"
+			}
+		}
+		else_if = {
+			limit = { is_pop_type = soldiers }
+			add = {
+				value = 5
+				desc = "POP_SERVICEMEN"
+			}
+		}
+
+		multiply = {
+			desc = "AOE_JACOBITE_WAR_CHEST_ATTRACTION"
+			value = aoe_jacobite_attraction_mult
+		}
+
+		if = {
+			limit = {
+				aoe_jacobite_disarming_acts_in_force = yes
+				owner ?= { aoe_jacobite_reached_by_disarming_acts = yes }
+			}
+			multiply = {
+				desc = "AOE_JACOBITE_DISARMING_ACTS_ATTRACTION"
+				value = 0.5
+			}
+		}
+
+		if = { # treaty article aoe_union.8, while Great Britain keeps it (aoe_union.11 abolishes it)
+			limit = {
+				state ?= {
+					owner ?= { has_modifier = aoe_union_heritable_jurisdictions }
+					state_region = { is_homeland = cu:scottish }
+				}
+			}
+			multiply = {
+				desc = "AOE_UNION_HERITABLE_JURISDICTIONS_ATTRACTION"
+				value = 1.25
+			}
+		}
+	}
+
+	revolution = { # Scotland rises through its button instead
+		possible = {
+			political_movement_support >= 0.05
+			NOT = { has_global_variable = aoe_jacobite_rising_lock }
+			owner ?= {
+				aoe_jacobite_is_england = yes
+				aoe_jacobite_hosts_pretender = yes # no rising without the king to lead it
+			}
+		}
+
+		weight = {
+			value = 100
+		}
+	}
+
+	additional_radicalism_factors = {
+		if = {
+			limit = {
+				owner ?= {
+					has_law_or_variant = law_type:law_monarchy
+					aoe_jacobite_has_jacobite_ruler = no
+				}
+			}
+			add = {
+				value = 0.25
+				desc = "AOE_NON_JACOBITE_MONARCH"
+			}
+		}
+		if = { # sent by a supporter: 2 years
+			limit = {
+				has_global_variable = aoe_jacobite_pretender_landed
+				owner ?= { aoe_jacobite_hosts_pretender = yes }
+			}
+			add = {
+				value = 1
+				desc = "AOE_JACOBITE_PRETENDER_LANDED"
+			}
+		}
+		if = { # England left the succession open (aoe_formation.7): 1 year
+			limit = { has_global_variable = aoe_jacobite_succession_open }
+			add = {
+				value = 1
+				desc = "AOE_JACOBITE_SUCCESSION_OPEN"
+			}
+		}
+		add = movement_radicalism_suppressed_after_civil_war
+	}
+}

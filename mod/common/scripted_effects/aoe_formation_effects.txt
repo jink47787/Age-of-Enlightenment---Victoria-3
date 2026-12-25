@@ -1,0 +1,176 @@
+﻿# Scripted effects for the Scottish union JEs (00_AoE_GBR_flavour.txt, 00_AoE_SCO_flavour.txt)
+
+# Scotland's approach to the union: variable aoe_scottish_stance on c:SCO
+# 1 Hostile, 2 Wary (start), 3 Neutral, 4 Open, 5 Eager. Read it with the script value aoe_scottish_stance_value.
+aoe_scottish_stance_change = {
+	c:SCO ?= {
+		if = {
+			limit = { NOT = { has_variable = aoe_scottish_stance } }
+			set_variable = { name = aoe_scottish_stance value = 2 }
+		}
+		change_variable = { name = aoe_scottish_stance add = $STEPS$ }
+		clamp_variable = { name = aoe_scottish_stance min = 1 max = 5 }
+	}
+}
+
+# Tells Scotland what England chose in a union event (aoe_union.1-.9): Scotland gets the notice aoe_union.10.
+# EVENT = the event's number, CHOICE = 1 for the first option, 2 for the second.
+aoe_union_notify_scotland = {
+	c:SCO ?= {
+		set_variable = { name = aoe_union_notice_event value = $EVENT$ }
+		set_variable = { name = aoe_union_notice_choice value = $CHOICE$ }
+		trigger_event = { id = aoe_union.10 }
+	}
+}
+
+# When Great Britain forms (je_aoe_acts_of_union outcome, England's scope, after Scotland is annexed):
+# the treaty articles England accepted (aoe_union.7-.9, .18) become permanent, and a guaranteed Kirk becomes an amendment.
+aoe_union_apply_articles = {
+	if = { # aoe_union.7, The Courts of Session: amendment_aoe_scots_law on Courts & Sovereign Councils (common/amendments/aoe_amendments.txt)
+		limit = { has_variable = aoe_union_article_scots_law }
+		if = {
+			limit = { NOT = { has_law = law_type:law_courts_and_sovereign_councils } }
+			activate_law = law_type:law_courts_and_sovereign_councils
+		}
+		active_law:lawgroup_internal_security ?= {
+			add_amendment = {
+				type = amendment_aoe_scots_law
+				sponsor = PREV.ig:ig_landowners
+				cooldown = 120 # months
+			}
+		}
+	}
+	if = { # aoe_union.9, The Land Tax Settlement
+		limit = { has_variable = aoe_union_article_land_tax }
+		every_scope_state = {
+			limit = {
+				state_region = { is_homeland = cu:scottish }
+			}
+			add_modifier = { name = aoe_union_land_tax }
+		}
+	}
+	if = { # aoe_union.18, Free Trade and Navigation
+		limit = { has_variable = aoe_union_article_free_trade }
+		every_scope_state = {
+			limit = {
+				state_region = { is_homeland = cu:scottish }
+			}
+			add_modifier = { name = aoe_union_free_trade }
+		}
+	}
+	if = { # aoe_union.8, Heritable Jurisdictions; ends with aoe_union.11 after a failed Jacobite rising
+		limit = { has_variable = aoe_union_article_heritable }
+		add_modifier = { name = aoe_union_heritable_jurisdictions }
+	}
+	if = { # the 10-year modifier of the Guarantee the Kirk button ends with the union
+		limit = { has_modifier = aoe_guarantee_the_kirk }
+		remove_modifier = aoe_guarantee_the_kirk
+	}
+	if = { # common/amendments/aoe_amendments.txt; only on the church laws it allows
+		limit = {
+			has_variable = aoe_kirk_guaranteed
+			OR = {
+				has_law = law_type:law_cesaropapism
+				has_law = law_type:law_sovereign_rel_authority
+				has_law = law_type:law_freedom_of_conscience
+			}
+		}
+		active_law:lawgroup_church_and_state ?= {
+			add_amendment = {
+				type = amendment_aoe_kirk_settlement
+				sponsor = PREV.ig:ig_devout
+				cooldown = 120 # months
+			}
+		}
+	}
+}
+
+# Clears the Darien JE's global variables (not aoe_darien_debts)
+aoe_darien_cleanup = {
+	remove_global_variable = aoe_darien_siege_running
+	remove_global_variable = aoe_darien_siege_timer
+	remove_global_variable = aoe_darien_siege_level
+	remove_global_variable = aoe_darien_siege_cooldown
+	remove_global_variable = aoe_darien_first_siege_over
+	remove_global_variable = aoe_darien_relief
+	remove_global_variable = aoe_darien_abandoned
+	remove_global_variable = aoe_darien_active
+	aoe_darien_refresh_modifiers = yes # removes the cost modifiers
+}
+
+# Re-applies the Darien cost modifiers from the current state (monthly and whenever a button changes it).
+# Scotland: aoe_darien_colonial_administration while the JE runs (global var aoe_darien_active), x aoe_darien_colony_mult (grows with the bar).
+# Scotland: aoe_darien_relief while relief is on, x aoe_darien_relief_mult (grows with the bar).
+# Spain: aoe_darien_siege_blockade or _siege while a siege is on (an assault adds a 6-month aoe_darien_siege_assault instead), x aoe_darien_siege_mult (grows as the bar falls).
+aoe_darien_refresh_modifiers = {
+	c:SCO ?= {
+		if = {
+			limit = { has_modifier = aoe_darien_colonial_administration }
+			remove_modifier = aoe_darien_colonial_administration
+		}
+		if = {
+			limit = { has_global_variable = aoe_darien_active }
+			add_modifier = {
+				name = aoe_darien_colonial_administration
+				multiplier = aoe_darien_colony_mult
+			}
+		}
+		if = {
+			limit = { has_modifier = aoe_darien_relief }
+			remove_modifier = aoe_darien_relief
+		}
+		if = {
+			limit = { has_global_variable = aoe_darien_relief }
+			add_modifier = {
+				name = aoe_darien_relief
+				multiplier = aoe_darien_relief_mult
+			}
+		}
+	}
+	c:SPA ?= {
+		if = {
+			limit = { has_modifier = aoe_darien_siege_blockade }
+			remove_modifier = aoe_darien_siege_blockade
+		}
+		if = {
+			limit = { has_modifier = aoe_darien_siege_siege }
+			remove_modifier = aoe_darien_siege_siege
+		}
+		if = {
+			limit = { has_global_variable = aoe_darien_siege_timer }
+			if = {
+				limit = {
+					OR = {
+						global_var:aoe_darien_siege_level = 1
+						global_var:aoe_darien_siege_level = 3
+					}
+				}
+				add_modifier = {
+					name = aoe_darien_siege_blockade
+					multiplier = aoe_darien_siege_mult
+				}
+			}
+			if = {
+				limit = {
+					OR = {
+						global_var:aoe_darien_siege_level = 2
+						global_var:aoe_darien_siege_level = 3
+					}
+				}
+				add_modifier = {
+					name = aoe_darien_siege_siege
+					multiplier = aoe_darien_siege_mult
+				}
+			}
+		}
+	}
+}
+
+# Starts a 3-month Spanish siege of New Edinburgh unless one is already running (buttons in aoe_darien_buttons.txt)
+aoe_darien_start_siege = {
+	if = {
+		limit = { NOT = { has_global_variable = aoe_darien_siege_timer } }
+		set_global_variable = aoe_darien_siege_running
+		set_global_variable = { name = aoe_darien_siege_timer days = 91 }
+	}
+}

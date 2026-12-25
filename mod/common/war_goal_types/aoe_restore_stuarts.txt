@@ -1,0 +1,56 @@
+﻿# Scotland's war goal in a Jacobite rising (je_aoe_king_over_the_water). Only started by script, never in the diplomatic play menu.
+# When Scotland wins, aoe_jacobite.11 unites both kingdoms as Great Britain a day later.
+aoe_restore_stuarts = {
+	icon = "gfx/interface/icons/war_goals/regime_change.dds"
+
+	kind = custom
+
+	settings = {
+		require_target_be_part_of_war
+		assent_required # only through a peace deal or England's capitulation
+	}
+
+	execution_priority = 12
+
+	contestion_type = control_target_country_capital
+
+	target_type = country
+
+	possible = {
+		always = no
+	}
+
+	valid = {
+	}
+
+	maneuvers = {
+		value = 0
+
+		add = {
+			desc = "MANEUVERS_BASE_VALUE"
+			value = 10
+		}
+	}
+
+	infamy = {
+		value = 0
+	}
+
+	on_enforced = {
+		custom_tooltip = war_goal_aoe_restore_stuarts_enforced_tt
+		hidden_effect = {
+			set_global_variable = aoe_jacobite_scotland_won
+			root = {
+				trigger_event = { id = aoe_jacobite.11 days = 1 }
+			}
+		}
+	}
+
+	mirrored_wargoal = {
+		method = no_mirror
+	}
+
+	ai = {
+		is_significant_demand = yes
+	}
+}

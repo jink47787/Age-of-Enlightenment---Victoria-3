@@ -1,4 +1,4 @@
-# Jesuit reductions (Paraguay, Moxos, Chiquitos): mission towns run by the Society of Jesus under the Spanish crown.
+﻿# Jesuit reductions (Paraguay, Moxos, Chiquitos): mission towns run by the Society of Jesus under the Spanish crown.
 # Applied in 1700 history to VOP's split states that hold the reductions (see aoe_jesuit_history_snippet.txt).
 aoe_modifier_jesuit_reductions = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds

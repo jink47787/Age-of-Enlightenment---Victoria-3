@@ -1,0 +1,167 @@
+﻿# War chest of je_aoe_king_over_the_water (common/journal_entries/00_AoE_JAC_flavour.txt).
+# A rising spends it (aoe_jacobite_empty_war_chest); 25 / 50 / 100 set what the rebels get.
+
+je_aoe_jacobite_war_chest_bar = {
+	name = "je_aoe_jacobite_war_chest_bar"
+	desc = "je_aoe_jacobite_war_chest_bar_desc"
+
+	# gold (the ready-made looks are only blue, green and red)
+	progress_texture = "gfx/interface/progressbar/progressbar_gold.dds"
+	glow_texture = "gfx/interface/progressbar/progressbar_gold_glow.dds"
+	glow_line_texture = "gfx/interface/progressbar/progressbar_gold_glow_line.dds"
+
+	start_value = 10
+	min_value = 0
+	max_value = 100
+
+	monthly_progress = {
+		progress_condition = { # +0.5 for each Great Power
+			limit = {
+				any_country = {
+					has_variable = aoe_jacobite_supporter
+					country_rank >= rank_value:great_power
+				}
+			}
+			add = {
+				desc = "je_aoe_jacobite_war_chest_bar_great_powers"
+				value = 0
+				every_country = {
+					limit = {
+						has_variable = aoe_jacobite_supporter
+						country_rank >= rank_value:great_power
+					}
+					add = 0.5
+				}
+			}
+		}
+		progress_condition = { # +0.25 for each other supporter
+			limit = {
+				any_country = {
+					has_variable = aoe_jacobite_supporter
+					country_rank < rank_value:great_power
+				}
+			}
+			add = {
+				desc = "je_aoe_jacobite_war_chest_bar_other_supporters"
+				value = 0
+				every_country = {
+					limit = {
+						has_variable = aoe_jacobite_supporter
+						country_rank < rank_value:great_power
+					}
+					add = 0.25
+				}
+			}
+		}
+		progress_condition = {
+			limit = {
+				any_country = {
+					aoe_jacobite_is_home_country = yes
+					aoe_jacobite_hosts_pretender = yes
+				}
+			}
+			add = {
+				desc = "je_aoe_jacobite_war_chest_bar_sheltered"
+				value = 0.5
+			}
+		}
+		progress_condition = { # Unhappy: -5 or less, but not yet Angry
+			limit = {
+				any_country = {
+					aoe_jacobite_is_england = yes
+					ig:ig_landowners ?= {
+						ig_approval <= -5
+						ig_approval > -10
+					}
+				}
+			}
+			add = {
+				desc = "je_aoe_jacobite_war_chest_bar_landowners_unhappy"
+				value = 0.25
+			}
+		}
+		progress_condition = { # Angry: -10 or less
+			limit = {
+				any_country = {
+					aoe_jacobite_is_england = yes
+					ig:ig_landowners ?= { ig_approval <= -10 }
+				}
+			}
+			add = {
+				desc = "je_aoe_jacobite_war_chest_bar_landowners_angry"
+				value = 0.5
+			}
+		}
+		progress_condition = { # Scotland counts half as much: Unhappy
+			limit = {
+				c:SCO ?= {
+					ig:ig_landowners ?= {
+						ig_approval <= -5
+						ig_approval > -10
+					}
+				}
+			}
+			add = {
+				desc = "je_aoe_jacobite_war_chest_bar_scottish_landowners_unhappy"
+				value = 0.13
+			}
+		}
+		progress_condition = { # Scotland: Angry
+			limit = {
+				c:SCO ?= {
+					ig:ig_landowners ?= {
+						ig_approval <= -10
+					}
+				}
+			}
+			add = {
+				desc = "je_aoe_jacobite_war_chest_bar_scottish_landowners_angry"
+				value = 0.25
+			}
+		}
+		progress_condition = {
+			limit = {
+				NOT = {
+					any_country = { has_variable = aoe_jacobite_supporter }
+				}
+			}
+			add = {
+				desc = "je_aoe_jacobite_war_chest_bar_no_supporters"
+				value = -0.5
+			}
+		}
+		progress_condition = {
+			limit = { always = yes }
+			add = {
+				desc = "je_aoe_jacobite_war_chest_bar_drain"
+				value = -0.2
+			}
+		}
+	}
+}
+
+# Forgotten by everyone: one step for each month with an empty war chest and no rising, 600 months = 50 years. It never falls. Full = the entry fails.
+je_aoe_jacobite_obscurity_bar = {
+	name = "je_aoe_jacobite_obscurity_bar"
+	desc = "je_aoe_jacobite_obscurity_bar_desc"
+
+	default_bad = yes # red
+
+	start_value = 0
+	min_value = 0
+	max_value = 600
+
+	monthly_progress = {
+		progress_condition = {
+			limit = {
+				has_global_variable = aoe_jacobite_chest_value
+				global_var:aoe_jacobite_chest_value <= 0
+				aoe_jacobite_rising_under_way = no
+			}
+			add = {
+				desc = "je_aoe_jacobite_obscurity_bar_empty_chest"
+				value = 1
+			}
+		}
+	}
+}

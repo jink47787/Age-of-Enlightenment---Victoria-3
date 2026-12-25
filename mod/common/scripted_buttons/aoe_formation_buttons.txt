@@ -1,4 +1,4 @@
-﻿# Buttons for common/journal_entries/aoe_formation_journal_entries.txt
+﻿# Buttons for the formation JEs (00_AoE_PRU_flavour.txt, 00_AoE_GBR_flavour.txt)
 
 je_aoe_kingdom_in_prussia_ask_austria_button = { # je_aoe_kingdom_in_prussia
 	name = "je_aoe_kingdom_in_prussia_ask_austria_button"
@@ -24,7 +24,9 @@ je_aoe_kingdom_in_prussia_ask_austria_button = { # je_aoe_kingdom_in_prussia
 	}
 
 	effect = {
+		custom_tooltip = je_aoe_kingdom_in_prussia_ask_austria_tt # the real effects are in Austria's event aoe_formation.3
 		set_variable = { name = aoe_prussian_crown_asked days = 3650 }
+		c:AUS ?= { save_scope_as = aoe_austria_scope } # for the links in events .3-.5
 		save_scope_as = aoe_prussia_requester
 		ruler ?= { save_scope_as = aoe_prussia_requester_ruler }
 		c:AUS ?= {
@@ -34,5 +36,93 @@ je_aoe_kingdom_in_prussia_ask_austria_button = { # je_aoe_kingdom_in_prussia
 
 	ai_chance = {
 		value = 100
+	}
+}
+
+je_aoe_acts_of_union_guarantee_kirk_button = { # je_aoe_acts_of_union; Act for Securing the Protestant Religion and Presbyterian Church Government (1707)
+	name = "je_aoe_acts_of_union_guarantee_kirk_button"
+	desc = "je_aoe_acts_of_union_guarantee_kirk_button_desc"
+
+	visible = {
+		c:ENG ?= this
+	}
+
+	possible = {
+		custom_tooltip = { # after aoe_formation.7
+			text = je_aoe_acts_of_union_guarantee_kirk_needs_settlement_tt
+			has_variable = aoe_act_of_settlement_passed
+		}
+		NOT = { has_variable = aoe_kirk_guaranteed }
+	}
+
+	selected = {
+		has_variable = aoe_kirk_guaranteed
+	}
+
+	effect = {
+		set_variable = aoe_kirk_guaranteed
+		custom_tooltip = aoe_scottish_stance_better_1_tt
+		hidden_effect = { aoe_scottish_stance_change = { STEPS = 1 } }
+		custom_tooltip = aoe_union_unionists_gain_tt
+		hidden_effect = {
+			je:je_aoe_acts_of_union ?= {
+				add_progress = { value = -20 name = je_aoe_acts_of_union_progress_bar } # the bar counts the Sovereignists
+			}
+		}
+		custom_tooltip = aoe_union_kirk_amendment_tt # amendment_aoe_kirk_settlement, added by aoe_union_apply_articles when GBR forms
+		custom_tooltip = aoe_union_kirk_amendment_effects_tt
+		add_modifier = { # the Church of England resents protecting Presbyterians
+			name = aoe_guarantee_the_kirk
+			years = 10
+		}
+	}
+
+	ai_chance = {
+		value = 50
+	}
+}
+
+je_aoe_acts_of_union_equivalent_button = { # je_aoe_acts_of_union; always shown to England, clickable once the Darien scheme fails
+	name = "je_aoe_acts_of_union_equivalent_button"
+	desc = "je_aoe_acts_of_union_equivalent_button_desc"
+
+	visible = {
+		c:ENG ?= this
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = je_aoe_acts_of_union_equivalent_needs_darien_tt
+			has_global_variable = aoe_darien_debts
+		}
+		NOT = { has_variable = aoe_equivalent_offered }
+		scaled_debt < 0.5 # the game's own debt line
+	}
+
+	selected = {
+		has_variable = aoe_equivalent_offered
+	}
+
+	effect = {
+		set_variable = aoe_equivalent_offered
+		add_treasury = {
+			value = aoe_equivalent_cost
+			multiply = -1
+		}
+		c:SCO ?= {
+			add_treasury = aoe_equivalent_cost # root is still England, so the same sum
+		}
+		custom_tooltip = aoe_scottish_stance_better_2_tt
+		hidden_effect = { aoe_scottish_stance_change = { STEPS = 2 } }
+		custom_tooltip = aoe_union_unionists_gain_tt
+		hidden_effect = {
+			je:je_aoe_acts_of_union ?= {
+				add_progress = { value = -20 name = je_aoe_acts_of_union_progress_bar } # the bar counts the Sovereignists
+			}
+		}
+	}
+
+	ai_chance = {
+		value = 50
 	}
 }

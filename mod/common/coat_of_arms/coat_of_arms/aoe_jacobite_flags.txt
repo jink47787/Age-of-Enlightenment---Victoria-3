@@ -1,0 +1,297 @@
+﻿# Flags of a Jacobite Great Britain (GBR block in common/flag_definitions/aoe_flag_definitions.txt), used after a Jacobite Victory.
+# aoe_GBR_jacobite: new drawing after AoE Remake's GBJ flag (navy saltire over the red cross).
+# aoe_GBR_jacobite_royal: Europa Universalis V's GBR_1603, with its emblems (ce_aoe_* and ce_lion_wide) and colours.
+# aoe_SCO_jacobite: Scotland during a Jacobite rising (SCO block in the same file), base game emblems only.
+
+sub_aoe_jacobite_france = { # three fleurs-de-lis
+	pattern = "pattern_solid.tga"
+	color1 = hsv360 { 216 78 48 }	# EU5 blue
+	color2 = hsv360 { 42 80 85 }	# EU5 yellow
+
+	colored_emblem = {
+		texture = "ce_aoe_fleur_de_lis.dds"
+		color1 = color2
+		color2 = color2
+		color3 = color1
+		instance = { position = { 0.31 0.30 } scale = { 0.6 0.6 } }
+		instance = { position = { 0.69 0.30 } scale = { 0.6 0.6 } }
+		instance = { position = { 0.5 0.66 } scale = { 0.6 0.6 } }
+	}
+}
+
+sub_aoe_jacobite_england = { # three lions
+	pattern = "pattern_solid.tga"
+	color1 = hsv360 { 358 85 52 }	# EU5 red
+	color2 = hsv360 { 42 80 85 }	# EU5 yellow
+	color3 = hsv360 { 216 65 60 }	# EU5 blue_light
+
+	colored_emblem = {
+		texture = "ce_aoe_lion_passant_guardant_long_thin.dds"
+		color1 = color2
+		color2 = color3
+		color3 = color1
+		instance = { position = { 0.5 0.20 } scale = { 1.0 0.95 } }
+		instance = { position = { 0.5 0.5 } scale = { 1.0 0.95 } }
+		instance = { position = { 0.5 0.80 } scale = { 1.0 0.95 } }
+	}
+}
+
+sub_aoe_jacobite_scotland = { # lion rampant within a double tressure
+	pattern = "pattern_solid.tga"
+	color1 = hsv360 { 42 80 85 }	# EU5 yellow
+	color2 = hsv360 { 358 85 52 }	# EU5 red
+	color3 = hsv360 { 216 75 52 }	# EU5 blue_secondary
+	color4 = hsv360 { 0 0 92 }		# EU5 white
+
+	colored_emblem = {
+		texture = "ce_aoe_double_tressure_fleury.dds"
+		color1 = color2
+		color2 = color3
+	}
+	colored_emblem = {
+		texture = "ce_lion_wide.dds"
+		color1 = color2
+		color2 = color3
+		color3 = color4
+		instance = { position = { 0.5 0.5 } scale = { 0.88 0.85 } }
+	}
+}
+
+sub_aoe_jacobite_ireland = { # harp
+	pattern = "pattern_solid.tga"
+	color1 = hsv360 { 216 78 48 }	# EU5 blue
+	color2 = hsv360 { 42 80 85 }	# EU5 yellow
+	color3 = hsv360 { 0 0 92 }		# EU5 white
+
+	colored_emblem = {
+		texture = "ce_aoe_harp_ireland.dds"
+		color1 = color2
+		color2 = color3
+	}
+}
+
+aoe_GBR_jacobite = {
+	pattern = "pattern_solid.tga"
+	color1 = hsv360 { 20 0 94 }		# white
+	color2 = hsv360 { 352 88 70 }	# red
+	color3 = hsv360 { 226 85 36 }	# navy
+
+	colored_emblem = {
+		texture = "ce_cross_england.dds"
+		color1 = color2
+		color2 = color2
+	}
+	colored_emblem = {
+		texture = "ce_saltire.dds"
+		color1 = color3
+		color2 = color3
+	}
+}
+
+aoe_GBR_jacobite_royal = {
+	pattern = "pattern_solid.tga"
+	color1 = hsv360 { 358 85 52 }	# EU5 red
+	color2 = hsv360 { 0 0 15 }		# EU5 black
+
+	sub = { # France, in the first and fourth quarters
+		parent = "sub_aoe_jacobite_france"
+		instance = { scale = { 0.25 0.25 } offset = { 0.0 0.0 } }
+		instance = { scale = { 0.25 0.25 } offset = { 0.25 0.25 } }
+		instance = { scale = { 0.25 0.25 } offset = { 0.5 0.5 } }
+		instance = { scale = { 0.25 0.25 } offset = { 0.75 0.75 } }
+	}
+	sub = { # England, in the first and fourth quarters
+		parent = "sub_aoe_jacobite_england"
+		instance = { scale = { 0.25 0.25 } offset = { 0.25 0.0 } }
+		instance = { scale = { 0.25 0.25 } offset = { 0.0 0.25 } }
+		instance = { scale = { 0.25 0.25 } offset = { 0.75 0.5 } }
+		instance = { scale = { 0.25 0.25 } offset = { 0.5 0.75 } }
+	}
+	sub = { # Scotland, top right
+		parent = "sub_aoe_jacobite_scotland"
+		instance = { scale = { 0.5 0.5 } offset = { 0.5 0.0 } }
+	}
+	sub = { # Ireland, bottom left
+		parent = "sub_aoe_jacobite_ireland"
+		instance = { scale = { 0.5 0.5 } offset = { 0.0 0.5 } }
+	}
+	colored_emblem = { # lines between the quarters
+		texture = "ce_aoe_divider_quarterly_50.dds"
+		color1 = color2
+		color2 = color2
+	}
+}
+
+aoe_SCO_jacobite = { # red with a blue border, TANDEM TRIUMPHANS (at last triumphant) in gold on a white square
+	pattern = "pattern_solid.tga"
+	color1 = hsv360 { 220 82 56 }	# blue border
+	color2 = hsv360 { 357 86 77 }	# red
+	color3 = hsv360 { 20 0 94 }		# white
+	color4 = hsv360 { 39 82 84 }	# gold
+	color5 = hsv360 { 222 70 28 }	# shadow of the letters
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = color2
+		color2 = color2
+		instance = { position = { 0.5 0.5 } scale = { 0.93 0.895 } }
+	}
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = color3
+		color2 = color3
+		instance = { position = { 0.5 0.5 } scale = { 0.4600 0.69 } }
+	}
+	colored_emblem = {
+		texture = "ce_letter_t.dds"
+		color1 = color5
+		color2 = color5
+		instance = { position = { 0.3848 0.4263 } scale = { 0.1343 0.1934 } }
+		instance = { position = { 0.3089 0.5763 } scale = { 0.1343 0.1934 } }
+	}
+	colored_emblem = {
+		texture = "ce_letter_a.dds"
+		color1 = color5
+		color2 = color5
+		instance = { position = { 0.4313 0.4263 } scale = { 0.1343 0.1934 } }
+		instance = { position = { 0.6016 0.5763 } scale = { 0.1343 0.1934 } }
+	}
+	colored_emblem = {
+		texture = "ce_letter_n.dds"
+		color1 = color5
+		color2 = color5
+		instance = { position = { 0.4785 0.4263 } scale = { 0.1343 0.1934 } }
+		instance = { position = { 0.6488 0.5763 } scale = { 0.1343 0.1934 } }
+	}
+	colored_emblem = {
+		texture = "ce_letter_d.dds"
+		color1 = color5
+		color2 = color5
+		instance = { position = { 0.5233 0.4263 } scale = { 0.1343 0.1934 } }
+	}
+	colored_emblem = {
+		texture = "ce_letter_e.dds"
+		color1 = color5
+		color2 = color5
+		instance = { position = { 0.5663 0.4263 } scale = { 0.1343 0.1934 } }
+	}
+	colored_emblem = {
+		texture = "ce_letter_m.dds"
+		color1 = color5
+		color2 = color5
+		instance = { position = { 0.6146 0.4263 } scale = { 0.1343 0.1934 } }
+		instance = { position = { 0.4617 0.5763 } scale = { 0.1343 0.1934 } }
+	}
+	colored_emblem = {
+		texture = "ce_letter_r.dds"
+		color1 = color5
+		color2 = color5
+		instance = { position = { 0.3519 0.5763 } scale = { 0.1343 0.1934 } }
+	}
+	colored_emblem = {
+		texture = "ce_letter_i.dds"
+		color1 = color5
+		color2 = color5
+		instance = { position = { 0.3844 0.5763 } scale = { 0.1343 0.1934 } }
+	}
+	colored_emblem = {
+		texture = "ce_letter_u.dds"
+		color1 = color5
+		color2 = color5
+		instance = { position = { 0.4135 0.5763 } scale = { 0.1343 0.1934 } }
+	}
+	colored_emblem = {
+		texture = "ce_letter_p.dds"
+		color1 = color5
+		color2 = color5
+		instance = { position = { 0.5093 0.5763 } scale = { 0.1343 0.1934 } }
+	}
+	colored_emblem = {
+		texture = "ce_letter_h.dds"
+		color1 = color5
+		color2 = color5
+		instance = { position = { 0.5548 0.5763 } scale = { 0.1343 0.1934 } }
+	}
+	colored_emblem = {
+		texture = "ce_letter_s.dds"
+		color1 = color5
+		color2 = color5
+		instance = { position = { 0.6954 0.5763 } scale = { 0.1343 0.1934 } }
+	}
+	colored_emblem = {
+		texture = "ce_letter_t.dds"
+		color1 = color4
+		color2 = color4
+		instance = { position = { 0.3832 0.4239 } scale = { 0.1343 0.1934 } }
+		instance = { position = { 0.3073 0.5739 } scale = { 0.1343 0.1934 } }
+	}
+	colored_emblem = {
+		texture = "ce_letter_a.dds"
+		color1 = color4
+		color2 = color4
+		instance = { position = { 0.4297 0.4239 } scale = { 0.1343 0.1934 } }
+		instance = { position = { 0.6000 0.5739 } scale = { 0.1343 0.1934 } }
+	}
+	colored_emblem = {
+		texture = "ce_letter_n.dds"
+		color1 = color4
+		color2 = color4
+		instance = { position = { 0.4769 0.4239 } scale = { 0.1343 0.1934 } }
+		instance = { position = { 0.6472 0.5739 } scale = { 0.1343 0.1934 } }
+	}
+	colored_emblem = {
+		texture = "ce_letter_d.dds"
+		color1 = color4
+		color2 = color4
+		instance = { position = { 0.5217 0.4239 } scale = { 0.1343 0.1934 } }
+	}
+	colored_emblem = {
+		texture = "ce_letter_e.dds"
+		color1 = color4
+		color2 = color4
+		instance = { position = { 0.5647 0.4239 } scale = { 0.1343 0.1934 } }
+	}
+	colored_emblem = {
+		texture = "ce_letter_m.dds"
+		color1 = color4
+		color2 = color4
+		instance = { position = { 0.6130 0.4239 } scale = { 0.1343 0.1934 } }
+		instance = { position = { 0.4601 0.5739 } scale = { 0.1343 0.1934 } }
+	}
+	colored_emblem = {
+		texture = "ce_letter_r.dds"
+		color1 = color4
+		color2 = color4
+		instance = { position = { 0.3503 0.5739 } scale = { 0.1343 0.1934 } }
+	}
+	colored_emblem = {
+		texture = "ce_letter_i.dds"
+		color1 = color4
+		color2 = color4
+		instance = { position = { 0.3828 0.5739 } scale = { 0.1343 0.1934 } }
+	}
+	colored_emblem = {
+		texture = "ce_letter_u.dds"
+		color1 = color4
+		color2 = color4
+		instance = { position = { 0.4119 0.5739 } scale = { 0.1343 0.1934 } }
+	}
+	colored_emblem = {
+		texture = "ce_letter_p.dds"
+		color1 = color4
+		color2 = color4
+		instance = { position = { 0.5077 0.5739 } scale = { 0.1343 0.1934 } }
+	}
+	colored_emblem = {
+		texture = "ce_letter_h.dds"
+		color1 = color4
+		color2 = color4
+		instance = { position = { 0.5532 0.5739 } scale = { 0.1343 0.1934 } }
+	}
+	colored_emblem = {
+		texture = "ce_letter_s.dds"
+		color1 = color4
+		color2 = color4
+		instance = { position = { 0.6938 0.5739 } scale = { 0.1343 0.1934 } }
+	}
+}

@@ -183,7 +183,7 @@ REPLACE:law_private_schools = {
 	}
 
 	disallowing_laws = {
-		law_state_religion
+		#law_state_religion # not in AoE
 	}
 
 	modifier = {
@@ -322,7 +322,7 @@ REPLACE:law_public_schools = {
 	}
 
 	disallowing_laws = {
-		law_state_religion
+		#law_state_religion # not in AoE
 		law_serfdom
 	}
 

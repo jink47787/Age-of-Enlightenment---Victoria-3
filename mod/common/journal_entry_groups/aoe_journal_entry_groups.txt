@@ -2,6 +2,24 @@
 
 je_group_aoe_prussia = { # je_aoe_kingdom_in_prussia
 	context = country
-	illustration = "gfx/interface/illustrations/journal/je_group_prussia.dds"
+	illustration = "gfx/interface/illustrations/journal/je_group_prussia_list.dds" # wide 1108x200 for the journal list; the JE panel uses the square je_group_prussia.dds (gui/journal_entry_widgets/aoe_custom_widgets.gui)
+	themed = yes
+}
+
+je_group_russia = { # je_aoe_russian_empire
+	context = country
+	illustration = "gfx/interface/illustrations/journal/je_group_russia.dds"
+	themed = yes
+}
+
+je_group_plc = {
+	context = country
+	illustration = "gfx/interface/illustrations/journal/je_group_plc.dds"
+	themed = yes
+}
+
+je_group_great_britain = { # "Isle Politics": je_aoe_acts_of_union and je_aoe_king_over_the_water (international JEs)
+	context = none
+	illustration = "gfx/interface/illustrations/journal/je_group_gb.dds"
 	themed = yes
 }

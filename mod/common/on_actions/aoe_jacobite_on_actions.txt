@@ -1,0 +1,46 @@
+﻿# Hooks for je_aoe_king_over_the_water (common/journal_entries/00_AoE_JAC_flavour.txt); they add to vanilla's on_actions without replacing them.
+
+on_character_death = {
+	on_actions = { aoe_jacobite_on_character_death }
+}
+
+on_revolution_start = {
+	on_actions = { aoe_jacobite_on_revolution_start }
+}
+
+# Root = Character. The pretender dies: the claim passes to the next in line.
+aoe_jacobite_on_character_death = {
+	trigger = {
+		has_global_variable = aoe_jacobite_active
+		has_variable = aoe_jacobite_claimant
+		global_var:aoe_jacobite_pretender ?= this
+	}
+	effect = {
+		aoe_jacobite_pretender_dies = yes
+	}
+}
+
+# Root = Country, scope:target = the rebels. A revolution of the Jacobite movement: the English or British rising.
+aoe_jacobite_on_revolution_start = {
+	trigger = {
+		has_global_variable = aoe_jacobite_active
+		aoe_jacobite_is_england = yes
+		any_civil_war = {
+			is_civil_war_type = revolution
+			civil_war_progress >= 1
+			political_movement ?= { is_political_movement_type = movement_aoe_jacobite }
+		}
+	}
+	effect = {
+		scope:target ?= {
+			set_global_variable = {
+				name = aoe_jacobite_rebels
+				value = this
+			}
+			aoe_jacobite_receive_war_chest = yes
+			aoe_jacobite_crown_pretender = yes
+		}
+		je:je_aoe_king_over_the_water ?= { aoe_jacobite_empty_war_chest = yes }
+		aoe_jacobite_announce_rising = yes
+	}
+}

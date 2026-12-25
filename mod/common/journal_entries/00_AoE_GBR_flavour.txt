@@ -1,0 +1,154 @@
+﻿# Age of Enlightenment: British flavour, based on AoE Remake (Vic2 SP) decisions
+#   je_aoe_acts_of_union: SP unite_great_britain (ENG -> GBR)
+# Popup events in events/aoe_formation_events.txt are flavour only.
+
+je_aoe_acts_of_union = { # international: England and Scotland are both involved
+	icon = "gfx/interface/icons/event_icons/form_great_britain.dds"
+
+	group = je_group_great_britain # context none (common/journal_entry_groups/aoe_journal_entry_groups.txt)
+
+	activation_description = {
+		always = yes
+	}
+
+	scripted_progress_bar = je_aoe_acts_of_union_progress_bar # common/scripted_progress_bars/aoe_formation_progress_bars.txt
+	scripted_button = je_aoe_acts_of_union_guarantee_kirk_button
+	scripted_button = je_aoe_acts_of_union_equivalent_button # only after the Darien scheme fails
+
+	status_desc = { # Scotland's approach to the union (common/script_values/aoe_formation_values.txt)
+		first_valid = {
+			triggered_desc = {
+				desc = je_aoe_acts_of_union_status_hostile
+				trigger = { aoe_scottish_stance_value <= 1 }
+			}
+			triggered_desc = {
+				desc = je_aoe_acts_of_union_status_wary
+				trigger = { aoe_scottish_stance_value <= 2 }
+			}
+			triggered_desc = {
+				desc = je_aoe_acts_of_union_status_neutral
+				trigger = { aoe_scottish_stance_value <= 3 }
+			}
+			triggered_desc = {
+				desc = je_aoe_acts_of_union_status_open
+				trigger = { aoe_scottish_stance_value <= 4 }
+			}
+			desc = je_aoe_acts_of_union_status_eager
+		}
+	}
+
+	possible = { # global JE: no country scope here, so check the tags directly (who sees it = should_be_involved)
+		exists = c:ENG
+		exists = c:SCO
+		c:SCO ?= { is_subject_of = c:ENG } # an independent Scotland negotiates nothing (for example after a Jacobite rising)
+		NOT = { has_global_variable = aoe_union_negotiations_failed } # the Sovereignists won: never again
+	}
+
+	can_deactivate = yes # closes without a result while Scotland is independent, and starts over if it becomes a subject again
+	
+	is_shown_when_inactive = {
+		exists = c:ENG
+		exists = c:SCO
+		c:SCO ?= { is_subject_of = c:ENG }
+		NOT = { exists = c:GBR }
+		NOT = { has_global_variable = aoe_union_negotiations_failed }
+	}
+
+	should_be_involved = {
+		OR = {
+			c:ENG ?= this
+			c:SCO ?= this
+		}
+	}
+
+	should_show_when_not_involved = { # only England and Scotland see it (default shows it to every country)
+		OR = {
+			c:ENG ?= this
+			c:SCO ?= this
+		}
+	}
+
+	immediate = { # countries named in the loc (like vanilla je_ryukyu_rivalry)
+		c:ENG ?= { save_scope_as = aoe_england_scope }
+		c:SCO ?= { save_scope_as = aoe_scotland_scope }
+	}
+
+	on_monthly_pulse = {
+		effect = {
+			c:ENG ?= { # the Act of Settlement, royal assent 12 June 1701 (aoe_formation.7)
+				if = {
+					limit = {
+						game_date >= 1701.6.12
+						NOT = { has_variable = aoe_act_of_settlement_passed }
+					}
+					set_variable = aoe_act_of_settlement_passed
+					trigger_event = { id = aoe_formation.7 popup = yes }
+				}
+				trigger_event = { on_action = aoe_union_events_pulse } # union events, aoe_union.1-.9 (events/aoe_union_events.txt)
+			}
+		}
+	}
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_aoe_acts_of_union_completed_desc
+		flags = { historical }
+		trigger = { # completes when the bar is full
+			custom_tooltip = {
+				text = je_aoe_acts_of_union_bar_full_tt
+				scope:journal_entry = {
+					"scripted_bar_progress(je_aoe_acts_of_union_progress_bar)" <= -100 # the bar counts the Sovereignist score
+				}
+			}
+		}
+		effect = {
+			c:ENG ?= {
+				if = {
+					limit = { c:SCO ?= { is_subject_of = c:ENG } }
+					annex = c:SCO
+				}
+				add_primary_culture = cu:scottish
+				aoe_union_apply_articles = yes # accepted treaty articles and the Kirk (aoe_union.7-.9, Guarantee the Kirk)
+				add_modifier = {
+					name = aoe_acts_of_union_prestige
+					days = 3650
+				}
+				change_tag = GBR
+				hidden_effect = {
+					trigger_event = { id = aoe_formation.2 popup = yes }
+				}
+			}
+		}
+	}
+
+	outcome = { # the Sovereignists fill the bar: the negotiations end for good (aoe_union.12)
+		header = je_standard_failure_header
+		effect_header = je_standard_on_failure_header
+		color = "blue_negative"
+		conclusion_desc = je_aoe_acts_of_union_failed_desc
+		trigger = {
+			custom_tooltip = {
+				text = je_aoe_acts_of_union_bar_sovereignists_full_tt
+				scope:journal_entry = {
+					"scripted_bar_progress(je_aoe_acts_of_union_progress_bar)" >= 100
+				}
+			}
+		}
+		effect = {
+			set_global_variable = aoe_union_negotiations_failed
+			c:SCO ?= {
+				add_liberty_desire = 25
+			}
+			hidden_effect = {
+				c:ENG ?= { trigger_event = { id = aoe_union.12 popup = yes } }
+				c:SCO ?= { trigger_event = { id = aoe_union.12 popup = yes } }
+			}
+		}
+	}
+
+	weight = 100
+	should_be_pinned_by_default_involved = yes # involved countries (England, Scotland)
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}

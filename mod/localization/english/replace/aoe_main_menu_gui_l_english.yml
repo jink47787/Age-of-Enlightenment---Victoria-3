@@ -1,0 +1,3 @@
+﻿l_english:
+ # Texts that also exist in vanilla; they sit in this folder so that they replace vanilla cleanly
+    SELECT_OBJECTIVE_TITLE:0 "Recommended Nations"

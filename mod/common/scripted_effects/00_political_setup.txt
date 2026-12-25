@@ -228,13 +228,14 @@ effect_SH_default = {
 	}
 }
 
-effect_army_only_capital = {
-	any_state = {
-		if = {
-			limit = {
-				is_capital = no
-			}
-			state_disallow_barracks_construction_bool = yes
-		}
-	}
-}
+# Not used anywhere and not valid script yet (any_state is a trigger, not an effect), so it is switched off:
+#effect_army_only_capital = {
+#	any_state = {
+#		if = {
+#			limit = {
+#				is_capital = no
+#			}
+#			state_disallow_barracks_construction_bool = yes
+#		}
+#	}
+#}

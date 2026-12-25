@@ -1,0 +1,266 @@
+﻿# Age of Enlightenment: the Jacobites
+#   je_aoe_king_over_the_water: international JE for England, Scotland, (later) Great Britain and the powers that support the exiled Stuarts
+#   Bar: common/scripted_progress_bars/aoe_jacobite_progress_bars.txt
+#   Buttons: common/scripted_buttons/aoe_jacobite_buttons.txt; decision to join: common/decisions/aoe_jacobite_decisions.txt
+#   State and monthly upkeep: common/scripted_effects/aoe_jacobite_effects.txt
+#   Portrait: gui/journal_entry_widgets/aoe_jacobite_widgets.gui; popups: events/aoe_jacobite_events.txt
+
+je_aoe_king_over_the_water = {
+	icon = "gfx/interface/icons/event_icons/jacobites.dds"
+
+	group = je_group_great_britain # "Isle Politics", shared with je_aoe_acts_of_union
+
+	activation_description = {
+		always = yes
+	}
+
+	widget = { # portrait of the current pretender
+		gui = "gui/journal_entry_widgets/aoe_jacobite_widgets.gui"
+		name = "aoe_je_widget_pretender"
+		container = "custom_widget_container_je_icon"
+	}
+
+	scripted_progress_bar = je_aoe_jacobite_war_chest_bar
+	scripted_progress_bar = je_aoe_jacobite_obscurity_bar
+
+	scripted_button = je_aoe_king_over_the_water_invite_button
+	scripted_button = je_aoe_king_over_the_water_expel_button
+	scripted_button = je_aoe_king_over_the_water_rising_button
+	scripted_button = je_aoe_king_over_the_water_disarm_button
+	scripted_button = je_aoe_king_over_the_water_rearm_button
+	scripted_button = je_aoe_king_over_the_water_send_button
+	scripted_button = je_aoe_king_over_the_water_stop_support_button
+
+	status_desc = { # where the pretender is
+		first_valid = {
+			triggered_desc = {
+				desc = je_aoe_king_over_the_water_status_rising
+				trigger = { aoe_jacobite_rising_under_way = yes }
+			}
+			triggered_desc = {
+				desc = je_aoe_king_over_the_water_status_king
+				trigger = {
+					any_country = {
+						aoe_jacobite_is_home_country = yes
+						aoe_jacobite_has_jacobite_ruler = yes
+					}
+				}
+			}
+			triggered_desc = {
+				desc = je_aoe_king_over_the_water_status_scotland
+				trigger = {
+					c:SCO ?= { aoe_jacobite_hosts_pretender = yes }
+				}
+			}
+			triggered_desc = {
+				desc = je_aoe_king_over_the_water_status_england
+				trigger = {
+					any_country = {
+						aoe_jacobite_is_england = yes
+						aoe_jacobite_hosts_pretender = yes
+					}
+				}
+			}
+			desc = je_aoe_king_over_the_water_status_exile
+		}
+	}
+
+	possible = { # global JE: no country scope here
+		NOT = { has_global_variable = aoe_jacobite_over }
+		OR = {
+			exists = c:ENG
+			exists = c:GBR
+		}
+	}
+
+	is_shown_when_inactive = {
+		NOT = { has_global_variable = aoe_jacobite_over }
+		OR = {
+			exists = c:ENG
+			exists = c:GBR
+		}
+	}
+
+	should_be_involved = {
+		OR = {
+			aoe_jacobite_is_home_country = yes
+			c:FRA ?= this
+		}
+	}
+
+	should_show_when_not_involved = { # the independent countries of Europe; its Great and Major Powers may join through the decision
+		is_subject = no
+		capital ?= { is_in_geographic_region = geographic_region_europe }
+	}
+
+	immediate = {
+		set_global_variable = aoe_jacobite_active
+		set_global_variable = { name = aoe_jacobite_line value = 1 }
+		set_global_variable = { name = aoe_jacobite_chest_value value = 10 }
+		# countries named in the loc (like vanilla je_ryukyu_rivalry)
+		c:ENG ?= { save_scope_as = aoe_england_scope }
+		c:SCO ?= { save_scope_as = aoe_scotland_scope }
+		c:FRA ?= {
+			save_scope_as = aoe_france_scope
+			aoe_jacobite_start_support = yes # France shelters the exiled court in 1700
+		}
+		aoe_jacobite_create_pretender_in_exile = yes # James II
+	}
+
+	on_monthly_pulse = {
+		effect = {
+			aoe_jacobite_monthly_update = yes
+		}
+	}
+
+	outcome = { # Jacobite Victory
+		header = je_aoe_king_over_the_water_victory
+		effect_header = je_aoe_king_over_the_water_on_victory
+		color = "gold_positive"
+		conclusion_desc = je_aoe_king_over_the_water_victory_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = je_aoe_king_over_the_water_victory_tt
+				c:GBR ?= { aoe_jacobite_has_jacobite_ruler = yes }
+			}
+		}
+		effect = { # not effect_all_involved: the entry's page lists that without a country, so every "if" in it comes out blank
+			custom_tooltip = {
+				text = je_aoe_king_over_the_water_victory_britain_tt
+				c:GBR ?= {
+					add_modifier = {
+						name = aoe_jacobite_restoration
+						years = 10
+					}
+				}
+			}
+			custom_tooltip = {
+				text = je_aoe_king_over_the_water_victory_heir_tt
+				c:GBR ?= { aoe_jacobite_create_heir = yes }
+			}
+			custom_tooltip = {
+				text = je_aoe_king_over_the_water_victory_look_tt
+				c:GBR ?= { set_variable = aoe_jacobite_britain }
+			}
+			custom_tooltip = {
+				text = je_aoe_king_over_the_water_victory_supporters_tt
+				every_country = {
+					limit = {
+						has_variable = aoe_jacobite_supporter
+						NOT = { c:GBR ?= this }
+					}
+					add_modifier = {
+						name = aoe_jacobite_kingmaker
+						years = 10
+					}
+				}
+			}
+			custom_tooltip = {
+				text = je_aoe_king_over_the_water_victory_relations_tt
+				if = {
+					limit = { exists = c:GBR }
+					every_country = {
+						limit = {
+							has_variable = aoe_jacobite_supporter
+							NOT = { c:GBR ?= this }
+						}
+						change_relations = { country = c:GBR value = 50 }
+					}
+				}
+			}
+			hidden_effect = {
+				every_country = { # everyone who takes part
+					limit = {
+						OR = {
+							is_involved_in_journal_entry = je_aoe_king_over_the_water
+							aoe_jacobite_is_home_country = yes
+							has_variable = aoe_jacobite_supporter
+						}
+					}
+					aoe_jacobite_stop_support = yes
+					trigger_event = { id = aoe_jacobite.1 popup = yes }
+				}
+				aoe_jacobite_cleanup = yes
+			}
+		}
+	}
+
+	outcome = { # Protestant Succession Secured
+		header = je_aoe_king_over_the_water_protestant
+		effect_header = je_aoe_king_over_the_water_on_protestant
+		color = "blue_negative"
+		conclusion_desc = je_aoe_king_over_the_water_protestant_conclusion_desc
+		trigger = {
+			OR = {
+				custom_tooltip = {
+					text = je_aoe_king_over_the_water_extinct_tt
+					has_global_variable = aoe_jacobite_line_extinct
+				}
+				custom_tooltip = {
+					text = je_aoe_king_over_the_water_obscurity_tt
+					scope:journal_entry = {
+						"scripted_bar_progress(je_aoe_jacobite_obscurity_bar)" >= 600
+					}
+				}
+			}
+			custom_tooltip = {
+				text = je_aoe_king_over_the_water_no_jacobite_king_tt
+				NOT = {
+					any_country = {
+						aoe_jacobite_is_home_country = yes
+						aoe_jacobite_has_jacobite_ruler = yes
+					}
+				}
+			}
+		}
+		effect = { # see the first outcome
+			c:ENG ?= {
+				add_modifier = {
+					name = aoe_jacobite_protestant_succession
+					years = 10
+				}
+			}
+			c:GBR ?= {
+				add_modifier = {
+					name = aoe_jacobite_protestant_succession
+					years = 10
+				}
+			}
+			custom_tooltip = {
+				text = je_aoe_king_over_the_water_protestant_supporters_tt
+				every_country = {
+					limit = {
+						has_variable = aoe_jacobite_supporter
+						aoe_jacobite_is_england = no
+					}
+					add_modifier = {
+						name = aoe_jacobite_lost_cause
+						years = 10
+					}
+				}
+			}
+			hidden_effect = {
+				if = { # for the popup's text
+					limit = { NOT = { has_global_variable = aoe_jacobite_line_extinct } }
+					set_global_variable = aoe_jacobite_forgotten
+				}
+				every_country = { # everyone who takes part
+					limit = {
+						OR = {
+							is_involved_in_journal_entry = je_aoe_king_over_the_water
+							aoe_jacobite_is_home_country = yes
+							has_variable = aoe_jacobite_supporter
+						}
+					}
+					aoe_jacobite_stop_support = yes
+					trigger_event = { id = aoe_jacobite.2 popup = yes }
+				}
+				aoe_jacobite_cleanup = yes
+			}
+		}
+	}
+
+	weight = 100
+	should_be_pinned_by_default_involved = yes # involved countries
+	should_be_pinned_by_default_uninvolved_or_context = no # onlookers can pin it themselves
+}

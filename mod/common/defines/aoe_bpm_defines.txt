@@ -9,5 +9,5 @@ NPolitics = {
 }
 
 NCharacters = {
-	POPULARITY_AUTHORITY_FACTOR = 0					# Authority comes only from the bureaucracy and the army, not from the ruler's popularity (vanilla 1)
+	POPULARITY_AUTHORITY_FACTOR = 0.0001			# The game rejects 0 and falls back to vanilla's 1, so this is as good as 0. Authority comes only from the bureaucracy and the army, not from the ruler's popularity (vanilla 1)
 }

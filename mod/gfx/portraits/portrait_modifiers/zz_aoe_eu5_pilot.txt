@@ -7,6 +7,7 @@
 # Peter I of Russia gets his own look instead (dark brown hair, vanilla moustache, wig in his hair colour).
 # Frederick of Brandenburg is the test for EU5 late-era clothing: suit, royal ermine mantle and sash, with the wig and tricorn.
 # Charles XII of Sweden wears the Carolean uniform: EU5 long coat, vanilla breeches, boots and gloves, his own hair, no wig or hat.
+# The Jacobite pretenders wear the same royal dress as Frederick, without the mantle, whether they reign or not.
 # The file is named zz_ so it loads after the vanilla 01_ groups and its hairstyles/headgear changes win.
 
 aoe_eu5_pilot = {
@@ -231,6 +232,10 @@ aoe_eu5_pilot = {
 					owner ?= { c:SWE ?= this }
 				}
 			}
+			modifier = {	# the Jacobite pretenders have their own entry below
+				add = -100
+				scope:character ?= { has_variable = aoe_jacobite_claimant }
+			}
 		}
 	}
 
@@ -437,6 +442,10 @@ aoe_eu5_pilot = {
 					is_ruler_of_own_country = yes
 					owner ?= { c:SWE ?= this }
 				}
+			}
+			modifier = {	# the Jacobite pretenders have their own entry below
+				add = -100
+				scope:character ?= { has_variable = aoe_jacobite_claimant }
 			}
 		}
 	}
@@ -645,6 +654,10 @@ aoe_eu5_pilot = {
 					owner ?= { c:SWE ?= this }
 				}
 			}
+			modifier = {	# the Jacobite pretenders have their own entry below
+				add = -100
+				scope:character ?= { has_variable = aoe_jacobite_claimant }
+			}
 		}
 	}
 
@@ -851,6 +864,10 @@ aoe_eu5_pilot = {
 					is_ruler_of_own_country = yes
 					owner ?= { c:SWE ?= this }
 				}
+			}
+			modifier = {	# the Jacobite pretenders have their own entry below
+				add = -100
+				scope:character ?= { has_variable = aoe_jacobite_claimant }
 			}
 		}
 	}
@@ -1059,6 +1076,10 @@ aoe_eu5_pilot = {
 					owner ?= { c:SWE ?= this }
 				}
 			}
+			modifier = {	# the Jacobite pretenders have their own entry below
+				add = -100
+				scope:character ?= { has_variable = aoe_jacobite_claimant }
+			}
 		}
 	}
 
@@ -1265,6 +1286,10 @@ aoe_eu5_pilot = {
 					is_ruler_of_own_country = yes
 					owner ?= { c:SWE ?= this }
 				}
+			}
+			modifier = {	# the Jacobite pretenders have their own entry below
+				add = -100
+				scope:character ?= { has_variable = aoe_jacobite_claimant }
 			}
 		}
 	}
@@ -1473,6 +1498,10 @@ aoe_eu5_pilot = {
 					owner ?= { c:SWE ?= this }
 				}
 			}
+			modifier = {	# the Jacobite pretenders have their own entry below
+				add = -100
+				scope:character ?= { has_variable = aoe_jacobite_claimant }
+			}
 		}
 	}
 
@@ -1679,6 +1708,10 @@ aoe_eu5_pilot = {
 					is_ruler_of_own_country = yes
 					owner ?= { c:SWE ?= this }
 				}
+			}
+			modifier = {	# the Jacobite pretenders have their own entry below
+				add = -100
+				scope:character ?= { has_variable = aoe_jacobite_claimant }
 			}
 		}
 	}
@@ -2185,6 +2218,182 @@ aoe_eu5_pilot = {
 					is_historical = yes
 					is_ruler_of_own_country = yes
 					owner ?= { c:SWE ?= this }
+				}
+			}
+		}
+	}
+
+	# The Jacobite pretenders (je_aoe_king_over_the_water): the royal dress of Frederick of Brandenburg above without his ermine mantle:
+	# his suit in red instead of gold (aoe_jacobite_suit.asset) and dark blue sash (close to the Garter ribbon the Stuarts wore), with the wig and tricorn.
+	# Worn in exile, as a guest and on the throne; variable from common/scripted_effects/aoe_jacobite_effects.txt.
+	aoe_pilot_jacobite_pretender = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = no_hairstyles
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = headgear
+				template = no_headgear
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = outfits
+				template = no_outfit
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = coats
+				template = no_coat
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = civilian_coats
+				template = no_civilian_coat
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = waistcoats
+				template = no_waistcoat
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = shirt
+				template = no_shirts
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = top_layer
+				template = no_top_layer
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = sashes
+				template = no_sash
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = medals
+				template = no_medals
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = epaulettes
+				template = no_epaulette
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aiguillettes
+				template = no_aiguillettes
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = belts
+				template = no_belt
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = necklaces
+				template = no_necklace
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_eu5_wigs
+				template = aoe_eu5_powdered_wig_long
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_eu5_hats
+				template = aoe_eu5_tricorn_noble
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_eu5_clothes
+				template = aoe_eu5_ditto_suit_stuart
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_eu5_capes
+				template = aoe_no_eu5_cape
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_eu5_sashes
+				template = aoe_eu5_sash_frederick
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_coat_skirts
+				template = aoe_coat_skirt_stuart
+				range = { 0 1 }
+			}
+			# the pilot genes this look doesn't use, set empty explicitly
+			accessory = {
+				mode = add
+				gene = aoe_mustaches
+				template = aoe_no_mustache
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_hairstyles
+				template = aoe_no_hairstyle
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_belts
+				template = aoe_no_belt
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_legwear
+				template = aoe_no_legwear
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_gloves
+				template = aoe_no_gloves
+				range = { 0 1 }
+			}
+			accessory = {
+				mode = add
+				gene = aoe_gauntlet_cuffs
+				template = aoe_no_gauntlet_cuffs
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				scope:character ?= {
+					has_variable = aoe_jacobite_claimant
+					is_adult = yes
+					is_female = no
 				}
 			}
 		}

@@ -1,0 +1,73 @@
+﻿# Age of Enlightenment amendments
+
+# The Kirk Settlement: Great Britain gets it when it forms if England pressed Guarantee the Kirk
+# (aoe_union_apply_articles in common/scripted_effects/aoe_formation_effects.txt).
+# With Cesaropapism it stays below Sovereign Religious Authority: Devout clout +15% instead of +30%, authority per bureaucracy 1, the same as Sovereign Religious Authority.
+amendment_aoe_kirk_settlement = {
+	allowed_laws = {
+		law_cesaropapism
+		law_sovereign_rel_authority
+		law_freedom_of_conscience
+	}
+
+	modifier = {
+		interest_group_ig_devout_pol_str_mult = 0.05
+		interest_group_ig_devout_approval_add = 1
+		country_bpm_auth_authority_per_bureaucracy_add = -0.25
+	}
+
+	possible = { # never offered to anyone else in law negotiations
+		has_variable = aoe_kirk_guaranteed
+	}
+
+	would_sponsor = {
+		ROOT = { is_interest_group_type = ig_devout }
+	}
+
+	ai_will_revoke = {
+		always = no
+	}
+
+	can_repeal = {
+		legitimacy >= legitimacy_to_repeal_amendment
+	}
+
+	on_deactivate = { # the Presbyterians feel betrayed
+		add_radicals = {
+			value = medium_radicals
+			culture = cu:scottish
+			religion = rel:protestant
+		}
+	}
+}
+
+# Scots Law: Great Britain gets it when it forms if England accepted the Courts of Session article (aoe_union.7),
+# switching to Courts & Sovereign Councils first if needed (aoe_union_apply_articles). Bureaucracy -5% per Home Affairs
+# level, the same rate as the law's own authority cost. The Treaty of Union guarantees it: it cannot be repealed.
+# Changing the internal security law drops it with the law.
+amendment_aoe_scots_law = {
+	allowed_laws = {
+		law_courts_and_sovereign_councils
+	}
+
+	institution = institution_home_affairs
+	institution_modifier = {
+		country_bureaucracy_mult = -0.05
+	}
+
+	possible = { # never offered to anyone else in law negotiations
+		has_variable = aoe_union_article_scots_law
+	}
+
+	would_sponsor = {
+		always = no
+	}
+
+	ai_will_revoke = {
+		always = no
+	}
+
+	can_repeal = {
+		always = no
+	}
+}

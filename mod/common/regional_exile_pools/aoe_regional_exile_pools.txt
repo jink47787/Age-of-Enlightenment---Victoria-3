@@ -1,0 +1,17 @@
+﻿# The Stuart Court: where the Jacobite pretender waits while nobody shelters him (je_aoe_king_over_the_water).
+# Only England, Scotland and Great Britain can see and invite him, so he never stirs up movements in France.
+# The game reads this folder before common/scripted_triggers: a scripted trigger here crashes it on start-up, so use only the game's built-in triggers.
+aoe_stuart_court = {
+	has_access = {
+		OR = {
+			country_has_primary_culture = cu:british
+			country_has_primary_culture = cu:scottish
+		}
+		any_scope_state = { # England and Wales; Scotland and Ireland
+			OR = {
+				is_in_geographic_region = geographic_region_england_old
+				is_in_geographic_region = geographic_region_north_sea_coast_old
+			}
+		}
+	}
+}

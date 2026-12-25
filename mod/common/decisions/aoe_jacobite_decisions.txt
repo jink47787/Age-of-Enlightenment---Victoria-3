@@ -1,0 +1,46 @@
+﻿# "Support the Jacobite Cause": brings a European power into je_aoe_king_over_the_water (common/journal_entries/00_AoE_JAC_flavour.txt)
+
+aoe_support_the_jacobite_cause = {
+	is_shown = {
+		has_global_variable = aoe_jacobite_active
+		aoe_jacobite_is_home_country = no
+		NOT = { has_variable = aoe_jacobite_supporter }
+		is_subject = no
+		country_rank >= rank_value:major_power # Great and Major Powers
+		capital ?= { is_in_geographic_region = geographic_region_europe }
+	}
+
+	possible = {
+		influence >= 250 # what aoe_jacobite_supporter costs
+		aoe_jacobite_rival_of_england = yes
+		custom_tooltip = {
+			text = aoe_support_the_jacobite_cause_no_lock_tt
+			NOT = { has_variable = aoe_jacobite_support_lock }
+		}
+	}
+
+	when_taken = {
+		custom_tooltip = aoe_support_the_jacobite_cause_effect_tt
+		add_modifier = { name = aoe_jacobite_supporter }
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = -20 }
+		}
+		else_if = {
+			limit = { exists = c:ENG }
+			change_relations = { country = c:ENG value = -20 }
+		}
+		hidden_effect = {
+			set_variable = aoe_jacobite_supporter
+			je:je_aoe_king_over_the_water ?= { add_involved_country = ROOT }
+		}
+	}
+
+	ai_chance = { # rivals of England that can afford it
+		value = 0
+		if = {
+			limit = { scaled_debt < 0.25 }
+			add = 20
+		}
+	}
+}

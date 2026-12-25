@@ -998,6 +998,7 @@
 		activate_law = law_type:law_diet
 	}
 	c:ENG ?= {
+		trigger_event = { id = aoe_jacobite.6 } # Over the Water: starts the Jacobite movement (je_aoe_king_over_the_water)
 		effect_starting_technology_tier_3_tech = yes
 		effect_starting_politics_parliamentary = yes
 		effect_starting_economy_proto_capitalist = yes
@@ -3231,6 +3232,7 @@
 		activate_law = law_type:law_diet
 	}
 	c:SCO ?= {
+		trigger_event = { id = aoe_jacobite.6 } # Over the Water: starts the Jacobite movement (je_aoe_king_over_the_water)
 		effect_starting_technology_tier_3_tech = yes
 		effect_starting_politics_parliamentary = yes
 		effect_starting_economy_traditional = yes

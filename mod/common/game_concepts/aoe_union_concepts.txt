@@ -1,0 +1,6 @@
+﻿# Game concept for the Scottish union JEs (00_AoE_GBR_flavour.txt, 00_AoE_SCO_flavour.txt)
+# Text is in localization/<lang>/aoe_sco_flavour_l_<lang>.yml.
+
+concept_aoe_scottish_stance = {
+	shown_in_encyclopedia = no
+}

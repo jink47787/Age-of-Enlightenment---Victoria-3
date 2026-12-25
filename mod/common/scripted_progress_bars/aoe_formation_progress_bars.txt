@@ -1,0 +1,178 @@
+﻿# Progress bars for common/journal_entries/00_AoE_GBR_flavour.txt and 00_AoE_SCO_flavour.txt
+
+je_aoe_acts_of_union_progress_bar = { # je_aoe_acts_of_union; two-sided like vanilla je_ryukyu_rivalry_score_bar
+	name = "je_aoe_acts_of_union_progress_bar"
+	desc = "je_aoe_union_bar_sovereignists" # left side: Sovereignists (blue fill)
+	second_desc = "je_aoe_union_bar_unionists" # right side: Unionists (red)
+
+	# The bar counts the SOVEREIGNIST score, so the blue fill on the left is the Sovereignists and the red on
+	# the right the Unionists; the marker moves left as the Unionists gain. The JE completes at -100
+	# (Unionist score 100).
+	progress_texture = "gfx/interface/progressbar/progressbar_default.dds" # blue
+	background_texture = "gfx/interface/progressbar/progressbar_bad.dds" # red
+	glow_texture = "gfx/interface/progressbar/progressbar_default_glow.dds"
+	glow_line_texture = "gfx/interface/progressbar/progressbar_default_glow_line.dds"
+	marker = yes
+
+	start_value = 12 # Sovereignists ahead by 12 in 1700
+	min_value = -100
+	max_value = 100
+
+	# Scotland's approach to the union (script value aoe_scottish_stance_value, common/script_values/aoe_formation_values.txt)
+	monthly_progress = {
+		progress_condition = {
+			limit = { aoe_scottish_stance_value <= 1 }
+			add = {
+				desc = "je_aoe_acts_of_union_progress_hostile"
+				value = 2
+			}
+			else = {
+				limit = { aoe_scottish_stance_value <= 2 }
+				add = {
+					desc = "je_aoe_acts_of_union_progress_wary"
+					value = 1
+				}
+				else = {
+					limit = { aoe_scottish_stance_value <= 3 }
+					add = {
+						desc = "je_aoe_acts_of_union_progress_neutral"
+						value = 0
+					}
+					else = {
+						limit = { aoe_scottish_stance_value <= 4 }
+						add = {
+							desc = "je_aoe_acts_of_union_progress_open"
+							value = -1
+						}
+						else = {
+							add = {
+								desc = "je_aoe_acts_of_union_progress_eager"
+								value = -2
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+je_aoe_darien_colony_bar = { # je_aoe_darien_scheme; drawn in colour by gui/journal_entry_widgets/aoe_custom_widgets.gui
+	name = "je_aoe_darien_colony_bar"
+	desc = "je_aoe_darien_colony_bar_desc" # includes x/100
+
+	default_green = yes
+
+	# 0 = the colony falls, 100 = the colony prospers
+	start_value = 35
+	min_value = 0
+	max_value = 100
+
+	monthly_progress = {
+		# Spanish siege (aoe_darien_siege_timer runs out when the siege ends); level 1 blockade, 2 siege, 3 both (-12);
+		# an assault is a one-off button
+		progress_condition = {
+			limit = {
+				has_global_variable = aoe_darien_siege_timer
+				OR = {
+					global_var:aoe_darien_siege_level = 1
+					global_var:aoe_darien_siege_level = 3
+				}
+			}
+			add = {
+				desc = "je_aoe_darien_colony_bar_blockade"
+				value = -2
+			}
+		}
+		progress_condition = {
+			limit = {
+				has_global_variable = aoe_darien_siege_timer
+				OR = {
+					global_var:aoe_darien_siege_level = 2
+					global_var:aoe_darien_siege_level = 3
+				}
+			}
+			add = {
+				desc = "je_aoe_darien_colony_bar_siege"
+				value = -10
+			}
+		}
+		# Scottish relief: +10 during a siege, +5 otherwise
+		progress_condition = {
+			limit = {
+				has_global_variable = aoe_darien_relief
+				has_global_variable = aoe_darien_siege_timer
+			}
+			add = {
+				desc = "je_aoe_darien_colony_bar_relief_siege"
+				value = 10
+			}
+			else = {
+				limit = { has_global_variable = aoe_darien_relief }
+				add = {
+					desc = "je_aoe_darien_colony_bar_relief"
+					value = 5
+				}
+			}
+		}
+		# average standard of living of Scotland's Panama state (the figure on the state panel): one condition per tier
+		progress_condition = {
+			limit = {
+				s:STATE_PANAMA.region_state:SCO ?= {
+					average_sol < 5
+				}
+			}
+			add = {
+				desc = "je_aoe_darien_colony_bar_sol_destitute"
+				value = -3
+			}
+		}
+		progress_condition = {
+			limit = {
+				s:STATE_PANAMA.region_state:SCO ?= {
+					average_sol >= 5
+					average_sol < 10
+				}
+			}
+			add = {
+				desc = "je_aoe_darien_colony_bar_sol_poor"
+				value = -1
+			}
+		}
+		progress_condition = {
+			limit = {
+				s:STATE_PANAMA.region_state:SCO ?= {
+					average_sol >= 10
+					average_sol < 15
+				}
+			}
+			add = {
+				desc = "je_aoe_darien_colony_bar_sol_low"
+				value = 2
+			}
+		}
+		progress_condition = {
+			limit = {
+				s:STATE_PANAMA.region_state:SCO ?= {
+					average_sol >= 15
+					average_sol < 20
+				}
+			}
+			add = {
+				desc = "je_aoe_darien_colony_bar_sol_medium"
+				value = 3
+			}
+		}
+		progress_condition = {
+			limit = {
+				s:STATE_PANAMA.region_state:SCO ?= {
+					average_sol >= 20
+				}
+			}
+			add = {
+				desc = "je_aoe_darien_colony_bar_sol_high"
+				value = 5
+			}
+		}
+	}
+}

@@ -1,0 +1,58 @@
+﻿# Scripted GUIs for the Darien widget (gui/journal_entry_widgets/aoe_custom_widgets.gui)
+# *_shown: which cost line the player sees; *_tt: tooltip of the modifier as it stands now (never executed)
+
+aoe_darien_relief_shown_sgui = {
+	scope = country
+	is_valid = {
+		c:SCO ?= this
+		has_global_variable = aoe_darien_relief
+	}
+}
+
+aoe_darien_siege_shown_sgui = {
+	scope = country
+	is_valid = {
+		c:SPA ?= this
+		has_global_variable = aoe_darien_siege_timer
+	}
+}
+
+aoe_darien_relief_tt_sgui = {
+	scope = country
+	effect = {
+		add_modifier = {
+			name = aoe_darien_relief
+			multiplier = aoe_darien_relief_mult
+		}
+	}
+}
+
+aoe_darien_siege_tt_sgui = {
+	scope = country
+	effect = {
+		if = {
+			limit = {
+				OR = {
+					global_var:aoe_darien_siege_level = 1
+					global_var:aoe_darien_siege_level = 3
+				}
+			}
+			add_modifier = {
+				name = aoe_darien_siege_blockade
+				multiplier = aoe_darien_siege_mult
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					global_var:aoe_darien_siege_level = 2
+					global_var:aoe_darien_siege_level = 3
+				}
+			}
+			add_modifier = {
+				name = aoe_darien_siege_siege
+				multiplier = aoe_darien_siege_mult
+			}
+		}
+	}
+}

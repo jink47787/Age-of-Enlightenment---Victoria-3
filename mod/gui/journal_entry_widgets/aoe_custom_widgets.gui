@@ -4,27 +4,165 @@ flowcontainer = {
 	name = "aoe_je_widget_ruler_with_illustration"
 	ignoreinvisible = yes
 	parentanchor = hcenter
-	direction = vertical
-	spacing = 5
 
-	# Group illustration at vanilla's own header size (560x120), so the
-	# centercrop fit shows it as vanilla JEs do, then the ruler below it
+	# Box only as tall as the ruler portrait, so the rest of the JE follows right after it.
+	# The Prussian illustration (je_group_prussia_panel.dds = top 1108x656 of the square
+	# je_group_prussia.dds) is a 566x335 icon at vanilla's 51% scale that overflows the box
+	# down to just below the button, with vanilla's header look (top_illu_properties).
 	widget = {
-		size = { 560 120 }
+		size = { 560 270 }
 		parentanchor = hcenter
-		visible = "[JournalEntry.GetType.GetGroup.HasIllustration]"
 
-		background = {
-			texture = "[JournalEntry.GetType.GetGroup.GetIllustration]"
-			using = top_illu_properties
+		icon = {
+			size = { 566 335 }
+			parentanchor = top|hcenter
+			texture = "gfx/interface/illustrations/journal/je_group_prussia_panel.dds"
+			# vanilla look (soft-edge mask, velvet) copied from top_illu_properties, whose margin and fittype only work in a background
+			modify_texture = {
+				texture = "gfx/interface/illustrations/top_illus/top_illu_mask.dds"
+				spriteType = Corneredstretched
+				spriteborder = { 80 80 }
+				texture_density = 2
+				blend_mode = alphamultiply
+			}
+			modify_texture = {
+				using = texture_velvet
+			}
 			alpha = 0.65
+		}
+
+		widget = {
+			size = { 275 250 }
+			parentanchor = top|hcenter
+			position = { 0 10 }
+
+			je_widget_ruler_large_type = {
+				blockoverride "datacontext" { # Access, not vanilla's Get: with a read-only character the tooltip fills the error log (CHARACTER_IS_TRAVELLING_TO_FORMATION)
+					datacontext = "[AccessPlayer.AccessRuler]"
+				}
+			}
+		}
+	}
+}
+
+# Darien Scheme (je_aoe_darien_scheme): the colony bar, coloured by how prosperous the colony is.
+# Sits in custom_widget_container_1; the AoE override of gui/journal_entry.gui hides vanilla's own bar
+# for JEs with a widget there. Colour comes from script value aoe_darien_colony_fraction (0-1):
+# red below 0.4 (Struggling), blue 0.4-0.79 (Settled), green 0.8+ (Prospering).
+flowcontainer = {
+	name = "aoe_je_widget_darien"
+	ignoreinvisible = yes
+	parentanchor = hcenter
+	direction = vertical
+	spacing = 4
+
+	# the bar
+	flowcontainer = {
+	parentanchor = hcenter
+	direction = vertical
+	datamodel = "[JournalEntry.GetScriptedProgressBars]"
+
+	item = {
+		container = {
+			parentanchor = hcenter
+
+			bad_progressbar_horizontal = {
+				visible = "[LessThan_CFixedPoint(GetPlayer.MakeScope.ScriptValue('aoe_darien_colony_fraction'), '(CFixedPoint)0.4')]"
+				block "progressbar_size" {
+					size = { 504 30 }
+				}
+				tooltip = "[ScriptedProgressBar.GetPeriodicProgressBreakdown]"
+				blockoverride "values" {
+					value = "[JournalEntry.GetCurrentBarProgress(ScriptedProgressBar.Self)]"
+					min = 0
+					max = 1
+				}
+				textbox = {
+					text = "[ScriptedProgressBar.GetDesc]"
+					autoresize = yes
+					align = nobaseline
+					margin_left = 10
+					parentanchor = vcenter
+				}
+			}
+
+			default_progressbar_horizontal = {
+				visible = "[And( Not( LessThan_CFixedPoint(GetPlayer.MakeScope.ScriptValue('aoe_darien_colony_fraction'), '(CFixedPoint)0.4') ), LessThan_CFixedPoint(GetPlayer.MakeScope.ScriptValue('aoe_darien_colony_fraction'), '(CFixedPoint)0.8') )]"
+				block "progressbar_size" {
+					size = { 504 30 }
+				}
+				tooltip = "[ScriptedProgressBar.GetPeriodicProgressBreakdown]"
+				blockoverride "values" {
+					value = "[JournalEntry.GetCurrentBarProgress(ScriptedProgressBar.Self)]"
+					min = 0
+					max = 1
+				}
+				textbox = {
+					text = "[ScriptedProgressBar.GetDesc]"
+					autoresize = yes
+					align = nobaseline
+					margin_left = 10
+					parentanchor = vcenter
+				}
+			}
+
+			green_progressbar_horizontal = {
+				visible = "[Not( LessThan_CFixedPoint(GetPlayer.MakeScope.ScriptValue('aoe_darien_colony_fraction'), '(CFixedPoint)0.8') )]"
+				block "progressbar_size" {
+					size = { 504 30 }
+				}
+				tooltip = "[ScriptedProgressBar.GetPeriodicProgressBreakdown]"
+				blockoverride "values" {
+					value = "[JournalEntry.GetCurrentBarProgress(ScriptedProgressBar.Self)]"
+					min = 0
+					max = 1
+				}
+				textbox = {
+					text = "[ScriptedProgressBar.GetDesc]"
+					autoresize = yes
+					align = nobaseline
+					margin_left = 10
+					parentanchor = vcenter
+				}
+			}
+		}
+	}
+	}
+
+	# this month's cost for the player's own country (Scotland: relief, Spain: siege), with the modifier as tooltip
+	flowcontainer = {
+		visible = "[GetScriptedGui('aoe_darien_relief_shown_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+		parentanchor = hcenter
+		spacing = 5
+		tooltip = "[GetScriptedGui('aoe_darien_relief_tt_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+
+		icon = {
+			size = { 30 30 }
+			texture = "gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds"
+		}
+		textbox = {
+			text = "AOE_DARIEN_RELIEF_COST_LINE"
+			autoresize = yes
+			align = nobaseline
+			parentanchor = vcenter
 		}
 	}
 
-	widget = {
-		size = { 275 250 }
+	flowcontainer = {
+		visible = "[GetScriptedGui('aoe_darien_siege_shown_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 		parentanchor = hcenter
+		spacing = 5
+		tooltip = "[GetScriptedGui('aoe_darien_siege_tt_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 
-		je_widget_ruler_large_type = {}
+		icon = {
+			size = { 30 30 }
+			texture = "gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds"
+		}
+		textbox = {
+			text = "AOE_DARIEN_SIEGE_COST_LINE"
+			autoresize = yes
+			align = nobaseline
+			parentanchor = vcenter
+		}
 	}
 }

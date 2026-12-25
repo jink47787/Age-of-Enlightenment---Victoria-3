@@ -1,0 +1,126 @@
+﻿# Scripted triggers for je_aoe_king_over_the_water (common/journal_entries/00_AoE_JAC_flavour.txt). Root = country unless noted.
+
+# England or, after the union, Great Britain
+aoe_jacobite_is_england = {
+	OR = {
+		c:ENG ?= this
+		c:GBR ?= this
+	}
+}
+
+# the countries the Stuarts claim
+aoe_jacobite_is_home_country = {
+	OR = {
+		c:ENG ?= this
+		c:GBR ?= this
+		c:SCO ?= this
+	}
+}
+
+# the pretender lives here as a guest (an agitator)
+aoe_jacobite_hosts_pretender = {
+	any_scope_character = {
+		has_variable = aoe_jacobite_claimant
+		has_role_of_type = agitator
+	}
+}
+
+# a Stuart claimant, or his heir, is on the throne here
+aoe_jacobite_has_jacobite_ruler = {
+	ruler ?= { has_variable = aoe_jacobite_claimant }
+}
+
+# no scope needed: the pretender waits in exile
+aoe_jacobite_pretender_in_exile = {
+	global_var:aoe_jacobite_pretender ?= { is_in_exile_pool = yes }
+}
+
+# no scope needed: a rising is being fought
+aoe_jacobite_rising_under_way = {
+	OR = {
+		has_global_variable = aoe_jacobite_scottish_war
+		has_global_variable = aoe_jacobite_rebels
+	}
+}
+
+# bound to England or Great Britain by an alliance (alliances are treaty articles)
+aoe_jacobite_allied_to_england = {
+	any_scope_treaty = {
+		OR = {
+			AND = {
+				exists = c:ENG
+				binds = c:ENG
+			}
+			AND = {
+				exists = c:GBR
+				binds = c:GBR
+			}
+		}
+		any_scope_article = { has_type = alliance }
+	}
+}
+
+aoe_jacobite_subject_of_england = {
+	OR = {
+		AND = {
+			exists = c:ENG
+			is_subject_of = c:ENG
+		}
+		AND = {
+			exists = c:GBR
+			is_subject_of = c:GBR
+		}
+	}
+}
+
+aoe_jacobite_at_war_with_england = {
+	OR = {
+		AND = {
+			exists = c:ENG
+			has_war_with = c:ENG
+		}
+		AND = {
+			exists = c:GBR
+			has_war_with = c:GBR
+		}
+	}
+}
+
+# only the one of the two that exists is shown in tooltips
+aoe_jacobite_rival_of_england = {
+	trigger_if = {
+		limit = { exists = c:GBR }
+		has_diplomatic_pact = { who = c:GBR type = rivalry }
+	}
+	trigger_else_if = {
+		limit = { exists = c:ENG }
+		has_diplomatic_pact = { who = c:ENG type = rivalry }
+	}
+}
+
+# no scope needed: England or Great Britain has passed the Disarming Acts
+aoe_jacobite_disarming_acts_in_force = {
+	OR = {
+		c:ENG ?= { has_modifier = aoe_jacobite_disarming_acts }
+		c:GBR ?= { has_modifier = aoe_jacobite_disarming_acts }
+	}
+}
+
+# country: the Disarming Acts reach England, Great Britain, and Scotland while she is their subject
+aoe_jacobite_reached_by_disarming_acts = {
+	OR = {
+		aoe_jacobite_is_england = yes
+		AND = {
+			c:SCO ?= this
+			aoe_jacobite_subject_of_england = yes
+		}
+	}
+}
+
+# no scope needed: there is a Jacobite Movement the Acts would weaken
+aoe_jacobite_movement_to_disarm = {
+	any_country = {
+		aoe_jacobite_reached_by_disarming_acts = yes
+		any_political_movement = { is_political_movement_type = movement_aoe_jacobite }
+	}
+}

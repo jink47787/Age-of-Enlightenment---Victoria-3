@@ -1,0 +1,349 @@
+﻿# Popups and hidden events of je_aoe_king_over_the_water (common/journal_entries/00_AoE_JAC_flavour.txt)
+# .1 Jacobites Prevail!  .2 The Protestant Succession  .3 The King over the Water Is Dead  .4 The Jacobite Rising of [year]
+# .5 A Nest of Jacobites (while the Disarming Acts are in force)
+# .10 a pretender's successor takes the throne (hidden)  .11 Scotland's victory: the kingdoms unite as Great Britain (hidden)
+
+namespace = aoe_jacobite
+
+aoe_jacobite.1 = { # Jacobites Prevail!: Great Britain has a Jacobite king
+	type = country_event
+	placement = ROOT
+
+	title = aoe_jacobite.1.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = aoe_jacobite.1.d_britain
+				trigger = { c:GBR ?= this }
+			}
+			desc = aoe_jacobite.1.d_supporter
+		}
+	}
+	flavor = aoe_jacobite.1.f
+
+	gui_window = event_window_1char_tabloid
+	left_icon = scope:aoe_jacobite_king
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/misc/1Character_Banner"
+
+	icon = "gfx/interface/icons/event_icons/jacobites.dds"
+
+	duration = 3
+
+	trigger = {
+		c:GBR ?= { exists = ruler }
+	}
+
+	immediate = {
+		c:GBR = {
+			save_scope_as = aoe_britain_scope
+			ruler = { save_scope_as = aoe_jacobite_king }
+		}
+	}
+
+	option = { # The Leviathan: Unified Executive and nothing else, no choice
+		name = aoe_jacobite.1.b
+		default_option = yes
+		trigger = { c:GBR ?= this }
+		if = {
+			limit = { NOT = { has_law = law_type:law_unified_executive } }
+			activate_law = law_type:law_unified_executive
+		}
+	}
+
+	option = { # everyone else
+		name = aoe_jacobite.1.c
+		trigger = {
+			NOT = { c:GBR ?= this }
+		}
+	}
+}
+
+aoe_jacobite.2 = { # The Protestant Succession: the Stuart line has ended, or nobody remembers it (aoe_jacobite_forgotten)
+	type = country_event
+	placement = ROOT
+
+	title = aoe_jacobite.2.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = aoe_jacobite.2.d_forgotten
+				trigger = { has_global_variable = aoe_jacobite_forgotten }
+			}
+			triggered_desc = {
+				desc = aoe_jacobite.2.d_britain
+				trigger = { aoe_jacobite_is_home_country = yes }
+			}
+			desc = aoe_jacobite.2.d_supporter
+		}
+	}
+	flavor = {
+		first_valid = {
+			triggered_desc = {
+				desc = aoe_jacobite.2.f_forgotten
+				trigger = { has_global_variable = aoe_jacobite_forgotten }
+			}
+			desc = aoe_jacobite.2.f
+		}
+	}
+
+	event_image = {
+		video = "europenorthamerica_london_center"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/jacobites.dds"
+
+	duration = 3
+
+	option = {
+		name = {
+			trigger = { aoe_jacobite_is_home_country = yes }
+			text = aoe_jacobite.2.a
+		}
+		name = {
+			trigger = { aoe_jacobite_is_home_country = no }
+			text = aoe_jacobite.2.b
+		}
+		default_option = yes
+	}
+}
+
+aoe_jacobite.3 = { # The King over the Water Is Dead: scope:aoe_jacobite_dead_pretender comes from aoe_jacobite_pretender_dies
+	type = country_event
+	placement = ROOT
+
+	title = aoe_jacobite.3.t
+	desc = aoe_jacobite.3.d
+	flavor = aoe_jacobite.3.f
+
+	gui_window = event_window_1char_tabloid
+	left_icon = scope:aoe_jacobite_new_pretender
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/misc/1Character_Banner"
+
+	icon = "gfx/interface/icons/event_icons/jacobites.dds"
+
+	duration = 3
+
+	trigger = {
+		exists = scope:aoe_jacobite_dead_pretender
+		exists = global_var:aoe_jacobite_pretender
+	}
+
+	immediate = {
+		global_var:aoe_jacobite_pretender = { save_scope_as = aoe_jacobite_new_pretender }
+	}
+
+	option = {
+		name = aoe_jacobite.3.a
+		default_option = yes
+	}
+}
+
+aoe_jacobite.4 = { # The Jacobite Rising of [year]: Scotland's war, or a revolution in England or Great Britain
+	type = country_event
+	placement = ROOT
+
+	title = aoe_jacobite.4.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = aoe_jacobite.4.d_scotland
+				trigger = { has_global_variable = aoe_jacobite_scottish_war }
+			}
+			desc = aoe_jacobite.4.d_england
+		}
+	}
+	flavor = aoe_jacobite.4.f
+
+	event_image = {
+		video = "europenorthamerica_before_the_battle"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/jacobites.dds"
+
+	duration = 3
+
+	trigger = {
+		exists = global_var:aoe_jacobite_pretender
+	}
+
+	immediate = {
+		global_var:aoe_jacobite_pretender = { save_scope_as = aoe_jacobite_new_pretender }
+		aoe_jacobite_save_country_scopes = yes
+		save_scope_value_as = {
+			name = aoe_jacobite_year
+			value = year
+		}
+	}
+
+	option = {
+		name = aoe_jacobite.4.a
+		default_option = yes
+	}
+}
+
+aoe_jacobite.5 = { # A Nest of Jacobites: Root = England or Great Britain with the Disarming Acts in force, 3% a month from aoe_jacobite_monthly_update
+	type = country_event
+	placement = ROOT
+
+	title = aoe_jacobite.5.t
+	desc = aoe_jacobite.5.d
+	flavor = aoe_jacobite.5.f
+
+	event_image = {
+		video = "votp_conspiring"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/jacobites.dds"
+
+	duration = 3
+
+	option = { # seize the money
+		name = aoe_jacobite.5.a
+		default_option = yes
+		custom_tooltip = {
+			text = aoe_jacobite_seize_war_chest_tt
+			je:je_aoe_king_over_the_water ?= { aoe_jacobite_seize_war_chest = yes }
+		}
+		hidden_effect = { # a second one starts the 5 years again
+			if = {
+				limit = { has_modifier = aoe_jacobite_gentlemen_in_the_tower }
+				remove_modifier = aoe_jacobite_gentlemen_in_the_tower
+			}
+		}
+		add_modifier = {
+			name = aoe_jacobite_gentlemen_in_the_tower
+			years = 5
+		}
+		ai_chance = { base = 75 }
+	}
+
+	option = { # show mercy
+		name = aoe_jacobite.5.b
+		hidden_effect = {
+			if = {
+				limit = { has_modifier = aoe_jacobite_blind_eye }
+				remove_modifier = aoe_jacobite_blind_eye
+			}
+		}
+		add_modifier = {
+			name = aoe_jacobite_blind_eye
+			years = 5
+		}
+		ai_chance = { base = 25 }
+	}
+}
+
+aoe_jacobite.10 = { # Root = the realm of a pretender who died on the throne: his successor in the Stuart line reigns
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		has_global_variable = aoe_jacobite_active
+		exists = global_var:aoe_jacobite_pretender
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				NOT = {
+					global_var:aoe_jacobite_pretender = {
+						is_ruler_of_own_country = yes
+						owner ?= root
+					}
+				}
+			}
+			aoe_jacobite_crown_pretender = yes
+		}
+	}
+}
+
+aoe_jacobite.11 = { # Root = Scotland, a day after its victory (war goal aoe_restore_stuarts)
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		c:ENG ?= {
+			every_direct_subject = { # the other crowns William wears go their own way, the colonies pass to Scotland
+				limit = { NOT = { this = root } }
+				if = {
+					limit = { is_subject_type = subject_type_personal_union }
+					make_independent = yes
+				}
+				else = {
+					save_scope_as = aoe_jacobite_passed_on
+					root = { transfer_subject = scope:aoe_jacobite_passed_on }
+				}
+			}
+		}
+		if = {
+			limit = { exists = c:ENG }
+			annex_with_incorporation = c:ENG
+		}
+		add_primary_culture = cu:british
+		if = {
+			limit = { NOT = { exists = c:GBR } }
+			change_tag = GBR
+		}
+		if = {
+			limit = {
+				any_scope_state = { state_region = s:STATE_SOUTH_EAST_ENGLAND }
+			}
+			set_capital = STATE_SOUTH_EAST_ENGLAND
+			set_market_capital = STATE_SOUTH_EAST_ENGLAND
+		}
+		if = {
+			limit = { aoe_jacobite_has_jacobite_ruler = no }
+			aoe_jacobite_crown_pretender = yes
+		}
+	}
+}
+
+aoe_jacobite.6 = { # Over the Water: England and Scotland at the start, from their country history (like vanilla sick_man.1). Creates the Jacobite movement.
+	type = country_event
+	placement = ROOT
+
+	title = aoe_jacobite.6.t
+	desc = aoe_jacobite.6.d
+	flavor = aoe_jacobite.6.f
+
+	event_image = {
+		video = "votp_conspiring"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/jacobites.dds"
+
+	duration = 3
+
+	immediate = {
+		set_global_variable = aoe_jacobite_active # may run before the Journal Entry switches on
+		c:FRA ?= { save_scope_as = aoe_france_scope } # named in the text
+		if = {
+			limit = {
+				NOT = {
+					any_political_movement = { is_political_movement_type = movement_aoe_jacobite }
+				}
+			}
+			create_political_movement = { type = movement_aoe_jacobite }
+		}
+	}
+
+	option = {
+		name = aoe_jacobite.6.a
+		default_option = yes
+		show_as_tooltip = { # created in immediate
+			create_political_movement = { type = movement_aoe_jacobite }
+		}
+	}
+}

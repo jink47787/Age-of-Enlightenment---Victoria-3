@@ -1,0 +1,95 @@
+﻿# Portrait of the current Jacobite pretender for je_aoe_king_over_the_water, in the same place as the ruler of the Prussian JE
+# (aoe_je_widget_ruler_with_illustration in aoe_custom_widgets.gui). He is read from variable aoe_jacobite_pretender on the player's country
+# (common/scripted_effects/aoe_jacobite_effects.txt keeps it up to date).
+
+types aoe_jacobite_je_widget_types {
+	type aoe_je_widget_pretender_type = icon { # vanilla je_widget_ruler_large_type with the pretender instead of the ruler
+		parentanchor = center
+		size = { 275 250 }
+		# the portraits need Access, not Get: with a read-only character his tooltip fills the error log (CHARACTER_IS_TRAVELLING_TO_FORMATION)
+		datacontext = "[GetPlayer.MakeScope.Var('aoe_jacobite_pretender')]"
+
+		background = {
+			using = blurry_dark_background
+			alpha = 0.9
+			margin = { 5 5 }
+		}
+
+		character_portrait_large_torso = {
+			visible = "[Not(Character.IsHistorical)]"
+			parentanchor = center
+			block "datacontext" {
+				datacontext = "[Scope.AccessCharacter]"
+			}
+			blockoverride "show_hat" {}
+			blockoverride "highlight" {}
+			blockoverride "portrait_size" {
+				size = { 85% 85% }
+			}
+		}
+
+		character_portrait_large_torso_historical_info_link = {
+			visible = "[And( Character.IsHistorical, Not(StringIsEmpty(Character.GetHistoricalUrl)) )]"
+			parentanchor = center
+			block "datacontext" {
+				datacontext = "[Scope.AccessCharacter]"
+			}
+			blockoverride "show_hat" {}
+			blockoverride "highlight" {}
+			blockoverride "portrait_size" {
+				size = { 85% 85% }
+			}
+		}
+
+		character_portrait_large_torso_historical_no_info_link = {
+			visible = "[And( Character.IsHistorical, StringIsEmpty(Character.GetHistoricalUrl) )]"
+			parentanchor = center
+			block "datacontext" {
+				datacontext = "[Scope.AccessCharacter]"
+			}
+			blockoverride "show_hat" {}
+			blockoverride "highlight" {}
+			blockoverride "portrait_size" {
+				size = { 85% 85% }
+			}
+		}
+	}
+}
+
+flowcontainer = {
+	name = "aoe_je_widget_pretender"
+	ignoreinvisible = yes
+	parentanchor = hcenter
+
+	widget = {
+		size = { 560 270 }
+		parentanchor = hcenter
+
+		icon = { # the entry's own illustration, only shown here: a widget in this container hides the group's one, which stays in the journal list
+			size = { 566 335 }
+			parentanchor = top|hcenter
+			texture = "gfx/interface/illustrations/journal/je_group_jacobites.dds"
+			# vanilla look (soft-edge mask, velvet) copied from top_illu_properties, whose margin and fittype only work in a background
+			modify_texture = {
+				texture = "gfx/interface/illustrations/top_illus/top_illu_mask.dds"
+				spriteType = Corneredstretched
+				spriteborder = { 80 80 }
+				texture_density = 2
+				blend_mode = alphamultiply
+			}
+			modify_texture = {
+				using = texture_velvet
+			}
+			alpha = 0.65
+		}
+
+		widget = {
+			visible = "[GetScriptedGui('aoe_jacobite_pretender_shown_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+			size = { 275 250 }
+			parentanchor = top|hcenter
+			position = { 0 10 }
+
+			aoe_je_widget_pretender_type = {}
+		}
+	}
+}

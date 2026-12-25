@@ -4449,6 +4449,34 @@ GBR = { # Great Britain (AoE: formed by England, je_aoe_acts_of_union); vanilla 
 		priority = 24
 		trigger = { coa_def_theocracy_flag_trigger = yes aoe_coa_def_british_colony_trigger = yes }
 	}
+	flag_definition = { # Jacobite Great Britain (variable set by je_aoe_king_over_the_water), coats of arms in aoe_jacobite_flags.txt
+		coa = aoe_GBR_jacobite
+		subject_canton = aoe_GBR_jacobite
+		allow_overlord_canton = no
+		priority = 5
+		trigger = { coa_def_monarchy_flag_trigger = yes scope:actor ?= { has_variable = aoe_jacobite_britain } }
+	}
+	flag_definition = {
+		coa = aoe_GBR_jacobite
+		subject_canton = aoe_GBR_jacobite
+		allow_overlord_canton = yes
+		priority = 6
+		trigger = { coa_def_monarchy_flag_trigger = yes scope:actor ?= { has_variable = aoe_jacobite_britain } aoe_coa_def_british_colony_trigger = yes }
+	}
+	flag_definition = { # Jacobite Great Britain as an absolute monarchy; its colonies keep the Jacobite Union Flag in the canton
+		coa = aoe_GBR_jacobite_royal
+		subject_canton = aoe_GBR_jacobite
+		allow_overlord_canton = no
+		priority = 25
+		trigger = { coa_def_absolute_monarchy_flag_trigger = yes scope:actor ?= { has_variable = aoe_jacobite_britain } }
+	}
+	flag_definition = {
+		coa = aoe_GBR_jacobite_royal
+		subject_canton = aoe_GBR_jacobite
+		allow_overlord_canton = yes
+		priority = 26
+		trigger = { coa_def_absolute_monarchy_flag_trigger = yes scope:actor ?= { has_variable = aoe_jacobite_britain } aoe_coa_def_british_colony_trigger = yes }
+	}
 }
 GBU = {
 	flag_definition = {
@@ -12373,6 +12401,15 @@ RUS = {
 		trigger = { coa_def_monarchy_flag_trigger = yes aoe_coa_def_british_colony_trigger = yes }
 	}
 	flag_definition = {
+		coa = aoe_RUS_imperial
+		subject_canton = aoe_RUS_imperial
+		allow_overlord_canton = yes
+		priority = 15
+		trigger = {
+			scope:actor ?= { has_variable = aoe_russian_empire_proclaimed country_has_monarchy_law = yes }
+		}
+	}
+	flag_definition = {
 		coa = aoe_RUS_republic
 		subject_canton = aoe_RUS_republic
 		allow_overlord_canton = no
@@ -12763,6 +12800,18 @@ SCO = {
 		allow_overlord_canton = yes
 		priority = 21
 		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
+	}
+	flag_definition = { # Scotland rising for the Stuarts (variables set by je_aoe_king_over_the_water), coat of arms in aoe_jacobite_flags.txt
+		coa = aoe_SCO_jacobite
+		subject_canton = aoe_SCO_jacobite
+		allow_overlord_canton = no
+		priority = 25
+		trigger = {
+			has_global_variable = aoe_jacobite_scottish_war
+			scope:actor ?= {
+				ruler ?= { has_variable = aoe_jacobite_claimant }
+			}
+		}
 	}
 }
 
@@ -17776,17 +17825,19 @@ KRG = {
 }
 
 PRU = { # Prussia (AoE: formed by Brandenburg, je_aoe_kingdom_in_prussia); vanilla coats of arms.
-	# 1701 eagle flag; vanilla's late-19th-c. striped absolute-monarchy flag left out.
+	# White flag with the royal eagle (aoe_PRU, Mateusz's texture); vanilla's late-19th-c. striped absolute-monarchy flag left out.
 	flag_definition = {
-		coa = PRU
-		subject_canton = PRU
+		coa = aoe_PRU
+		subject_canton = aoe_PRU
 		allow_overlord_canton = no
 		priority = 1
 	}
 	flag_definition = {
-		coa = PRU
-		subject_canton = PRU
+		coa = aoe_PRU
+		subject_canton = aoe_PRU
 		allow_overlord_canton = yes
+		coa_with_overlord_canton = aoe_PRU_subject
+		overlord_canton_scale = { 0.337 0.337 }
 		priority = 2
 		trigger = { aoe_coa_def_british_colony_trigger = yes }
 	}

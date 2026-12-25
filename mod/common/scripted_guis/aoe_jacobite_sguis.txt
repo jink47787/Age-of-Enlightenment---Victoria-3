@@ -1,0 +1,9 @@
+﻿# Scripted GUIs for the pretender widget (gui/journal_entry_widgets/aoe_jacobite_widgets.gui)
+
+aoe_jacobite_pretender_shown_sgui = {
+	scope = country
+	is_valid = {
+		has_variable = aoe_jacobite_pretender
+		exists = var:aoe_jacobite_pretender
+	}
+}

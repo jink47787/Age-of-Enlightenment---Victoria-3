@@ -1,0 +1,61 @@
+﻿# Age of Enlightenment: Russian flavour, based on AoE Remake (Vic2 SP) decisions
+#   je_aoe_russian_empire: SP declere_russian_empire (RUS name + map colour + power bloc)
+# Popup events in events/aoe_formation_events.txt are flavour only.
+
+je_aoe_russian_empire = { # SP declere_russian_empire: name and map colour (common/dynamic_country_names, dynamic_country_map_colors) + vanilla Russian power bloc
+	icon = "gfx/interface/icons/event_icons/form_russian_empire.dds"
+
+	group = je_group_russia
+
+	activation_description = {
+		always = yes
+	}
+
+	is_shown_when_inactive = {
+		exists = c:RUS
+		c:RUS ?= this
+		NOT = { has_variable = aoe_russian_empire_proclaimed }
+	}
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_aoe_russian_empire_completed_desc
+		flags = { historical }
+		trigger = {
+			is_at_war = no
+			any_scope_state = { state_region = s:STATE_INGRIYA } # SP: Nyen
+			any_scope_state = { state_region = s:STATE_ESTONIA } # SP: Narva
+			any_scope_state = { state_region = s:STATE_AZOV } # SP: Azov
+		}
+		effect = {
+			custom_tooltip = je_aoe_russian_empire_effect_tt
+			# Power bloc copied from vanilla's Russian bloc (common/history/power_blocs/00_power_blocs.txt); logo rus_power_bloc_1 via coa_templates.txt
+			if = {
+				limit = { is_in_power_bloc = no }
+				custom_tooltip = je_aoe_russian_empire_power_bloc_tt
+				hidden_effect = {
+					create_power_bloc = {
+						name = ROSSIYSKAYA_IMPERIYA
+						map_color = { 78 134 62 }
+						identity = identity_sovereign_empire
+						principle = principle_vassalization_1
+						# subjects are automatically part of the bloc
+					}
+					if = {
+						limit = { has_dlc_feature = power_bloc_features }
+						power_bloc = { add_principle = principle_defensive_cooperation_1 }
+					}
+				}
+			}
+			hidden_effect = {
+				set_variable = aoe_russian_empire_proclaimed
+				trigger_event = { id = aoe_formation.6 popup = yes }
+			}
+		}
+	}
+
+	weight = 100
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}

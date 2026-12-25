@@ -1,0 +1,7 @@
+﻿l_braz_por:
+ # PLC flavour journal entries (common/journal_entries/00_AoE_PLC_flavour.txt)
+
+ je_group_plc: "The Commonwealth"
+ je_aoe_decline_of_polish_parliamentarism: "The Decline of Polish Parliamentarism"
+ je_aoe_decline_of_polish_parliamentarism_reason: "The Sejm, once the pride of the Commonwealth's noble democracy, is paralysed by the liberum veto. A single envoy can dissolve a session and void all its acts, and foreign courts are quick to buy the votes they need."
+ je_aoe_decline_of_polish_parliamentarism_completed_desc: "The decline of Polish parliamentarism has come to an end."

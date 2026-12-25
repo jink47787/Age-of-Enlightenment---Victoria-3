@@ -1,0 +1,247 @@
+﻿# Age of Enlightenment: Scottish flavour
+#   je_aoe_darien_scheme: international JE for Scotland and Spain over the Darien colony (Caledonia, STATE_PANAMA)
+#   Bar: common/scripted_progress_bars/aoe_formation_progress_bars.txt (je_aoe_darien_colony_bar)
+#   Buttons: common/scripted_buttons/aoe_darien_buttons.txt
+#   State is kept in global variables:
+#     aoe_darien_siege_running (a siege is on), aoe_darien_siege_timer (expires when the siege ends),
+#     aoe_darien_siege_level (1 blockade, 2 siege, 3 both; an assault is a one-off button), aoe_darien_siege_cooldown (Spain's 3-month wait),
+#     aoe_darien_first_siege_over, aoe_darien_relief (relief on), aoe_darien_abandoned, aoe_darien_active (JE running),
+#     aoe_darien_colony_value (copy of the bar, updated monthly), aoe_darien_debts (set on failure, unlocks the Equivalent)
+#   Costs: modifiers aoe_darien_colonial_administration and aoe_darien_relief (Scotland) and aoe_darien_siege_* (Spain), refreshed monthly with a multiplier
+#   (aoe_darien_refresh_modifiers in common/scripted_effects/aoe_formation_effects.txt)
+
+je_aoe_darien_scheme = { # international: Scotland and Spain are both involved
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	group = je_group_global_international_situations # vanilla context-none group
+
+	activation_description = {
+		always = yes
+	}
+
+	scripted_progress_bar = je_aoe_darien_colony_bar
+	widget = { # coloured bar (red / blue / green by prosperity); vanilla's bar is hidden for this JE by the AoE gui/journal_entry.gui
+		gui = "gui/journal_entry_widgets/aoe_custom_widgets.gui"
+		name = "aoe_je_widget_darien"
+		container = "custom_widget_container_1"
+	}
+	scripted_button = je_aoe_darien_send_relief_button
+	scripted_button = je_aoe_darien_stop_relief_button
+	scripted_button = je_aoe_darien_abandon_button
+	scripted_button = je_aoe_darien_blockade_button
+	scripted_button = je_aoe_darien_siege_button
+	scripted_button = je_aoe_darien_assault_button
+	scripted_button = je_aoe_darien_lift_siege_button
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = je_aoe_darien_scheme_status_blockade
+				trigger = {
+					has_global_variable = aoe_darien_siege_timer
+					global_var:aoe_darien_siege_level = 1
+				}
+			}
+			triggered_desc = {
+				desc = je_aoe_darien_scheme_status_siege
+				trigger = {
+					OR = {
+						has_global_variable = aoe_darien_siege_timer
+						NOT = { has_global_variable = aoe_darien_colony_value } # before the JE activates
+					}
+				}
+			}
+			triggered_desc = {
+				desc = je_aoe_darien_scheme_status_struggling
+				trigger = { global_var:aoe_darien_colony_value < 40 }
+			}
+			triggered_desc = {
+				desc = je_aoe_darien_scheme_status_settled
+				trigger = { global_var:aoe_darien_colony_value < 80 }
+			}
+			desc = je_aoe_darien_scheme_status_prospering
+		}
+	}
+
+	possible = { # global JE: no country scope here, so check the tags directly
+		exists = c:SPA
+		c:SCO ?= {
+			any_scope_state = { state_region = s:STATE_PANAMA }
+		}
+	}
+
+	is_shown_when_inactive = {
+		exists = c:SPA
+		c:SCO ?= {
+			any_scope_state = { state_region = s:STATE_PANAMA }
+		}
+	}
+
+	should_be_involved = {
+		OR = {
+			c:SCO ?= this
+			c:SPA ?= this
+		}
+	}
+
+	should_show_when_not_involved = { # only Scotland and Spain see it
+		OR = {
+			c:SCO ?= this
+			c:SPA ?= this
+		}
+	}
+
+	immediate = { # the second expedition is under Spanish siege from game start until 1700.4.1
+		set_global_variable = { name = aoe_darien_colony_value value = 35 }
+		set_global_variable = aoe_darien_active # Scotland's colonial administration cost
+		set_global_variable = aoe_darien_siege_running
+		set_global_variable = { name = aoe_darien_siege_timer days = 91 }
+		set_global_variable = { name = aoe_darien_siege_level value = 2 }
+		aoe_darien_refresh_modifiers = yes # Spain's siege modifier
+		# countries named in the loc (like vanilla je_ryukyu_rivalry)
+		c:SCO ?= { save_scope_as = aoe_scotland_scope }
+		c:ENG ?= { save_scope_as = aoe_england_scope }
+		c:SPA ?= { save_scope_as = aoe_spain_scope }
+	}
+
+	on_monthly_pulse = {
+		effect = {
+			# a siege that ran its course or was lifted, and the colony still stands
+			if = {
+				limit = {
+					has_global_variable = aoe_darien_siege_running
+					NOT = { has_global_variable = aoe_darien_siege_timer }
+				}
+				remove_global_variable = aoe_darien_siege_running
+				remove_global_variable = aoe_darien_siege_level
+				set_global_variable = { name = aoe_darien_siege_cooldown days = 91 }
+				scope:journal_entry = {
+					if = {
+						limit = { "scripted_bar_progress(je_aoe_darien_colony_bar)" > 0 }
+						if = {
+							limit = { NOT = { has_global_variable = aoe_darien_first_siege_over } }
+							add_progress = { value = 20 name = je_aoe_darien_colony_bar }
+						}
+						else = {
+							add_progress = { value = 5 name = je_aoe_darien_colony_bar }
+						}
+					}
+				}
+				set_global_variable = aoe_darien_first_siege_over
+			}
+			# copy of the bar for costs, status and AI
+			scope:journal_entry = {
+				set_global_variable = {
+					name = aoe_darien_colony_value
+					value = "scripted_bar_progress(je_aoe_darien_colony_bar)"
+				}
+			}
+			# costs are modifiers that scale with the bar: Scotland's relief, Spain's siege
+			aoe_darien_refresh_modifiers = yes
+		}
+	}
+
+	outcome = { # the colony prospers
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_aoe_darien_scheme_completed_desc
+		trigger = {
+			custom_tooltip = {
+				text = je_aoe_darien_scheme_bar_full_tt
+				scope:journal_entry = {
+					"scripted_bar_progress(je_aoe_darien_colony_bar)" >= 100
+				}
+			}
+			c:SCO ?= {
+				any_scope_state = { state_region = s:STATE_PANAMA }
+			}
+		}
+		effect = {
+			c:SCO ?= {
+				add_modifier = {
+					name = aoe_darien_caledonia_prospers
+					years = 10
+				}
+			}
+			custom_tooltip = aoe_scottish_stance_worse_1_tt
+			hidden_effect = {
+				aoe_scottish_stance_change = { STEPS = -1 }
+				aoe_darien_cleanup = yes
+			}
+		}
+	}
+
+	outcome = { # the colony is lost
+		header = je_standard_failure_header
+		effect_header = je_standard_on_failure_header
+		color = "blue_negative"
+		conclusion_desc = je_aoe_darien_scheme_failed_desc
+		trigger = {
+			OR = {
+				custom_tooltip = {
+					text = je_aoe_darien_scheme_bar_empty_tt
+					scope:journal_entry = {
+						"scripted_bar_progress(je_aoe_darien_colony_bar)" <= 0
+					}
+				}
+				custom_tooltip = {
+					text = je_aoe_darien_scheme_abandoned_tt
+					has_global_variable = aoe_darien_abandoned
+				}
+				NOT = { # shows the state name in the tooltip
+					c:SCO ?= { has_state_in_state_region = STATE_PANAMA }
+				}
+			}
+		}
+		effect = {
+			# shown with the game's own effect text (pops removed, state owner changes)
+			s:STATE_PANAMA.region_state:SCO ?= {
+				kill_population_percent_in_state = {
+					percent = 1
+					culture = cu:scottish
+				}
+				if = {
+					limit = { exists = c:VOP }
+					set_state_owner = c:VOP
+				}
+				else_if = {
+					limit = { exists = c:SPA }
+					set_state_owner = c:SPA
+				}
+			}
+			c:SCO ?= {
+				if = {
+					limit = { has_global_variable = aoe_darien_abandoned }
+					add_modifier = {
+						name = aoe_darien_company_ruined
+						years = 5
+					}
+				}
+				else = {
+					add_modifier = {
+						name = aoe_darien_company_ruined
+						years = 10
+					}
+				}
+			}
+			c:SPA ?= {
+				add_modifier = {
+					name = aoe_darien_spanish_triumph
+					years = 5
+				}
+			}
+			custom_tooltip = aoe_scottish_stance_better_1_tt # ruin makes the union look attractive
+			custom_tooltip = je_aoe_darien_scheme_debts_tt
+			hidden_effect = {
+				aoe_scottish_stance_change = { STEPS = 1 }
+				set_global_variable = aoe_darien_debts
+				aoe_darien_cleanup = yes
+			}
+		}
+	}
+
+	weight = 100
+	should_be_pinned_by_default_involved = yes # involved countries (Scotland, Spain)
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}

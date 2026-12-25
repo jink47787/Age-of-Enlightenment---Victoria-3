@@ -640,6 +640,31 @@ gov_aoe_swiss_confederation = {
 	}
 }
 
+# The Netherlands without a stadtholder (aoe_formation.9, after William III's death in 1702): the States General
+# rule, guided by the Grand Pensionary. The current ruler stays when the type changes.
+gov_aoe_united_provinces = {
+	transfer_of_power = parliamentary_elective
+	new_leader_on_reform_government = no
+
+	male_ruler = "RULER_TITLE_GRAND_PENSIONARY"
+	female_ruler = "RULER_TITLE_GRAND_PENSIONARY"
+
+	possible = {
+		c:NET ?= this
+		OR = {
+			has_law_or_variant = law_type:law_parliamentary_republic
+			has_law_or_variant = law_type:law_presidential_republic
+		}
+	}
+
+	on_government_type_change = {
+		change_to_parliamentary_elective = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_parliamentary_elective = yes
+	}
+}
+
 # The Netherlands: the Dutch Republic keeps the Monarchy law so the House of Orange can hold it
 # in personal union with England. While the union lasts the ruler is the overlord's (shown as King).
 gov_aoe_dutch_republic = {

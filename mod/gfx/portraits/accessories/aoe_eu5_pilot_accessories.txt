@@ -141,3 +141,12 @@ aoe_male_clothes_ditto_suit_monarch_7 = {
 aoe_male_coat_skirt_monarch_7 = {
 	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_coat_skirt_monarch_7_entity" }
 }
+
+# ---- The Jacobite pretenders: Frederick's suit and coat skirt in red ----
+aoe_male_clothes_ditto_suit_stuart = {
+	set_tags = "shrink_arms,shrink_chest,shrink_belly"
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_clothes_ditto_suit_stuart_entity" }
+}
+aoe_male_coat_skirt_stuart = {
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_coat_skirt_stuart_entity" }
+}

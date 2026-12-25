@@ -1,0 +1,44 @@
+﻿# Age of Enlightenment: the Jacobite pretenders, Frederick's suit and coat skirt in red
+# Meshes: aoe_male_clothes_ditto_suit.asset, aoe_male_coat_skirt_frederick.asset; colours: aoe_stuart_* in aoe_eu5_pilot_variations.txt
+
+entity = {
+	name = "aoe_male_clothes_ditto_suit_stuart_entity"
+	pdxmesh = "aoe_male_clothes_ditto_suit_mesh"
+
+	attribute = { name = "body_bs_fat"		blend_shape = "aoe_male_clothes_ditto_suit_bs_fat" }
+	attribute = { name = "body_bs_gaunt"		blend_shape = "aoe_male_clothes_ditto_suit_bs_gaunt" }
+	attribute = { name = "body_bs_infant"		blend_shape = "aoe_male_clothes_ditto_suit_bs_infant" }
+	attribute = { name = "body_bs_old"		blend_shape = "aoe_male_clothes_ditto_suit_bs_old" }
+	attribute = { name = "body_bs_thick"		blend_shape = "aoe_male_clothes_ditto_suit_bs_thick" }
+	attribute = { name = "body_bs_thin"		blend_shape = "aoe_male_clothes_ditto_suit_bs_thin" }
+
+	game_data = {
+		portrait_entity_user_data = {
+			portrait_accessory = {
+				pattern_mask = "gfx/models/aoe_eu5_pilot/aoe_ditto_suit_masks.dds"
+				variation = "aoe_stuart_suit"
+			}
+		}
+	}
+}
+
+entity = {
+	name = "aoe_male_coat_skirt_stuart_entity"
+	pdxmesh = "aoe_male_coat_skirt_frederick_mesh"
+
+	attribute = { name = "body_bs_fat"		blend_shape = "aoe_male_coat_skirt_frederick_bs_fat" }
+	attribute = { name = "body_bs_gaunt"		blend_shape = "aoe_male_coat_skirt_frederick_bs_gaunt" }
+	attribute = { name = "body_bs_infant"		blend_shape = "aoe_male_coat_skirt_frederick_bs_infant" }
+	attribute = { name = "body_bs_old"		blend_shape = "aoe_male_coat_skirt_frederick_bs_old" }
+	attribute = { name = "body_bs_thick"		blend_shape = "aoe_male_coat_skirt_frederick_bs_thick" }
+	attribute = { name = "body_bs_thin"		blend_shape = "aoe_male_coat_skirt_frederick_bs_thin" }
+
+	game_data = {
+		portrait_entity_user_data = {
+			portrait_accessory = {
+				pattern_mask = "gfx/models/aoe_eu5_pilot/aoe_coat_skirt_masks.dds"
+				variation = "aoe_stuart_skirt"
+			}
+		}
+	}
+}

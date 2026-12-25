@@ -1,0 +1,161 @@
+﻿# Hooks for the British formation JEs (common/journal_entries/00_AoE_GBR_flavour.txt); they add to vanilla's on_actions without replacing them.
+
+on_monthly_pulse_country = {
+	on_actions = { aoe_william_iii_death aoe_hanoverian_succession }
+}
+
+# Root = country. William III (history, immortal from the start) dies on his real death date, 8 March 1702,
+# so the Duke of Gloucester is still heir when the Act of Settlement event comes (aoe_formation.7, June 1701)
+# and Anne succeeds on time. Checked monthly, so he dies within a month of that date.
+aoe_william_iii_death = {
+	trigger = {
+		game_date >= 1702.3.8
+		any_scope_character = {
+			has_variable = aoe_william_iii
+			is_immortal = yes
+		}
+	}
+	effect = {
+		if = { # the Dutch union dies with him: aoe_formation.8 (England), aoe_formation.9 (Netherlands)
+			limit = { c:NET ?= { is_subject_of = ROOT } }
+			c:NET = {
+				make_independent = yes
+				trigger_event = { id = aoe_formation.9 popup = yes }
+			}
+			trigger_event = { id = aoe_formation.8 popup = yes }
+		}
+		every_scope_character = {
+			limit = {
+				has_variable = aoe_william_iii
+				is_immortal = yes
+			}
+			set_character_immortal = no
+			kill_character = yes
+		}
+	}
+}
+
+# Union events for England (events/aoe_union_events.txt), called from je_aoe_acts_of_union's monthly pulse:
+# 10% a month, then one event from those whose trigger passes (date, not yet fired, stance for the articles).
+aoe_union_events_pulse = {
+	random_events = {
+		chance_to_happen = 25
+		100 = aoe_union.1 # The Wine Act, 1703
+		100 = aoe_union.2 # The Act of Security, 1704
+		100 = aoe_union.3 # The Worcester Affair, 1705
+		100 = aoe_union.4 # The Alien Act, 1705
+		100 = aoe_union.5 # Queensberry's Purse, 1706 (at once after the Alien Act is repealed)
+		100 = aoe_union.6 # Riots against the treaty, 1706
+		100 = aoe_union.7 # The Courts of Session, 1702, Neutral or better
+		100 = aoe_union.8 # Heritable Jurisdictions, 1702, Neutral or better
+		100 = aoe_union.9 # The Land Tax Settlement, 1702, Neutral or better
+		100 = aoe_union.13 # The Darien Address, 1700
+		100 = aoe_union.14 # The Cockpit Talks, 1703
+		100 = aoe_union.15 # The Scotch Plot, 1704
+		100 = aoe_union.16 # Hamilton's Motion, 1705
+		100 = aoe_union.17 # The Cameronian Rising, 1706, Wary or Hostile
+		100 = aoe_union.18 # Free Trade and Navigation, 1702, Neutral or better
+	}
+}
+
+# Root = country. Queen Anne (created by aoe_formation.7, immortal) dies on her real death date, 1 August 1714.
+# If England chose the Hanoverian succession (variable aoe_hanoverian_succession, aoe_formation.7 option a):
+# Sophia of Hanover is her heir as soon as Anne reigns (so the game invents no heir), dies on 8 June 1714,
+# then George of Hanover is heir; when Anne dies he succeeds and Hanover becomes a personal union.
+aoe_hanoverian_succession = {
+	trigger = {
+		any_scope_character = { has_variable = aoe_queen_anne }
+	}
+	effect = {
+		if = { # Sophia becomes heir once Anne is queen
+			limit = {
+				has_variable = aoe_hanoverian_succession
+				NOT = { has_variable = aoe_hanover_heir_created }
+				ruler ?= { has_variable = aoe_queen_anne }
+				game_date < 1714.6.8
+			}
+			set_variable = aoe_hanover_heir_created
+			create_character = {
+				first_name = aoe_sophia_first
+				last_name = aoe_ruler_HAN_last
+				historical = yes
+				noble = yes
+				female = yes
+				birth_date = 1630.10.14
+				culture = cu:north_german # Hanover's culture (common/country_definitions/aoe_countries.txt)
+				religion = rel:protestant
+				interest_group = ig_landowners
+				ideology = ideology_moderate
+				on_created = {
+					set_variable = aoe_electress_sophia
+					set_character_immortal = yes
+					replace_character_roles = { add = { heir } remove_all = yes }
+					save_scope_as = aoe_hanoverian_heir
+					owner ?= { set_heir = scope:aoe_hanoverian_heir }
+				}
+			}
+		}
+		if = { # Sophia dies; George becomes heir
+			limit = {
+				has_variable = aoe_hanoverian_succession
+				game_date >= 1714.6.8
+				NOT = { has_variable = aoe_hanover_george_created }
+			}
+			set_variable = aoe_hanover_george_created
+			every_scope_character = {
+				limit = { has_variable = aoe_electress_sophia }
+				set_character_immortal = no
+				kill_character = yes
+			}
+			create_character = {
+				first_name = aoe_george_first
+				last_name = aoe_ruler_HAN_last
+				historical = yes
+				noble = yes
+				birth_date = 1660.6.7
+				culture = cu:north_german # Hanover's culture (common/country_definitions/aoe_countries.txt)
+				religion = rel:protestant
+				interest_group = ig_landowners
+				ideology = ideology_moderate
+				on_created = {
+					set_variable = aoe_elector_george
+					set_character_immortal = yes
+					replace_character_roles = { add = { heir } remove_all = yes }
+					save_scope_as = aoe_hanoverian_heir
+					owner ?= { set_heir = scope:aoe_hanoverian_heir }
+				}
+			}
+		}
+		if = { # Anne dies
+			limit = { game_date >= 1714.8.1 }
+			every_scope_character = {
+				limit = { has_variable = aoe_queen_anne }
+				set_character_immortal = no
+				kill_character = yes
+			}
+			if = { # George succeeds: Hanover joins in a personal union
+				limit = {
+					has_variable = aoe_hanoverian_succession
+					c:HAN ?= { is_subject = no }
+				}
+				every_scope_character = {
+					limit = { has_variable = aoe_elector_george }
+					set_character_immortal = no
+				}
+				c:HAN = {
+					ruler ?= { kill_character = yes } # the Elector now rules from London
+				}
+				create_diplomatic_pact = {
+					country = c:HAN
+					type = personal_union
+				}
+			}
+			else = {
+				every_scope_character = {
+					limit = { has_variable = aoe_elector_george }
+					set_character_immortal = no
+				}
+			}
+		}
+	}
+}

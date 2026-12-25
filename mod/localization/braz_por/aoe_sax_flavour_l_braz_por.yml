@@ -1,0 +1,8 @@
+﻿l_braz_por:
+ # Saxon flavour journal entries (common/journal_entries/00_AoE_SAX_flavour.txt)
+
+ je_aoe_firm_saxon_hand: "The Firm, Saxon Hand"
+ je_aoe_firm_saxon_hand_reason: "The Elector of Saxony also wears the crown of the Commonwealth. Dresden hopes to bind the two realms together, while the Polish nobility guards its liberties against any attempt to rule them with a firm, Saxon hand."
+ je_aoe_firm_saxon_hand_union_broken_tt: "The Commonwealth is no longer in a personal union with Saxony"
+ je_aoe_firm_saxon_hand_completed_desc: "Saxony and the Commonwealth are bound together for good."
+ je_aoe_firm_saxon_hand_failed_desc: "The personal union between Saxony and the Commonwealth has come to an end."

@@ -1,0 +1,68 @@
+﻿# Script values for je_aoe_king_over_the_water (common/journal_entries/00_AoE_JAC_flavour.txt)
+
+# yearly GDP of England or Great Britain; during a Jacobite revolution both halves are counted
+aoe_jacobite_england_gdp = {
+	value = 0
+	if = {
+		limit = { exists = c:GBR }
+		add = c:GBR.gdp
+	}
+	else_if = {
+		limit = { exists = c:ENG }
+		add = c:ENG.gdp
+	}
+	if = {
+		limit = { exists = global_var:aoe_jacobite_rebels }
+		add = global_var:aoe_jacobite_rebels.gdp
+	}
+}
+
+# money handed to the rebels: 1% / 2% / 4% of England's GDP at a war chest of 25 / 50 / 100
+aoe_jacobite_war_chest_money = {
+	value = 0
+	if = {
+		limit = { has_global_variable = aoe_jacobite_chest_value }
+		if = {
+			limit = { global_var:aoe_jacobite_chest_value >= 100 }
+			value = aoe_jacobite_england_gdp
+			multiply = 0.04
+		}
+		else_if = {
+			limit = { global_var:aoe_jacobite_chest_value >= 50 }
+			value = aoe_jacobite_england_gdp
+			multiply = 0.02
+		}
+		else_if = {
+			limit = { global_var:aoe_jacobite_chest_value >= 25 }
+			value = aoe_jacobite_england_gdp
+			multiply = 0.01
+		}
+	}
+	round = yes
+}
+
+# how strongly the Jacobite Movement attracts pops: x0.5 with an empty war chest, x1 at 25, x2.5 at 100
+aoe_jacobite_attraction_mult = {
+	value = 0.5
+	if = {
+		limit = { has_global_variable = aoe_jacobite_chest_value }
+		add = {
+			value = global_var:aoe_jacobite_chest_value
+			divide = 50
+		}
+	}
+}
+
+# the same for the entry's description, with the Disarming Acts counted (the movement itself reads them in its pop_support_weight)
+aoe_jacobite_attraction_shown = {
+	value = aoe_jacobite_attraction_mult
+	if = {
+		limit = {
+			aoe_jacobite_disarming_acts_in_force = yes
+			NOT = { # an independent Scotland is out of their reach
+				c:SCO ?= { aoe_jacobite_reached_by_disarming_acts = no }
+			}
+		}
+		multiply = 0.5
+	}
+}

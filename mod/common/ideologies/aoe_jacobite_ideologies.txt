@@ -1,0 +1,86 @@
+﻿# Core ideology of movement_aoe_jacobite (common/political_movements/aoe_jacobite_movement.txt), modelled on vanilla ideology_carlist_movement with AoE's laws
+ideology_aoe_jacobite_movement = {
+	icon = "gfx/interface/icons/ideology_icons/royalist.dds"
+
+	lawgroup_governance_principles = {
+		law_monarchy = strongly_approve
+		law_presidential_republic = strongly_disapprove
+		law_parliamentary_republic = strongly_disapprove
+		law_theocracy = disapprove
+		law_council_republic = strongly_disapprove
+	}
+
+	lawgroup_distribution_of_power = {
+		law_autocracy = strongly_approve
+		law_oligarchy = approve
+		law_landed_voting = disapprove
+		law_wealth_voting = disapprove
+		law_census_voting = strongly_disapprove
+		law_universal_suffrage = strongly_disapprove
+	}
+
+	lawgroup_legislative_power = {
+		law_advisory_body = approve
+		law_seperation_of_powers = disapprove
+		law_supreme_legislature = strongly_disapprove
+	}
+
+	lawgroup_rel_minorities = { # toleration for Catholics, as in James's Declaration of Indulgence
+		law_persecusion = strongly_disapprove
+		law_exclusion_from_public_office = strongly_disapprove
+		law_freedom_of_religion = approve
+	}
+}
+
+# Character ideology of the Stuart pretenders and their heirs only: set by aoe_jacobite_effects.txt, never drawn at random
+ideology_aoe_jacobite = {
+	icon = "gfx/interface/icons/ideology_icons/ideology_leader/ideology_leader_royalist.dds"
+
+	character_ideology = yes
+
+	lawgroup_governance_principles = {
+		law_monarchy = strongly_approve
+		law_presidential_republic = strongly_disapprove
+		law_parliamentary_republic = strongly_disapprove
+		law_council_republic = strongly_disapprove
+	}
+
+	lawgroup_distribution_of_power = {
+		law_autocracy = strongly_approve
+		law_oligarchy = approve
+		law_landed_voting = disapprove
+		law_wealth_voting = disapprove
+		law_census_voting = strongly_disapprove
+		law_universal_suffrage = strongly_disapprove
+	}
+
+	lawgroup_executive_structure = {
+		law_unified_executive = approve
+	}
+
+	lawgroup_legislative_power = {
+		law_advisory_body = approve
+		law_seperation_of_powers = disapprove
+		law_supreme_legislature = strongly_disapprove
+	}
+
+	lawgroup_rel_minorities = {
+		law_persecusion = strongly_disapprove
+		law_exclusion_from_public_office = strongly_disapprove
+		law_freedom_of_religion = approve
+	}
+
+	interest_group_leader_trigger = { always = no }
+
+	non_interest_group_leader_trigger = {
+		has_variable = aoe_jacobite_claimant
+	}
+
+	interest_group_leader_weight = {
+		value = 0
+	}
+
+	non_interest_group_leader_weight = {
+		value = 100
+	}
+}

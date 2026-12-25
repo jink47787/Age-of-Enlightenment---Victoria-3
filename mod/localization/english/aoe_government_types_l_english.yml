@@ -46,7 +46,9 @@
  gov_aoe_free_imperial_city_presidential_desc: "This is a [concept_government_type] where a city answering only to the Emperor is governed by its council and a [Concept('concept_ruler','$RULER_TITLE_BURGOMASTER|q$')].\n\n$TRANSFER_OF_POWER_NAME_DESC$"
  gov_aoe_swiss_confederation: "Confederation"
  gov_aoe_swiss_confederation_desc: "This is a [concept_government_type] where sovereign cantons send envoys to a common Diet, chaired by the [Concept('concept_ruler','$RULER_TITLE_BURGOMASTER|q$')] of the leading canton.\n\n$TRANSFER_OF_POWER_NAME_DESC$"
- gov_aoe_dutch_republic: "Dutch Republic"
+ gov_aoe_united_provinces: "United Provinces"
+ gov_aoe_united_provinces_desc: "This is a [concept_government_type] where the States General govern the United Provinces without a stadtholder, guided by the [Concept('concept_ruler','$RULER_TITLE_GRAND_PENSIONARY|q$')] of Holland.\n\n$TRANSFER_OF_POWER_NAME_DESC$"
+ gov_aoe_dutch_republic: "United Provinces"
  gov_aoe_dutch_republic_desc: "This is a [concept_government_type] where the States General govern the United Provinces, while the House of Orange holds the office of [Concept('concept_ruler','$RULER_TITLE_STADTHOLDER|q$')] and commands the army and fleet.\n\n$TRANSFER_OF_POWER_NAME_DESC$"
  
  # AoE ruler titles
@@ -58,3 +60,4 @@
  RULER_TITLE_RECTOR: "Rector"
  RULER_TITLE_GONFALONIERE: "Gonfaloniere"
  RULER_TITLE_STADTHOLDER: "Stadtholder"
+ RULER_TITLE_GRAND_PENSIONARY: "Grand Pensionary"

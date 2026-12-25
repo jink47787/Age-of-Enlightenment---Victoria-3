@@ -1,0 +1,1183 @@
+﻿# Union Negotiations events (je_aoe_acts_of_union, common/journal_entries/00_AoE_GBR_flavour.txt)
+# aoe_union.1-.9: England. Drawn by the on_action aoe_union_events_pulse (common/on_actions/aoe_formation_on_actions.txt),
+#   called from the entry's monthly pulse: 3% a month while the entry runs, one event at a time, each once
+#   (country variables aoe_union_*_done on England).
+#   .1-.6 crises of 1703-1706; .7-.9 treaty articles, from 1702 while the Scottish Stance is Neutral or better.
+#   An accepted article sets aoe_union_article_* on England; it takes effect when Great Britain forms
+#   (aoe_union_apply_articles in common/scripted_effects/aoe_formation_effects.txt).
+# aoe_union.10: Scotland hears England's answer (aoe_union_notify_scotland).
+# aoe_union.11: Great Britain, after a failed Jacobite rising while the Heritable Jurisdictions stand (aoe_jacobite_rising_fails).
+
+namespace = aoe_union
+
+aoe_union.1 = { # The Wine Act (1703): Scotland trades with France in wartime
+	type = country_event
+	placement = ROOT
+
+	title = aoe_union.1.t
+	desc = aoe_union.1.d
+	flavor = aoe_union.1.f
+
+	event_image = {
+		video = "unspecific_signed_contract"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/form_great_britain.dds"
+
+	duration = 3
+
+	trigger = {
+		game_date >= 1703.1.1
+		NOT = { has_variable = aoe_union_wine_act_done }
+	}
+
+	immediate = {
+		set_variable = aoe_union_wine_act_done
+		c:ENG ?= { save_scope_as = aoe_england_scope }
+		c:SCO ?= { save_scope_as = aoe_scotland_scope }
+	}
+
+	option = { # let it stand
+		name = aoe_union.1.a
+		default_option = yes
+		custom_tooltip = aoe_scottish_stance_better_1_tt
+		hidden_effect = { aoe_scottish_stance_change = { STEPS = 1 } }
+		add_modifier = {
+			name = aoe_union_wine_act_tolerated
+			years = 5
+		}
+		hidden_effect = { aoe_union_notify_scotland = { EVENT = 1 CHOICE = 1 } }
+		ai_chance = { base = 50 }
+	}
+
+	option = { # close the border
+		name = aoe_union.1.b
+		custom_tooltip = aoe_scottish_stance_worse_1_tt
+		hidden_effect = { aoe_scottish_stance_change = { STEPS = -1 } }
+		add_modifier = {
+			name = aoe_union_wine_act_opposed
+			years = 5
+		}
+		hidden_effect = { aoe_union_notify_scotland = { EVENT = 1 CHOICE = 2 } }
+		ai_chance = { base = 50 }
+	}
+}
+
+aoe_union.2 = { # The Act of Security (1704): Scotland threatens its own succession
+	type = country_event
+	placement = ROOT
+
+	title = aoe_union.2.t
+	desc = aoe_union.2.d
+	flavor = aoe_union.2.f
+
+	event_image = {
+		video = "asia_politician_parliament_motion"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/form_great_britain.dds"
+
+	duration = 3
+
+	trigger = {
+		game_date >= 1704.1.1
+		NOT = { has_variable = aoe_union_act_of_security_done }
+	}
+
+	immediate = {
+		set_variable = aoe_union_act_of_security_done
+		c:ENG ?= { save_scope_as = aoe_england_scope }
+		c:SCO ?= { save_scope_as = aoe_scotland_scope }
+	}
+
+	option = { # royal assent
+		name = aoe_union.2.a
+		default_option = yes
+		custom_tooltip = aoe_scottish_stance_better_1_tt
+		hidden_effect = { aoe_scottish_stance_change = { STEPS = 1 } }
+		add_modifier = {
+			name = aoe_union_act_of_security_assent
+			years = 10
+		}
+		c:SCO ?= {
+			add_modifier = {
+				name = aoe_union_fencible_men
+				years = 10
+			}
+		}
+		hidden_effect = { aoe_union_notify_scotland = { EVENT = 2 CHOICE = 1 } }
+		ai_chance = { base = 50 }
+	}
+
+	option = { # refuse assent
+		name = aoe_union.2.b
+		random = {
+			chance = 50
+			custom_tooltip = aoe_scottish_stance_worse_1_tt
+			hidden_effect = { aoe_scottish_stance_change = { STEPS = -1 } }
+		}
+		hidden_effect = { aoe_union_notify_scotland = { EVENT = 2 CHOICE = 2 } }
+		ai_chance = { base = 50 }
+	}
+}
+
+aoe_union.3 = { # The Worcester Affair (1705): Captain Green's crew on trial in Edinburgh
+	type = country_event
+	placement = ROOT
+
+	title = aoe_union.3.t
+	desc = aoe_union.3.d
+	flavor = aoe_union.3.f
+
+	event_image = {
+		video = "africa_public_protest"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/form_great_britain.dds"
+
+	duration = 3
+
+	trigger = {
+		game_date >= 1705.1.1
+		NOT = { has_variable = aoe_union_worcester_done }
+	}
+
+	immediate = {
+		set_variable = aoe_union_worcester_done
+		c:ENG ?= { save_scope_as = aoe_england_scope }
+		c:SCO ?= { save_scope_as = aoe_scotland_scope }
+	}
+
+	option = { # let the hangings go ahead
+		name = aoe_union.3.a
+		default_option = yes
+		custom_tooltip = aoe_scottish_stance_better_1_tt
+		hidden_effect = { aoe_scottish_stance_change = { STEPS = 1 } }
+		add_modifier = {
+			name = aoe_union_worcester_hangings
+			years = 5
+		}
+		hidden_effect = { aoe_union_notify_scotland = { EVENT = 3 CHOICE = 1 } }
+		ai_chance = { base = 50 }
+	}
+
+	option = { # demand the crew's release
+		name = aoe_union.3.b
+		custom_tooltip = aoe_scottish_stance_worse_1_tt
+		hidden_effect = { aoe_scottish_stance_change = { STEPS = -1 } }
+		add_modifier = {
+			name = aoe_union_worcester_defiance
+			years = 5
+		}
+		hidden_effect = { aoe_union_notify_scotland = { EVENT = 3 CHOICE = 2 } }
+		ai_chance = { base = 50 }
+	}
+}
+
+aoe_union.4 = { # The Alien Act (1705): Westminster threatens Scottish trade
+	type = country_event
+	placement = ROOT
+
+	title = aoe_union.4.t
+	desc = aoe_union.4.d
+	flavor = aoe_union.4.f
+
+	event_image = {
+		video = "europenorthamerica_london_center"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/form_great_britain.dds"
+
+	duration = 3
+
+	trigger = {
+		game_date >= 1705.1.1
+		NOT = { has_variable = aoe_union_alien_act_done }
+	}
+
+	immediate = {
+		set_variable = aoe_union_alien_act_done
+		c:ENG ?= { save_scope_as = aoe_england_scope }
+		c:SCO ?= { save_scope_as = aoe_scotland_scope }
+	}
+
+	option = { # repeal: Queensberry's Purse (aoe_union.5) may come at once
+		name = aoe_union.4.a
+		default_option = yes
+		set_variable = aoe_union_alien_act_repealed
+		custom_tooltip = aoe_union.4.a_tt
+		hidden_effect = { aoe_union_notify_scotland = { EVENT = 4 CHOICE = 1 } }
+		ai_chance = { base = 75 }
+	}
+
+	option = { # enforce: works only on a Scotland already willing to talk
+		name = aoe_union.4.b
+		if = {
+			limit = {
+				custom_tooltip = {
+					text = aoe_union_stance_neutral_or_better_tt
+					aoe_scottish_stance_value >= 3
+				}
+			}
+			custom_tooltip = aoe_scottish_stance_better_1_tt
+			hidden_effect = { aoe_scottish_stance_change = { STEPS = 1 } }
+		}
+		else = {
+			custom_tooltip = aoe_scottish_stance_worse_1_tt
+			hidden_effect = { aoe_scottish_stance_change = { STEPS = -1 } }
+		}
+		hidden_effect = { aoe_union_notify_scotland = { EVENT = 4 CHOICE = 2 } }
+		ai_chance = { base = 25 }
+	}
+}
+
+aoe_union.5 = { # Queensberry's Purse (1706, at once after the Alien Act is repealed)
+	type = country_event
+	placement = ROOT
+
+	title = aoe_union.5.t
+	desc = aoe_union.5.d
+	flavor = aoe_union.5.f
+
+	event_image = {
+		video = "votp_conspiring"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/form_great_britain.dds"
+
+	duration = 3
+
+	trigger = {
+		OR = {
+			game_date >= 1706.1.1
+			has_variable = aoe_union_alien_act_repealed
+		}
+		NOT = { has_variable = aoe_union_queensberry_purse_done }
+	}
+
+	immediate = {
+		set_variable = aoe_union_queensberry_purse_done
+		c:ENG ?= { save_scope_as = aoe_england_scope }
+		c:SCO ?= { save_scope_as = aoe_scotland_scope }
+	}
+
+	option = { # pay the Scottish lords' 'arrears': 0.5% of England's GDP
+		name = aoe_union.5.a
+		default_option = yes
+		add_treasury = {
+			value = aoe_union_queensberry_purse_cost
+			multiply = -1
+		}
+		custom_tooltip = aoe_scottish_stance_better_1_tt
+		hidden_effect = { aoe_scottish_stance_change = { STEPS = 1 } }
+		c:SCO ?= {
+			add_radicals = {
+				value = small_radicals
+				culture = cu:scottish
+			}
+		}
+		hidden_effect = { aoe_union_notify_scotland = { EVENT = 5 CHOICE = 1 } }
+		ai_chance = { base = 50 }
+	}
+
+	option = { # nothing happens
+		name = aoe_union.5.b
+		hidden_effect = { aoe_union_notify_scotland = { EVENT = 5 CHOICE = 2 } }
+		ai_chance = { base = 50 }
+	}
+}
+
+aoe_union.6 = { # Riots against the treaty (1706)
+	type = country_event
+	placement = ROOT
+
+	title = aoe_union.6.t
+	desc = aoe_union.6.d
+	flavor = aoe_union.6.f
+
+	event_image = {
+		video = "unspecific_vandalized_storefront"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/form_great_britain.dds"
+
+	duration = 3
+
+	trigger = {
+		game_date >= 1706.1.1
+		NOT = { has_variable = aoe_union_riots_done }
+	}
+
+	immediate = {
+		set_variable = aoe_union_riots_done
+		c:ENG ?= { save_scope_as = aoe_england_scope }
+		c:SCO ?= { save_scope_as = aoe_scotland_scope }
+	}
+
+	option = { # no troops
+		name = aoe_union.6.a
+		default_option = yes
+		custom_tooltip = aoe_scottish_stance_better_1_tt
+		hidden_effect = { aoe_scottish_stance_change = { STEPS = 1 } }
+		c:SCO ?= {
+			add_radicals = {
+				value = medium_radicals
+			}
+		}
+		hidden_effect = { aoe_union_notify_scotland = { EVENT = 6 CHOICE = 1 } }
+		ai_chance = { base = 50 }
+	}
+
+	option = { # send dragoons
+		name = aoe_union.6.b
+		custom_tooltip = aoe_scottish_stance_worse_1_tt
+		hidden_effect = { aoe_scottish_stance_change = { STEPS = -1 } }
+		hidden_effect = { aoe_union_notify_scotland = { EVENT = 6 CHOICE = 2 } }
+		ai_chance = { base = 50 }
+	}
+}
+
+aoe_union.7 = { # Treaty article, Article XIX: the Court of Session and Scots law
+	type = country_event
+	placement = ROOT
+
+	title = aoe_union.7.t
+	desc = aoe_union.7.d
+	flavor = aoe_union.7.f
+
+	event_image = {
+		video = "unspecific_signed_contract"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/form_great_britain.dds"
+
+	duration = 3
+
+	trigger = {
+		game_date >= 1702.1.1
+		NOT = { has_variable = aoe_union_scots_law_done }
+		aoe_scottish_stance_value >= 3 # Neutral or better
+	}
+
+	immediate = {
+		set_variable = aoe_union_scots_law_done
+		c:ENG ?= { save_scope_as = aoe_england_scope }
+		c:SCO ?= { save_scope_as = aoe_scotland_scope }
+	}
+
+	option = { # write it into the treaty: takes effect when Great Britain forms
+		name = aoe_union.7.a
+		default_option = yes
+		set_variable = aoe_union_article_scots_law
+		custom_tooltip = aoe_union_article_scots_law_tt
+		custom_tooltip = aoe_scottish_stance_better_1_tt
+		hidden_effect = { aoe_scottish_stance_change = { STEPS = 1 } }
+		hidden_effect = { aoe_union_notify_scotland = { EVENT = 7 CHOICE = 1 } }
+		ai_chance = { base = 60 }
+	}
+
+	option = { # refuse
+		name = aoe_union.7.b
+		random = {
+			chance = 50
+			custom_tooltip = aoe_scottish_stance_worse_1_tt
+			hidden_effect = { aoe_scottish_stance_change = { STEPS = -1 } }
+		}
+		hidden_effect = { aoe_union_notify_scotland = { EVENT = 7 CHOICE = 2 } }
+		ai_chance = { base = 40 }
+	}
+}
+
+aoe_union.8 = { # Treaty article, Article XX: heritable offices and jurisdictions
+	type = country_event
+	placement = ROOT
+
+	title = aoe_union.8.t
+	desc = aoe_union.8.d
+	flavor = aoe_union.8.f
+
+	event_image = {
+		video = "africa_diplomats_negotiating"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/form_great_britain.dds"
+
+	duration = 3
+
+	trigger = {
+		game_date >= 1702.1.1
+		NOT = { has_variable = aoe_union_heritable_done }
+		aoe_scottish_stance_value >= 3 # Neutral or better
+	}
+
+	immediate = {
+		set_variable = aoe_union_heritable_done
+		c:ENG ?= { save_scope_as = aoe_england_scope }
+		c:SCO ?= { save_scope_as = aoe_scotland_scope }
+	}
+
+	option = { # write it into the treaty: takes effect when Great Britain forms
+		name = aoe_union.8.a
+		default_option = yes
+		set_variable = aoe_union_article_heritable
+		custom_tooltip = aoe_union_article_heritable_tt
+		custom_tooltip = aoe_scottish_stance_better_1_tt
+		hidden_effect = { aoe_scottish_stance_change = { STEPS = 1 } }
+		hidden_effect = { aoe_union_notify_scotland = { EVENT = 8 CHOICE = 1 } }
+		ai_chance = { base = 60 }
+	}
+
+	option = { # refuse
+		name = aoe_union.8.b
+		random = {
+			chance = 50
+			custom_tooltip = aoe_scottish_stance_worse_1_tt
+			hidden_effect = { aoe_scottish_stance_change = { STEPS = -1 } }
+		}
+		hidden_effect = { aoe_union_notify_scotland = { EVENT = 8 CHOICE = 2 } }
+		ai_chance = { base = 40 }
+	}
+}
+
+aoe_union.9 = { # Treaty article, Article IX: Scotland's fixed share of the land tax
+	type = country_event
+	placement = ROOT
+
+	title = aoe_union.9.t
+	desc = aoe_union.9.d
+	flavor = aoe_union.9.f
+
+	event_image = {
+		video = "asia_politician_parliament_motion"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/form_great_britain.dds"
+
+	duration = 3
+
+	trigger = {
+		game_date >= 1702.1.1
+		NOT = { has_variable = aoe_union_land_tax_done }
+		aoe_scottish_stance_value >= 3 # Neutral or better
+	}
+
+	immediate = {
+		set_variable = aoe_union_land_tax_done
+		c:ENG ?= { save_scope_as = aoe_england_scope }
+		c:SCO ?= { save_scope_as = aoe_scotland_scope }
+	}
+
+	option = { # write it into the treaty: takes effect when Great Britain forms
+		name = aoe_union.9.a
+		default_option = yes
+		set_variable = aoe_union_article_land_tax
+		custom_tooltip = aoe_union_article_land_tax_tt
+		custom_tooltip = aoe_scottish_stance_better_1_tt
+		hidden_effect = { aoe_scottish_stance_change = { STEPS = 1 } }
+		hidden_effect = { aoe_union_notify_scotland = { EVENT = 9 CHOICE = 1 } }
+		ai_chance = { base = 60 }
+	}
+
+	option = { # refuse
+		name = aoe_union.9.b
+		random = {
+			chance = 50
+			custom_tooltip = aoe_scottish_stance_worse_1_tt
+			hidden_effect = { aoe_scottish_stance_change = { STEPS = -1 } }
+		}
+		hidden_effect = { aoe_union_notify_scotland = { EVENT = 9 CHOICE = 2 } }
+		ai_chance = { base = 40 }
+	}
+}
+
+aoe_union.10 = { # Scotland: England's answer to aoe_union.1-.9 (variables set by aoe_union_notify_scotland)
+	type = country_event
+	placement = ROOT
+
+	title = aoe_union.10.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = aoe_union.10.d_1_1
+				trigger = {
+					var:aoe_union_notice_event = 1
+					var:aoe_union_notice_choice = 1
+				}
+			}
+			triggered_desc = {
+				desc = aoe_union.10.d_1_2
+				trigger = {
+					var:aoe_union_notice_event = 1
+					var:aoe_union_notice_choice = 2
+				}
+			}
+			triggered_desc = {
+				desc = aoe_union.10.d_2_1
+				trigger = {
+					var:aoe_union_notice_event = 2
+					var:aoe_union_notice_choice = 1
+				}
+			}
+			triggered_desc = {
+				desc = aoe_union.10.d_2_2
+				trigger = {
+					var:aoe_union_notice_event = 2
+					var:aoe_union_notice_choice = 2
+				}
+			}
+			triggered_desc = {
+				desc = aoe_union.10.d_3_1
+				trigger = {
+					var:aoe_union_notice_event = 3
+					var:aoe_union_notice_choice = 1
+				}
+			}
+			triggered_desc = {
+				desc = aoe_union.10.d_3_2
+				trigger = {
+					var:aoe_union_notice_event = 3
+					var:aoe_union_notice_choice = 2
+				}
+			}
+			triggered_desc = {
+				desc = aoe_union.10.d_4_1
+				trigger = {
+					var:aoe_union_notice_event = 4
+					var:aoe_union_notice_choice = 1
+				}
+			}
+			triggered_desc = {
+				desc = aoe_union.10.d_4_2
+				trigger = {
+					var:aoe_union_notice_event = 4
+					var:aoe_union_notice_choice = 2
+				}
+			}
+			triggered_desc = {
+				desc = aoe_union.10.d_5_1
+				trigger = {
+					var:aoe_union_notice_event = 5
+					var:aoe_union_notice_choice = 1
+				}
+			}
+			triggered_desc = {
+				desc = aoe_union.10.d_5_2
+				trigger = {
+					var:aoe_union_notice_event = 5
+					var:aoe_union_notice_choice = 2
+				}
+			}
+			triggered_desc = {
+				desc = aoe_union.10.d_6_1
+				trigger = {
+					var:aoe_union_notice_event = 6
+					var:aoe_union_notice_choice = 1
+				}
+			}
+			triggered_desc = {
+				desc = aoe_union.10.d_6_2
+				trigger = {
+					var:aoe_union_notice_event = 6
+					var:aoe_union_notice_choice = 2
+				}
+			}
+			triggered_desc = {
+				desc = aoe_union.10.d_7_1
+				trigger = {
+					var:aoe_union_notice_event = 7
+					var:aoe_union_notice_choice = 1
+				}
+			}
+			triggered_desc = {
+				desc = aoe_union.10.d_7_2
+				trigger = {
+					var:aoe_union_notice_event = 7
+					var:aoe_union_notice_choice = 2
+				}
+			}
+			triggered_desc = {
+				desc = aoe_union.10.d_8_1
+				trigger = {
+					var:aoe_union_notice_event = 8
+					var:aoe_union_notice_choice = 1
+				}
+			}
+			triggered_desc = {
+				desc = aoe_union.10.d_8_2
+				trigger = {
+					var:aoe_union_notice_event = 8
+					var:aoe_union_notice_choice = 2
+				}
+			}
+			triggered_desc = {
+				desc = aoe_union.10.d_9_1
+				trigger = {
+					var:aoe_union_notice_event = 9
+					var:aoe_union_notice_choice = 1
+				}
+			}
+			triggered_desc = {
+				desc = aoe_union.10.d_9_2
+				trigger = {
+					var:aoe_union_notice_event = 9
+					var:aoe_union_notice_choice = 2
+				}
+			}
+			triggered_desc = {
+				desc = aoe_union.10.d_13_1
+				trigger = {
+					var:aoe_union_notice_event = 13
+					var:aoe_union_notice_choice = 1
+				}
+			}
+			triggered_desc = {
+				desc = aoe_union.10.d_13_2
+				trigger = {
+					var:aoe_union_notice_event = 13
+					var:aoe_union_notice_choice = 2
+				}
+			}
+			triggered_desc = {
+				desc = aoe_union.10.d_14_1
+				trigger = {
+					var:aoe_union_notice_event = 14
+					var:aoe_union_notice_choice = 1
+				}
+			}
+			triggered_desc = {
+				desc = aoe_union.10.d_14_2
+				trigger = {
+					var:aoe_union_notice_event = 14
+					var:aoe_union_notice_choice = 2
+				}
+			}
+			triggered_desc = {
+				desc = aoe_union.10.d_15_1
+				trigger = {
+					var:aoe_union_notice_event = 15
+					var:aoe_union_notice_choice = 1
+				}
+			}
+			triggered_desc = {
+				desc = aoe_union.10.d_15_2
+				trigger = {
+					var:aoe_union_notice_event = 15
+					var:aoe_union_notice_choice = 2
+				}
+			}
+			triggered_desc = {
+				desc = aoe_union.10.d_16_1
+				trigger = {
+					var:aoe_union_notice_event = 16
+					var:aoe_union_notice_choice = 1
+				}
+			}
+			triggered_desc = {
+				desc = aoe_union.10.d_16_2
+				trigger = {
+					var:aoe_union_notice_event = 16
+					var:aoe_union_notice_choice = 2
+				}
+			}
+			triggered_desc = {
+				desc = aoe_union.10.d_17_1
+				trigger = {
+					var:aoe_union_notice_event = 17
+					var:aoe_union_notice_choice = 1
+				}
+			}
+			triggered_desc = {
+				desc = aoe_union.10.d_17_2
+				trigger = {
+					var:aoe_union_notice_event = 17
+					var:aoe_union_notice_choice = 2
+				}
+			}
+			triggered_desc = {
+				desc = aoe_union.10.d_18_1
+				trigger = {
+					var:aoe_union_notice_event = 18
+					var:aoe_union_notice_choice = 1
+				}
+			}
+			triggered_desc = {
+				desc = aoe_union.10.d_18_2
+				trigger = {
+					var:aoe_union_notice_event = 18
+					var:aoe_union_notice_choice = 2
+				}
+			}
+			desc = aoe_union.10.d
+		}
+	}
+
+	event_image = {
+		video = "unspecific_signed_contract"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/form_great_britain.dds"
+
+	duration = 3
+
+	immediate = {
+		c:ENG ?= { save_scope_as = aoe_england_scope }
+		c:SCO ?= { save_scope_as = aoe_scotland_scope }
+	}
+
+	option = {
+		name = aoe_union.10.a
+		default_option = yes
+	}
+}
+
+aoe_union.11 = { # Great Britain after a failed Jacobite rising (aoe_jacobite_rising_fails), while aoe_union_heritable_jurisdictions stands
+	type = country_event
+	placement = ROOT
+
+	title = aoe_union.11.t
+	desc = aoe_union.11.d
+	flavor = aoe_union.11.f
+
+	event_image = {
+		video = "asia_politician_parliament_motion"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/form_great_britain.dds"
+
+	duration = 3
+
+	trigger = {
+		has_modifier = aoe_union_heritable_jurisdictions
+	}
+
+	option = { # abolish and buy out the lords
+		name = aoe_union.11.a
+		default_option = yes
+		remove_modifier = aoe_union_heritable_jurisdictions
+		add_modifier = {
+			name = aoe_union_jurisdictions_bought_out
+			years = 5
+		}
+		ai_chance = { base = 75 }
+	}
+
+	option = { # keep them: asked again after the next failed rising
+		name = aoe_union.11.b
+		ai_chance = { base = 25 }
+	}
+}
+
+aoe_union.12 = { # England and Scotland: the Sovereignists fill the Union Negotiations bar (je_aoe_acts_of_union failure outcome)
+	type = country_event
+	placement = ROOT
+
+	title = aoe_union.12.t
+	desc = aoe_union.12.d
+	flavor = aoe_union.12.f
+
+	event_image = {
+		video = "unspecific_politicians_arguing"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/form_great_britain.dds"
+
+	duration = 3
+
+	immediate = {
+		c:ENG ?= { save_scope_as = aoe_england_scope }
+		c:SCO ?= { save_scope_as = aoe_scotland_scope }
+	}
+
+	option = {
+		name = aoe_union.12.a
+		default_option = yes
+	}
+}
+
+aoe_union.13 = { # The Darien Address (1700): the Estates demand to sit over Darien
+	type = country_event
+	placement = ROOT
+
+	title = aoe_union.13.t
+	desc = aoe_union.13.d
+	flavor = aoe_union.13.f
+
+	event_image = {
+		video = "unspecific_politicians_arguing"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/form_great_britain.dds"
+
+	duration = 3
+
+	trigger = {
+		game_date >= 1700.1.1
+		NOT = { has_variable = aoe_union_darien_address_done }
+	}
+
+	immediate = {
+		set_variable = aoe_union_darien_address_done
+		c:ENG ?= { save_scope_as = aoe_england_scope }
+		c:SCO ?= { save_scope_as = aoe_scotland_scope }
+	}
+
+	option = { # let the Estates sit
+		name = aoe_union.13.a
+		default_option = yes
+		custom_tooltip = aoe_union_sovereignists_gain_tt
+		hidden_effect = {
+			je:je_aoe_acts_of_union ?= {
+				add_progress = { value = 10 name = je_aoe_acts_of_union_progress_bar } # the bar counts the Sovereignists
+			}
+		}
+		add_modifier = {
+			name = aoe_union_darien_address
+			years = 5
+		}
+		hidden_effect = { aoe_union_notify_scotland = { EVENT = 13 CHOICE = 1 } }
+		ai_chance = { base = 40 }
+	}
+
+	option = { # prorogue the Parliament
+		name = aoe_union.13.b
+		custom_tooltip = aoe_union_sovereignists_gain_large_tt
+		hidden_effect = {
+			je:je_aoe_acts_of_union ?= {
+				add_progress = { value = 20 name = je_aoe_acts_of_union_progress_bar } # the bar counts the Sovereignists
+			}
+		}
+		custom_tooltip = aoe_scottish_stance_worse_1_tt
+		hidden_effect = { aoe_scottish_stance_change = { STEPS = -1 } }
+		hidden_effect = { aoe_union_notify_scotland = { EVENT = 13 CHOICE = 2 } }
+		ai_chance = { base = 60 }
+	}
+}
+
+aoe_union.14 = { # The Cockpit Talks (1702-1703): the first union commission at Whitehall breaks down
+	type = country_event
+	placement = ROOT
+
+	title = aoe_union.14.t
+	desc = aoe_union.14.d
+	flavor = aoe_union.14.f
+
+	event_image = {
+		video = "europenorthamerica_london_center"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/form_great_britain.dds"
+
+	duration = 3
+
+	trigger = {
+		game_date >= 1703.1.1
+		NOT = { has_variable = aoe_union_cockpit_done }
+	}
+
+	immediate = {
+		set_variable = aoe_union_cockpit_done
+		c:ENG ?= { save_scope_as = aoe_england_scope }
+		c:SCO ?= { save_scope_as = aoe_scotland_scope }
+	}
+
+	option = { # offer the plantation trade
+		name = aoe_union.14.a
+		default_option = yes
+		custom_tooltip = aoe_union_sovereignists_gain_tt
+		hidden_effect = {
+			je:je_aoe_acts_of_union ?= {
+				add_progress = { value = 10 name = je_aoe_acts_of_union_progress_bar } # the bar counts the Sovereignists
+			}
+		}
+		add_modifier = {
+			name = aoe_union_cockpit_free_trade
+			years = 5
+		}
+		hidden_effect = { aoe_union_notify_scotland = { EVENT = 14 CHOICE = 1 } }
+		ai_chance = { base = 40 }
+	}
+
+	option = { # let the talks lapse
+		name = aoe_union.14.b
+		custom_tooltip = aoe_scottish_stance_worse_1_tt
+		hidden_effect = { aoe_scottish_stance_change = { STEPS = -1 } }
+		hidden_effect = { aoe_union_notify_scotland = { EVENT = 14 CHOICE = 2 } }
+		ai_chance = { base = 60 }
+	}
+}
+
+aoe_union.15 = { # The Scotch Plot (1703-1704): the House of Lords inquires into Simon Fraser's Jacobite intrigue
+	type = country_event
+	placement = ROOT
+
+	title = aoe_union.15.t
+	desc = aoe_union.15.d
+	flavor = aoe_union.15.f
+
+	event_image = {
+		video = "votp_conspiring"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/form_great_britain.dds"
+
+	duration = 3
+
+	trigger = {
+		game_date >= 1704.1.1
+		NOT = { has_variable = aoe_union_scotch_plot_done }
+	}
+
+	immediate = {
+		set_variable = aoe_union_scotch_plot_done
+		c:ENG ?= { save_scope_as = aoe_england_scope }
+		c:SCO ?= { save_scope_as = aoe_scotland_scope }
+	}
+
+	option = { # press the inquiry
+		name = aoe_union.15.a
+		default_option = yes
+		custom_tooltip = aoe_scottish_stance_worse_1_tt
+		hidden_effect = { aoe_scottish_stance_change = { STEPS = -1 } }
+		custom_tooltip = aoe_union_jacobite_chest_down_tt
+		hidden_effect = {
+			je:je_aoe_king_over_the_water ?= {
+				add_progress = { value = -10 name = je_aoe_jacobite_war_chest_bar }
+			}
+		}
+		hidden_effect = { aoe_union_notify_scotland = { EVENT = 15 CHOICE = 1 } }
+		ai_chance = { base = 60 }
+	}
+
+	option = { # let the matter drop
+		name = aoe_union.15.b
+		custom_tooltip = aoe_union_sovereignists_gain_tt
+		hidden_effect = {
+			je:je_aoe_acts_of_union ?= {
+				add_progress = { value = 10 name = je_aoe_acts_of_union_progress_bar } # the bar counts the Sovereignists
+			}
+		}
+		custom_tooltip = aoe_union_jacobite_chest_up_tt
+		hidden_effect = {
+			je:je_aoe_king_over_the_water ?= {
+				add_progress = { value = 10 name = je_aoe_jacobite_war_chest_bar }
+			}
+		}
+		hidden_effect = { aoe_union_notify_scotland = { EVENT = 15 CHOICE = 2 } }
+		ai_chance = { base = 40 }
+	}
+}
+
+aoe_union.16 = { # Hamilton's Motion (1 September 1705): the Queen is to name the union commissioners
+	type = country_event
+	placement = ROOT
+
+	title = aoe_union.16.t
+	desc = aoe_union.16.d
+	flavor = aoe_union.16.f
+
+	event_image = {
+		video = "asia_politician_parliament_motion"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/form_great_britain.dds"
+
+	duration = 3
+
+	trigger = {
+		game_date >= 1705.6.1
+		NOT = { has_variable = aoe_union_hamilton_done }
+	}
+
+	immediate = {
+		set_variable = aoe_union_hamilton_done
+		c:ENG ?= { save_scope_as = aoe_england_scope }
+		c:SCO ?= { save_scope_as = aoe_scotland_scope }
+	}
+
+	option = { # reward the Duke
+		name = aoe_union.16.a
+		default_option = yes
+		custom_tooltip = aoe_union_unionists_gain_tt
+		hidden_effect = {
+			je:je_aoe_acts_of_union ?= {
+				add_progress = { value = -20 name = je_aoe_acts_of_union_progress_bar } # the bar counts the Sovereignists
+			}
+		}
+		custom_tooltip = aoe_scottish_stance_worse_2_tt
+		hidden_effect = { aoe_scottish_stance_change = { STEPS = -2 } }
+		hidden_effect = { aoe_union_notify_scotland = { EVENT = 16 CHOICE = 1 } }
+		ai_chance = { base = 60 }
+	}
+
+	option = { # leave the choice to Edinburgh
+		name = aoe_union.16.b
+		custom_tooltip = aoe_union_sovereignists_gain_tt
+		hidden_effect = {
+			je:je_aoe_acts_of_union ?= {
+				add_progress = { value = 10 name = je_aoe_acts_of_union_progress_bar } # the bar counts the Sovereignists
+			}
+		}
+		hidden_effect = { aoe_union_notify_scotland = { EVENT = 16 CHOICE = 2 } }
+		ai_chance = { base = 40 }
+	}
+}
+
+aoe_union.17 = { # The Cameronian Rising (late 1706): armed Presbyterians and Jacobites plan to march on Edinburgh
+	type = country_event
+	placement = ROOT
+
+	title = aoe_union.17.t
+	desc = aoe_union.17.d
+	flavor = aoe_union.17.f
+
+	event_image = {
+		video = "europenorthamerica_political_extremism"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/form_great_britain.dds"
+
+	duration = 3
+
+	trigger = {
+		game_date >= 1706.1.1
+		aoe_scottish_stance_value <= 2 # Wary or Hostile
+		NOT = { has_variable = aoe_union_cameronians_done }
+	}
+
+	immediate = {
+		set_variable = aoe_union_cameronians_done
+		c:ENG ?= { save_scope_as = aoe_england_scope }
+		c:SCO ?= { save_scope_as = aoe_scotland_scope }
+	}
+
+	option = { # send troops to the Border
+		name = aoe_union.17.a
+		default_option = yes
+		custom_tooltip = aoe_scottish_stance_worse_1_tt
+		hidden_effect = { aoe_scottish_stance_change = { STEPS = -1 } }
+		add_modifier = {
+			name = aoe_union_border_troops
+			years = 1
+		}
+		hidden_effect = { aoe_union_notify_scotland = { EVENT = 17 CHOICE = 1 } }
+		ai_chance = { base = 60 }
+	}
+
+	option = { # trust the Duke to call it off
+		name = aoe_union.17.b
+		random_list = {
+			50 = {
+				custom_tooltip = aoe_union.17.b_quiet_tt
+			}
+			50 = {
+				custom_tooltip = aoe_union_sovereignists_gain_large_tt
+				hidden_effect = {
+					je:je_aoe_acts_of_union ?= {
+						add_progress = { value = 20 name = je_aoe_acts_of_union_progress_bar } # the bar counts the Sovereignists
+					}
+				}
+				c:SCO ?= {
+					add_radicals = {
+						value = large_radicals
+					}
+				}
+				custom_tooltip = aoe_union_jacobite_chest_up_tt
+				hidden_effect = {
+					je:je_aoe_king_over_the_water ?= {
+						add_progress = { value = 10 name = je_aoe_jacobite_war_chest_bar }
+					}
+				}
+			}
+		}
+		hidden_effect = { aoe_union_notify_scotland = { EVENT = 17 CHOICE = 2 } }
+		ai_chance = { base = 40 }
+	}
+}
+
+aoe_union.18 = { # Treaty article, Article IV: free trade and navigation, the plantations opened to the Scots
+	type = country_event
+	placement = ROOT
+
+	title = aoe_union.18.t
+	desc = aoe_union.18.d
+	flavor = aoe_union.18.f
+
+	event_image = {
+		video = "europenorthamerica_london_center"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/form_great_britain.dds"
+
+	duration = 3
+
+	trigger = {
+		game_date >= 1702.1.1
+		NOT = { has_variable = aoe_union_free_trade_done }
+		aoe_scottish_stance_value >= 3 # Neutral or better
+	}
+
+	immediate = {
+		set_variable = aoe_union_free_trade_done
+		c:ENG ?= { save_scope_as = aoe_england_scope }
+		c:SCO ?= { save_scope_as = aoe_scotland_scope }
+	}
+
+	option = { # write it into the treaty: takes effect when Great Britain forms
+		name = aoe_union.18.a
+		default_option = yes
+		set_variable = aoe_union_article_free_trade
+		custom_tooltip = aoe_union_article_free_trade_tt
+		custom_tooltip = aoe_scottish_stance_better_1_tt
+		hidden_effect = { aoe_scottish_stance_change = { STEPS = 1 } }
+		add_modifier = {
+			name = aoe_union_merchants_protest
+			years = 5
+		}
+		hidden_effect = { aoe_union_notify_scotland = { EVENT = 18 CHOICE = 1 } }
+		ai_chance = { base = 60 }
+	}
+
+	option = { # keep the Navigation Acts
+		name = aoe_union.18.b
+		custom_tooltip = aoe_scottish_stance_worse_1_tt
+		hidden_effect = { aoe_scottish_stance_change = { STEPS = -1 } }
+		hidden_effect = { aoe_union_notify_scotland = { EVENT = 18 CHOICE = 2 } }
+		ai_chance = { base = 40 }
+	}
+}

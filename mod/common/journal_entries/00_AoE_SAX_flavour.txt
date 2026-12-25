@@ -1,0 +1,73 @@
+﻿# Age of Enlightenment: Saxon flavour
+#   je_aoe_firm_saxon_hand: international JE for Saxony and the Commonwealth (personal union)
+
+je_aoe_firm_saxon_hand = { # international: Saxony and the Commonwealth are both involved
+	icon = "gfx/interface/icons/event_icons/firm_saxon_hand.dds"
+
+	group = je_group_global_international_situations # vanilla context-none group
+
+	activation_description = {
+		always = yes
+	}
+
+	possible = { # global JE: no country scope here, so check the tags directly
+		exists = c:SAX
+		exists = c:PLC
+	}
+
+	is_shown_when_inactive = {
+		c:PLC ?= {
+			is_subject_of = c:SAX
+			is_subject_type = subject_type_personal_union
+		}
+	}
+
+	should_be_involved = {
+		OR = {
+			c:SAX ?= this
+			c:PLC ?= this
+		}
+	}
+
+	should_show_when_not_involved = { # only Saxony and the Commonwealth see it
+		OR = {
+			c:SAX ?= this
+			c:PLC ?= this
+		}
+	}
+
+	outcome = { # never succeeds for now
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_aoe_firm_saxon_hand_completed_desc
+		trigger = {
+			always = no
+		}
+		effect = {
+		}
+	}
+
+	outcome = { # fails once the personal union is gone
+		header = je_standard_failure_header
+		effect_header = je_standard_on_failure_header
+		color = "blue_negative"
+		conclusion_desc = je_aoe_firm_saxon_hand_failed_desc
+		trigger = {
+			custom_tooltip = {
+				text = je_aoe_firm_saxon_hand_union_broken_tt
+				NOT = {
+					c:PLC ?= {
+						is_subject_of = c:SAX
+						is_subject_type = subject_type_personal_union
+					}
+				}
+			}
+		}
+		effect = {
+		}
+	}
+
+	weight = 100
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}

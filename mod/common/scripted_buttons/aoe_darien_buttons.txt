@@ -1,0 +1,350 @@
+﻿# Buttons for je_aoe_darien_scheme (common/journal_entries/00_AoE_SCO_flavour.txt)
+
+# --- Scotland ---
+
+je_aoe_darien_send_relief_button = {
+	name = "je_aoe_darien_send_relief_button"
+	desc = "je_aoe_darien_send_relief_button_desc"
+
+	visible = {
+		c:SCO ?= this
+		NOT = { has_global_variable = aoe_darien_relief }
+	}
+
+	possible = {
+		always = yes
+	}
+
+	effect = {
+		custom_tooltip = je_aoe_darien_send_relief_tt
+		hidden_effect = {
+			set_global_variable = aoe_darien_relief
+			aoe_darien_refresh_modifiers = yes
+		}
+	}
+
+	ai_chance = { # always during a siege, often while the colony struggles, never in debt
+		value = 0
+		if = {
+			limit = { has_global_variable = aoe_darien_siege_timer }
+			add = 100
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = aoe_darien_siege_timer }
+				global_var:aoe_darien_colony_value < 40
+			}
+			add = 50
+		}
+		if = {
+			limit = { scaled_debt > 0 }
+			multiply = 0
+		}
+	}
+}
+
+je_aoe_darien_stop_relief_button = {
+	name = "je_aoe_darien_stop_relief_button"
+	desc = "je_aoe_darien_stop_relief_button_desc"
+
+	visible = {
+		c:SCO ?= this
+		has_global_variable = aoe_darien_relief
+	}
+
+	possible = {
+		always = yes
+	}
+
+	effect = {
+		custom_tooltip = je_aoe_darien_stop_relief_tt
+		hidden_effect = {
+			remove_global_variable = aoe_darien_relief
+			aoe_darien_refresh_modifiers = yes
+		}
+	}
+
+	ai_chance = { # stop when it can't be afforded, or when the colony no longer needs it
+		value = 0
+		if = {
+			limit = {
+				OR = {
+					scaled_debt > 0
+					bureaucracy < 0
+				}
+			}
+			add = 50
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = aoe_darien_siege_timer }
+				global_var:aoe_darien_colony_value >= 60
+			}
+			add = 50
+		}
+	}
+}
+
+je_aoe_darien_abandon_button = {
+	name = "je_aoe_darien_abandon_button"
+	desc = "je_aoe_darien_abandon_button_desc"
+
+	visible = {
+		c:SCO ?= this
+	}
+
+	possible = { # only once the colony is failing
+		custom_tooltip = {
+			text = je_aoe_darien_abandon_low_tt
+			scope:journal_entry ?= {
+				"scripted_bar_progress(je_aoe_darien_colony_bar)" <= 15
+			}
+		}
+	}
+
+	effect = {
+		custom_tooltip = je_aoe_darien_abandon_tt
+		hidden_effect = { set_global_variable = aoe_darien_abandoned }
+	}
+
+	ai_chance = { # rarely, only when besieged, failing and in debt
+		value = 0
+		if = {
+			limit = {
+				has_global_variable = aoe_darien_siege_timer
+				global_var:aoe_darien_colony_value <= 15
+				scaled_debt > 0
+			}
+			add = 5
+		}
+	}
+}
+
+# --- Spain: always shown. Blockade/Siege start a siege (3 months after the last one ended) or switch
+# the level of a running one; Lift ends it; Assault is a one-off blow during a siege (6-month cooldown).
+
+je_aoe_darien_blockade_button = {
+	name = "je_aoe_darien_blockade_button"
+	desc = "je_aoe_darien_blockade_button_desc"
+
+	visible = {
+		c:SPA ?= this
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = je_aoe_darien_can_siege_tt
+			OR = {
+				has_global_variable = aoe_darien_siege_timer
+				NOR = {
+					has_global_variable = aoe_darien_siege_running
+					has_global_variable = aoe_darien_siege_cooldown
+				}
+			}
+		}
+		NOT = { # the blockade is not already on
+			has_global_variable = aoe_darien_siege_timer
+			OR = {
+				global_var:aoe_darien_siege_level = 1
+				global_var:aoe_darien_siege_level = 3
+			}
+		}
+	}
+
+	selected = {
+		has_global_variable = aoe_darien_siege_timer
+		OR = {
+			global_var:aoe_darien_siege_level = 1
+			global_var:aoe_darien_siege_level = 3
+		}
+	}
+
+	effect = {
+		custom_tooltip = je_aoe_darien_blockade_tt
+		hidden_effect = {
+			if = { # added to a running siege: both at once
+				limit = { has_global_variable = aoe_darien_siege_timer }
+				set_global_variable = { name = aoe_darien_siege_level value = 3 }
+			}
+			else = {
+				aoe_darien_start_siege = yes
+				set_global_variable = { name = aoe_darien_siege_level value = 1 }
+			}
+			aoe_darien_refresh_modifiers = yes
+		}
+	}
+
+	ai_chance = { # the cheaper option: a new siege while in debt (25%+); added to a running siege at peace with debt under 10%
+		value = 0
+		if = {
+			limit = {
+				NOT = { has_global_variable = aoe_darien_siege_running }
+				global_var:aoe_darien_colony_value < 80
+				scaled_debt >= 0.25
+			}
+			add = 25
+		}
+		if = {
+			limit = {
+				has_global_variable = aoe_darien_siege_timer
+				global_var:aoe_darien_siege_level = 2
+				is_at_war = no
+				scaled_debt < 0.1
+			}
+			add = 25
+		}
+	}
+}
+
+je_aoe_darien_siege_button = {
+	name = "je_aoe_darien_siege_button"
+	desc = "je_aoe_darien_siege_button_desc"
+
+	visible = {
+		c:SPA ?= this
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = je_aoe_darien_can_siege_tt
+			OR = {
+				has_global_variable = aoe_darien_siege_timer
+				NOR = {
+					has_global_variable = aoe_darien_siege_running
+					has_global_variable = aoe_darien_siege_cooldown
+				}
+			}
+		}
+		NOT = { # the siege is not already on
+			has_global_variable = aoe_darien_siege_timer
+			OR = {
+				global_var:aoe_darien_siege_level = 2
+				global_var:aoe_darien_siege_level = 3
+			}
+		}
+	}
+
+	selected = {
+		has_global_variable = aoe_darien_siege_timer
+		OR = {
+			global_var:aoe_darien_siege_level = 2
+			global_var:aoe_darien_siege_level = 3
+		}
+	}
+
+	effect = {
+		custom_tooltip = je_aoe_darien_siege_tt
+		hidden_effect = {
+			if = { # added to a running blockade: both at once
+				limit = { has_global_variable = aoe_darien_siege_timer }
+				set_global_variable = { name = aoe_darien_siege_level value = 3 }
+			}
+			else = {
+				aoe_darien_start_siege = yes
+				set_global_variable = { name = aoe_darien_siege_level value = 2 }
+			}
+			aoe_darien_refresh_modifiers = yes
+		}
+	}
+
+	ai_chance = { # a new siege, at war too, with debt under 25% while the colony is not yet prospering; add a siege to a running blockade at peace with debt under 10%
+		value = 0
+		if = {
+			limit = {
+				NOT = { has_global_variable = aoe_darien_siege_running }
+				scaled_debt < 0.25
+				global_var:aoe_darien_colony_value < 80
+			}
+			add = 50
+		}
+		if = {
+			limit = {
+				has_global_variable = aoe_darien_siege_timer
+				global_var:aoe_darien_siege_level = 1
+				is_at_war = no
+				scaled_debt < 0.1
+			}
+			add = 50
+		}
+	}
+}
+
+je_aoe_darien_assault_button = {
+	name = "je_aoe_darien_assault_button"
+	desc = "je_aoe_darien_assault_button_desc"
+
+	visible = {
+		c:SPA ?= this
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = je_aoe_darien_assault_needs_siege_tt
+			has_global_variable = aoe_darien_siege_timer
+		}
+	}
+
+	cooldown = { days = 180 }
+
+	effect = {
+		custom_tooltip = je_aoe_darien_assault_tt
+		hidden_effect = {
+			scope:journal_entry ?= {
+				add_progress = { value = -15 name = je_aoe_darien_colony_bar }
+				set_global_variable = {
+					name = aoe_darien_colony_value
+					value = "scripted_bar_progress(je_aoe_darien_colony_bar)"
+				}
+			}
+			add_modifier = {
+				name = aoe_darien_siege_assault
+				months = 6
+				multiplier = aoe_darien_siege_mult
+			}
+		}
+	}
+
+	ai_chance = { # from below 50, more likely below 30
+		value = 0
+		if = {
+			limit = { global_var:aoe_darien_colony_value < 50 }
+			add = 25
+		}
+		if = {
+			limit = { global_var:aoe_darien_colony_value < 30 }
+			add = 25
+		}
+	}
+}
+
+je_aoe_darien_lift_siege_button = {
+	name = "je_aoe_darien_lift_siege_button"
+	desc = "je_aoe_darien_lift_siege_button_desc"
+
+	visible = {
+		c:SPA ?= this
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = je_aoe_darien_assault_needs_siege_tt
+			has_global_variable = aoe_darien_siege_timer
+		}
+	}
+
+	effect = {
+		custom_tooltip = je_aoe_darien_lift_siege_tt
+		hidden_effect = {
+			remove_global_variable = aoe_darien_siege_timer
+			aoe_darien_refresh_modifiers = yes
+		}
+	}
+
+	ai_chance = { # only when deep in debt (50%+)
+		value = 0
+		if = {
+			limit = { scaled_debt >= 0.5 }
+			add = 50
+		}
+	}
+}

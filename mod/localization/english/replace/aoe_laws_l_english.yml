@@ -1,0 +1,16 @@
+﻿l_english:
+ # Texts that also exist in vanilla; they sit in this folder so that they replace vanilla cleanly
+ law_presidential_republic: "Republic" 
+ law_hereditary_bureaucrats: "Hereditary Governors"
+ law_appointed_bureaucrats: "Appointed Governors"
+ law_elected_bureaucrats: "Elected Governors"
+ law_no_social_security: "Church Alms"
+ law_no_social_security_desc: "Monasteries, parishes and pious lords feed the poor at the church door. The crown only lends its officials."
+ law_poor_laws: "Parish Relief"
+ law_poor_laws_desc: "Each parish levies a poor rate and relieves its own paupers."
+ law_wage_subsidies: "Workhouses"
+ law_wage_subsidies_desc: "Beggars and vagrants are taken off the streets into houses of correction, where relief is earned by work."
+ law_old_age_pension: "State Relief"
+ law_old_age_pension_desc: "The crown takes on the duty to feed the poor, paying doles tied to the price of bread."
+ lawgroup_taxation: "Taxation"
+ lawgroup_taxation_desc: "Which estates of the realm are liable to pay taxes, and so which taxes the state may levy."

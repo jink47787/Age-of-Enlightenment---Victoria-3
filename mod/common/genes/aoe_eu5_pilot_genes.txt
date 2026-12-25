@@ -229,6 +229,18 @@ special_genes = {
 				boy = male
 				girl = female
 			}
+
+			aoe_eu5_ditto_suit_stuart = {
+				index = 11
+				male = {
+					1 = aoe_male_clothes_ditto_suit_stuart
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
 		}
 
 		# EU5 royal mantles (Frederick test)
@@ -423,6 +435,18 @@ special_genes = {
 				index = 9
 				male = {
 					1 = aoe_male_coat_skirt_monarch_7
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_coat_skirt_stuart = {
+				index = 10
+				male = {
+					1 = aoe_male_coat_skirt_stuart
 				}
 				female = {
 					1 = empty

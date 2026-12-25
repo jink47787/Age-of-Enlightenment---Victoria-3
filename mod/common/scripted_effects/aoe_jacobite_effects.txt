@@ -1,0 +1,836 @@
+﻿# Scripted effects for je_aoe_king_over_the_water (common/journal_entries/00_AoE_JAC_flavour.txt).
+# State, all in global variables:
+#   aoe_jacobite_active          the entry is running
+#   aoe_jacobite_over            it has ended and never comes back
+#   aoe_jacobite_line            who holds the claim: 1 James II, 2 James Francis Edward, 3 Charles Edward, 4 Henry Benedict, 5 a later heir born on the throne
+#   aoe_jacobite_pretender       the pretender (character); copied to every country as variable aoe_jacobite_pretender for the portrait
+#   aoe_jacobite_line_extinct    the last pretender died without an heir
+#   aoe_jacobite_forgotten       the entry ended because the Obscurity bar was full
+#   aoe_jacobite_chest_value     monthly copy of the war chest bar
+#   aoe_jacobite_scottish_war    Scotland is fighting for the Stuarts; aoe_jacobite_scotland_won once it has won
+#   aoe_jacobite_rebels          the Jacobite side of an English or British revolution (country)
+#   aoe_jacobite_rising_lock     10 years without a new rising after a failed one
+#   aoe_jacobite_send_lock       5 years without the supporters sending the pretender after England or Great Britain expelled him
+# Pretenders and their heirs carry the character variable aoe_jacobite_claimant.
+
+# --- the pretender ---
+
+# Country scope. Creates the character of the current line number; $DO$ = effect run on him. Does nothing before his birth.
+aoe_jacobite_create_by_line = {
+	if = {
+		limit = { global_var:aoe_jacobite_line = 1 }
+		create_character = {
+			template = aoe_jacobite_pretender_1_template
+			on_created = { $DO$ = yes }
+		}
+	}
+	else_if = {
+		limit = { global_var:aoe_jacobite_line = 2 }
+		create_character = {
+			template = aoe_jacobite_pretender_2_template
+			on_created = { $DO$ = yes }
+		}
+	}
+	else_if = {
+		limit = {
+			global_var:aoe_jacobite_line = 3
+			game_date >= 1720.12.31
+		}
+		create_character = {
+			template = aoe_jacobite_pretender_3_template
+			on_created = { $DO$ = yes }
+		}
+	}
+	else_if = {
+		limit = {
+			global_var:aoe_jacobite_line = 4
+			game_date >= 1725.3.6
+		}
+		create_character = {
+			template = aoe_jacobite_pretender_4_template
+			on_created = { $DO$ = yes }
+		}
+	}
+}
+
+# Character scope. He now holds the claim.
+aoe_jacobite_becomes_pretender = {
+	set_variable = aoe_jacobite_claimant
+	set_ideology = ideology:ideology_aoe_jacobite
+	set_variable = exile_pool_culling_immunity
+	set_global_variable = {
+		name = aoe_jacobite_pretender
+		value = this
+	}
+	if = { # James II lives until his historical death on 1701.9.16, the Old Pretender until 1725, so that his sons can be born
+		limit = {
+			OR = {
+				AND = {
+					global_var:aoe_jacobite_line = 1
+					game_date < 1701.9.16
+				}
+				AND = {
+					global_var:aoe_jacobite_line = 2
+					game_date < 1725.1.1
+				}
+			}
+		}
+		set_character_immortal = yes
+	}
+	every_country = { # for the portrait and the names in the entry
+		set_variable = {
+			name = aoe_jacobite_pretender
+			value = global_var:aoe_jacobite_pretender
+		}
+	}
+}
+
+# Character scope, used with aoe_jacobite_create_by_line: he starts at the Stuart Court
+aoe_jacobite_set_up_in_exile = {
+	aoe_jacobite_becomes_pretender = yes
+	aoe_jacobite_send_to_court = yes
+}
+
+# Character scope, used with aoe_jacobite_create_by_line: he inherits the throne of the country he is created in
+aoe_jacobite_set_up_as_successor = {
+	aoe_jacobite_becomes_pretender = yes
+	replace_character_roles = { add = { heir } remove_all = yes }
+	save_scope_as = aoe_jacobite_successor
+	owner ?= { set_heir = scope:aoe_jacobite_successor }
+}
+
+# Country scope: a realm with a Jacobite king. Gives him an heir at once: the next in the Stuart line if he is born, otherwise a new Stuart.
+aoe_jacobite_create_heir = {
+	if = {
+		limit = {
+			OR = {
+				NOT = { exists = heir }
+				heir ?= {
+					NOT = { has_variable = aoe_jacobite_claimant }
+				}
+			}
+		}
+		heir ?= { # the old dynasty's heir (as vanilla's on_new_ruler_brazil_succession_rights_effect)
+			kill_character = { hidden = yes }
+		}
+		if = {
+			limit = {
+				OR = {
+					global_var:aoe_jacobite_line = 1
+					AND = {
+						global_var:aoe_jacobite_line = 2
+						game_date >= 1720.12.31
+					}
+					AND = {
+						global_var:aoe_jacobite_line = 3
+						game_date >= 1725.3.6
+					}
+				}
+			}
+			change_global_variable = {
+				name = aoe_jacobite_line
+				add = 1
+			}
+			aoe_jacobite_create_by_line = { DO = aoe_jacobite_set_up_as_heir }
+		}
+		else_if = {
+			limit = {
+				game_date >= 1701.6.1
+				game_date < 1708.1.1
+			}
+			aoe_jacobite_create_young_heir = { BIRTH = 1701.6.1 }
+		}
+		else_if = {
+			limit = {
+				game_date >= 1708.1.1
+				game_date < 1715.1.1
+			}
+			aoe_jacobite_create_young_heir = { BIRTH = 1708.1.1 }
+		}
+		else_if = {
+			limit = {
+				game_date >= 1715.1.1
+				game_date < 1745.1.1
+			}
+			aoe_jacobite_create_young_heir = { BIRTH = 1715.1.1 }
+		}
+		else_if = {
+			limit = {
+				game_date >= 1745.1.1
+				game_date < 1755.1.1
+			}
+			aoe_jacobite_create_young_heir = { BIRTH = 1745.1.1 }
+		}
+		else_if = {
+			limit = {
+				game_date >= 1755.1.1
+				game_date < 1765.1.1
+			}
+			aoe_jacobite_create_young_heir = { BIRTH = 1755.1.1 }
+		}
+		else_if = {
+			limit = {
+				game_date >= 1765.1.1
+				game_date < 1775.1.1
+			}
+			aoe_jacobite_create_young_heir = { BIRTH = 1765.1.1 }
+		}
+		else_if = {
+			limit = {
+				game_date >= 1775.1.1
+				game_date < 1785.1.1
+			}
+			aoe_jacobite_create_young_heir = { BIRTH = 1775.1.1 }
+		}
+		else_if = {
+			limit = {
+				game_date >= 1785.1.1
+				game_date < 1795.1.1
+			}
+			aoe_jacobite_create_young_heir = { BIRTH = 1785.1.1 }
+		}
+		else_if = {
+			limit = {
+				game_date >= 1795.1.1
+				game_date < 1805.1.1
+			}
+			aoe_jacobite_create_young_heir = { BIRTH = 1795.1.1 }
+		}
+		else_if = {
+			limit = {
+				game_date >= 1805.1.1
+				game_date < 1815.1.1
+			}
+			aoe_jacobite_create_young_heir = { BIRTH = 1805.1.1 }
+		}
+		else_if = {
+			limit = {
+				game_date >= 1815.1.1
+			}
+			aoe_jacobite_create_young_heir = { BIRTH = 1815.1.1 }
+		}
+	}
+}
+
+aoe_jacobite_create_young_heir = {
+	create_character = {
+		last_name = aoe_jacobite_stuart
+		noble = yes
+		female = no
+		birth_date = $BIRTH$
+		culture = cu:scottish
+		religion = rel:catholic
+		interest_group = ig_landowners
+		ideology = ideology_aoe_jacobite
+		on_created = { aoe_jacobite_set_up_as_heir = yes }
+	}
+}
+
+# Character scope: heir to a Jacobite king who is already on the throne
+aoe_jacobite_set_up_as_heir = {
+	set_variable = aoe_jacobite_claimant
+	set_ideology = ideology:ideology_aoe_jacobite
+	replace_character_roles = { add = { heir } remove_all = yes }
+	save_scope_as = aoe_jacobite_new_heir
+	owner ?= { set_heir = scope:aoe_jacobite_new_heir }
+}
+
+# Character scope. Back to the Stuart Court from a country; from the general exile pool he goes through England first.
+aoe_jacobite_send_to_court = {
+	if = {
+		limit = {
+			is_in_exile_pool = yes
+			NOT = { is_in_regional_exile_pool = { exile_pool = aoe_stuart_court } }
+		}
+		if = {
+			limit = { exists = c:GBR }
+			transfer_character = c:GBR
+		}
+		else_if = {
+			limit = { exists = c:ENG }
+			transfer_character = c:ENG
+		}
+	}
+	if = {
+		limit = { is_in_exile_pool = no }
+		exile_character = { exile_pool = aoe_stuart_court }
+		clean_up_exile_character_roles = yes
+	}
+	if = {
+		limit = { has_role_of_type = agitator }
+		set_career_length = { # he never retires from the claim
+			role = agitator
+			years = 100
+			random_range = { 1.0 1.1 }
+		}
+	}
+}
+
+# No scope. Creates the pretender of the current line at the Stuart Court.
+aoe_jacobite_create_pretender_in_exile = {
+	if = {
+		limit = { exists = c:GBR }
+		c:GBR = { aoe_jacobite_create_by_line = { DO = aoe_jacobite_set_up_in_exile } }
+	}
+	else_if = {
+		limit = { exists = c:ENG }
+		c:ENG = { aoe_jacobite_create_by_line = { DO = aoe_jacobite_set_up_in_exile } }
+	}
+}
+
+# Country scope. The pretender moves in as an agitator and the Jacobite movement forms around him.
+aoe_jacobite_shelter_pretender = {
+	save_scope_as = aoe_jacobite_host
+	global_var:aoe_jacobite_pretender ?= {
+		transfer_character = scope:aoe_jacobite_host
+		free_from_exile_effect = yes
+	}
+	aoe_jacobite_form_movement = yes
+}
+
+# Country scope: a supporter. Lands the pretender in Great Britain, or in England if she took Scotland without the union.
+aoe_jacobite_land_pretender = {
+	if = {
+		limit = { exists = c:GBR }
+		c:GBR = {
+			aoe_jacobite_shelter_pretender = yes
+			aoe_jacobite_pretender_lands = yes
+		}
+	}
+	else_if = {
+		limit = { exists = c:ENG }
+		c:ENG = {
+			aoe_jacobite_shelter_pretender = yes
+			aoe_jacobite_pretender_lands = yes
+		}
+	}
+}
+
+# Country scope: England or Great Britain. The landing stirs the movement up: +100% target activism for 2 years (movement file), faster growth for 1 year.
+aoe_jacobite_pretender_lands = {
+	if = { # he always finds a movement to lead, also within a year of the last one (aoe_jacobite_form_movement waits that long)
+		limit = {
+			NOT = {
+				any_political_movement = { is_political_movement_type = movement_aoe_jacobite }
+			}
+		}
+		create_political_movement = { type = movement_aoe_jacobite }
+	}
+	set_global_variable = {
+		name = aoe_jacobite_pretender_landed
+		years = 2
+	}
+	if = {
+		limit = { has_modifier = aoe_jacobite_pretender_landed }
+		remove_modifier = aoe_jacobite_pretender_landed
+	}
+	add_modifier = {
+		name = aoe_jacobite_pretender_landed
+		years = 1
+	}
+}
+
+# England or Great Britain has thrown him out
+aoe_jacobite_lock_sending = {
+	if = {
+		limit = { NOT = { exists = c:SCO } }
+		set_global_variable = {
+			name = aoe_jacobite_send_lock
+			years = 5
+		}
+	}
+}
+
+aoe_jacobite_form_movement = {
+	if = {
+		limit = {
+			aoe_jacobite_hosts_pretender = yes
+			NOT = { has_variable = aoe_jacobite_movement_formed }
+			NOT = {
+				any_political_movement = { is_political_movement_type = movement_aoe_jacobite }
+			}
+		}
+		create_political_movement = { type = movement_aoe_jacobite }
+		set_variable = { # if it withers, it is tried again after a year
+			name = aoe_jacobite_movement_formed
+			years = 1
+		}
+	}
+}
+
+# Country scope. The pretender becomes its ruler.
+aoe_jacobite_crown_pretender = {
+	save_scope_as = aoe_jacobite_realm
+	if = {
+		limit = { has_gov_regency = yes }
+		remove_regency_modifier = yes
+	}
+	global_var:aoe_jacobite_pretender ?= {
+		if = {
+			limit = {
+				OR = {
+					is_in_exile_pool = yes
+					NOT = { owner ?= scope:aoe_jacobite_realm }
+				}
+			}
+			transfer_character = scope:aoe_jacobite_realm
+			free_from_exile_effect = yes
+		}
+		cleanup_ruler_character_roles = yes
+		set_character_as_ruler = yes
+	}
+}
+
+# Character scope. The pretender has died: in a country (on_character_death) or in exile (aoe_jacobite_monthly_update).
+aoe_jacobite_pretender_dies = {
+	save_scope_as = aoe_jacobite_dead_pretender
+	if = {
+		limit = {
+			exists = owner
+			is_ruler_of_own_country = yes
+		}
+		owner = { save_scope_as = aoe_jacobite_throne }
+	}
+	aoe_jacobite_claim_passes_on = yes
+	if = {
+		limit = { NOT = { has_global_variable = aoe_jacobite_line_extinct } }
+		aoe_jacobite_announce_death = yes
+	}
+}
+
+# The claim passes to the next in line; scope:aoe_jacobite_throne = the country the last pretender reigned in, if he did.
+aoe_jacobite_claim_passes_on = {
+	if = { # the next in line
+		limit = { global_var:aoe_jacobite_line < 4 }
+		change_global_variable = {
+			name = aoe_jacobite_line
+			add = 1
+		}
+		if = { # he reigned: the next in line inherits the throne
+			limit = { exists = scope:aoe_jacobite_throne }
+			scope:aoe_jacobite_throne = {
+				aoe_jacobite_create_by_line = { DO = aoe_jacobite_set_up_as_successor }
+				trigger_event = { id = aoe_jacobite.10 days = 1 } # makes sure of it
+			}
+		}
+		else = {
+			aoe_jacobite_create_pretender_in_exile = yes
+		}
+	}
+	else_if = { # the line is over, but he reigned and leaves an heir
+		limit = {
+			scope:aoe_jacobite_throne ?= { exists = heir }
+		}
+		set_global_variable = {
+			name = aoe_jacobite_line
+			value = 5
+		}
+		scope:aoe_jacobite_throne.heir = { aoe_jacobite_becomes_pretender = yes }
+	}
+	else = { # nobody is left
+		set_global_variable = aoe_jacobite_line_extinct
+	}
+}
+
+aoe_jacobite_announce_death = {
+	every_country = {
+		limit = { is_involved_in_journal_entry = je_aoe_king_over_the_water }
+		trigger_event = { id = aoe_jacobite.3 popup = yes }
+	}
+}
+
+# No scope. Saves the countries named in the popups; England means Great Britain once it exists.
+aoe_jacobite_save_country_scopes = {
+	if = {
+		limit = { exists = c:GBR }
+		c:GBR = { save_scope_as = aoe_england_scope }
+	}
+	else_if = {
+		limit = { exists = c:ENG }
+		c:ENG = { save_scope_as = aoe_england_scope }
+	}
+	c:SCO ?= { save_scope_as = aoe_scotland_scope }
+}
+
+# --- supporters ---
+
+# Country scope
+aoe_jacobite_start_support = {
+	set_variable = aoe_jacobite_supporter
+	add_modifier = { name = aoe_jacobite_supporter }
+}
+
+aoe_jacobite_stop_support = {
+	if = {
+		limit = { has_variable = aoe_jacobite_supporter }
+		remove_variable = aoe_jacobite_supporter
+	}
+	if = {
+		limit = { has_modifier = aoe_jacobite_supporter }
+		remove_modifier = aoe_jacobite_supporter
+	}
+}
+
+# --- risings ---
+
+# Country scope. The war chest is handed to the rebels (tiers: common/script_values/aoe_jacobite_values.txt).
+aoe_jacobite_receive_war_chest = {
+	if = {
+		limit = { global_var:aoe_jacobite_chest_value >= 25 }
+		add_treasury = aoe_jacobite_war_chest_money
+	}
+	if = {
+		limit = { global_var:aoe_jacobite_chest_value >= 100 }
+		add_modifier = { name = aoe_jacobite_war_chest_full years = 5 }
+	}
+	else_if = {
+		limit = { global_var:aoe_jacobite_chest_value >= 50 }
+		add_modifier = { name = aoe_jacobite_war_chest_medium years = 5 }
+	}
+	else_if = {
+		limit = { global_var:aoe_jacobite_chest_value >= 25 }
+		add_modifier = { name = aoe_jacobite_war_chest_small years = 5 }
+	}
+}
+
+# Scope: the journal entry
+aoe_jacobite_empty_war_chest = {
+	add_progress = { value = -100 name = je_aoe_jacobite_war_chest_bar }
+	set_global_variable = {
+		name = aoe_jacobite_chest_value
+		value = 0
+	}
+}
+
+# Scope: the journal entry. A Jacobite club's money is seized (aoe_jacobite.5).
+aoe_jacobite_seize_war_chest = {
+	add_progress = { value = -20 name = je_aoe_jacobite_war_chest_bar }
+	if = {
+		limit = {
+			has_global_variable = aoe_jacobite_chest_value
+			global_var:aoe_jacobite_chest_value >= 20
+		}
+		change_global_variable = {
+			name = aoe_jacobite_chest_value
+			subtract = 20
+		}
+	}
+	else = {
+		set_global_variable = {
+			name = aoe_jacobite_chest_value
+			value = 0
+		}
+	}
+}
+
+aoe_jacobite_announce_rising = {
+	every_country = {
+		limit = { is_involved_in_journal_entry = je_aoe_king_over_the_water }
+		trigger_event = { id = aoe_jacobite.4 popup = yes }
+	}
+}
+
+# No scope. The rising has failed: the pretender flees and nobody rises again for 10 years.
+aoe_jacobite_rising_fails = {
+	aoe_jacobite_rising_ends = yes
+	if = {
+		limit = { has_global_variable = aoe_jacobite_pretender }
+		global_var:aoe_jacobite_pretender ?= { aoe_jacobite_send_to_court = yes }
+	}
+	c:GBR ?= { # Great Britain may now abolish the Heritable Jurisdictions of the Treaty of Union (events/aoe_union_events.txt)
+		if = {
+			limit = { has_modifier = aoe_union_heritable_jurisdictions }
+			trigger_event = { id = aoe_union.11 popup = yes }
+		}
+	}
+}
+
+aoe_jacobite_rising_ends = {
+	if = {
+		limit = { has_global_variable = aoe_jacobite_scottish_war }
+		remove_global_variable = aoe_jacobite_scottish_war
+	}
+	if = {
+		limit = { has_global_variable = aoe_jacobite_rebels }
+		remove_global_variable = aoe_jacobite_rebels
+	}
+	set_global_variable = {
+		name = aoe_jacobite_rising_lock
+		years = 10
+	}
+}
+
+# --- upkeep: every month from the entry (scope:journal_entry) ---
+
+aoe_jacobite_monthly_update = {
+	# copy of the bar for the script values, buttons and computer players
+	scope:journal_entry = {
+		set_global_variable = {
+			name = aoe_jacobite_chest_value
+			value = "scripted_bar_progress(je_aoe_jacobite_war_chest_bar)"
+		}
+	}
+
+	# Great Britain takes England's and Scotland's place after the union
+	c:GBR ?= {
+		if = {
+			limit = { NOT = { is_involved_in_journal_entry = je_aoe_king_over_the_water } }
+			scope:journal_entry = { add_involved_country = PREV }
+		}
+	}
+
+	# the game reports a character's death only in a country: at the Stuart Court it is noticed here
+	if = {
+		limit = {
+			NOT = { has_global_variable = aoe_jacobite_line_extinct }
+			OR = {
+				NOT = { has_global_variable = aoe_jacobite_pretender }
+				NOT = { exists = global_var:aoe_jacobite_pretender }
+				global_var:aoe_jacobite_pretender ?= { is_character_alive = no }
+			}
+		}
+		if = { # too early for his death: the game has only removed him, so he returns
+			limit = {
+				OR = {
+					AND = {
+						global_var:aoe_jacobite_line = 1
+						game_date < 1701.9.16
+					}
+					AND = {
+						global_var:aoe_jacobite_line = 2
+						game_date < 1725.1.1
+					}
+					AND = {
+						global_var:aoe_jacobite_line >= 3
+						global_var:aoe_jacobite_line <= 4
+						game_date < 1760.1.1
+					}
+				}
+			}
+			aoe_jacobite_create_pretender_in_exile = yes
+		}
+		else_if = {
+			limit = {
+				has_global_variable = aoe_jacobite_pretender
+				exists = global_var:aoe_jacobite_pretender
+			}
+			global_var:aoe_jacobite_pretender = { aoe_jacobite_pretender_dies = yes }
+		}
+		else = { # so long dead that the game has forgotten him
+			aoe_jacobite_claim_passes_on = yes
+		}
+	}
+
+	# Scotland's rising: England's defeat is handled by the war goal, everything else ends here
+	if = {
+		limit = {
+			has_global_variable = aoe_jacobite_scottish_war
+			NOT = { has_global_variable = aoe_jacobite_scotland_won }
+			NOT = {
+				c:SCO ?= { aoe_jacobite_at_war_with_england = yes }
+			}
+		}
+		if = { # peace without a victor: Scotland keeps its independence and its king
+			limit = {
+				c:SCO ?= {
+					is_subject = no
+					aoe_jacobite_has_jacobite_ruler = yes
+				}
+			}
+			aoe_jacobite_rising_ends = yes
+		}
+		else = {
+			aoe_jacobite_rising_fails = yes
+		}
+	}
+
+	# the English or British rising: over once the rebels are gone or no longer rebels
+	if = {
+		limit = { has_global_variable = aoe_jacobite_rebels }
+		if = {
+			limit = {
+				any_country = {
+					aoe_jacobite_is_england = yes
+					aoe_jacobite_has_jacobite_ruler = yes
+					is_revolutionary = no
+				}
+			}
+			remove_global_variable = aoe_jacobite_rebels
+		}
+		else_if = {
+			limit = {
+				NOT = {
+					any_country = {
+						global_var:aoe_jacobite_rebels ?= this
+						is_revolutionary = yes
+					}
+				}
+			}
+			aoe_jacobite_rising_fails = yes
+		}
+		else_if = { # still fighting: the pretender stays the rebels' king
+			limit = {
+				global_var:aoe_jacobite_rebels ?= { aoe_jacobite_has_jacobite_ruler = no }
+			}
+			global_var:aoe_jacobite_rebels = { aoe_jacobite_crown_pretender = yes }
+		}
+	}
+
+	# James II's protection ends on 1701.9.16, the Old Pretender's in 1725
+	if = {
+		limit = {
+			OR = {
+				AND = {
+					global_var:aoe_jacobite_line = 1
+					game_date >= 1701.9.16
+				}
+				AND = {
+					global_var:aoe_jacobite_line = 2
+					game_date >= 1725.1.1
+				}
+			}
+			has_global_variable = aoe_jacobite_pretender
+			global_var:aoe_jacobite_pretender ?= { is_immortal = yes }
+		}
+		global_var:aoe_jacobite_pretender = { set_character_immortal = no }
+	}
+
+	# outside a rising, the pretender is a guest, a king or at the Stuart Court
+	if = {
+		limit = {
+			NOT = { has_global_variable = aoe_jacobite_line_extinct }
+			aoe_jacobite_rising_under_way = no
+			has_global_variable = aoe_jacobite_pretender
+			exists = global_var:aoe_jacobite_pretender
+		}
+		global_var:aoe_jacobite_pretender = {
+			if = { # exiled by his host without the entry's button
+				limit = {
+					is_character_alive = yes
+					is_in_exile_pool = yes
+					NOT = { is_in_regional_exile_pool = { exile_pool = aoe_stuart_court } }
+				}
+				aoe_jacobite_lock_sending = yes
+			}
+			if = {
+				limit = {
+					is_character_alive = yes
+					OR = {
+						AND = { # the general exile pool, for example after the host exiled him
+							is_in_exile_pool = yes
+							NOT = { is_in_regional_exile_pool = { exile_pool = aoe_stuart_court } }
+						}
+						AND = { # neither ruler, heir nor guest, or a guest of a country that has no claim to him
+							is_in_exile_pool = no
+							is_ruler_of_own_country = no
+							is_heir_of_own_country = no
+							NOT = {
+								AND = {
+									has_role_of_type = agitator
+									owner ?= { aoe_jacobite_is_home_country = yes }
+								}
+							}
+						}
+					}
+				}
+				aoe_jacobite_send_to_court = yes
+			}
+		}
+	}
+
+	# games started before the Jacobite ideology existed
+	if = {
+		limit = {
+			has_global_variable = aoe_jacobite_pretender
+			global_var:aoe_jacobite_pretender ?= {
+				is_character_alive = yes
+				NOT = { has_ideology = ideology:ideology_aoe_jacobite }
+			}
+		}
+		global_var:aoe_jacobite_pretender = { set_ideology = ideology:ideology_aoe_jacobite }
+	}
+
+	# countries that appeared since the pretender last changed
+	if = {
+		limit = { has_global_variable = aoe_jacobite_pretender }
+		every_country = {
+			limit = { NOT = { has_variable = aoe_jacobite_pretender } }
+			set_variable = {
+				name = aoe_jacobite_pretender
+				value = global_var:aoe_jacobite_pretender
+			}
+		}
+	}
+
+	# the movement around a guest
+	every_country = {
+		limit = {
+			aoe_jacobite_is_home_country = yes
+			aoe_jacobite_hosts_pretender = yes
+		}
+		aoe_jacobite_form_movement = yes
+	}
+
+	# the searches under the Disarming Acts uncover a Jacobite club: 3% a month, at least 2 years apart, so about every 5 years
+	every_country = {
+		limit = {
+			aoe_jacobite_is_england = yes
+			has_modifier = aoe_jacobite_disarming_acts
+			NOT = { has_variable = aoe_jacobite_nest_lock }
+			aoe_jacobite_rising_under_way = no
+			global_var:aoe_jacobite_chest_value >= 20
+		}
+		random = {
+			chance = 3
+			set_variable = {
+				name = aoe_jacobite_nest_lock
+				years = 2
+			}
+			trigger_event = { id = aoe_jacobite.5 popup = yes }
+		}
+	}
+}
+
+# No scope. The entry has ended (the supporters' own variables go in the outcomes).
+aoe_jacobite_cleanup = {
+	if = { # nothing lifts his protection from death once the entry is over
+		limit = {
+			has_global_variable = aoe_jacobite_pretender
+			global_var:aoe_jacobite_pretender ?= { is_immortal = yes }
+		}
+		global_var:aoe_jacobite_pretender = { set_character_immortal = no }
+	}
+	every_country = {
+		limit = { has_modifier = aoe_jacobite_disarming_acts }
+		remove_modifier = aoe_jacobite_disarming_acts
+	}
+	set_global_variable = aoe_jacobite_over
+	remove_global_variable = aoe_jacobite_active
+	remove_global_variable = aoe_jacobite_line
+	remove_global_variable = aoe_jacobite_pretender
+	remove_global_variable = aoe_jacobite_chest_value
+	if = {
+		limit = { has_global_variable = aoe_jacobite_line_extinct }
+		remove_global_variable = aoe_jacobite_line_extinct
+	}
+	if = {
+		limit = { has_global_variable = aoe_jacobite_scottish_war }
+		remove_global_variable = aoe_jacobite_scottish_war
+	}
+	if = {
+		limit = { has_global_variable = aoe_jacobite_scotland_won }
+		remove_global_variable = aoe_jacobite_scotland_won
+	}
+	if = {
+		limit = { has_global_variable = aoe_jacobite_rebels }
+		remove_global_variable = aoe_jacobite_rebels
+	}
+	if = {
+		limit = { has_global_variable = aoe_jacobite_rising_lock }
+		remove_global_variable = aoe_jacobite_rising_lock
+	}
+	if = {
+		limit = { has_global_variable = aoe_jacobite_send_lock }
+		remove_global_variable = aoe_jacobite_send_lock
+	}
+}
