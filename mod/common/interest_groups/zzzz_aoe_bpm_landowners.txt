@@ -16,8 +16,8 @@ REPLACE:ig_landowners = {
 		ideology_dop_traditional_power
 		ideology_sta_decentralized_state
 		ideology_eco_estate_economy
-		ideology_wel_placeholder
-		ideology_cit_placeholder
+		ideology_wel_lordly_patronage
+		ideology_cit_order_of_estates
 		ideology_rel_placeholder
 		ideology_mil_aristocratic_militarist
 		ideology_nob_blood_nobility
@@ -214,6 +214,14 @@ REPLACE:ig_landowners = {
 				remove_ideology = ideology_dop_traditional_power
 				add_ideology = ideology_dop_oligarch
 				aoe_bpm_reorder_ideologies = yes
+			}
+			if = { # Magnaci
+				limit = {
+					c:PLC ?= this
+				}
+				ig:ig_landowners ?= {
+					set_interest_group_name = ig_plc_magnaci
+				}
 			}
 		}
 		else_if = { # Yangban Officials

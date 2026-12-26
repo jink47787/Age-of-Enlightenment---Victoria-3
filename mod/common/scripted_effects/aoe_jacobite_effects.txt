@@ -4,6 +4,7 @@
 #   aoe_jacobite_over            it has ended and never comes back
 #   aoe_jacobite_line            who holds the claim: 1 James II, 2 James Francis Edward, 3 Charles Edward, 4 Henry Benedict, 5 a later heir born on the throne
 #   aoe_jacobite_pretender       the pretender (character); copied to every country as variable aoe_jacobite_pretender for the portrait
+#   aoe_jacobite_stuart_1 to 4   the man of that line number while he lives; he dies on his day in history, also after the entry is over
 #   aoe_jacobite_line_extinct    the last pretender died without an heir
 #   aoe_jacobite_forgotten       the entry ended because the Obscurity bar was full
 #   aoe_jacobite_chest_value     monthly copy of the war chest bar
@@ -21,14 +22,20 @@ aoe_jacobite_create_by_line = {
 		limit = { global_var:aoe_jacobite_line = 1 }
 		create_character = {
 			template = aoe_jacobite_pretender_1_template
-			on_created = { $DO$ = yes }
+			on_created = {
+				aoe_jacobite_lives_until_his_day = { MAN = 1 }
+				$DO$ = yes
+			}
 		}
 	}
 	else_if = {
 		limit = { global_var:aoe_jacobite_line = 2 }
 		create_character = {
 			template = aoe_jacobite_pretender_2_template
-			on_created = { $DO$ = yes }
+			on_created = {
+				aoe_jacobite_lives_until_his_day = { MAN = 2 }
+				$DO$ = yes
+			}
 		}
 	}
 	else_if = {
@@ -38,7 +45,10 @@ aoe_jacobite_create_by_line = {
 		}
 		create_character = {
 			template = aoe_jacobite_pretender_3_template
-			on_created = { $DO$ = yes }
+			on_created = {
+				aoe_jacobite_lives_until_his_day = { MAN = 3 }
+				$DO$ = yes
+			}
 		}
 	}
 	else_if = {
@@ -48,8 +58,20 @@ aoe_jacobite_create_by_line = {
 		}
 		create_character = {
 			template = aoe_jacobite_pretender_4_template
-			on_created = { $DO$ = yes }
+			on_created = {
+				aoe_jacobite_lives_until_his_day = { MAN = 4 }
+				$DO$ = yes
+			}
 		}
+	}
+}
+
+# Character scope: one of the four Stuarts of history, $MAN$ = his line number. He cannot die before his day in history (aoe_jacobite_historical_deaths).
+aoe_jacobite_lives_until_his_day = {
+	set_character_immortal = yes
+	set_global_variable = {
+		name = aoe_jacobite_stuart_$MAN$
+		value = this
 	}
 }
 
@@ -61,21 +83,6 @@ aoe_jacobite_becomes_pretender = {
 	set_global_variable = {
 		name = aoe_jacobite_pretender
 		value = this
-	}
-	if = { # James II lives until his historical death on 1701.9.16, the Old Pretender until 1725, so that his sons can be born
-		limit = {
-			OR = {
-				AND = {
-					global_var:aoe_jacobite_line = 1
-					game_date < 1701.9.16
-				}
-				AND = {
-					global_var:aoe_jacobite_line = 2
-					game_date < 1725.1.1
-				}
-			}
-		}
-		set_character_immortal = yes
 	}
 	every_country = { # for the portrait and the names in the entry
 		set_variable = {
@@ -381,7 +388,69 @@ aoe_jacobite_crown_pretender = {
 	}
 }
 
-# Character scope. The pretender has died: in a country (on_character_death) or in exile (aoe_jacobite_monthly_update).
+# --- the days they died in history ---
+
+# No scope, from aoe_jacobite_historical_death_dates (common/on_actions/aoe_jacobite_on_actions.txt).
+# The same dates are in aoe_jacobite_death_is_due and aoe_jacobite_death_day_is_near (common/scripted_triggers/aoe_jacobite_triggers.txt).
+aoe_jacobite_historical_deaths = {
+	aoe_jacobite_historical_death = { MAN = 1 DATE = 1701.9.16 } # James II and VII
+	aoe_jacobite_historical_death = { MAN = 2 DATE = 1766.1.1 } # James Francis Edward
+	aoe_jacobite_historical_death = { MAN = 3 DATE = 1788.1.30 } # Charles Edward
+	aoe_jacobite_historical_death = { MAN = 4 DATE = 1807.7.13 } # Henry Benedict
+}
+
+aoe_jacobite_historical_death = {
+	if = {
+		limit = {
+			game_date >= $DATE$
+			has_global_variable = aoe_jacobite_stuart_$MAN$
+		}
+		if = {
+			limit = {
+				global_var:aoe_jacobite_stuart_$MAN$ ?= { is_character_alive = yes }
+			}
+			global_var:aoe_jacobite_stuart_$MAN$ = { aoe_jacobite_dies_on_his_day = yes }
+		}
+		remove_global_variable = aoe_jacobite_stuart_$MAN$
+	}
+}
+
+# Character scope. In a country on_character_death passes the claim on; the game does not report a death in exile, so it passes on here.
+aoe_jacobite_dies_on_his_day = {
+	set_character_immortal = no
+	if = {
+		limit = {
+			has_global_variable = aoe_jacobite_active
+			global_var:aoe_jacobite_pretender ?= this
+			is_in_exile_pool = yes
+		}
+		kill_character = yes
+		aoe_jacobite_pretender_dies = yes
+	}
+	else = {
+		kill_character = yes
+	}
+}
+
+# No scope. Games started before the historical dates: the pretender of line number $MAN$ gets his protection and his day.
+aoe_jacobite_protect_pretender = {
+	if = {
+		limit = {
+			has_global_variable = aoe_jacobite_pretender
+			global_var:aoe_jacobite_line = $MAN$
+			global_var:aoe_jacobite_pretender ?= { is_character_alive = yes }
+			OR = {
+				NOT = { has_global_variable = aoe_jacobite_stuart_$MAN$ }
+				global_var:aoe_jacobite_pretender ?= { is_immortal = no }
+			}
+		}
+		global_var:aoe_jacobite_pretender = {
+			aoe_jacobite_lives_until_his_day = { MAN = $MAN$ }
+		}
+	}
+}
+
+# Character scope. The pretender has died: in a country (on_character_death) or in exile (aoe_jacobite_dies_on_his_day, aoe_jacobite_monthly_update).
 aoe_jacobite_pretender_dies = {
 	save_scope_as = aoe_jacobite_dead_pretender
 	if = {
@@ -391,10 +460,30 @@ aoe_jacobite_pretender_dies = {
 		}
 		owner = { save_scope_as = aoe_jacobite_throne }
 	}
-	aoe_jacobite_claim_passes_on = yes
+	if = { # something killed him before his day in history: he returns
+		limit = { aoe_jacobite_death_is_due = no }
+		aoe_jacobite_create_pretender = yes
+	}
+	else = {
+		aoe_jacobite_claim_passes_on = yes
+		if = {
+			limit = { NOT = { has_global_variable = aoe_jacobite_line_extinct } }
+			aoe_jacobite_announce_death = yes
+		}
+	}
+}
+
+# Creates the pretender of the current line: on the throne if the last one reigned (scope:aoe_jacobite_throne), otherwise at the Stuart Court.
+aoe_jacobite_create_pretender = {
 	if = {
-		limit = { NOT = { has_global_variable = aoe_jacobite_line_extinct } }
-		aoe_jacobite_announce_death = yes
+		limit = { exists = scope:aoe_jacobite_throne }
+		scope:aoe_jacobite_throne = {
+			aoe_jacobite_create_by_line = { DO = aoe_jacobite_set_up_as_successor }
+			trigger_event = { id = aoe_jacobite.10 days = 1 } # makes sure of it
+		}
+	}
+	else = {
+		aoe_jacobite_create_pretender_in_exile = yes
 	}
 }
 
@@ -406,16 +495,7 @@ aoe_jacobite_claim_passes_on = {
 			name = aoe_jacobite_line
 			add = 1
 		}
-		if = { # he reigned: the next in line inherits the throne
-			limit = { exists = scope:aoe_jacobite_throne }
-			scope:aoe_jacobite_throne = {
-				aoe_jacobite_create_by_line = { DO = aoe_jacobite_set_up_as_successor }
-				trigger_event = { id = aoe_jacobite.10 days = 1 } # makes sure of it
-			}
-		}
-		else = {
-			aoe_jacobite_create_pretender_in_exile = yes
-		}
+		aoe_jacobite_create_pretender = yes
 	}
 	else_if = { # the line is over, but he reigned and leaves an heir
 		limit = {
@@ -589,24 +669,8 @@ aoe_jacobite_monthly_update = {
 				global_var:aoe_jacobite_pretender ?= { is_character_alive = no }
 			}
 		}
-		if = { # too early for his death: the game has only removed him, so he returns
-			limit = {
-				OR = {
-					AND = {
-						global_var:aoe_jacobite_line = 1
-						game_date < 1701.9.16
-					}
-					AND = {
-						global_var:aoe_jacobite_line = 2
-						game_date < 1725.1.1
-					}
-					AND = {
-						global_var:aoe_jacobite_line >= 3
-						global_var:aoe_jacobite_line <= 4
-						game_date < 1760.1.1
-					}
-				}
-			}
+		if = { # before his day in history: the game has only removed him, so he returns
+			limit = { aoe_jacobite_death_is_due = no }
 			aoe_jacobite_create_pretender_in_exile = yes
 		}
 		else_if = {
@@ -676,24 +740,11 @@ aoe_jacobite_monthly_update = {
 		}
 	}
 
-	# James II's protection ends on 1701.9.16, the Old Pretender's in 1725
-	if = {
-		limit = {
-			OR = {
-				AND = {
-					global_var:aoe_jacobite_line = 1
-					game_date >= 1701.9.16
-				}
-				AND = {
-					global_var:aoe_jacobite_line = 2
-					game_date >= 1725.1.1
-				}
-			}
-			has_global_variable = aoe_jacobite_pretender
-			global_var:aoe_jacobite_pretender ?= { is_immortal = yes }
-		}
-		global_var:aoe_jacobite_pretender = { set_character_immortal = no }
-	}
+	# games started before the pretenders had their historical days
+	aoe_jacobite_protect_pretender = { MAN = 1 }
+	aoe_jacobite_protect_pretender = { MAN = 2 }
+	aoe_jacobite_protect_pretender = { MAN = 3 }
+	aoe_jacobite_protect_pretender = { MAN = 4 }
 
 	# outside a rising, the pretender is a guest, a king or at the Stuart Court
 	if = {
@@ -793,13 +844,6 @@ aoe_jacobite_monthly_update = {
 
 # No scope. The entry has ended (the supporters' own variables go in the outcomes).
 aoe_jacobite_cleanup = {
-	if = { # nothing lifts his protection from death once the entry is over
-		limit = {
-			has_global_variable = aoe_jacobite_pretender
-			global_var:aoe_jacobite_pretender ?= { is_immortal = yes }
-		}
-		global_var:aoe_jacobite_pretender = { set_character_immortal = no }
-	}
 	every_country = {
 		limit = { has_modifier = aoe_jacobite_disarming_acts }
 		remove_modifier = aoe_jacobite_disarming_acts

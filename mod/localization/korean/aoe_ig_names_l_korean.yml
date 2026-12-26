@@ -1,0 +1,8 @@
+﻿l_korean:
+ # Country-specific names of the interest groups (set_interest_group_name in common/interest_groups)
+ ig_plc_magnaci:0 "Magnaci"
+ ig_plc_magnaci_desc:0 "$ig_magnates_desc$"
+ ig_plc_srednia_szlachta:0 "Średnia Szlachta"
+ ig_plc_srednia_szlachta_desc:0 "$ig_lesser_nobility_desc$"
+ ig_plc_gabinet_saski:0 "Gabinet Saski"
+ ig_plc_gabinet_saski_desc:0 "$ig_absolutists_desc$"

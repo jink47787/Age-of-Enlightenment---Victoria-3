@@ -1,0 +1,105 @@
+﻿# Buttons for je_aoe_spanish_succession (common/journal_entries/00_AoE_SPA_flavour.txt)
+
+je_aoe_spanish_succession_support_spain_button = {
+	name = "je_aoe_spanish_succession_support_spain_button"
+	desc = "je_aoe_spanish_succession_support_spain_button_desc"
+
+	visible = { # Spain, France and Austria are locked to their starting side
+		NOR = {
+			c:SPA ?= this
+			c:FRA ?= this
+			c:AUS ?= this
+		}
+	}
+
+	possible = {
+		capital ?= {
+			is_in_geographic_region = geographic_region_europe
+		}
+		has_strategic_region_interest_tier = {
+			strategic_region = sr:region_southern_europe
+			value >= 1
+		}
+		custom_tooltip = {
+			text = je_aoe_spanish_succession_support_spain_button_not_joined_tt
+			NOT = { has_variable = aoe_spanish_succession_supporter }
+		}
+	}
+
+	selected = {
+		has_variable = aoe_spanish_succession_supporter
+	}
+
+	effect = {
+		custom_tooltip = je_aoe_spanish_succession_support_spain_tt
+		hidden_effect = {
+			if = { # changing sides
+				limit = { has_variable = aoe_spanish_succession_alliance }
+				remove_variable = aoe_spanish_succession_alliance
+			}
+			set_variable = aoe_spanish_succession_supporter
+			if = {
+				limit = {
+					NOT = { is_involved_in_journal_entry = je_aoe_spanish_succession }
+				}
+				scope:journal_entry = { add_involved_country = ROOT }
+			}
+		}
+	}
+
+	ai_chance = { # the AI does not take sides yet
+		value = 0
+	}
+}
+
+je_aoe_spanish_succession_join_alliance_button = {
+	name = "je_aoe_spanish_succession_join_alliance_button"
+	desc = "je_aoe_spanish_succession_join_alliance_button_desc"
+
+	visible = { # Spain, France and Austria are locked to their starting side
+		NOR = {
+			c:SPA ?= this
+			c:FRA ?= this
+			c:AUS ?= this
+		}
+	}
+
+	possible = {
+		capital ?= {
+			is_in_geographic_region = geographic_region_europe
+		}
+		has_strategic_region_interest_tier = {
+			strategic_region = sr:region_southern_europe
+			value >= 1
+		}
+		custom_tooltip = {
+			text = je_aoe_spanish_succession_join_alliance_button_not_joined_tt
+			NOT = { has_variable = aoe_spanish_succession_alliance }
+		}
+	}
+
+	selected = {
+		has_variable = aoe_spanish_succession_alliance
+	}
+
+	effect = {
+		custom_tooltip = je_aoe_spanish_succession_join_alliance_tt
+		hidden_effect = {
+			if = { # changing sides
+				limit = { has_variable = aoe_spanish_succession_supporter }
+				remove_variable = aoe_spanish_succession_supporter
+			}
+			set_variable = aoe_spanish_succession_alliance
+			if = {
+				limit = {
+					NOT = { is_involved_in_journal_entry = je_aoe_spanish_succession }
+				}
+				scope:journal_entry = { add_involved_country = ROOT }
+			}
+		}
+	}
+
+	ai_chance = { # the AI does not take sides yet
+		value = 0
+	}
+}

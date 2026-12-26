@@ -11,16 +11,16 @@ ig_traditionalists = {
 
 	ideologies = {
 		ideology_gov_throne_and_altar
-		ideology_exe_noble_counsel
-		ideology_dop_traditional_power
-		ideology_sta_decentralized_state
+		ideology_exe_crown_custom
+		ideology_dop_king_and_estates
+		ideology_sta_parish_order
 		ideology_eco_old_customs
-		ideology_wel_religious_welfare
+		ideology_wel_alms_and_providence
 		ideology_cit_order_of_estates
-		ideology_rel_radical_moralist
+		ideology_rel_faith_of_our_fathers
 		ideology_mil_aristocratic_militarist
 		ideology_nob_blood_nobility
-		ideology_lan_manorial_estates
+		ideology_lan_custom_of_the_manor
 		ideology_tax_old_levies
 	}
 

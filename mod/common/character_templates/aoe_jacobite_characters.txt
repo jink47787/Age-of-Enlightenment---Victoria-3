@@ -1,7 +1,8 @@
 ﻿# The Stuart pretenders of je_aoe_king_over_the_water (common/journal_entries/00_AoE_JAC_flavour.txt), in order of succession.
 # Created only by script (aoe_jacobite_create_by_line in common/scripted_effects/aoe_jacobite_effects.txt); no agitator_usage, so the game never spawns them itself.
+# None of them can die before the day given below, his day in history (aoe_jacobite_historical_deaths in the same file).
 
-aoe_jacobite_pretender_1_template = { # James II and VII
+aoe_jacobite_pretender_1_template = { # James II and VII, dies 1701.9.16
 	first_name = aoe_jacobite_james_ii
 	last_name = aoe_jacobite_stuart
 	historical = yes
@@ -20,7 +21,7 @@ aoe_jacobite_pretender_1_template = { # James II and VII
 	}
 }
 
-aoe_jacobite_pretender_2_template = { # the Old Pretender; cannot die before 1725 (aoe_jacobite_monthly_update)
+aoe_jacobite_pretender_2_template = { # the Old Pretender, dies 1766.1.1
 	first_name = aoe_jacobite_james_francis_edward
 	last_name = aoe_jacobite_stuart
 	historical = yes
@@ -39,7 +40,7 @@ aoe_jacobite_pretender_2_template = { # the Old Pretender; cannot die before 172
 	}
 }
 
-aoe_jacobite_pretender_3_template = { # the Young Pretender
+aoe_jacobite_pretender_3_template = { # the Young Pretender, dies 1788.1.30
 	first_name = aoe_jacobite_charles_edward
 	last_name = aoe_jacobite_stuart
 	historical = yes
@@ -57,7 +58,7 @@ aoe_jacobite_pretender_3_template = { # the Young Pretender
 	}
 }
 
-aoe_jacobite_pretender_4_template = { # Cardinal York; the claim ends with him
+aoe_jacobite_pretender_4_template = { # Cardinal York, dies 1807.7.13; the claim ends with him
 	first_name = aoe_jacobite_henry_benedict
 	last_name = aoe_jacobite_stuart
 	historical = yes

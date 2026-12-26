@@ -9,10 +9,10 @@ ig_lesser_nobility = {
 	index = 8
 
 	ideologies = {
-		ideology_gov_placeholder
-		ideology_exe_noble_counsel
+		ideology_gov_moderate_monarchist
+		ideology_exe_crown_custom
 		ideology_dop_noble_estates
-		ideology_sta_placeholder
+		ideology_sta_country_justices
 		ideology_eco_home_market
 		ideology_wel_placeholder
 		ideology_cit_placeholder
@@ -77,6 +77,14 @@ ig_lesser_nobility = {
 			}
 			ig:ig_lesser_nobility ?= {
 				set_interest_group_name = ig_landed_gentry
+			}
+		}
+		else_if = { # Średnia szlachta
+			limit = {
+				c:PLC ?= this
+			}
+			ig:ig_lesser_nobility ?= {
+				set_interest_group_name = ig_plc_srednia_szlachta
 			}
 		}
 	}

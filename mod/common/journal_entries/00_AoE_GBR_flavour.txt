@@ -109,6 +109,13 @@ je_aoe_acts_of_union = { # international: England and Scotland are both involved
 					limit = { c:SCO ?= { is_subject_of = c:ENG } }
 					annex = c:SCO
 				}
+				every_scope_state = { # Scotland's own lands join as incorporated states; its colonies stay unincorporated
+					limit = {
+						state_region = { is_homeland = cu:scottish }
+						is_incorporated = no
+					}
+					set_state_type = incorporated
+				}
 				add_primary_culture = cu:scottish
 				aoe_union_apply_articles = yes # accepted treaty articles and the Kirk (aoe_union.7-.9, Guarantee the Kirk)
 				add_modifier = {

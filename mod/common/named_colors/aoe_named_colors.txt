@@ -2,4 +2,8 @@
 	aoe_russian_empire_green = rgb { 0 0.337 0.247 }	# SP RUS 0 86 63
 	aoe_swedish_absolutist_blue = rgb { 0 0.416 0.655 }	# SP SWE absolute_monarchy 0 106 167
 	aoe_jacobite_britain_red = rgb { 0.882 0.090 0.125 }	# SP GBJ 225 23 32
+
+	# je_aoe_spanish_succession
+	aoe_spanish_succession_blue = hsv360 { 215 75 75 }	# Spain and her supporters
+	aoe_spanish_succession_yellow = hsv360 { 47 80 92 }	# Grand Alliance
 }

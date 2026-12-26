@@ -35,6 +35,51 @@ aoe_jacobite_pretender_in_exile = {
 	global_var:aoe_jacobite_pretender ?= { is_in_exile_pool = yes }
 }
 
+# no scope needed: the man who holds the claim has reached the day he died in history; a later heir (line 5) has no such day
+aoe_jacobite_death_is_due = {
+	OR = {
+		AND = { # James II and VII
+			global_var:aoe_jacobite_line = 1
+			game_date >= 1701.9.16
+		}
+		AND = { # James Francis Edward
+			global_var:aoe_jacobite_line = 2
+			game_date >= 1766.1.1
+		}
+		AND = { # Charles Edward
+			global_var:aoe_jacobite_line = 3
+			game_date >= 1788.1.30
+		}
+		AND = { # Henry Benedict
+			global_var:aoe_jacobite_line = 4
+			game_date >= 1807.7.13
+		}
+		global_var:aoe_jacobite_line >= 5
+	}
+}
+
+# no scope needed: one of those days is less than a month away
+aoe_jacobite_death_day_is_near = {
+	OR = {
+		AND = {
+			game_date >= 1701.8.15
+			game_date < 1701.9.16
+		}
+		AND = {
+			game_date >= 1765.11.30
+			game_date < 1766.1.1
+		}
+		AND = {
+			game_date >= 1787.12.29
+			game_date < 1788.1.30
+		}
+		AND = {
+			game_date >= 1807.6.11
+			game_date < 1807.7.13
+		}
+	}
+}
+
 # no scope needed: a rising is being fought
 aoe_jacobite_rising_under_way = {
 	OR = {
@@ -69,6 +114,17 @@ aoe_jacobite_subject_of_england = {
 		AND = {
 			exists = c:GBR
 			is_subject_of = c:GBR
+		}
+	}
+}
+
+# bound by a treaty in force to recognise the Protestant Succession (common/treaty_articles/aoe_treaty_articles.txt)
+aoe_jacobite_recognised_succession = {
+	save_temporary_scope_as = aoe_jacobite_pledge_check
+	any_scope_treaty = {
+		any_scope_article = {
+			has_type = aoe_recognise_protestant_succession
+			source_country = scope:aoe_jacobite_pledge_check
 		}
 	}
 }

@@ -1,0 +1,40 @@
+﻿# Country lists in the description of je_aoe_spanish_succession (loc key je_aoe_spanish_succession_reason), same pattern as vanilla je_krakatoa_tsunami_states_sgui
+# Only read as text (ExecuteTooltip), the effects are never run
+
+je_aoe_spanish_succession_supporters_sgui = {
+	scope = country
+
+	effect = {
+		if = {
+			limit = {
+				any_country = { has_variable = aoe_spanish_succession_supporter }
+			}
+			every_country = {
+				limit = { has_variable = aoe_spanish_succession_supporter }
+				custom_tooltip = je_aoe_spanish_succession_list_entry # for each print a line
+			}
+		}
+		else = {
+			custom_tooltip = je_aoe_spanish_succession_list_empty
+		}
+	}
+}
+
+je_aoe_spanish_succession_alliance_sgui = {
+	scope = country
+
+	effect = {
+		if = {
+			limit = {
+				any_country = { has_variable = aoe_spanish_succession_alliance }
+			}
+			every_country = {
+				limit = { has_variable = aoe_spanish_succession_alliance }
+				custom_tooltip = je_aoe_spanish_succession_list_entry # for each print a line
+			}
+		}
+		else = {
+			custom_tooltip = je_aoe_spanish_succession_list_empty
+		}
+	}
+}

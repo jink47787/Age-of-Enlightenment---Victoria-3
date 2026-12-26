@@ -25,6 +25,7 @@ aoe_bpm_reorder_ideologies = {
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_exe_placeholder }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_exe_institutional }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_exe_noble_counsel }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_exe_crown_custom }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_exe_answerable_ministers }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_exe_peoples_ministers }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_exe_peoples_executive }
@@ -32,6 +33,7 @@ aoe_bpm_reorder_ideologies = {
 		# Power
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_dop_placeholder }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_dop_traditional_power }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_dop_king_and_estates }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_dop_oligarch }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_dop_noble_estates }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_dop_state_power }
@@ -45,6 +47,8 @@ aoe_bpm_reorder_ideologies = {
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_sta_placeholder }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_sta_security_state }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_sta_decentralized_state }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_sta_parish_order }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_sta_country_justices }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_sta_institutional_state }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_sta_limited_state }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_sta_minimal_state }
@@ -67,7 +71,9 @@ aoe_bpm_reorder_ideologies = {
 		# Welfare
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_wel_placeholder }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_wel_religious_welfare }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_wel_alms_and_providence }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_wel_public_welfare }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_wel_lordly_patronage }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_wel_crown_welfare }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_wel_parish_and_charity }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_wel_enlightened_schools }
@@ -83,6 +89,7 @@ aoe_bpm_reorder_ideologies = {
 		# Religion
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_rel_placeholder }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_rel_radical_moralist }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_rel_faith_of_our_fathers }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_rel_crown_church }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_rel_toleration }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_rel_enlightened }
@@ -110,6 +117,7 @@ aoe_bpm_reorder_ideologies = {
 		# Land
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_lan_placeholder }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_lan_manorial_estates }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_lan_custom_of_the_manor }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_lan_country_gentry }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_lan_free_peasantry }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_lan_royal_domain }

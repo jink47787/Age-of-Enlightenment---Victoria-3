@@ -65,57 +65,111 @@ je_aoe_jacobite_war_chest_bar = {
 				value = 0.5
 			}
 		}
-		progress_condition = { # Unhappy: -5 or less, but not yet Angry
+		progress_condition = { # Greater Nobility, Unhappy: -5 or less, but not yet Angry
 			limit = {
 				any_country = {
 					aoe_jacobite_is_england = yes
-					ig:ig_traditionalists ?= {
+					ig:ig_landowners ?= {
 						ig_approval <= -5
 						ig_approval > -10
 					}
 				}
 			}
 			add = {
-				desc = "je_aoe_jacobite_war_chest_bar_traditionalists_unhappy"
+				desc = "je_aoe_jacobite_war_chest_bar_landowners_unhappy"
 				value = 0.25
 			}
 		}
-		progress_condition = { # Angry: -10 or less
+		progress_condition = { # Lesser Nobility, Unhappy: -5 or less, but not yet Angry
 			limit = {
 				any_country = {
 					aoe_jacobite_is_england = yes
-					ig:ig_traditionalists ?= { ig_approval <= -10 }
-				}
-			}
-			add = {
-				desc = "je_aoe_jacobite_war_chest_bar_traditionalists_angry"
-				value = 0.5
-			}
-		}
-		progress_condition = { # Scotland counts half as much: Unhappy
-			limit = {
-				c:SCO ?= {
-					ig:ig_traditionalists ?= {
+					ig:ig_lesser_nobility ?= {
 						ig_approval <= -5
 						ig_approval > -10
 					}
 				}
 			}
 			add = {
-				desc = "je_aoe_jacobite_war_chest_bar_scottish_traditionalists_unhappy"
+				desc = "je_aoe_jacobite_war_chest_bar_lesser_nobility_unhappy"
+				value = 0.25
+			}
+		}
+		progress_condition = { # Greater Nobility, Angry: -10 or less
+			limit = {
+				any_country = {
+					aoe_jacobite_is_england = yes
+					ig:ig_landowners ?= { ig_approval <= -10 }
+				}
+			}
+			add = {
+				desc = "je_aoe_jacobite_war_chest_bar_landowners_angry"
+				value = 0.5
+			}
+		}
+		progress_condition = { # Lesser Nobility, Angry: -10 or less
+			limit = {
+				any_country = {
+					aoe_jacobite_is_england = yes
+					ig:ig_lesser_nobility ?= { ig_approval <= -10 }
+				}
+			}
+			add = {
+				desc = "je_aoe_jacobite_war_chest_bar_lesser_nobility_angry"
+				value = 0.5
+			}
+		}
+		progress_condition = { # Greater Nobility, Scotland counts half as much: Unhappy
+			limit = {
+				c:SCO ?= {
+					ig:ig_landowners ?= {
+						ig_approval <= -5
+						ig_approval > -10
+					}
+				}
+			}
+			add = {
+				desc = "je_aoe_jacobite_war_chest_bar_scottish_landowners_unhappy"
 				value = 0.13
 			}
 		}
-		progress_condition = { # Scotland: Angry
+		progress_condition = { # Lesser Nobility, Scotland counts half as much: Unhappy
 			limit = {
 				c:SCO ?= {
-					ig:ig_traditionalists ?= {
+					ig:ig_lesser_nobility ?= {
+						ig_approval <= -5
+						ig_approval > -10
+					}
+				}
+			}
+			add = {
+				desc = "je_aoe_jacobite_war_chest_bar_scottish_lesser_nobility_unhappy"
+				value = 0.13
+			}
+		}
+		progress_condition = { # Greater Nobility, Scotland: Angry
+			limit = {
+				c:SCO ?= {
+					ig:ig_landowners ?= {
 						ig_approval <= -10
 					}
 				}
 			}
 			add = {
-				desc = "je_aoe_jacobite_war_chest_bar_scottish_traditionalists_angry"
+				desc = "je_aoe_jacobite_war_chest_bar_scottish_landowners_angry"
+				value = 0.25
+			}
+		}
+		progress_condition = { # Lesser Nobility, Scotland: Angry
+			limit = {
+				c:SCO ?= {
+					ig:ig_lesser_nobility ?= {
+						ig_approval <= -10
+					}
+				}
+			}
+			add = {
+				desc = "je_aoe_jacobite_war_chest_bar_scottish_lesser_nobility_angry"
 				value = 0.25
 			}
 		}

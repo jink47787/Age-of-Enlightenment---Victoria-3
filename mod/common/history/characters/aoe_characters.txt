@@ -717,7 +717,7 @@
 			ruler = yes
 			birth_date = 1650.11.14
 			culture = cu:dutch
-			interest_group = ig_constitutionalists
+			interest_group = ig_armed_forces
 			ideology = ideology_aoe_cabinet_statesman
 			traits = { reserved }
 			on_created = { # William III lives until his real death, 8 March 1702 (common/on_actions/aoe_formation_on_actions.txt)
@@ -1826,8 +1826,8 @@
 			ruler = yes
 			birth_date = 1670.5.12
 			culture = cu:north_german
-			interest_group = ig_landowners
-			ideology = ideology_moderate
+			interest_group = ig_absolutists
+			ideology = ideology_aoe_cabinet_statesman
 			traits = { hedonist }
 		}
 	}
@@ -2179,7 +2179,7 @@
 			historical = yes
 			ruler = yes
 			birth_date = 1682.6.17
-			interest_group = ig_armed_forces
+			interest_group = ig_absolutists
 			ideology = ideology_jingoist_leader
 			traits = { brave }
 		}

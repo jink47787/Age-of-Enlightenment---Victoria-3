@@ -1,0 +1,122 @@
+﻿# Age of Enlightenment: Spanish flavour
+#   je_aoe_spanish_succession: international JE, active from the start. Countries with a starting side (immediate) are involved at once, others once they join a side
+#   Buttons: common/scripted_buttons/aoe_spanish_succession_buttons.txt
+#   Map colours: common/named_colors/aoe_named_colors.txt
+#   State is kept in country variables (a country has at most one):
+#     aoe_spanish_succession_supporter (Spain and those who stand with her, blue on the map)
+#     aoe_spanish_succession_alliance (the Grand Alliance, yellow on the map)
+#   No outcomes yet: the entry stays active until they are written
+
+je_aoe_spanish_succession = {
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	group = je_group_global_international_situations # vanilla context-none group
+
+	activation_description = {
+		always = yes
+	}
+
+	scripted_button = je_aoe_spanish_succession_support_spain_button
+	scripted_button = je_aoe_spanish_succession_join_alliance_button
+
+	is_shown_when_inactive = { # global JE: no country scope here
+		exists = c:SPA
+	}
+
+	possible = {
+		exists = c:SPA
+	}
+
+	should_be_involved = { # countries with a starting side; the others become involved through the buttons
+		OR = {
+			c:SPA ?= this
+			c:FRA ?= this
+			c:BAV ?= this
+			c:ENG ?= this
+			c:NET ?= this
+			c:AUS ?= this
+		}
+	}
+
+	should_show_when_not_involved = {
+		OR = {
+			capital ?= {
+				OR = {
+					region = sr:region_southern_europe
+					region = sr:region_western_europe
+					region = sr:region_central_europe
+				}
+			}
+			AND = { # any other European country that may join
+				capital ?= {
+					is_in_geographic_region = geographic_region_europe
+				}
+				has_strategic_region_interest_tier = {
+					strategic_region = sr:region_southern_europe
+					value >= 1
+				}
+			}
+		}
+	}
+
+	immediate = {
+		# countries named in the loc
+		c:SPA ?= { save_scope_as = aoe_spain_scope }
+		c:FRA ?= { save_scope_as = aoe_france_scope }
+		c:AUS ?= { save_scope_as = aoe_austria_scope }
+		# starting sides (keep in step with should_be_involved)
+		c:SPA ?= { set_variable = aoe_spanish_succession_supporter }
+		c:FRA ?= { set_variable = aoe_spanish_succession_supporter }
+		c:BAV ?= { set_variable = aoe_spanish_succession_supporter }
+		c:ENG ?= { set_variable = aoe_spanish_succession_alliance }
+		c:NET ?= { set_variable = aoe_spanish_succession_alliance }
+		c:AUS ?= { set_variable = aoe_spanish_succession_alliance }
+	}
+
+	# map shown while the entry is open (root = state)
+	map_color = {
+		if = {
+			limit = {
+				owner ?= { has_variable = aoe_spanish_succession_supporter }
+			}
+			value = "aoe_spanish_succession_blue"
+		}
+		else_if = {
+			limit = {
+				owner ?= { has_variable = aoe_spanish_succession_alliance }
+			}
+			value = "aoe_spanish_succession_yellow"
+		}
+	}
+
+	map_tooltip = {
+		if = {
+			limit = {
+				owner ?= { c:SPA ?= this }
+			}
+			owner ?= {
+				custom_tooltip_no_bullet = je_aoe_spanish_succession_map_spain_tt
+			}
+		}
+		else_if = {
+			limit = {
+				owner ?= { has_variable = aoe_spanish_succession_supporter }
+			}
+			owner ?= {
+				custom_tooltip_no_bullet = je_aoe_spanish_succession_map_supporter_tt
+			}
+		}
+		else_if = {
+			limit = {
+				owner ?= { has_variable = aoe_spanish_succession_alliance }
+			}
+			owner ?= {
+				custom_tooltip_no_bullet = je_aoe_spanish_succession_map_alliance_tt
+			}
+		}
+	}
+
+	weight = 100
+	should_be_pinned_by_default_involved = yes
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}

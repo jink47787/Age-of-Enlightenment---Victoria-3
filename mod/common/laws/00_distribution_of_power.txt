@@ -493,7 +493,9 @@ law_oligarchy = {
 }
 
 # Age of Enlightenment: the Polish-Lithuanian Commonwealth's version of Oligarchy.
-# Same as Oligarchy but without the government size legitimacy allowance. Modifiers to be reworked.
+# Measured against Landed Voting: the same, but the vote follows the classes of Stratified Aristocracy (greater nobility, clergy,
+# petty nobility and, with a very small vote, landless nobility), there is no government size
+# legitimacy allowance, and Aristocrats keep +25% political strength. Elections and parties run under it.
 law_magnate_oligarchy = {
 	group = lawgroup_distribution_of_power
 	parent = law_oligarchy # Inherits ideological stances from parent
@@ -507,20 +509,32 @@ law_magnate_oligarchy = {
 	}
 
 	on_activate = {
-		scripted_effect_parties_disappearence = yes
+		random_law = {
+			limit = {
+				type = law_type:law_magnate_oligarchy
+			}
+			save_scope_as = relevant_voting_law
+		}
 		handle_possible_absent_caciquismo_variables = yes
-		cleanup_voting_strength_modifiers = yes
+		scripted_effect_parties_emergence = yes
+		inherit_caciquismo_effect = yes
+		inherit_free_elections_effect = yes
 	}
 
 	modifier = {
-		country_legitimacy_headofstate_add = 10
-		country_legitimacy_govt_total_clout_add = 120
-		country_legitimacy_ideological_incoherence_mult = -0.1
-		country_officers_pol_str_mult = 0.5
-		country_aristocrats_pol_str_mult = 0.5
-		country_capitalists_pol_str_mult = 0.25
+		country_legitimacy_govt_total_votes_add = 40
+		country_legitimacy_govt_total_clout_add = 100
+		country_legitimacy_ideological_incoherence_mult = 0.2
+		country_aristocrats_voting_power_add = 100
+		country_officers_voting_power_add = 50
+		country_clergymen_voting_power_add = 50
+		country_academics_voting_power_add = 5
+		country_clerks_voting_power_add = 5
+		country_bureaucrats_voting_power_add = 5
+		country_aristocrats_pol_str_mult = 0.25
 		country_bpm_auth_authority_per_bureaucracy_add = 0.5
 		country_bpm_auth_authority_per_army_size_add = 1
+		country_electoral_confidence_impact_mult = -0.3
 	}
 
 	can_impose = {

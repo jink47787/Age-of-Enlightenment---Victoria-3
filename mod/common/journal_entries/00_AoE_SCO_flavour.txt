@@ -164,7 +164,10 @@ je_aoe_darien_scheme = { # international: Scotland and Spain are both involved
 					years = 10
 				}
 			}
-			custom_tooltip = aoe_scottish_stance_worse_1_tt
+			if = { # shown only when the stance can still move
+				limit = { NOT = { c:SCO ?= { has_variable = aoe_scottish_stance var:aoe_scottish_stance <= 1 } } }
+				custom_tooltip = aoe_scottish_stance_worse_1_tt
+			}
 			hidden_effect = {
 				aoe_scottish_stance_change = { STEPS = -1 }
 				aoe_darien_cleanup = yes
@@ -231,7 +234,10 @@ je_aoe_darien_scheme = { # international: Scotland and Spain are both involved
 					years = 5
 				}
 			}
-			custom_tooltip = aoe_scottish_stance_better_1_tt # ruin makes the union look attractive
+			if = { # shown only when the stance can still move ; ruin makes the union look attractive
+				limit = { NOT = { c:SCO ?= { has_variable = aoe_scottish_stance var:aoe_scottish_stance >= 5 } } }
+				custom_tooltip = aoe_scottish_stance_better_1_tt
+			}
 			custom_tooltip = je_aoe_darien_scheme_debts_tt
 			hidden_effect = {
 				aoe_scottish_stance_change = { STEPS = 1 }

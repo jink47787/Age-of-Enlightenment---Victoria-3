@@ -4,7 +4,7 @@
 # Registered in common/modifier_type_definitions/aoe_bpm_ig_modifier_types.txt, gui/aoe_bpm_ig_texticons.gui and localization/english/aoe_bpm_ig_l_english.yml.
 
 ig_absolutists = {
-	color = hsv{ 0.07 0.62 0.55 }
+	color = hsv{ 0.80 0.70 0.55 }
 	texture = "gfx/interface/icons/ig_icons/absolutists.dds"
 	layer = "revolution_dynamic_armed_forces"
 	index = 9
@@ -49,6 +49,14 @@ ig_absolutists = {
 			set_ig_trait = ig_trait:ig_trait_wounded_honor
 			set_ig_trait = ig_trait:ig_trait_divine_right
 			set_ig_trait = ig_trait:ig_trait_reorganization
+		}
+		if = { # Gabinet Saski
+			limit = {
+				c:PLC ?= this
+			}
+			ig:ig_absolutists ?= {
+				set_interest_group_name = ig_plc_gabinet_saski
+			}
 		}
 	}
 	on_disable = {}

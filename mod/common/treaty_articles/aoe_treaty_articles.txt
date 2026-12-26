@@ -1,0 +1,224 @@
+﻿# "Recognise the Protestant Succession": a country that supports the Jacobites gives them up.
+#   source = the country that pledges, target = England or Great Britain
+#   Signed in peacetime, or demanded with the war goal "Enforce Treaty Article".
+#   Precedents: Utrecht 1713 (Articles IV and V), the Triple Alliance 1717, Aix-la-Chapelle 1748.
+#   While it is in force the decision aoe_support_the_jacobite_cause is closed (aoe_jacobite_recognised_succession).
+
+aoe_recognise_protestant_succession = {
+	kind = directed
+	cost = 50
+
+	icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/law_commitment_treaties.dds"
+
+	flags = {
+		can_be_enforced
+		can_be_renegotiated
+		giftable
+	}
+
+	usage_limit = once_per_side
+
+	maintenance_paid_by = target_country
+
+	visible = { # root = the country that would pledge
+		has_global_variable = aoe_jacobite_active
+		aoe_jacobite_is_home_country = no
+		scope:other_country = { aoe_jacobite_is_england = yes }
+		OR = {
+			has_variable = aoe_jacobite_supporter
+			aoe_jacobite_recognised_succession = yes # keeps a treaty in force open to renegotiation
+		}
+	}
+
+	requirement_to_maintain = {
+		trigger = { # nothing left to pledge once the Jacobite entry has ended
+			has_global_variable = aoe_jacobite_active
+		}
+	}
+
+	can_ratify = {
+		custom_tooltip = {
+			text = DUPLICATE_ARTICLE_SAME_INPUTS_TREATY
+			NOT = {
+				scope:source_country = {
+					any_scope_treaty = {
+						binds = scope:target_country
+						hidden_trigger = {
+							OR = {
+								scope:treaty = {
+									is_renegotiation = no
+								}
+								scope:treaty.amended_treaty != this
+							}
+						}
+						any_scope_article = {
+							has_type = aoe_recognise_protestant_succession
+							source_country = scope:source_country
+						}
+					}
+				}
+			}
+		}
+	}
+
+	on_entry_into_force = {
+		scope:article_options.source_country = {
+			if = { # not on a renegotiation
+				limit = { has_variable = aoe_jacobite_supporter }
+				remove_modifier = aoe_jacobite_supporter
+				hidden_effect = {
+					remove_variable = aoe_jacobite_supporter
+					save_scope_as = aoe_jacobite_pledged_scope
+					je:je_aoe_king_over_the_water ?= { remove_involved_country = scope:aoe_jacobite_pledged_scope }
+				}
+			}
+		}
+	}
+
+	on_withdrawal = {}
+	on_break = {
+		scope:withdrawing_country = {
+			change_relations = { country = scope:non_withdrawing_country value = -10 }
+			if = { # the usual wait before supporting the Jacobites again
+				limit = { aoe_jacobite_is_england = no }
+				set_variable = {
+					name = aoe_jacobite_support_lock
+					years = 5
+				}
+			}
+		}
+	}
+
+	ai = {
+		treaty_categories = {
+			ideology
+		}
+
+		evaluation_chance = {
+			value = 0
+			if = {
+				limit = {
+					aoe_jacobite_is_england = yes
+					any_country = { has_variable = aoe_jacobite_supporter }
+				}
+				add = 0.25
+			}
+		}
+
+		article_ai_usage = {
+			request
+		}
+
+		proposal_weight = { # the fuller the war chest, the more Britain wants it
+			value = 1
+			if = {
+				limit = { has_global_variable = aoe_jacobite_chest_value }
+				add = {
+					value = global_var:aoe_jacobite_chest_value
+					multiply = 0.02
+				}
+			}
+		}
+
+		inherent_accept_score = {
+			value = 0
+
+			if = { # the supporter
+				limit = {
+					scope:source_country ?= this
+				}
+
+				# so that the vanilla lines can name both countries
+				scope:source_country = {
+					save_temporary_scope_as = target
+				}
+				scope:target_country = {
+					save_temporary_scope_as = actor
+				}
+
+				add = {
+					desc = "DIPLOMATIC_ACCEPTANCE_BASE_ADDITIONAL"
+					value = -25
+				}
+
+				if = { # a rival keeps his Jacobites until he is beaten
+					limit = {
+						has_diplomatic_pact = { who = scope:target_country type = rivalry }
+					}
+					add = {
+						desc = "aoe_recognise_protestant_succession_rivalry"
+						value = -1000
+					}
+				}
+			}
+			else = { # England or Great Britain
+				scope:source_country = {
+					save_temporary_scope_as = actor
+				}
+				scope:target_country = {
+					save_temporary_scope_as = target
+				}
+
+				if = {
+					limit = {
+						has_global_variable = aoe_jacobite_chest_value
+						global_var:aoe_jacobite_chest_value > 0
+					}
+					add = {
+						desc = "aoe_recognise_protestant_succession_war_chest"
+						value = global_var:aoe_jacobite_chest_value
+						multiply = 0.4
+					}
+				}
+			}
+		}
+
+		wargoal_score_multiplier = { # root = England or Great Britain
+			value = 1
+			if = {
+				limit = { has_global_variable = aoe_jacobite_chest_value }
+				add = {
+					value = global_var:aoe_jacobite_chest_value
+					multiply = 0.02
+				}
+			}
+		}
+	}
+
+	wargoal = { # the same price as vanilla's abandon_piracy
+		execution_priority = 21
+
+		contestion_type = control_any_target_country_state
+
+		maneuvers = {
+			value = 0
+
+			add = {
+				desc = "MANEUVERS_BASE_VALUE"
+				value = 1
+			}
+
+			scope:target_country = {
+				multiply = {
+					desc = "MANEUVERS_TARGET_COUNTRY_POPULATION_FACTOR"
+					value = total_population
+					divide = define:NDiplomacy|SWAY_OFFER_WARGOAL_MANEUVERS_COST_POPULATION_SCALING_FACTOR
+					multiply = define:NDiplomacy|SWAY_OFFER_WARGOAL_MANEUVERS_COST_POPULATION_SCALING_MULTIPLIER
+					max = define:NDiplomacy|SWAY_OFFER_WARGOAL_MANEUVERS_COST_POPULATION_SCALING_MULTIPLIER_MAX_TOTAL
+				}
+			}
+		}
+
+		infamy_severity = 0.05
+		infamy_min = define:NDiplomacy|WAR_GOAL_INFAMY_MODERATE_DEMAND_MIN
+		infamy_max = define:NDiplomacy|WAR_GOAL_INFAMY_MODERATE_DEMAND_MAX
+
+		infamy = {
+			value = 0
+
+			scope:target_country = {
+				add = country_infamy_value
+			}
+		}
+	}
+}

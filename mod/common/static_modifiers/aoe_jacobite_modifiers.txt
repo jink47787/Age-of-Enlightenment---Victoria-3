@@ -51,18 +51,24 @@ aoe_jacobite_lost_cause = { # supporters when the Protestant Succession is secur
 # England or Great Britain while the Disarming Acts are in force; the Jacobite Movement's side is aoe_jacobite_is_disarmed
 aoe_jacobite_disarming_acts = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
-	state_radicals_and_loyalists_from_sol_change_mult = 0.25
+	country_radicalism_increases_violent_hostility_mult = 0.25
+	country_radicalism_increases_cultural_erasure_mult = 0.25
+	country_radicalism_increases_open_prejudice_mult = 0.25
+	country_radicalism_increases_second_rate_citizen_mult = 0.25
+	country_radicalism_increases_full_acceptance_mult = 0.25
 }
 
 # A Nest of Jacobites (aoe_jacobite.5): 5 years
 aoe_jacobite_gentlemen_in_the_tower = { # the money was seized
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
-	interest_group_ig_traditionalists_approval_add = -1
+	interest_group_ig_landowners_approval_add = -1
+	interest_group_ig_lesser_nobility_approval_add = -1
 }
 
 aoe_jacobite_blind_eye = { # mercy was shown
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
-	interest_group_ig_traditionalists_approval_add = 2
+	interest_group_ig_landowners_approval_add = 2
+	interest_group_ig_lesser_nobility_approval_add = 2
 }
 
 # The pretender sent to England or Great Britain by a supporter: 1 year (aoe_jacobite_pretender_lands)

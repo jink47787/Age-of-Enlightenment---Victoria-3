@@ -42,7 +42,10 @@ aoe_union.1 = { # The Wine Act (1703): Scotland trades with France in wartime
 	option = { # let it stand
 		name = aoe_union.1.a
 		default_option = yes
-		custom_tooltip = aoe_scottish_stance_better_1_tt
+		if = { # shown only when the stance can still move
+			limit = { NOT = { c:SCO ?= { has_variable = aoe_scottish_stance var:aoe_scottish_stance >= 5 } } }
+			custom_tooltip = aoe_scottish_stance_better_1_tt
+		}
 		hidden_effect = { aoe_scottish_stance_change = { STEPS = 1 } }
 		add_modifier = {
 			name = aoe_union_wine_act_tolerated
@@ -54,7 +57,10 @@ aoe_union.1 = { # The Wine Act (1703): Scotland trades with France in wartime
 
 	option = { # close the border
 		name = aoe_union.1.b
-		custom_tooltip = aoe_scottish_stance_worse_1_tt
+		if = { # shown only when the stance can still move
+			limit = { NOT = { c:SCO ?= { has_variable = aoe_scottish_stance var:aoe_scottish_stance <= 1 } } }
+			custom_tooltip = aoe_scottish_stance_worse_1_tt
+		}
 		hidden_effect = { aoe_scottish_stance_change = { STEPS = -1 } }
 		add_modifier = {
 			name = aoe_union_wine_act_opposed
@@ -97,7 +103,10 @@ aoe_union.2 = { # The Act of Security (1704): Scotland threatens its own success
 	option = { # royal assent
 		name = aoe_union.2.a
 		default_option = yes
-		custom_tooltip = aoe_scottish_stance_better_1_tt
+		if = { # shown only when the stance can still move
+			limit = { NOT = { c:SCO ?= { has_variable = aoe_scottish_stance var:aoe_scottish_stance >= 5 } } }
+			custom_tooltip = aoe_scottish_stance_better_1_tt
+		}
 		hidden_effect = { aoe_scottish_stance_change = { STEPS = 1 } }
 		add_modifier = {
 			name = aoe_union_act_of_security_assent
@@ -117,7 +126,10 @@ aoe_union.2 = { # The Act of Security (1704): Scotland threatens its own success
 		name = aoe_union.2.b
 		random = {
 			chance = 50
-			custom_tooltip = aoe_scottish_stance_worse_1_tt
+			if = { # shown only when the stance can still move
+				limit = { NOT = { c:SCO ?= { has_variable = aoe_scottish_stance var:aoe_scottish_stance <= 1 } } }
+				custom_tooltip = aoe_scottish_stance_worse_1_tt
+			}
 			hidden_effect = { aoe_scottish_stance_change = { STEPS = -1 } }
 		}
 		hidden_effect = { aoe_union_notify_scotland = { EVENT = 2 CHOICE = 2 } }
@@ -157,7 +169,10 @@ aoe_union.3 = { # The Worcester Affair (1705): Captain Green's crew on trial in 
 	option = { # let the hangings go ahead
 		name = aoe_union.3.a
 		default_option = yes
-		custom_tooltip = aoe_scottish_stance_better_1_tt
+		if = { # shown only when the stance can still move
+			limit = { NOT = { c:SCO ?= { has_variable = aoe_scottish_stance var:aoe_scottish_stance >= 5 } } }
+			custom_tooltip = aoe_scottish_stance_better_1_tt
+		}
 		hidden_effect = { aoe_scottish_stance_change = { STEPS = 1 } }
 		add_modifier = {
 			name = aoe_union_worcester_hangings
@@ -169,7 +184,10 @@ aoe_union.3 = { # The Worcester Affair (1705): Captain Green's crew on trial in 
 
 	option = { # demand the crew's release
 		name = aoe_union.3.b
-		custom_tooltip = aoe_scottish_stance_worse_1_tt
+		if = { # shown only when the stance can still move
+			limit = { NOT = { c:SCO ?= { has_variable = aoe_scottish_stance var:aoe_scottish_stance <= 1 } } }
+			custom_tooltip = aoe_scottish_stance_worse_1_tt
+		}
 		hidden_effect = { aoe_scottish_stance_change = { STEPS = -1 } }
 		add_modifier = {
 			name = aoe_union_worcester_defiance
@@ -227,11 +245,17 @@ aoe_union.4 = { # The Alien Act (1705): Westminster threatens Scottish trade
 					aoe_scottish_stance_value >= 3
 				}
 			}
-			custom_tooltip = aoe_scottish_stance_better_1_tt
+			if = { # shown only when the stance can still move
+				limit = { NOT = { c:SCO ?= { has_variable = aoe_scottish_stance var:aoe_scottish_stance >= 5 } } }
+				custom_tooltip = aoe_scottish_stance_better_1_tt
+			}
 			hidden_effect = { aoe_scottish_stance_change = { STEPS = 1 } }
 		}
 		else = {
-			custom_tooltip = aoe_scottish_stance_worse_1_tt
+			if = { # shown only when the stance can still move
+				limit = { NOT = { c:SCO ?= { has_variable = aoe_scottish_stance var:aoe_scottish_stance <= 1 } } }
+				custom_tooltip = aoe_scottish_stance_worse_1_tt
+			}
 			hidden_effect = { aoe_scottish_stance_change = { STEPS = -1 } }
 		}
 		hidden_effect = { aoe_union_notify_scotland = { EVENT = 4 CHOICE = 2 } }
@@ -278,7 +302,10 @@ aoe_union.5 = { # Queensberry's Purse (1706, at once after the Alien Act is repe
 			value = aoe_union_queensberry_purse_cost
 			multiply = -1
 		}
-		custom_tooltip = aoe_scottish_stance_better_1_tt
+		if = { # shown only when the stance can still move
+			limit = { NOT = { c:SCO ?= { has_variable = aoe_scottish_stance var:aoe_scottish_stance >= 5 } } }
+			custom_tooltip = aoe_scottish_stance_better_1_tt
+		}
 		hidden_effect = { aoe_scottish_stance_change = { STEPS = 1 } }
 		c:SCO ?= {
 			add_radicals = {
@@ -329,7 +356,10 @@ aoe_union.6 = { # Riots against the treaty (1706)
 	option = { # no troops
 		name = aoe_union.6.a
 		default_option = yes
-		custom_tooltip = aoe_scottish_stance_better_1_tt
+		if = { # shown only when the stance can still move
+			limit = { NOT = { c:SCO ?= { has_variable = aoe_scottish_stance var:aoe_scottish_stance >= 5 } } }
+			custom_tooltip = aoe_scottish_stance_better_1_tt
+		}
 		hidden_effect = { aoe_scottish_stance_change = { STEPS = 1 } }
 		c:SCO ?= {
 			add_radicals = {
@@ -342,7 +372,10 @@ aoe_union.6 = { # Riots against the treaty (1706)
 
 	option = { # send dragoons
 		name = aoe_union.6.b
-		custom_tooltip = aoe_scottish_stance_worse_1_tt
+		if = { # shown only when the stance can still move
+			limit = { NOT = { c:SCO ?= { has_variable = aoe_scottish_stance var:aoe_scottish_stance <= 1 } } }
+			custom_tooltip = aoe_scottish_stance_worse_1_tt
+		}
 		hidden_effect = { aoe_scottish_stance_change = { STEPS = -1 } }
 		hidden_effect = { aoe_union_notify_scotland = { EVENT = 6 CHOICE = 2 } }
 		ai_chance = { base = 50 }
@@ -384,7 +417,10 @@ aoe_union.7 = { # Treaty article, Article XIX: the Court of Session and Scots la
 		default_option = yes
 		set_variable = aoe_union_article_scots_law
 		custom_tooltip = aoe_union_article_scots_law_tt
-		custom_tooltip = aoe_scottish_stance_better_1_tt
+		if = { # shown only when the stance can still move
+			limit = { NOT = { c:SCO ?= { has_variable = aoe_scottish_stance var:aoe_scottish_stance >= 5 } } }
+			custom_tooltip = aoe_scottish_stance_better_1_tt
+		}
 		hidden_effect = { aoe_scottish_stance_change = { STEPS = 1 } }
 		hidden_effect = { aoe_union_notify_scotland = { EVENT = 7 CHOICE = 1 } }
 		ai_chance = { base = 60 }
@@ -394,7 +430,10 @@ aoe_union.7 = { # Treaty article, Article XIX: the Court of Session and Scots la
 		name = aoe_union.7.b
 		random = {
 			chance = 50
-			custom_tooltip = aoe_scottish_stance_worse_1_tt
+			if = { # shown only when the stance can still move
+				limit = { NOT = { c:SCO ?= { has_variable = aoe_scottish_stance var:aoe_scottish_stance <= 1 } } }
+				custom_tooltip = aoe_scottish_stance_worse_1_tt
+			}
 			hidden_effect = { aoe_scottish_stance_change = { STEPS = -1 } }
 		}
 		hidden_effect = { aoe_union_notify_scotland = { EVENT = 7 CHOICE = 2 } }
@@ -437,7 +476,10 @@ aoe_union.8 = { # Treaty article, Article XX: heritable offices and jurisdiction
 		default_option = yes
 		set_variable = aoe_union_article_heritable
 		custom_tooltip = aoe_union_article_heritable_tt
-		custom_tooltip = aoe_scottish_stance_better_1_tt
+		if = { # shown only when the stance can still move
+			limit = { NOT = { c:SCO ?= { has_variable = aoe_scottish_stance var:aoe_scottish_stance >= 5 } } }
+			custom_tooltip = aoe_scottish_stance_better_1_tt
+		}
 		hidden_effect = { aoe_scottish_stance_change = { STEPS = 1 } }
 		hidden_effect = { aoe_union_notify_scotland = { EVENT = 8 CHOICE = 1 } }
 		ai_chance = { base = 60 }
@@ -447,7 +489,10 @@ aoe_union.8 = { # Treaty article, Article XX: heritable offices and jurisdiction
 		name = aoe_union.8.b
 		random = {
 			chance = 50
-			custom_tooltip = aoe_scottish_stance_worse_1_tt
+			if = { # shown only when the stance can still move
+				limit = { NOT = { c:SCO ?= { has_variable = aoe_scottish_stance var:aoe_scottish_stance <= 1 } } }
+				custom_tooltip = aoe_scottish_stance_worse_1_tt
+			}
 			hidden_effect = { aoe_scottish_stance_change = { STEPS = -1 } }
 		}
 		hidden_effect = { aoe_union_notify_scotland = { EVENT = 8 CHOICE = 2 } }
@@ -490,7 +535,10 @@ aoe_union.9 = { # Treaty article, Article IX: Scotland's fixed share of the land
 		default_option = yes
 		set_variable = aoe_union_article_land_tax
 		custom_tooltip = aoe_union_article_land_tax_tt
-		custom_tooltip = aoe_scottish_stance_better_1_tt
+		if = { # shown only when the stance can still move
+			limit = { NOT = { c:SCO ?= { has_variable = aoe_scottish_stance var:aoe_scottish_stance >= 5 } } }
+			custom_tooltip = aoe_scottish_stance_better_1_tt
+		}
 		hidden_effect = { aoe_scottish_stance_change = { STEPS = 1 } }
 		hidden_effect = { aoe_union_notify_scotland = { EVENT = 9 CHOICE = 1 } }
 		ai_chance = { base = 60 }
@@ -500,7 +548,10 @@ aoe_union.9 = { # Treaty article, Article IX: Scotland's fixed share of the land
 		name = aoe_union.9.b
 		random = {
 			chance = 50
-			custom_tooltip = aoe_scottish_stance_worse_1_tt
+			if = { # shown only when the stance can still move
+				limit = { NOT = { c:SCO ?= { has_variable = aoe_scottish_stance var:aoe_scottish_stance <= 1 } } }
+				custom_tooltip = aoe_scottish_stance_worse_1_tt
+			}
 			hidden_effect = { aoe_scottish_stance_change = { STEPS = -1 } }
 		}
 		hidden_effect = { aoe_union_notify_scotland = { EVENT = 9 CHOICE = 2 } }
@@ -872,7 +923,10 @@ aoe_union.13 = { # The Darien Address (1700): the Estates demand to sit over Dar
 				add_progress = { value = 20 name = je_aoe_acts_of_union_progress_bar } # the bar counts the Sovereignists
 			}
 		}
-		custom_tooltip = aoe_scottish_stance_worse_1_tt
+		if = { # shown only when the stance can still move
+			limit = { NOT = { c:SCO ?= { has_variable = aoe_scottish_stance var:aoe_scottish_stance <= 1 } } }
+			custom_tooltip = aoe_scottish_stance_worse_1_tt
+		}
 		hidden_effect = { aoe_scottish_stance_change = { STEPS = -1 } }
 		hidden_effect = { aoe_union_notify_scotland = { EVENT = 13 CHOICE = 2 } }
 		ai_chance = { base = 60 }
@@ -927,7 +981,10 @@ aoe_union.14 = { # The Cockpit Talks (1702-1703): the first union commission at 
 
 	option = { # let the talks lapse
 		name = aoe_union.14.b
-		custom_tooltip = aoe_scottish_stance_worse_1_tt
+		if = { # shown only when the stance can still move
+			limit = { NOT = { c:SCO ?= { has_variable = aoe_scottish_stance var:aoe_scottish_stance <= 1 } } }
+			custom_tooltip = aoe_scottish_stance_worse_1_tt
+		}
 		hidden_effect = { aoe_scottish_stance_change = { STEPS = -1 } }
 		hidden_effect = { aoe_union_notify_scotland = { EVENT = 14 CHOICE = 2 } }
 		ai_chance = { base = 60 }
@@ -966,7 +1023,10 @@ aoe_union.15 = { # The Scotch Plot (1703-1704): the House of Lords inquires into
 	option = { # press the inquiry
 		name = aoe_union.15.a
 		default_option = yes
-		custom_tooltip = aoe_scottish_stance_worse_1_tt
+		if = { # shown only when the stance can still move
+			limit = { NOT = { c:SCO ?= { has_variable = aoe_scottish_stance var:aoe_scottish_stance <= 1 } } }
+			custom_tooltip = aoe_scottish_stance_worse_1_tt
+		}
 		hidden_effect = { aoe_scottish_stance_change = { STEPS = -1 } }
 		custom_tooltip = aoe_union_jacobite_chest_down_tt
 		hidden_effect = {
@@ -1035,7 +1095,10 @@ aoe_union.16 = { # Hamilton's Motion (1 September 1705): the Queen is to name th
 				add_progress = { value = -20 name = je_aoe_acts_of_union_progress_bar } # the bar counts the Sovereignists
 			}
 		}
-		custom_tooltip = aoe_scottish_stance_worse_2_tt
+		if = { # shown only when the stance can still move
+			limit = { NOT = { c:SCO ?= { has_variable = aoe_scottish_stance var:aoe_scottish_stance <= 1 } } }
+			custom_tooltip = aoe_scottish_stance_worse_2_tt
+		}
 		hidden_effect = { aoe_scottish_stance_change = { STEPS = -2 } }
 		hidden_effect = { aoe_union_notify_scotland = { EVENT = 16 CHOICE = 1 } }
 		ai_chance = { base = 60 }
@@ -1087,7 +1150,10 @@ aoe_union.17 = { # The Cameronian Rising (late 1706): armed Presbyterians and Ja
 	option = { # send troops to the Border
 		name = aoe_union.17.a
 		default_option = yes
-		custom_tooltip = aoe_scottish_stance_worse_1_tt
+		if = { # shown only when the stance can still move
+			limit = { NOT = { c:SCO ?= { has_variable = aoe_scottish_stance var:aoe_scottish_stance <= 1 } } }
+			custom_tooltip = aoe_scottish_stance_worse_1_tt
+		}
 		hidden_effect = { aoe_scottish_stance_change = { STEPS = -1 } }
 		add_modifier = {
 			name = aoe_union_border_troops
@@ -1163,7 +1229,10 @@ aoe_union.18 = { # Treaty article, Article IV: free trade and navigation, the pl
 		default_option = yes
 		set_variable = aoe_union_article_free_trade
 		custom_tooltip = aoe_union_article_free_trade_tt
-		custom_tooltip = aoe_scottish_stance_better_1_tt
+		if = { # shown only when the stance can still move
+			limit = { NOT = { c:SCO ?= { has_variable = aoe_scottish_stance var:aoe_scottish_stance >= 5 } } }
+			custom_tooltip = aoe_scottish_stance_better_1_tt
+		}
 		hidden_effect = { aoe_scottish_stance_change = { STEPS = 1 } }
 		add_modifier = {
 			name = aoe_union_merchants_protest
@@ -1175,7 +1244,10 @@ aoe_union.18 = { # Treaty article, Article IV: free trade and navigation, the pl
 
 	option = { # keep the Navigation Acts
 		name = aoe_union.18.b
-		custom_tooltip = aoe_scottish_stance_worse_1_tt
+		if = { # shown only when the stance can still move
+			limit = { NOT = { c:SCO ?= { has_variable = aoe_scottish_stance var:aoe_scottish_stance <= 1 } } }
+			custom_tooltip = aoe_scottish_stance_worse_1_tt
+		}
 		hidden_effect = { aoe_scottish_stance_change = { STEPS = -1 } }
 		hidden_effect = { aoe_union_notify_scotland = { EVENT = 18 CHOICE = 2 } }
 		ai_chance = { base = 40 }

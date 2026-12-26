@@ -1011,6 +1011,9 @@
 		activate_law = law_type:law_heavy_mercantilism
 		activate_law = law_type:law_professional_navy
 		activate_law = law_type:law_seperation_of_powers
+		ig:ig_armed_forces ?= {
+			add_ruling_interest_group = yes
+		}
 		ig:ig_constitutionalists ?= {
 			add_ruling_interest_group = yes
 		}
@@ -3220,6 +3223,12 @@
 		activate_law = law_type:law_autocracy
 		activate_law = law_type:law_slavery_banned
 		activate_law = law_type:law_light_mercantilism
+		ig:ig_absolutists ?= {
+			add_ruling_interest_group = yes
+		}
+		ig:ig_landowners ?= {
+			add_ruling_interest_group = yes
+		}
 	}
 	c:SBP ?= {
 		effect_starting_technology_tier_5_tech = yes
@@ -3472,10 +3481,10 @@
 		activate_law = law_type:law_loose_state_hierarchy
 		activate_law = law_type:law_officer_corps_centred
 		
-		ig:ig_armed_forces ?= {
+		ig:ig_absolutists ?= {
 			add_ruling_interest_group = yes
 		}
-		ig:ig_landowners ?= {
+		ig:ig_armed_forces ?= {
 			add_ruling_interest_group = yes
 		}
 	}

@@ -1,0 +1,17 @@
+﻿l_polish:
+ # Spanish flavour journal entries (common/journal_entries/00_AoE_SPA_flavour.txt)
+ je_aoe_spanish_succession: "The Spanish Succession"
+ je_aoe_spanish_succession_reason: "Carlos II, the last Habsburg king of [SelectLocalization(SCOPE.sCountry('aoe_spain_scope').IsValid, SCOPE.sCountry('aoe_spain_scope').GetName, 'SPA')], has no children, and in February 1699 his chosen heir, the Bavarian prince Joseph Ferdinand, died at the age of six. The Bourbons of [SelectLocalization(SCOPE.sCountry('aoe_france_scope').IsValid, SCOPE.sCountry('aoe_france_scope').GetName, 'FRA')] and the Habsburgs of [SelectLocalization(SCOPE.sCountry('aoe_austria_scope').IsValid, SCOPE.sCountry('aoe_austria_scope').GetName, 'AUS')] both claim his inheritance, which reaches from Naples and Milan to the Americas.\n\nThe courts of Europe must decide whether to stand with Madrid, or to band together before one house grows too strong for all the rest.\n$TOOLTIP_DELIMITER$\n#title [SelectLocalization(SCOPE.sCountry('aoe_spain_scope').IsValid, SCOPE.sCountry('aoe_spain_scope').GetName, 'SPA')] and her supporters:#!#indent_newline:3 \n[GetScriptedGui('je_aoe_spanish_succession_supporters_sgui').ExecuteTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]#!\n\n#title The Grand Alliance:#!#indent_newline:3 \n[GetScriptedGui('je_aoe_spanish_succession_alliance_sgui').ExecuteTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]#!"
+ je_aoe_spanish_succession_list_entry: "[THIS.GetCountry.GetName]"
+ je_aoe_spanish_succession_list_empty: "No [concept_country] has joined this side"
+ je_aoe_spanish_succession_support_spain_button: "Stand with Spain"
+ je_aoe_spanish_succession_support_spain_button_desc: "The [SelectLocalization(SCOPE.sCountry('aoe_spain_scope').IsValid, SCOPE.sCountry('aoe_spain_scope').GetAdjective, 'SPA_ADJ')] inheritance must not be carved up by foreign courts. We will stand with Madrid and hope for her gratitude, though her enemies will become our own."
+ je_aoe_spanish_succession_support_spain_button_not_joined_tt: "Is #bold not#! already standing with [SelectLocalization(SCOPE.sCountry('aoe_spain_scope').IsValid, SCOPE.sCountry('aoe_spain_scope').GetName, 'SPA')]"
+ je_aoe_spanish_succession_support_spain_tt: "[ROOT.GetCountry.GetName] will #bold stand with#! [SelectLocalization(SCOPE.sCountry('aoe_spain_scope').IsValid, SCOPE.sCountry('aoe_spain_scope').GetName, 'SPA')]"
+ je_aoe_spanish_succession_join_alliance_button: "Join the Grand Alliance"
+ je_aoe_spanish_succession_join_alliance_button_desc: "If the whole [SelectLocalization(SCOPE.sCountry('aoe_spain_scope').IsValid, SCOPE.sCountry('aoe_spain_scope').GetAdjective, 'SPA_ADJ')] inheritance falls to one great house, no crown in Europe will be safe. We will join those who mean to prevent it, even at the risk of war."
+ je_aoe_spanish_succession_join_alliance_button_not_joined_tt: "Is #bold not#! already a member of the #v Grand Alliance#!"
+ je_aoe_spanish_succession_join_alliance_tt: "[ROOT.GetCountry.GetName] will #bold join#! the #v Grand Alliance#!"
+ je_aoe_spanish_succession_map_spain_tt: "The succession to the throne of [THIS.GetCountry.GetName] is in dispute"
+ je_aoe_spanish_succession_map_supporter_tt: "[THIS.GetCountry.GetName] stands with [SelectLocalization(SCOPE.sCountry('aoe_spain_scope').IsValid, SCOPE.sCountry('aoe_spain_scope').GetName, 'SPA')]"
+ je_aoe_spanish_succession_map_alliance_tt: "[THIS.GetCountry.GetName] is a member of the #v Grand Alliance#!"

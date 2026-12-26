@@ -1,5 +1,9 @@
 ﻿# Hooks for je_aoe_king_over_the_water (common/journal_entries/00_AoE_JAC_flavour.txt); they add to vanilla's on_actions without replacing them.
 
+on_monthly_pulse = {
+	on_actions = { aoe_jacobite_historical_death_dates }
+}
+
 on_character_death = {
 	on_actions = { aoe_jacobite_on_character_death }
 }
@@ -8,7 +12,29 @@ on_revolution_start = {
 	on_actions = { aoe_jacobite_on_revolution_start }
 }
 
-# Root = Character. The pretender dies: the claim passes to the next in line.
+# No scope. The Stuarts die on their days in history; in the month before one of them, aoe_jacobite.12 looks every day.
+aoe_jacobite_historical_death_dates = {
+	effect = {
+		aoe_jacobite_historical_deaths = yes
+		if = {
+			limit = { aoe_jacobite_death_day_is_near = yes }
+			if = {
+				limit = { exists = c:GBR }
+				c:GBR = {
+					trigger_event = { id = aoe_jacobite.12 days = 1 }
+				}
+			}
+			else_if = {
+				limit = { exists = c:ENG }
+				c:ENG = {
+					trigger_event = { id = aoe_jacobite.12 days = 1 }
+				}
+			}
+		}
+	}
+}
+
+# Root = Character. The pretender dies: the claim passes to the next in line, or he returns if it is before his day in history.
 aoe_jacobite_on_character_death = {
 	trigger = {
 		has_global_variable = aoe_jacobite_active

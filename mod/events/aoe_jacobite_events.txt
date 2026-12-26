@@ -2,6 +2,7 @@
 # .1 Jacobites Prevail!  .2 The Protestant Succession  .3 The King over the Water Is Dead  .4 The Jacobite Rising of [year]
 # .5 A Nest of Jacobites (while the Disarming Acts are in force)
 # .10 a pretender's successor takes the throne (hidden)  .11 Scotland's victory: the kingdoms unite as Great Britain (hidden)
+# .12 the daily look at the pretenders' days in history (hidden)
 
 namespace = aoe_jacobite
 
@@ -304,6 +305,19 @@ aoe_jacobite.11 = { # Root = Scotland, a day after its victory (war goal aoe_res
 		if = {
 			limit = { aoe_jacobite_has_jacobite_ruler = no }
 			aoe_jacobite_crown_pretender = yes
+		}
+	}
+}
+
+aoe_jacobite.12 = { # Root = England or Great Britain, every day in the month before a pretender's day in history (aoe_jacobite_historical_death_dates)
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		aoe_jacobite_historical_deaths = yes
+		if = {
+			limit = { aoe_jacobite_death_day_is_near = yes }
+			trigger_event = { id = aoe_jacobite.12 days = 1 }
 		}
 	}
 }

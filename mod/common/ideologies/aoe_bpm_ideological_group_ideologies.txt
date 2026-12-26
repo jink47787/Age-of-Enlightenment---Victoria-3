@@ -61,13 +61,6 @@ ideology_exe_answerable_ministers = {
 		law_head_of_state_appointed = disapprove
 		law_unified_executive = strongly_disapprove
 	}
-
-	lawgroup_diplomatic_corps = {
-		law_parliamentary_control_foreign_affairs = strongly_approve
-		law_centralized_foreign_affairs = approve
-		law_no_ministry = disapprove
-		law_split_foreign_affairs = strongly_disapprove
-	}
 }
 
 ideology_exe_peoples_ministers = {
@@ -79,12 +72,6 @@ ideology_exe_peoples_ministers = {
 		law_appointed_on_advice = disapprove
 		law_head_of_state_appointed = strongly_disapprove
 		law_unified_executive = strongly_disapprove
-	}
-
-	lawgroup_diplomatic_corps = {
-		law_parliamentary_control_foreign_affairs = strongly_approve
-		law_no_ministry = disapprove
-		law_split_foreign_affairs = strongly_disapprove
 	}
 }
 
@@ -99,12 +86,6 @@ ideology_exe_peoples_executive = {
 		law_ceremonial_monarch = strongly_approve
 		law_appointed_on_advice = disapprove
 		law_head_of_state_appointed = strongly_disapprove
-	}
-
-	lawgroup_diplomatic_corps = {
-		law_parliamentary_control_foreign_affairs = strongly_approve
-		law_no_ministry = disapprove
-		law_split_foreign_affairs = strongly_disapprove
 	}
 }
 
@@ -285,7 +266,7 @@ ideology_eco_old_customs = {
 	priority = 1000
 
 	lawgroup_trade_policy = {
-		law_protectionism = approve
+		law_protectionism = neutral
 		law_isolationism = approve
 		law_mercantilism = disapprove
 	}
@@ -299,14 +280,20 @@ ideology_eco_old_customs = {
 
 	lawgroup_market_system = {
 		law_limited_exchange = strongly_approve
-		law_barter_system = approve
-		law_regulated_prices = approve
+		law_barter_system = neutral
+		law_regulated_prices = disapprove
 		law_open_price_signals = strongly_disapprove
 	}
 
 	lawgroup_investment_rights = {
 		law_agrarianism_investment = strongly_approve
+		law_artisanalism = neutral
 		law_commercialism = disapprove
+	}
+
+	lawgroup_monopoly_laws = {
+		law_monopolies_allowed = neutral
+		law_monopolies_unallowed = disapprove
 	}
 }
 
@@ -482,9 +469,9 @@ ideology_cit_order_of_estates = {
 
 	lawgroup_citizenship = {
 		law_strat_aristo = strongly_approve
-		law_state_service_aristo = disapprove
+		law_state_service_aristo = neutral
 		law_middling_sort_represented = disapprove
-		law_national_supremacy = disapprove
+		law_national_supremacy = strongly_disapprove
 	}
 
 	lawgroup_caste_hegemony = {
@@ -501,7 +488,9 @@ ideology_cit_order_of_estates = {
 	}
 
 	lawgroup_migration = {
-		law_closed_borders = approve
+		law_serf_retrieval = approve
+		law_closed_borders = neutral
+		law_urban_freedom = disapprove
 		law_no_migration_controls = strongly_disapprove
 	}
 }
@@ -900,26 +889,31 @@ ideology_tax_old_levies = {
 	priority = 1000
 
 	lawgroup_taxation = {
-		law_estate_contributions = strongly_approve
-		law_commoners_only_taxation = approve
+		law_commoners_only_taxation = strongly_approve
+		law_estate_contributions = approve
 		law_noble_liability = disapprove
 		law_universal_taxation = strongly_disapprove
 	}
 
 	lawgroup_land_tax = {
 		law_low_land_tax = approve
-		law_no_land_tax = approve
+		law_no_land_tax = strongly_approve
+		law_medium_land_tax = disapprove
 		law_high_land_tax = strongly_disapprove
 	}
 
 	lawgroup_per_capita_tax = {
 		law_no_per_capita_tax = approve
-		law_high_per_capita_tax = disapprove
+		law_low_per_capita_tax = neutral
+		law_medium_per_capita_tax = disapprove
+		law_high_per_capita_tax = strongly_disapprove
 	}
 
 	lawgroup_consumption_tax = {
 		law_no_consumption_tax = approve
-		law_high_consumption_tax = disapprove
+		law_low_consumption_tax = neutral
+		law_medium_consumption_tax = disapprove
+		law_high_consumption_tax = strongly_disapprove
 	}
 
 	lawgroup_income_tax = {

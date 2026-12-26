@@ -61,7 +61,10 @@ je_aoe_acts_of_union_guarantee_kirk_button = { # je_aoe_acts_of_union; Act for S
 
 	effect = {
 		set_variable = aoe_kirk_guaranteed
-		custom_tooltip = aoe_scottish_stance_better_1_tt
+		if = { # shown only when the stance can still move
+			limit = { NOT = { c:SCO ?= { has_variable = aoe_scottish_stance var:aoe_scottish_stance >= 5 } } }
+			custom_tooltip = aoe_scottish_stance_better_1_tt
+		}
 		hidden_effect = { aoe_scottish_stance_change = { STEPS = 1 } }
 		custom_tooltip = aoe_union_unionists_gain_tt
 		hidden_effect = {
@@ -112,7 +115,10 @@ je_aoe_acts_of_union_equivalent_button = { # je_aoe_acts_of_union; always shown 
 		c:SCO ?= {
 			add_treasury = aoe_equivalent_cost # root is still England, so the same sum
 		}
-		custom_tooltip = aoe_scottish_stance_better_2_tt
+		if = { # shown only when the stance can still move
+			limit = { NOT = { c:SCO ?= { has_variable = aoe_scottish_stance var:aoe_scottish_stance >= 5 } } }
+			custom_tooltip = aoe_scottish_stance_better_2_tt
+		}
 		hidden_effect = { aoe_scottish_stance_change = { STEPS = 2 } }
 		custom_tooltip = aoe_union_unionists_gain_tt
 		hidden_effect = {

@@ -378,7 +378,7 @@ je_aoe_king_over_the_water_stop_support_button = {
 		}
 	}
 
-	ai_chance = { # deep in debt, or bound to England
+	ai_chance = { # deep in debt, bound to England, no longer her rival, or fallen below Major Power
 		value = 0
 		if = {
 			limit = {
@@ -386,6 +386,8 @@ je_aoe_king_over_the_water_stop_support_button = {
 					scaled_debt >= 0.5
 					aoe_jacobite_allied_to_england = yes
 					aoe_jacobite_subject_of_england = yes
+					aoe_jacobite_rival_of_england = no
+					country_rank < rank_value:major_power
 				}
 			}
 			add = 100

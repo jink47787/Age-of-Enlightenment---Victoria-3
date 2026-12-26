@@ -17,6 +17,10 @@ aoe_support_the_jacobite_cause = {
 			text = aoe_support_the_jacobite_cause_no_lock_tt
 			NOT = { has_variable = aoe_jacobite_support_lock }
 		}
+		custom_tooltip = {
+			text = aoe_support_the_jacobite_cause_no_treaty_tt
+			aoe_jacobite_recognised_succession = no
+		}
 	}
 
 	when_taken = {
