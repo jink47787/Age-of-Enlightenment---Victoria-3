@@ -11,7 +11,7 @@ REPLACE:ig_petty_bourgeoisie = {
 
 	ideologies = {
 		ideology_gov_placeholder
-		ideology_exe_institutional
+		ideology_exe_placeholder
 		ideology_dop_state_power
 		ideology_sta_institutional_state
 		ideology_eco_placeholder

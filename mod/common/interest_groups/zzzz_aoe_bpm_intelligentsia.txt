@@ -12,14 +12,14 @@ REPLACE:ig_intelligentsia = {
 	ideologies = {
 		ideology_gov_placeholder
 		ideology_exe_placeholder
-		ideology_dop_moderate_parliamentarian
+		ideology_dop_middling_vote
 		ideology_sta_limited_state
 		ideology_eco_artisan
-		ideology_wel_placeholder
+		ideology_wel_schools_and_surgeons
 		ideology_cit_burgher_culture
 		ideology_rel_placeholder
 		ideology_mil_placeholder
-		ideology_nob_placeholder
+		ideology_nob_rank_by_honest_trade
 		ideology_lan_placeholder
 		ideology_tax_burgher
 		# Emptied beliefs of the base game, kept for its events (common/ideologies/zz_aoe_bpm_emptied_ideologies.txt)

@@ -13480,6 +13480,20 @@ SPA = {
 		priority = 21
 		trigger = { scope:actor ?= { has_law = law_type:law_colonial_administration } aoe_coa_def_british_colony_trigger = yes }
 	}
+	flag_definition = { # Bourbon Spain (variable aoe_bourbon_spain on the country)
+		coa = aoe_SPA_bourbon
+		subject_canton = aoe_SPA_bourbon
+		allow_overlord_canton = no
+		priority = 25
+		trigger = { coa_def_monarchy_flag_trigger = yes scope:actor ?= { has_variable = aoe_bourbon_spain } }
+	}
+	flag_definition = {
+		coa = aoe_SPA_bourbon
+		subject_canton = aoe_SPA_bourbon
+		allow_overlord_canton = yes
+		priority = 26
+		trigger = { coa_def_monarchy_flag_trigger = yes scope:actor ?= { has_variable = aoe_bourbon_spain } aoe_coa_def_british_colony_trigger = yes }
+	}
 }
 
 SRI = {

@@ -1,0 +1,8 @@
+﻿l_spanish:
+ # Holy Roman Empire flavour journal entries (common/journal_entries/00_AoE_HRE_flavour.txt)
+ je_aoe_holy_roman_empire: "The Holy Roman Empire"
+ je_aoe_holy_roman_empire_reason: "For more than two centuries the princes of Germany have placed the crown of Charlemagne on a Habsburg head. Since the Peace of Westphalia in 1648, however, every elector, bishop and free city has been a sovereign in all but name, and the Imperial Diet at Regensburg has sat without a break since 1663.\n\nThe members of the Empire must decide how much of their old liberty they will lend to their Emperor, and the Emperor how much he dares to ask of them."
+ je_aoe_holy_roman_empire_status_emperor: "Emperor: [GetGlobalVariable('aoe_hre_emperor').GetCountry.GetRuler.GetFullName] of [GetGlobalVariable('aoe_hre_emperor').GetCountry.GetName]"
+ je_aoe_holy_roman_empire_status_vacant: "The Imperial throne is #v vacant#!"
+ je_aoe_holy_roman_empire_map_emperor_tt: "The [concept_ruler] of [THIS.GetCountry.GetName] is the #v Holy Roman Emperor#!"
+ je_aoe_holy_roman_empire_map_member_tt: "[THIS.GetCountry.GetName] is a member of the #v Holy Roman Empire#!"

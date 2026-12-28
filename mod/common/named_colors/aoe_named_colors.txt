@@ -6,4 +6,8 @@
 	# je_aoe_spanish_succession
 	aoe_spanish_succession_blue = hsv360 { 215 75 75 }	# Spain and her supporters
 	aoe_spanish_succession_yellow = hsv360 { 47 80 92 }	# Grand Alliance
+
+	# je_aoe_holy_roman_empire
+	aoe_hre_emperor_gold = hsv360 { 45 85 88 }	# lands of the Emperor
+	aoe_hre_member_red = hsv360 { 355 65 62 }	# lands of the other members
 }

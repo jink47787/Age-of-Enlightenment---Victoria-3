@@ -19,8 +19,8 @@ REPLACE:ig_industrialists = {
 		ideology_cit_placeholder
 		ideology_rel_placeholder
 		ideology_mil_plutocratic_militarist
-		ideology_nob_placeholder
-		ideology_lan_placeholder
+		ideology_nob_rank_by_the_purse
+		ideology_lan_land_for_sale
 		ideology_tax_merchant
 		# Emptied beliefs of the base game, kept for its events (common/ideologies/zz_aoe_bpm_emptied_ideologies.txt)
 		ideology_plutocratic

@@ -63,7 +63,7 @@
  law_lg_state_subserviant: "State Subserviance"
  law_lg_state_subserviant_desc: "Local authorities operate as subordinate agents of the central government, carrying out orders issued by the sovereign and their appointed officials. Traditional local privileges and autonomy are increasingly limited by the demands of the state."
  
- law_lg_self_governence: "Self Governence"
+ law_lg_self_governence: "Self Governance"
  law_lg_self_governence_desc: "Local communities enjoy broad authority over their own affairs, electing or appointing their representatives and managing local administration independently. The central government exercises limited oversight, intervening primarily in matters concerning the wider realm."
  
  law_sovereign_rel_authority: "Sovereign Church"
@@ -74,11 +74,11 @@
  
  lawgroup_rel_minorities: "Minority Worship Rights"
  
- law_persecusion: "Persecusion"
+ law_persecusion: "Persecution"
  law_persecusion_desc: "Religious minorities are denied legal protection and face systematic discrimination by the state and established Church. Their public worship may be restricted or forbidden, while conversion, expulsion, or forced conformity are used to enforce religious uniformity. Heresy and religious dissent are treated as threats to public order and political stability."
  law_exclusion_from_public_office: "Public Life Exclusion"
  law_exclusion_from_public_office_desc: "Religious minorities are permitted to practise their faith but are excluded from positions of public authority and influence. Access to state offices, political institutions, and certain professions remains restricted, preserving the privileges of the established religion. Their presence is tolerated, provided they remain outside the centres of public life."
- law_criminilized_apostasy: "Criminilized Apostasy"
+ law_criminilized_apostasy: "Criminalized Apostasy"
  law_criminilized_apostasy_desc: "Worship of other religions is generally permitted, but abandoning the state religion remains a criminal offence under secular law. Those who formally renounce the established faith or convert from it may face prosecution and civil penalties. The state protects freedom of worship while prohibiting apostasy from its official religion."
  law_freedom_of_religion: "Freedom Of Religion"
  law_freedom_of_religion_desc: "Individuals are free to practise and profess religions other than the established faith without fear of legal persecution. Religious minorities enjoy legal recognition and may establish their own places of worship and institutions. The state refrains from enforcing religious conformity, allowing diverse faiths to coexist within its borders."
@@ -86,7 +86,7 @@
  lawgroup_ennoblement: "Ennoblement"
  
  law_strict_nobile_hierarchy: "Eight Generations Lineage"
- law_strict_nobile_hierarchy_desc: "High Noblity status is granted only to those who can demonstrate descent from at least eight noble ancestors within their family lineage. Claims to aristocratic standing are subject to genealogical scrutiny, with ancestry serving as the sole basis for recognition. Those unable to satisfy the required lineage remain commoners, regardless of wealth or personal achievement."
+ law_strict_nobile_hierarchy_desc: "High Nobility status is granted only to those who can demonstrate descent from at least eight noble ancestors within their family lineage. Claims to aristocratic standing are subject to genealogical scrutiny, with ancestry serving as the sole basis for recognition. Those unable to satisfy the required lineage remain commoners, regardless of wealth or personal achievement."
  law_international_nobility: "International Nobility"
  law_international_nobility_desc: "Noble titles from abroad are honoured like native ones. The great houses marry, serve and hold land across borders."
  law_equal_nobility: "Equality Of The Szlachta"
@@ -184,7 +184,7 @@
  law_commercialism_desc: "Merchants and financiers lead investment, and the state charters companies to back them."
  
  
- law_noble_privileges: "Nobility Privliged Property Rights"
+ law_noble_privileges: "Nobility Privileged Property Rights"
  law_noble_privileges_desc: "Noble estates pay less in tax and enjoy special protection in law. Taking them from their owners is costly."
  law_alienable_property: "Alienable Property Rights"
  law_alienable_property_desc: "Land can be bought, sold and mortgaged like any other property."

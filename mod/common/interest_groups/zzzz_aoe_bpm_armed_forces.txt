@@ -11,7 +11,7 @@ REPLACE:ig_armed_forces = {
 
 	ideologies = {
 		ideology_gov_placeholder
-		ideology_exe_institutional
+		ideology_exe_placeholder
 		ideology_dop_placeholder
 		ideology_sta_security_state
 		ideology_eco_placeholder
@@ -19,7 +19,7 @@ REPLACE:ig_armed_forces = {
 		ideology_cit_placeholder
 		ideology_rel_placeholder
 		ideology_mil_institutional_militarist
-		ideology_nob_placeholder
+		ideology_nob_rank_by_the_sword
 		ideology_lan_placeholder
 		ideology_tax_placeholder
 		# Emptied beliefs of the base game, kept for its events (common/ideologies/zz_aoe_bpm_emptied_ideologies.txt)

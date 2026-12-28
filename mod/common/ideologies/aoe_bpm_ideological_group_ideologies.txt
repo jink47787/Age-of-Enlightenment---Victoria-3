@@ -34,6 +34,7 @@ ideology_gov_limited_monarchist = {
 
 	lawgroup_governance_principles = {
 		law_monarchy = approve
+		law_presidential_republic = neutral
 		law_theocracy = strongly_disapprove
 	}
 }
@@ -44,8 +45,8 @@ ideology_gov_radical_republican = {
 
 	lawgroup_governance_principles = {
 		law_presidential_republic = strongly_approve
-		law_monarchy = strongly_disapprove
-		law_theocracy = strongly_disapprove
+		law_monarchy = neutral
+		law_theocracy = neutral
 	}
 }
 
@@ -69,8 +70,8 @@ ideology_exe_peoples_ministers = {
 
 	lawgroup_executive_structure = {
 		law_ceremonial_monarch = strongly_approve
-		law_appointed_on_advice = disapprove
-		law_head_of_state_appointed = strongly_disapprove
+		law_appointed_on_advice = neutral
+		law_head_of_state_appointed = disapprove
 		law_unified_executive = strongly_disapprove
 	}
 }
@@ -83,9 +84,9 @@ ideology_exe_peoples_executive = {
 
 	lawgroup_executive_structure = {
 		law_unified_executive = strongly_approve
-		law_ceremonial_monarch = strongly_approve
-		law_appointed_on_advice = disapprove
-		law_head_of_state_appointed = strongly_disapprove
+		law_ceremonial_monarch = approve
+		law_appointed_on_advice = neutral
+		law_head_of_state_appointed = disapprove
 	}
 }
 
@@ -113,7 +114,7 @@ ideology_dop_royal_power = {
 
 	lawgroup_bureaucracy = {
 		law_appointed_bureaucrats = strongly_approve
-		law_lifetime_appointed = disapprove
+		law_lifetime_appointed = neutral
 		law_hereditary_bureaucrats = disapprove
 		law_elected_bureaucrats = strongly_disapprove
 	}
@@ -124,11 +125,12 @@ ideology_dop_rule_of_reason = {
 	priority = 1000
 
 	lawgroup_distribution_of_power = {
+		law_census_voting = strongly_approve
 		law_autocracy = approve
-		law_wealth_voting = approve
-		law_oligarchy = disapprove
+		law_wealth_voting = neutral
 		law_landed_voting = disapprove
 		law_universal_suffrage = disapprove
+		law_oligarchy = strongly_disapprove
 	}
 
 	lawgroup_legislative_power = {
@@ -140,6 +142,7 @@ ideology_dop_rule_of_reason = {
 
 	lawgroup_bureaucracy = {
 		law_appointed_bureaucrats = strongly_approve
+		law_elected_bureaucrats = neutral
 		law_lifetime_appointed = disapprove
 		law_hereditary_bureaucrats = strongly_disapprove
 	}
@@ -152,8 +155,8 @@ ideology_dop_radical_democrat = {
 	lawgroup_distribution_of_power = {
 		law_universal_suffrage = strongly_approve
 		law_census_voting = approve
-		law_wealth_voting = disapprove
-		law_landed_voting = strongly_disapprove
+		law_wealth_voting = neutral
+		law_landed_voting = disapprove
 		law_oligarchy = strongly_disapprove
 		law_autocracy = strongly_disapprove
 	}
@@ -161,12 +164,13 @@ ideology_dop_radical_democrat = {
 	lawgroup_legislative_power = {
 		law_supreme_legislature = strongly_approve
 		law_seperation_of_powers = approve
-		law_diet = strongly_disapprove
+		law_diet = disapprove
 		law_advisory_body = strongly_disapprove
 	}
 
 	lawgroup_bureaucracy = {
 		law_elected_bureaucrats = strongly_approve
+		law_appointed_bureaucrats = neutral
 		law_lifetime_appointed = disapprove
 		law_hereditary_bureaucrats = strongly_disapprove
 	}
@@ -180,23 +184,31 @@ ideology_sta_effective_state = {
 
 	lawgroup_internal_security = {
 		law_internal_affairs_ministry = strongly_approve
-		law_centralized_court = approve
 		law_national_guard = approve
+		law_centralized_court = neutral
 		law_courts_and_sovereign_councils = disapprove
 		law_secret_police = disapprove
 		law_no_home_affairs = strongly_disapprove
 	}
 
 	lawgroup_free_speech = {
-		law_protected_speech = approve
-		law_lese_majeste = disapprove
+		law_protected_speech = strongly_approve
+		law_lese_majeste = neutral
+		law_censorship = disapprove
 		law_outlawed_dissent = strongly_disapprove
 	}
 
 	lawgroup_local_government = {
-		law_lg_self_governence = approve
 		law_lg_state_subserviant = approve
+		law_lg_self_governence = neutral
 		law_lg_local_custom = strongly_disapprove
+	}
+
+	lawgroup_diplomatic_corps = {
+		law_centralized_foreign_affairs = strongly_approve
+		law_parliamentary_control_foreign_affairs = approve
+		law_split_foreign_affairs = neutral
+		law_no_ministry = strongly_disapprove
 	}
 }
 
@@ -207,21 +219,30 @@ ideology_sta_citizen_state = {
 	lawgroup_internal_security = {
 		law_national_guard = strongly_approve
 		law_courts_and_sovereign_councils = approve
+		law_internal_affairs_ministry = neutral
+		law_no_home_affairs = disapprove
 		law_centralized_court = disapprove
-		law_internal_affairs_ministry = disapprove
 		law_secret_police = strongly_disapprove
 	}
 
 	lawgroup_free_speech = {
 		law_protected_speech = strongly_approve
-		law_lese_majeste = strongly_disapprove
-		law_censorship = strongly_disapprove
+		law_lese_majeste = disapprove
 		law_outlawed_dissent = strongly_disapprove
+		law_censorship = strongly_disapprove
 	}
 
 	lawgroup_local_government = {
 		law_lg_self_governence = strongly_approve
+		law_lg_local_custom = disapprove
 		law_lg_state_subserviant = strongly_disapprove
+	}
+
+	lawgroup_diplomatic_corps = {
+		law_parliamentary_control_foreign_affairs = strongly_approve
+		law_centralized_foreign_affairs = neutral
+		law_no_ministry = disapprove
+		law_split_foreign_affairs = strongly_disapprove
 	}
 }
 
@@ -232,26 +253,30 @@ ideology_eco_cameralist = {
 	priority = 1000
 
 	lawgroup_trade_policy = {
-		law_mercantilism = strongly_approve
-		law_protectionism = approve
+		law_heavy_mercantilism = strongly_approve
+		law_light_mercantilism = approve
+		law_mercantilism = approve
+		law_protectionism = neutral
 		law_isolationism = disapprove
 	}
 
 	lawgroup_guild_system = {
 		law_free_enterprise = approve
 		law_feudal_guild_rights = disapprove
-		law_urbanism_repressed = disapprove
+		law_capitalism = neutral
+		law_urbanism_repressed = strongly_disapprove
 	}
 
 	lawgroup_market_system = {
 		law_regulated_prices = strongly_approve
-		law_barter_system = disapprove
-		law_open_price_signals = disapprove
+		law_limited_exchange = disapprove
+		law_barter_system = strongly_disapprove
+		law_open_price_signals = approve
 	}
 
 	lawgroup_investment_rights = {
 		law_artisanalism = approve
-		law_commercialism = approve
+		law_commercialism = strongly_approve
 		law_agrarianism_investment = disapprove
 	}
 
@@ -302,8 +327,9 @@ ideology_eco_open_commerce = {
 	priority = 1000
 
 	lawgroup_trade_policy = {
-		law_mercantilism = approve
-		law_protectionism = approve
+		law_light_mercantilism = approve
+		law_protectionism = neutral
+		law_heavy_mercantilism = disapprove
 		law_isolationism = strongly_disapprove
 	}
 
@@ -315,14 +341,16 @@ ideology_eco_open_commerce = {
 	}
 
 	lawgroup_market_system = {
-		law_open_price_signals = approve
-		law_barter_system = disapprove
-		law_limited_exchange = disapprove
+		law_open_price_signals = strongly_approve
+		law_limited_exchange = neutral
+		law_regulated_prices = disapprove
+		law_barter_system = strongly_disapprove
 	}
 
 	lawgroup_investment_rights = {
 		law_commercialism = strongly_approve
 		law_artisanalism = approve
+		law_agrarianism_investment = neutral
 	}
 
 	lawgroup_monopoly_laws = {
@@ -336,27 +364,29 @@ ideology_eco_physiocrat = {
 	priority = 1000
 
 	lawgroup_trade_policy = {
-		law_protectionism = disapprove
+		law_protectionism = approve
+		law_light_mercantilism = neutral
+		law_heavy_mercantilism = strongly_disapprove
 		law_isolationism = strongly_disapprove
 	}
 
 	lawgroup_guild_system = {
 		law_capitalism = strongly_approve
 		law_free_enterprise = approve
+		law_urbanism_repressed = disapprove
 		law_feudal_guild_rights = strongly_disapprove
-		law_urbanism_repressed = strongly_disapprove
 	}
 
 	lawgroup_market_system = {
 		law_open_price_signals = strongly_approve
-		law_limited_exchange = disapprove
-		law_regulated_prices = disapprove
-		law_barter_system = strongly_disapprove
+		law_limited_exchange = neutral
+		law_barter_system = disapprove
+		law_regulated_prices = strongly_disapprove
 	}
 
 	lawgroup_investment_rights = {
 		law_agrarianism_investment = strongly_approve
-		law_commercialism = approve
+		law_commercialism = neutral
 		law_artisanalism = disapprove
 	}
 
@@ -372,20 +402,20 @@ ideology_wel_crown_welfare = {
 	icon = "gfx/interface/icons/ideology_icons/wel_ideology/paternalistic_welfare.dds"
 	priority = 1000
 
-	lawgroup_education_system = {
-		law_private_schools = strongly_approve
-		law_public_schools = approve
-		law_religious_schools = disapprove
-	}
-
 	lawgroup_health_system = {
+		law_lazaretto_sanitation = strongly_approve
+		law_husbandry_remedies = approve
+		law_charity_hospitals = neutral
+		law_free_pratique = disapprove
 		law_charitable_health_system = approve
-		law_no_health_system = disapprove
+		law_private_health_insurance = neutral
+		law_no_health_system = strongly_disapprove
 	}
 
 	lawgroup_welfare = {
 		law_wage_subsidies = strongly_approve
-		law_poor_laws = approve
+		law_old_age_pension = approve
+		law_poor_laws = neutral
 		law_no_social_security = disapprove
 	}
 }
@@ -420,18 +450,22 @@ ideology_wel_enlightened_schools = {
 	lawgroup_education_system = {
 		law_public_schools = strongly_approve
 		law_private_schools = approve
-		law_no_schools = disapprove
 		law_religious_schools = disapprove
+		law_no_schools = strongly_disapprove
 	}
 
 	lawgroup_health_system = {
-		law_charitable_health_system = approve
-		law_no_health_system = strongly_disapprove
+		law_husbandry_remedies = strongly_approve
+		law_lazaretto_sanitation = approve
+		law_free_pratique = neutral
+		law_charity_hospitals = disapprove
+		law_local_sanitation = strongly_disapprove
 	}
 
 	lawgroup_welfare = {
+		law_wage_subsidies = strongly_approve
 		law_poor_laws = approve
-		law_wage_subsidies = approve
+		law_old_age_pension = neutral
 		law_no_social_security = strongly_disapprove
 	}
 }
@@ -444,22 +478,16 @@ ideology_cit_crown_service = {
 
 	lawgroup_citizenship = {
 		law_state_service_aristo = strongly_approve
-		law_middling_sort_represented = approve
-		law_strat_aristo = disapprove
-	}
-
-	lawgroup_caste_hegemony = {
-		law_hindu_caste_codified = approve
-	}
-
-	lawgroup_edo_social_system = {
-		law_strict_edo_system = approve
-		law_lax_edo_system = disapprove
+		law_middling_sort_represented = neutral
+		law_strat_aristo = approve
+		law_national_supremacy = strongly_disapprove
 	}
 
 	lawgroup_migration = {
-		law_closed_borders = approve
-		law_no_migration_controls = disapprove
+		law_urban_freedom = strongly_approve
+		law_no_migration_controls = approve
+		law_closed_borders = neutral
+		law_serf_retrieval = disapprove
 	}
 }
 
@@ -495,31 +523,54 @@ ideology_cit_order_of_estates = {
 	}
 }
 
+ideology_cit_birth_and_service = {
+	icon = "gfx/interface/icons/ideology_icons/cit_ideology/segregationist.dds"
+	priority = 1000
+
+	lawgroup_citizenship = {
+		law_strat_aristo = approve
+		law_state_service_aristo = strongly_approve
+		law_middling_sort_represented = disapprove
+		law_national_supremacy = strongly_disapprove
+	}
+
+	lawgroup_caste_hegemony = {
+		law_hindu_caste_enforced = strongly_approve
+		law_hindu_caste_codified = approve
+		law_hindu_caste_not_enforced = disapprove
+		law_affirmative_action = strongly_disapprove
+	}
+
+	lawgroup_edo_social_system = {
+		law_strict_edo_system = strongly_approve
+		law_intermediate_edo_system = approve
+		law_lax_edo_system = strongly_disapprove
+	}
+
+	lawgroup_migration = {
+		law_serf_retrieval = approve
+		law_closed_borders = neutral
+		law_urban_freedom = disapprove
+		law_no_migration_controls = strongly_disapprove
+	}
+}
+
 ideology_cit_merit = {
 	icon = "gfx/interface/icons/ideology_icons/cit_ideology/liberal_nationalist.dds"
 	priority = 1000
 
 	lawgroup_citizenship = {
-		law_middling_sort_represented = strongly_approve
-		law_state_service_aristo = approve
+		law_state_service_aristo = strongly_approve
+		law_middling_sort_represented = approve
+		law_national_supremacy = neutral
 		law_strat_aristo = strongly_disapprove
 	}
 
-	lawgroup_caste_hegemony = {
-		law_hindu_caste_not_enforced = approve
-		law_affirmative_action = approve
-		law_hindu_caste_codified = disapprove
-		law_hindu_caste_enforced = strongly_disapprove
-	}
-
-	lawgroup_edo_social_system = {
-		law_lax_edo_system = strongly_approve
-		law_strict_edo_system = strongly_disapprove
-	}
-
 	lawgroup_migration = {
-		law_no_migration_controls = approve
+		law_no_migration_controls = strongly_approve
+		law_urban_freedom = neutral
 		law_closed_borders = disapprove
+		law_serf_retrieval = strongly_disapprove
 	}
 }
 
@@ -528,27 +579,17 @@ ideology_cit_equal_citizens = {
 	priority = 1000
 
 	lawgroup_citizenship = {
+		law_national_supremacy = strongly_approve
 		law_middling_sort_represented = approve
-		law_state_service_aristo = strongly_disapprove
+		law_state_service_aristo = disapprove
 		law_strat_aristo = strongly_disapprove
-	}
-
-	lawgroup_caste_hegemony = {
-		law_affirmative_action = strongly_approve
-		law_hindu_caste_not_enforced = approve
-		law_hindu_caste_codified = strongly_disapprove
-		law_hindu_caste_enforced = strongly_disapprove
-	}
-
-	lawgroup_edo_social_system = {
-		law_lax_edo_system = strongly_approve
-		law_intermediate_edo_system = disapprove
-		law_strict_edo_system = strongly_disapprove
 	}
 
 	lawgroup_migration = {
 		law_no_migration_controls = approve
+		law_urban_freedom = neutral
 		law_closed_borders = disapprove
+		law_serf_retrieval = strongly_disapprove
 	}
 }
 
@@ -563,12 +604,6 @@ ideology_rel_crown_church = {
 		law_sovereign_rel_authority = disapprove
 		law_total_separation = strongly_disapprove
 	}
-
-	lawgroup_rel_minorities = {
-		law_exclusion_from_public_office = strongly_approve
-		law_persecusion = approve
-		law_freedom_of_religion = disapprove
-	}
 }
 
 ideology_rel_toleration = {
@@ -577,16 +612,14 @@ ideology_rel_toleration = {
 
 	lawgroup_church_and_state = {
 		law_cesaropapism = approve
-		law_total_separation = disapprove
+		law_total_separation = neutral
 		law_sovereign_rel_authority = strongly_disapprove
 	}
 
 	lawgroup_rel_minorities = {
-		law_exclusion_from_public_office = approve
-		law_millet_system = approve
-		law_people_of_the_book = approve
+		law_exclusion_from_public_office = strongly_approve
 		law_freedom_of_religion = approve
-		law_criminilized_apostasy = strongly_disapprove
+		law_criminilized_apostasy = disapprove
 		law_persecusion = strongly_disapprove
 	}
 }
@@ -596,16 +629,15 @@ ideology_rel_enlightened = {
 	priority = 1000
 
 	lawgroup_church_and_state = {
-		law_cesaropapism = approve
+		law_total_separation = strongly_approve
+		law_cesaropapism = neutral
 		law_sovereign_rel_authority = strongly_disapprove
 	}
 
 	lawgroup_rel_minorities = {
 		law_freedom_of_religion = strongly_approve
-		law_millet_system = approve
-		law_people_of_the_book = approve
 		law_exclusion_from_public_office = disapprove
-		law_criminilized_apostasy = strongly_disapprove
+		law_criminilized_apostasy = disapprove
 		law_persecusion = strongly_disapprove
 	}
 }
@@ -622,7 +654,7 @@ ideology_rel_radical_secularist = {
 
 	lawgroup_rel_minorities = {
 		law_freedom_of_religion = strongly_approve
-		law_criminilized_apostasy = strongly_disapprove
+		law_criminilized_apostasy = disapprove
 		law_exclusion_from_public_office = strongly_disapprove
 		law_persecusion = strongly_disapprove
 	}
@@ -635,13 +667,15 @@ ideology_mil_blue_water = {
 	priority = 1000
 
 	lawgroup_army_model = {
-		law_officer_corps_centred = approve
-		law_regimental_administration = approve
-		law_warrior_caste = disapprove
+		law_regimental_proprietor = approve
+		law_officer_corps_centred = neutral
+		law_division_corps_system = disapprove
+		law_regimental_administration = strongly_disapprove
 	}
 
 	lawgroup_conscription_model = {
 		law_recruitment_officers = strongly_approve
+		law_land_tied_impressment = neutral
 		law_allotment_system = disapprove
 		law_levee_en_masse = strongly_disapprove
 		law_serfdom_tied_impressment = strongly_disapprove
@@ -650,12 +684,15 @@ ideology_mil_blue_water = {
 	lawgroup_navy_model = {
 		law_professional_navy = strongly_approve
 		law_merchant_navy = approve
+		law_diplomatic_navy = neutral
+		law_jeune_ecole = disapprove
 	}
 
 	lawgroup_colonization = {
 		law_colonial_resettlement = strongly_approve
-		law_frontier_colonization = approve
 		law_colonial_exploitation = approve
+		law_frontier_colonization = neutral
+		law_internal_colonization = neutral
 		law_no_colonial_affairs = disapprove
 	}
 }
@@ -667,26 +704,31 @@ ideology_mil_reformed_army = {
 	lawgroup_army_model = {
 		law_division_corps_system = strongly_approve
 		law_regimental_administration = approve
+		law_officer_corps_centred = neutral
 		law_regimental_proprietor = strongly_disapprove
-		law_warrior_caste = strongly_disapprove
 	}
 
 	lawgroup_conscription_model = {
-		law_allotment_system = approve
+		law_allotment_system = strongly_approve
 		law_recruitment_officers = approve
+		law_levee_en_masse = neutral
 		law_land_tied_impressment = disapprove
 		law_serfdom_tied_impressment = strongly_disapprove
 	}
 
 	lawgroup_navy_model = {
-		law_diplomatic_navy = approve
+		law_diplomatic_navy = strongly_approve
 		law_jeune_ecole = approve
+		law_merchant_navy = neutral
+		law_professional_navy = disapprove
 	}
 
 	lawgroup_colonization = {
 		law_internal_colonization = strongly_approve
 		law_frontier_colonization = approve
-		law_colonial_exploitation = disapprove
+		law_no_colonial_affairs = neutral
+		law_colonial_resettlement = disapprove
+		law_colonial_exploitation = strongly_disapprove
 	}
 }
 
@@ -696,26 +738,30 @@ ideology_mil_citizen_army = {
 
 	lawgroup_army_model = {
 		law_division_corps_system = approve
+		law_regimental_administration = neutral
 		law_officer_corps_centred = disapprove
 		law_regimental_proprietor = strongly_disapprove
-		law_warrior_caste = strongly_disapprove
 	}
 
 	lawgroup_conscription_model = {
 		law_levee_en_masse = strongly_approve
-		law_recruitment_officers = approve
+		law_allotment_system = approve
+		law_recruitment_officers = neutral
 		law_land_tied_impressment = disapprove
 		law_serfdom_tied_impressment = strongly_disapprove
 	}
 
 	lawgroup_navy_model = {
+		law_jeune_ecole = strongly_approve
 		law_merchant_navy = approve
+		law_diplomatic_navy = neutral
 		law_professional_navy = disapprove
 	}
 
 	lawgroup_colonization = {
-		law_no_colonial_affairs = approve
+		law_no_colonial_affairs = strongly_approve
 		law_internal_colonization = approve
+		law_frontier_colonization = neutral
 		law_colonial_resettlement = disapprove
 		law_colonial_exploitation = strongly_disapprove
 	}
@@ -728,20 +774,22 @@ ideology_nob_royal_favour = {
 	priority = 1000
 
 	lawgroup_ennoblement = {
-		law_very_loose_nobile_hierarchy = approve
+		law_very_loose_nobile_hierarchy = strongly_approve
 		law_international_nobility = approve
+		law_loose_nobile_hierarchy = neutral
 		law_strict_nobile_hierarchy = disapprove
-		law_equal_nobility = strongly_disapprove
 	}
 
 	lawgroup_land_titles = {
 		law_loose_land_titles_hierarchy = approve
-		law_very_loose_land_titles_hierarchy = disapprove
+		law_strict_land_titles_hierarchy = disapprove
+		law_very_loose_land_titles_hierarchy = strongly_disapprove
 	}
 
 	lawgroup_state_ranks = {
 		law_strict_state_hierarchy = strongly_approve
 		law_loose_state_hierarchy = approve
+		law_very_loose_state_hierarchy = neutral
 	}
 }
 
@@ -775,19 +823,21 @@ ideology_nob_no_privilege = {
 
 	lawgroup_ennoblement = {
 		law_very_loose_nobile_hierarchy = approve
-		law_international_nobility = disapprove
 		law_loose_nobile_hierarchy = disapprove
+		law_international_nobility = strongly_disapprove
 		law_strict_nobile_hierarchy = strongly_disapprove
 	}
 
 	lawgroup_land_titles = {
 		law_very_loose_land_titles_hierarchy = strongly_approve
+		law_loose_land_titles_hierarchy = neutral
 		law_strict_land_titles_hierarchy = strongly_disapprove
 	}
 
 	lawgroup_state_ranks = {
-		law_very_loose_state_hierarchy = strongly_approve
-		law_loose_state_hierarchy = strongly_disapprove
+		law_very_loose_state_hierarchy = approve
+		law_loose_state_hierarchy = neutral
+		law_strict_state_hierarchy = disapprove
 	}
 }
 
@@ -798,18 +848,18 @@ ideology_lan_royal_domain = {
 	priority = 1000
 
 	lawgroup_land_reform = {
-		law_tenant_farmers = approve
-		law_peasant_proprietorship = disapprove
+		law_symbolic_lordship = approve
+		law_tenant_farmers = neutral
+		law_heavy_peasant_burden = neutral
+		law_commercialized_agriculture = disapprove
+		law_peasant_proprietorship = strongly_disapprove
 	}
 
 	lawgroup_property_rights = {
-		law_defined_property_rights = approve
-		law_customary_rights = disapprove
-		law_noble_privileges = disapprove
-	}
-
-	lawgroup_slavery = {
-		law_colonial_slavery = approve
+		law_alienable_property = approve
+		law_defined_property_rights = neutral
+		law_customary_rights = strongly_disapprove
+		law_noble_privileges = strongly_disapprove
 	}
 }
 
@@ -820,14 +870,16 @@ ideology_lan_secure_property = {
 	lawgroup_land_reform = {
 		law_commercialized_agriculture = strongly_approve
 		law_tenant_farmers = approve
-		law_serfdom = strongly_disapprove
+		law_peasant_proprietorship = neutral
+		law_symbolic_lordship = disapprove
+		law_heavy_peasant_burden = strongly_disapprove
 	}
 
 	lawgroup_property_rights = {
 		law_defined_property_rights = strongly_approve
 		law_alienable_property = approve
 		law_customary_rights = disapprove
-		law_noble_privileges = disapprove
+		law_noble_privileges = strongly_disapprove
 	}
 }
 
@@ -836,22 +888,25 @@ ideology_lan_free_the_serfs = {
 	priority = 1000
 
 	lawgroup_land_reform = {
-		law_commercialized_agriculture = approve
+		law_commercialized_agriculture = strongly_approve
 		law_peasant_proprietorship = approve
-		law_tenant_farmers = approve
-		law_serfdom = strongly_disapprove
+		law_tenant_farmers = neutral
+		law_symbolic_lordship = disapprove
+		law_heavy_peasant_burden = strongly_disapprove
 	}
 
 	lawgroup_property_rights = {
 		law_defined_property_rights = strongly_approve
+		law_alienable_property = approve
 		law_customary_rights = disapprove
 		law_noble_privileges = strongly_disapprove
 	}
 
 	lawgroup_slavery = {
 		law_slavery_banned = approve
-		law_legacy_slavery = disapprove
-		law_slave_trade = disapprove
+		law_legacy_slavery = neutral
+		law_colonial_slavery = disapprove
+		law_slave_trade = strongly_disapprove
 		law_debt_slavery = strongly_disapprove
 	}
 }
@@ -862,22 +917,24 @@ ideology_lan_land_to_the_people = {
 
 	lawgroup_land_reform = {
 		law_peasant_proprietorship = strongly_approve
-		law_commercialized_agriculture = disapprove
+		law_commercialized_agriculture = neutral
 		law_tenant_farmers = disapprove
-		law_serfdom = strongly_disapprove
+		law_symbolic_lordship = strongly_disapprove
+		law_heavy_peasant_burden = strongly_disapprove
 	}
 
 	lawgroup_property_rights = {
 		law_customary_rights = approve
-		law_defined_property_rights = approve
+		law_defined_property_rights = neutral
+		law_alienable_property = disapprove
 		law_noble_privileges = strongly_disapprove
 	}
 
 	lawgroup_slavery = {
 		law_slavery_banned = strongly_approve
+		law_legacy_slavery = disapprove
 		law_colonial_slavery = strongly_disapprove
 		law_debt_slavery = strongly_disapprove
-		law_legacy_slavery = strongly_disapprove
 		law_slave_trade = strongly_disapprove
 	}
 }
@@ -935,30 +992,36 @@ ideology_tax_by_consent = {
 	}
 
 	lawgroup_land_tax = {
-		law_medium_land_tax = strongly_approve
 		law_low_land_tax = approve
-		law_high_land_tax = disapprove
+		law_medium_land_tax = neutral
 		law_no_land_tax = disapprove
+		law_high_land_tax = disapprove
 	}
 
 	lawgroup_per_capita_tax = {
 		law_no_per_capita_tax = approve
+		law_low_per_capita_tax = neutral
+		law_medium_per_capita_tax = disapprove
 		law_high_per_capita_tax = strongly_disapprove
 	}
 
 	lawgroup_guild_tax = {
 		law_no_guild_tax = approve
-		law_high_guild_tax = disapprove
+		law_low_guild_tax = neutral
+		law_medium_guild_tax = disapprove
+		law_high_guild_tax = strongly_disapprove
 	}
 
 	lawgroup_consumption_tax = {
+		law_no_consumption_tax = approve
 		law_low_consumption_tax = approve
-		law_medium_consumption_tax = approve
-		law_high_consumption_tax = strongly_disapprove
+		law_medium_consumption_tax = neutral
+		law_high_consumption_tax = disapprove
 	}
 
 	lawgroup_income_tax = {
-		law_no_income_tax = strongly_approve
+		law_no_income_tax = approve
+		law_low_income_tax = disapprove
 		law_medium_income_tax = strongly_disapprove
 	}
 }
@@ -975,30 +1038,37 @@ ideology_tax_single_tax = {
 	}
 
 	lawgroup_land_tax = {
-		law_medium_land_tax = strongly_approve
-		law_high_land_tax = approve
-		law_no_land_tax = strongly_disapprove
+		law_high_land_tax = strongly_approve
+		law_medium_land_tax = approve
+		law_low_land_tax = neutral
+		law_no_land_tax = disapprove
 	}
 
 	lawgroup_per_capita_tax = {
 		law_no_per_capita_tax = approve
+		law_low_per_capita_tax = neutral
 		law_medium_per_capita_tax = disapprove
 		law_high_per_capita_tax = strongly_disapprove
 	}
 
 	lawgroup_guild_tax = {
 		law_no_guild_tax = approve
-		law_high_guild_tax = disapprove
+		law_low_guild_tax = neutral
+		law_medium_guild_tax = disapprove
+		law_high_guild_tax = strongly_disapprove
 	}
 
 	lawgroup_consumption_tax = {
 		law_no_consumption_tax = approve
+		law_low_consumption_tax = neutral
 		law_medium_consumption_tax = disapprove
-		law_high_consumption_tax = disapprove
+		law_high_consumption_tax = strongly_disapprove
 	}
 
 	lawgroup_income_tax = {
-		law_low_income_tax = approve
+		law_no_income_tax = approve
+		law_low_income_tax = neutral
+		law_medium_income_tax = disapprove
 	}
 }
 
@@ -1008,31 +1078,42 @@ ideology_tax_equal_tax = {
 
 	lawgroup_taxation = {
 		law_universal_taxation = strongly_approve
-		law_estate_contributions = strongly_disapprove
+		law_noble_liability = approve
+		law_estate_contributions = disapprove
 		law_commoners_only_taxation = strongly_disapprove
 	}
 
 	lawgroup_land_tax = {
-		law_medium_land_tax = approve
-		law_high_land_tax = approve
-		law_no_land_tax = disapprove
+		law_no_land_tax = approve
+		law_low_land_tax = approve
+		law_medium_land_tax = neutral
+		law_high_land_tax = disapprove
 	}
 
 	lawgroup_per_capita_tax = {
-		law_no_per_capita_tax = strongly_approve
+		law_no_per_capita_tax = approve
+		law_low_per_capita_tax = neutral
 		law_medium_per_capita_tax = disapprove
 		law_high_per_capita_tax = strongly_disapprove
 	}
 
 	lawgroup_consumption_tax = {
-		law_no_consumption_tax = strongly_approve
+		law_no_consumption_tax = approve
+		law_low_consumption_tax = neutral
 		law_medium_consumption_tax = disapprove
 		law_high_consumption_tax = strongly_disapprove
 	}
 
 	lawgroup_income_tax = {
-		law_medium_income_tax = strongly_approve
-		law_low_income_tax = approve
 		law_no_income_tax = disapprove
+		law_low_income_tax = approve
+		law_medium_income_tax = strongly_approve
+	}
+
+	lawgroup_guild_tax = {
+		law_no_guild_tax = disapprove
+		law_low_guild_tax = neutral
+		law_medium_guild_tax = approve
+		law_high_guild_tax = approve
 	}
 }

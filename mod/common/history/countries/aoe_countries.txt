@@ -32,6 +32,12 @@
 		activate_law = law_type:law_slave_trade
 		activate_law = law_type:law_outlawed_dissent
 		activate_law = law_type:law_diet
+		ig:ig_lesser_nobility ?= {
+			add_ruling_interest_group = yes
+		}
+		ig:ig_landowners ?= {
+			add_ruling_interest_group = yes
+		}
 	}
 	c:ACH ?= {
 		effect_starting_technology_tier_4_tech = yes
@@ -86,6 +92,12 @@
 		activate_law = law_type:law_autocracy
 		activate_law = law_type:law_slave_trade
 		activate_law = law_type:law_diet
+		ig:ig_armed_forces ?= {
+			add_ruling_interest_group = yes
+		}
+		ig:ig_landowners ?= {
+			add_ruling_interest_group = yes
+		}
 	}
 	c:ALG ?= {
 		effect_starting_technology_tier_7_tech = yes
@@ -103,6 +115,12 @@
 		activate_law = law_type:law_autocracy
 		activate_law = law_type:law_slavery_banned
 		activate_law = law_type:law_light_mercantilism
+		ig:ig_lesser_nobility ?= {
+			add_ruling_interest_group = yes
+		}
+		ig:ig_landowners ?= {
+			add_ruling_interest_group = yes
+		}
 	}
 	c:ANS ?= {
 		effect_starting_technology_tier_4_tech = yes
@@ -113,6 +131,12 @@
 		activate_law = law_type:law_autocracy
 		activate_law = law_type:law_slavery_banned
 		activate_law = law_type:law_light_mercantilism
+		ig:ig_lesser_nobility ?= {
+			add_ruling_interest_group = yes
+		}
+		ig:ig_landowners ?= {
+			add_ruling_interest_group = yes
+		}
 	}
 	c:APC ?= {
 		effect_starting_technology_tier_7_tech = yes
@@ -645,6 +669,12 @@
 		activate_law = law_type:law_autocracy
 		activate_law = law_type:law_slavery_banned
 		activate_law = law_type:law_light_mercantilism
+		ig:ig_lesser_nobility ?= {
+			add_ruling_interest_group = yes
+		}
+		ig:ig_landowners ?= {
+			add_ruling_interest_group = yes
+		}
 	}
 	c:COC ?= {
 		effect_starting_technology_tier_5_tech = yes
@@ -891,6 +921,12 @@
 		activate_law = law_type:law_autocracy
 		activate_law = law_type:law_slavery_banned
 		activate_law = law_type:law_light_mercantilism
+		ig:ig_lesser_nobility ?= {
+			add_ruling_interest_group = yes
+		}
+		ig:ig_landowners ?= {
+			add_ruling_interest_group = yes
+		}
 	}
 	c:EIC ?= {
 		effect_starting_technology_tier_4_tech = yes
@@ -1223,6 +1259,12 @@
 		activate_law = law_type:law_autocracy
 		activate_law = law_type:law_slavery_banned
 		activate_law = law_type:law_light_mercantilism
+		ig:ig_lesser_nobility ?= {
+			add_ruling_interest_group = yes
+		}
+		ig:ig_landowners ?= {
+			add_ruling_interest_group = yes
+		}
 	}
 	c:HET ?= {
 		effect_starting_technology_tier_4_tech = yes
@@ -1233,6 +1275,12 @@
 		activate_law = law_type:law_wealth_voting
 		activate_law = law_type:law_slavery_banned
 		activate_law = law_type:law_light_mercantilism
+		ig:ig_lesser_nobility ?= {
+			add_ruling_interest_group = yes
+		}
+		ig:ig_landowners ?= {
+			add_ruling_interest_group = yes
+		}
 	}
 	c:HOL ?= {
 		effect_starting_technology_tier_4_tech = yes
@@ -1652,6 +1700,12 @@
 		activate_law = law_type:law_autocracy
 		activate_law = law_type:law_slavery_banned
 		activate_law = law_type:law_light_mercantilism
+		ig:ig_lesser_nobility ?= {
+			add_ruling_interest_group = yes
+		}
+		ig:ig_landowners ?= {
+			add_ruling_interest_group = yes
+		}
 	}
 	c:KYN ?= {
 		effect_starting_technology_tier_7_tech = yes
@@ -1713,6 +1767,12 @@
 		activate_law = law_type:law_autocracy
 		activate_law = law_type:law_slavery_banned
 		activate_law = law_type:law_light_mercantilism
+		ig:ig_lesser_nobility ?= {
+			add_ruling_interest_group = yes
+		}
+		ig:ig_landowners ?= {
+			add_ruling_interest_group = yes
+		}
 	}
 	c:LNP ?= {
 		effect_starting_technology_tier_7_tech = yes
@@ -1903,6 +1963,12 @@
 		activate_law = law_type:law_autocracy
 		activate_law = law_type:law_slavery_banned
 		activate_law = law_type:law_light_mercantilism
+		ig:ig_lesser_nobility ?= {
+			add_ruling_interest_group = yes
+		}
+		ig:ig_landowners ?= {
+			add_ruling_interest_group = yes
+		}
 	}
 	c:MEW ?= {
 		effect_starting_technology_tier_5_tech = yes
@@ -2687,6 +2753,12 @@
 		activate_law = law_type:law_slavery_banned
 		activate_law = law_type:law_light_mercantilism
 		activate_law = law_type:law_diet
+		ig:ig_lesser_nobility ?= {
+			add_ruling_interest_group = yes
+		}
+		ig:ig_landowners ?= {
+			add_ruling_interest_group = yes
+		}
 	}
 	c:NAY ?= {
 		effect_starting_technology_tier_7_tech = yes
@@ -2704,6 +2776,12 @@
 		activate_law = law_type:law_autocracy
 		activate_law = law_type:law_slave_trade
 		activate_law = law_type:law_diet
+		ig:ig_lesser_nobility ?= {
+			add_ruling_interest_group = yes
+		}
+		ig:ig_landowners ?= {
+			add_ruling_interest_group = yes
+		}
 	}
 	c:NEP ?= {
 		effect_starting_technology_tier_5_tech = yes
@@ -2752,6 +2830,12 @@
 		activate_law = law_type:law_autocracy
 		activate_law = law_type:law_slave_trade
 		activate_law = law_type:law_diet
+		ig:ig_devout ?= {
+			add_ruling_interest_group = yes
+		}
+		ig:ig_landowners ?= {
+			add_ruling_interest_group = yes
+		}
 	}
 	c:NNG ?= {
 		effect_starting_technology_tier_7_tech = yes
@@ -3114,6 +3198,12 @@
 		activate_law = law_type:law_slave_trade
 		activate_law = law_type:law_outlawed_dissent
 		activate_law = law_type:law_diet
+		ig:ig_lesser_nobility ?= {
+			add_ruling_interest_group = yes
+		}
+		ig:ig_landowners ?= {
+			add_ruling_interest_group = yes
+		}
 	}
 	c:RAJ ?= {
 		effect_starting_technology_tier_5_tech = yes
@@ -3186,6 +3276,12 @@
 		activate_law = law_type:law_autocracy
 		activate_law = law_type:law_slavery_banned
 		activate_law = law_type:law_light_mercantilism
+		ig:ig_lesser_nobility ?= {
+			add_ruling_interest_group = yes
+		}
+		ig:ig_landowners ?= {
+			add_ruling_interest_group = yes
+		}
 	}
 	c:SAL ?= {
 		effect_starting_technology_tier_4_tech = yes
@@ -3309,6 +3405,12 @@
 		activate_law = law_type:law_slavery_banned
 		activate_law = law_type:law_ecclesiastical_universities
 		activate_law = law_type:law_light_mercantilism
+		ig:ig_lesser_nobility ?= {
+			add_ruling_interest_group = yes
+		}
+		ig:ig_landowners ?= {
+			add_ruling_interest_group = yes
+		}
 	}
 	c:SHI ?= {
 		effect_starting_technology_tier_5_tech = yes
@@ -3571,6 +3673,12 @@
 		activate_law = law_type:law_autocracy
 		activate_law = law_type:law_slavery_banned
 		activate_law = law_type:law_light_mercantilism
+		ig:ig_lesser_nobility ?= {
+			add_ruling_interest_group = yes
+		}
+		ig:ig_landowners ?= {
+			add_ruling_interest_group = yes
+		}
 	}
 	c:TLI ?= {
 		effect_starting_technology_tier_7_tech = yes
@@ -3703,7 +3811,7 @@
 		activate_law = law_type:law_colonial_resettlement
 		activate_law = law_type:law_light_mercantilism
 		activate_law = law_type:law_diet
-		ig:ig_traditionalists ?= {
+		ig:ig_devout ?= {
 			add_ruling_interest_group = yes
 		}
 		ig:ig_landowners ?= {
@@ -3830,6 +3938,12 @@
 		activate_law = law_type:law_autocracy
 		activate_law = law_type:law_slavery_banned
 		activate_law = law_type:law_light_mercantilism
+		ig:ig_lesser_nobility ?= {
+			add_ruling_interest_group = yes
+		}
+		ig:ig_landowners ?= {
+			add_ruling_interest_group = yes
+		}
 	}
 	c:WKB ?= {
 		effect_starting_technology_tier_7_tech = yes
@@ -4122,6 +4236,12 @@
 		activate_law = law_type:law_autocracy
 		activate_law = law_type:law_slave_trade
 		activate_law = law_type:law_diet
+		ig:ig_lesser_nobility ?= {
+			add_ruling_interest_group = yes
+		}
+		ig:ig_landowners ?= {
+			add_ruling_interest_group = yes
+		}
 	}
 	c:HKR ?= {
 		effect_starting_technology_tier_5_tech = yes
@@ -4132,6 +4252,12 @@
 		activate_law = law_type:law_autocracy
 		activate_law = law_type:law_slave_trade
 		activate_law = law_type:law_diet
+		ig:ig_lesser_nobility ?= {
+			add_ruling_interest_group = yes
+		}
+		ig:ig_landowners ?= {
+			add_ruling_interest_group = yes
+		}
 	}
 	c:BOT ?= {
 		effect_starting_technology_tier_5_tech = yes
@@ -4142,6 +4268,12 @@
 		activate_law = law_type:law_autocracy
 		activate_law = law_type:law_slave_trade
 		activate_law = law_type:law_diet
+		ig:ig_lesser_nobility ?= {
+			add_ruling_interest_group = yes
+		}
+		ig:ig_landowners ?= {
+			add_ruling_interest_group = yes
+		}
 	}
 	c:BDN ?= {
 		effect_starting_technology_tier_5_tech = yes
@@ -4152,6 +4284,12 @@
 		activate_law = law_type:law_autocracy
 		activate_law = law_type:law_slave_trade
 		activate_law = law_type:law_diet
+		ig:ig_lesser_nobility ?= {
+			add_ruling_interest_group = yes
+		}
+		ig:ig_landowners ?= {
+			add_ruling_interest_group = yes
+		}
 	}
 	c:SRN ?= {
 		effect_starting_technology_tier_5_tech = yes
@@ -4162,6 +4300,12 @@
 		activate_law = law_type:law_autocracy
 		activate_law = law_type:law_slave_trade
 		activate_law = law_type:law_diet
+		ig:ig_lesser_nobility ?= {
+			add_ruling_interest_group = yes
+		}
+		ig:ig_landowners ?= {
+			add_ruling_interest_group = yes
+		}
 	}
 	c:BNB ?= {
 		effect_starting_technology_tier_5_tech = yes
@@ -4172,6 +4316,12 @@
 		activate_law = law_type:law_autocracy
 		activate_law = law_type:law_slave_trade
 		activate_law = law_type:law_diet
+		ig:ig_lesser_nobility ?= {
+			add_ruling_interest_group = yes
+		}
+		ig:ig_landowners ?= {
+			add_ruling_interest_group = yes
+		}
 	}
 	c:RDL ?= {
 		effect_starting_technology_tier_5_tech = yes
@@ -4192,6 +4342,12 @@
 		activate_law = law_type:law_autocracy
 		activate_law = law_type:law_slave_trade
 		activate_law = law_type:law_diet
+		ig:ig_lesser_nobility ?= {
+			add_ruling_interest_group = yes
+		}
+		ig:ig_landowners ?= {
+			add_ruling_interest_group = yes
+		}
 	}
 	c:OSN ?= {
 		effect_starting_technology_tier_4_tech = yes
@@ -4222,6 +4378,12 @@
 		activate_law = law_type:law_autocracy
 		activate_law = law_type:law_slavery_banned
 		activate_law = law_type:law_light_mercantilism
+		ig:ig_lesser_nobility ?= {
+			add_ruling_interest_group = yes
+		}
+		ig:ig_landowners ?= {
+			add_ruling_interest_group = yes
+		}
 	}
 	c:WLD ?= {
 		effect_starting_technology_tier_4_tech = yes
@@ -4232,6 +4394,12 @@
 		activate_law = law_type:law_autocracy
 		activate_law = law_type:law_slavery_banned
 		activate_law = law_type:law_light_mercantilism
+		ig:ig_lesser_nobility ?= {
+			add_ruling_interest_group = yes
+		}
+		ig:ig_landowners ?= {
+			add_ruling_interest_group = yes
+		}
 	}
 	# Siberia and Kazakh steppe 1700 (hand-made 2026-12-14, Mateusz's go)
 	c:BSK ?= {
@@ -5564,6 +5732,12 @@
 		activate_law = law_type:law_autocracy
 		activate_law = law_type:law_slave_trade
 		activate_law = law_type:law_diet
+		ig:ig_lesser_nobility ?= {
+			add_ruling_interest_group = yes
+		}
+		ig:ig_landowners ?= {
+			add_ruling_interest_group = yes
+		}
 	}
 	c:DRM ?= {
 		effect_starting_technology_tier_5_tech = yes
@@ -5574,6 +5748,12 @@
 		activate_law = law_type:law_autocracy
 		activate_law = law_type:law_slave_trade
 		activate_law = law_type:law_diet
+		ig:ig_lesser_nobility ?= {
+			add_ruling_interest_group = yes
+		}
+		ig:ig_landowners ?= {
+			add_ruling_interest_group = yes
+		}
 	}
 	c:RYD ?= {
 		effect_starting_technology_tier_5_tech = yes
@@ -5584,6 +5764,12 @@
 		activate_law = law_type:law_autocracy
 		activate_law = law_type:law_slave_trade
 		activate_law = law_type:law_diet
+		ig:ig_lesser_nobility ?= {
+			add_ruling_interest_group = yes
+		}
+		ig:ig_landowners ?= {
+			add_ruling_interest_group = yes
+		}
 	}
 	c:MNF ?= {
 		effect_starting_technology_tier_5_tech = yes
@@ -5594,6 +5780,12 @@
 		activate_law = law_type:law_autocracy
 		activate_law = law_type:law_slave_trade
 		activate_law = law_type:law_diet
+		ig:ig_lesser_nobility ?= {
+			add_ruling_interest_group = yes
+		}
+		ig:ig_landowners ?= {
+			add_ruling_interest_group = yes
+		}
 	}
 	c:KHJ ?= {
 		effect_starting_technology_tier_5_tech = yes
@@ -5604,6 +5796,12 @@
 		activate_law = law_type:law_autocracy
 		activate_law = law_type:law_slave_trade
 		activate_law = law_type:law_diet
+		ig:ig_lesser_nobility ?= {
+			add_ruling_interest_group = yes
+		}
+		ig:ig_landowners ?= {
+			add_ruling_interest_group = yes
+		}
 	}
 	c:HRM ?= {
 		effect_starting_technology_tier_5_tech = yes
@@ -5614,6 +5812,12 @@
 		activate_law = law_type:law_autocracy
 		activate_law = law_type:law_slave_trade
 		activate_law = law_type:law_diet
+		ig:ig_lesser_nobility ?= {
+			add_ruling_interest_group = yes
+		}
+		ig:ig_landowners ?= {
+			add_ruling_interest_group = yes
+		}
 	}
 	c:SDR ?= {
 		effect_starting_technology_tier_5_tech = yes
@@ -5624,6 +5828,12 @@
 		activate_law = law_type:law_autocracy
 		activate_law = law_type:law_slave_trade
 		activate_law = law_type:law_diet
+		ig:ig_lesser_nobility ?= {
+			add_ruling_interest_group = yes
+		}
+		ig:ig_landowners ?= {
+			add_ruling_interest_group = yes
+		}
 	}
 	c:WSM ?= {
 		effect_starting_technology_tier_5_tech = yes
@@ -5634,6 +5844,12 @@
 		activate_law = law_type:law_autocracy
 		activate_law = law_type:law_slave_trade
 		activate_law = law_type:law_diet
+		ig:ig_lesser_nobility ?= {
+			add_ruling_interest_group = yes
+		}
+		ig:ig_landowners ?= {
+			add_ruling_interest_group = yes
+		}
 	}
 	c:BYD ?= {
 		effect_starting_technology_tier_5_tech = yes
@@ -5644,6 +5860,12 @@
 		activate_law = law_type:law_autocracy
 		activate_law = law_type:law_slave_trade
 		activate_law = law_type:law_diet
+		ig:ig_lesser_nobility ?= {
+			add_ruling_interest_group = yes
+		}
+		ig:ig_landowners ?= {
+			add_ruling_interest_group = yes
+		}
 	}
 	c:UNZ ?= {
 		effect_starting_technology_tier_5_tech = yes
@@ -5654,6 +5876,12 @@
 		activate_law = law_type:law_autocracy
 		activate_law = law_type:law_slave_trade
 		activate_law = law_type:law_diet
+		ig:ig_lesser_nobility ?= {
+			add_ruling_interest_group = yes
+		}
+		ig:ig_landowners ?= {
+			add_ruling_interest_group = yes
+		}
 	}
 	c:RSS ?= {
 		effect_starting_technology_tier_5_tech = yes
@@ -5664,6 +5892,12 @@
 		activate_law = law_type:law_autocracy
 		activate_law = law_type:law_slave_trade
 		activate_law = law_type:law_diet
+		ig:ig_lesser_nobility ?= {
+			add_ruling_interest_group = yes
+		}
+		ig:ig_landowners ?= {
+			add_ruling_interest_group = yes
+		}
 	}
 	c:HRQ ?= {
 		effect_starting_technology_tier_5_tech = yes
@@ -5674,6 +5908,12 @@
 		activate_law = law_type:law_autocracy
 		activate_law = law_type:law_slave_trade
 		activate_law = law_type:law_diet
+		ig:ig_lesser_nobility ?= {
+			add_ruling_interest_group = yes
+		}
+		ig:ig_landowners ?= {
+			add_ruling_interest_group = yes
+		}
 	}
 	c:HWT ?= {
 		effect_starting_technology_tier_5_tech = yes
@@ -5684,6 +5924,12 @@
 		activate_law = law_type:law_autocracy
 		activate_law = law_type:law_slave_trade
 		activate_law = law_type:law_diet
+		ig:ig_lesser_nobility ?= {
+			add_ruling_interest_group = yes
+		}
+		ig:ig_landowners ?= {
+			add_ruling_interest_group = yes
+		}
 	}
 	c:AFL ?= {
 		effect_starting_technology_tier_5_tech = yes
@@ -5694,6 +5940,12 @@
 		activate_law = law_type:law_autocracy
 		activate_law = law_type:law_slave_trade
 		activate_law = law_type:law_diet
+		ig:ig_lesser_nobility ?= {
+			add_ruling_interest_group = yes
+		}
+		ig:ig_landowners ?= {
+			add_ruling_interest_group = yes
+		}
 	}
 	c:HAL ?= {
 		effect_starting_technology_tier_7_tech = yes

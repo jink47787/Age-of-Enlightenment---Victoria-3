@@ -1,0 +1,143 @@
+﻿# Age of Enlightenment: Holy Roman Empire flavour
+#   je_aoe_holy_roman_empire: international JE, active from the start. The members of the Empire are the involved countries
+#     Test membership with is_involved_in_journal_entry = je_aoe_holy_roman_empire, change it with add_involved_country / remove_involved_country
+#   The Emperor is the ruler of the country in the global variable aoe_hre_emperor (set in immediate)
+#   Map colours: common/named_colors/aoe_named_colors.txt, lands of the Empire: common/scripted_triggers/aoe_hre_triggers.txt
+#   No effects or outcomes yet: the entry stays active until they are written
+
+je_aoe_holy_roman_empire = {
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	group = je_group_global_international_situations # vanilla context-none group
+
+	activation_description = {
+		always = yes
+	}
+
+	is_shown_when_inactive = { # global JE: no country scope here
+		exists = c:AUS
+	}
+
+	possible = {
+		exists = c:AUS
+	}
+
+	should_be_involved = { # the members in 1700
+		OR = {
+			# electors
+			c:AUS ?= this
+			c:BAV ?= this
+			c:BRN ?= this
+			c:HAN ?= this
+			c:KOL ?= this
+			c:MNZ ?= this
+			c:PAL ?= this
+			c:SAX ?= this
+			c:TRR ?= this
+			# other princes, prelates and free cities
+			c:ACH ?= this
+			c:ANH ?= this
+			c:ANS ?= this
+			c:AUG ?= this
+			c:BAD ?= this
+			c:BRA ?= this
+			c:COB ?= this
+			c:DOR ?= this
+			c:EFR ?= this
+			c:FRM ?= this
+			c:FUL ?= this
+			c:HAM ?= this
+			c:HEK ?= this
+			c:HES ?= this
+			c:HOL ?= this
+			c:LAU ?= this
+			c:LIG ?= this
+			c:LIP ?= this
+			c:LOR ?= this
+			c:LUB ?= this
+			c:MEC ?= this
+			c:MEI ?= this
+			c:MUN ?= this
+			c:NAS ?= this
+			c:NUR ?= this
+			c:OSN ?= this
+			c:PAD ?= this
+			c:SAA ?= this
+			c:SAL ?= this
+			c:SGM ?= this
+			c:TKL ?= this
+			c:ULM ?= this
+			c:WEI ?= this
+			c:WLD ?= this
+			c:WUL ?= this
+			c:WUR ?= this
+		}
+	}
+
+	should_show_when_not_involved = { # members only
+		always = no
+	}
+
+	immediate = {
+		c:AUS ?= {
+			set_global_variable = {
+				name = aoe_hre_emperor
+				value = this
+			}
+		}
+	}
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = je_aoe_holy_roman_empire_status_emperor
+				trigger = {
+					exists = global_var:aoe_hre_emperor
+				}
+			}
+			desc = je_aoe_holy_roman_empire_status_vacant
+		}
+	}
+
+	# map shown while the entry is open (root = state)
+	map_color = {
+		if = {
+			limit = {
+				aoe_state_is_in_holy_roman_empire = yes
+				owner ?= { global_var:aoe_hre_emperor ?= this }
+			}
+			value = "aoe_hre_emperor_gold"
+		}
+		else_if = {
+			limit = {
+				aoe_state_is_in_holy_roman_empire = yes
+				owner ?= { is_involved_in_journal_entry = je_aoe_holy_roman_empire }
+			}
+			value = "aoe_hre_member_red"
+		}
+	}
+
+	map_tooltip = {
+		if = {
+			limit = {
+				aoe_state_is_in_holy_roman_empire = yes
+				owner ?= { global_var:aoe_hre_emperor ?= this }
+			}
+			owner ?= {
+				custom_tooltip_no_bullet = je_aoe_holy_roman_empire_map_emperor_tt
+			}
+		}
+		else_if = {
+			limit = {
+				aoe_state_is_in_holy_roman_empire = yes
+				owner ?= { is_involved_in_journal_entry = je_aoe_holy_roman_empire }
+			}
+			owner ?= {
+				custom_tooltip_no_bullet = je_aoe_holy_roman_empire_map_member_tt
+			}
+		}
+	}
+
+	weight = 100
+	should_be_pinned_by_default_involved = yes
+}

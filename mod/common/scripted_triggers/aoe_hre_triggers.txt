@@ -1,0 +1,43 @@
+﻿# Used by je_aoe_holy_roman_empire (common/journal_entries/00_AoE_HRE_flavour.txt)
+
+# root = state. Lands inside the Empire's borders in 1700, so that Hungary or a colony is not painted as part of it
+aoe_state_is_in_holy_roman_empire = {
+	OR = {
+		state_region = s:STATE_ALSACE
+		state_region = s:STATE_ANHALT
+		state_region = s:STATE_BADEN
+		state_region = s:STATE_BAYERN
+		state_region = s:STATE_BOHEMIA
+		state_region = s:STATE_BRANDENBURG
+		state_region = s:STATE_EAST_POMMERN
+		state_region = s:STATE_FRANKEN
+		state_region = s:STATE_HANNOVER
+		state_region = s:STATE_HESSEN
+		state_region = s:STATE_HOLSTEIN
+		state_region = s:STATE_ISTRIA
+		state_region = s:STATE_LIEGE
+		state_region = s:STATE_LIMBURG
+		state_region = s:STATE_LORRAINE
+		state_region = s:STATE_LOWER_RHINELAND
+		state_region = s:STATE_LUXEMBURG
+		state_region = s:STATE_MECKLENBURG
+		state_region = s:STATE_MORAVIA
+		state_region = s:STATE_NORTHERN_SAXONY
+		state_region = s:STATE_OSTERREICH
+		state_region = s:STATE_OSTHANNOVER
+		state_region = s:STATE_RHEIN_RUHR
+		state_region = s:STATE_SACHSEN
+		state_region = s:STATE_SCHLESIEN
+		state_region = s:STATE_SLOVENIA
+		state_region = s:STATE_SUDTIROL
+		state_region = s:STATE_THURINGEN
+		state_region = s:STATE_TIROL
+		state_region = s:STATE_UPPER_RHINELAND
+		state_region = s:STATE_VLAANDEREN
+		state_region = s:STATE_WALLONIE
+		state_region = s:STATE_WESER_EMS
+		state_region = s:STATE_WESTFALEN
+		state_region = s:STATE_WEST_POMMERN
+		state_region = s:STATE_WURTTEMBERG
+	}
+}

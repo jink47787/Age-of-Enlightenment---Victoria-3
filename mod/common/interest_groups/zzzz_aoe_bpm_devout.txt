@@ -10,7 +10,7 @@ REPLACE:ig_devout = {
 	index = 1
 
 	ideologies = {
-		ideology_gov_placeholder
+		ideology_gov_moderate_monarchist
 		ideology_exe_placeholder
 		ideology_dop_placeholder
 		ideology_sta_placeholder
@@ -20,7 +20,7 @@ REPLACE:ig_devout = {
 		ideology_rel_radical_moralist
 		ideology_mil_placeholder
 		ideology_nob_placeholder
-		ideology_lan_placeholder
+		ideology_lan_custom_of_the_manor
 		ideology_tax_placeholder
 		# Emptied beliefs of the base game, kept for its events (common/ideologies/zz_aoe_bpm_emptied_ideologies.txt)
 		ideology_pious

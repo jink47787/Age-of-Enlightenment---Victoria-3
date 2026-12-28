@@ -16,6 +16,7 @@ aoe_bpm_reorder_ideologies = {
 		# Government
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_gov_placeholder }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_gov_moderate_monarchist }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_gov_government_of_laws }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_gov_absolute_monarchist }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_gov_throne_and_altar }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_gov_limited_monarchist }
@@ -39,6 +40,7 @@ aoe_bpm_reorder_ideologies = {
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_dop_state_power }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_dop_moderate_parliamentarian }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_dop_plutocrat }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_dop_middling_vote }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_dop_royal_power }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_dop_rule_of_reason }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_dop_radical_democrat }
@@ -50,6 +52,7 @@ aoe_bpm_reorder_ideologies = {
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_sta_parish_order }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_sta_country_justices }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_sta_institutional_state }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_sta_court_and_cabinet }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_sta_limited_state }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_sta_minimal_state }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_sta_effective_state }
@@ -71,6 +74,8 @@ aoe_bpm_reorder_ideologies = {
 		# Welfare
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_wel_placeholder }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_wel_religious_welfare }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_wel_schools_and_surgeons }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_wel_poor_rate }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_wel_alms_and_providence }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_wel_public_welfare }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_wel_lordly_patronage }
@@ -81,8 +86,10 @@ aoe_bpm_reorder_ideologies = {
 		# Citizenship
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_cit_placeholder }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_cit_burgher_culture }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_cit_property }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_cit_crown_service }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_cit_order_of_estates }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_cit_birth_and_service }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_cit_merit }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_cit_equal_citizens }
 
@@ -98,6 +105,7 @@ aoe_bpm_reorder_ideologies = {
 		# Military
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_mil_placeholder }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_mil_institutional_militarist }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_mil_kings_coat }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_mil_aristocratic_militarist }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_mil_service_nobility }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_mil_plutocratic_militarist }
@@ -110,6 +118,10 @@ aoe_bpm_reorder_ideologies = {
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_nob_placeholder }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_nob_blood_nobility }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_nob_service_nobility }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_nob_rank_by_the_sword }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_nob_rank_by_the_purse }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_nob_rank_by_honest_trade }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_lan_land_for_sale }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_nob_royal_favour }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_nob_open_nobility }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_nob_no_privilege }

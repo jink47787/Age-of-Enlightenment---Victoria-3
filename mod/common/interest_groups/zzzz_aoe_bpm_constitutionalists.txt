@@ -10,13 +10,13 @@ ig_constitutionalists = {
 	index = 11
 
 	ideologies = {
-		ideology_gov_limited_monarchist
+		ideology_gov_government_of_laws
 		ideology_exe_answerable_ministers
 		ideology_dop_moderate_parliamentarian
 		ideology_sta_limited_state
 		ideology_eco_open_commerce
-		ideology_wel_parish_and_charity
-		ideology_cit_burgher_culture
+		ideology_wel_poor_rate
+		ideology_cit_property
 		ideology_rel_toleration
 		ideology_mil_blue_water
 		ideology_nob_open_nobility

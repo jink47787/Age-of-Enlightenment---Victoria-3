@@ -14,8 +14,8 @@ ig_lesser_nobility = {
 		ideology_dop_noble_estates
 		ideology_sta_country_justices
 		ideology_eco_home_market
-		ideology_wel_placeholder
-		ideology_cit_placeholder
+		ideology_wel_parish_and_charity
+		ideology_cit_birth_and_service
 		ideology_rel_placeholder
 		ideology_mil_service_nobility
 		ideology_nob_service_nobility
