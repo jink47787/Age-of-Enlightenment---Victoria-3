@@ -27,15 +27,32 @@ law_commoners_only_taxation = {
 	# Taxes this step does not allow go back to None
 	on_activate = {
 		if = {
-			limit = { NOT = { has_law = law_type:law_no_per_capita_tax } }
+			limit = {
+				OR = {
+					has_law = law_type:law_low_per_capita_tax
+					has_law = law_type:law_medium_per_capita_tax
+					has_law = law_type:law_high_per_capita_tax
+				}
+			}
 			activate_law = law_type:law_no_per_capita_tax
 		}
 		if = {
-			limit = { NOT = { has_law = law_type:law_no_guild_tax } }
+			limit = {
+				OR = {
+					has_law = law_type:law_low_guild_tax
+					has_law = law_type:law_medium_guild_tax
+					has_law = law_type:law_high_guild_tax
+				}
+			}
 			activate_law = law_type:law_no_guild_tax
 		}
 		if = {
-			limit = { NOT = { has_law = law_type:law_no_income_tax } }
+			limit = {
+				OR = {
+					has_law = law_type:law_low_income_tax
+					has_law = law_type:law_medium_income_tax
+				}
+			}
 			activate_law = law_type:law_no_income_tax
 		}
 	}
@@ -67,11 +84,22 @@ law_estate_contributions = {
 	# Taxes this step does not allow go back to None
 	on_activate = {
 		if = {
-			limit = { NOT = { has_law = law_type:law_no_guild_tax } }
+			limit = {
+				OR = {
+					has_law = law_type:law_low_guild_tax
+					has_law = law_type:law_medium_guild_tax
+					has_law = law_type:law_high_guild_tax
+				}
+			}
 			activate_law = law_type:law_no_guild_tax
 		}
 		if = {
-			limit = { NOT = { has_law = law_type:law_no_income_tax } }
+			limit = {
+				OR = {
+					has_law = law_type:law_low_income_tax
+					has_law = law_type:law_medium_income_tax
+				}
+			}
 			activate_law = law_type:law_no_income_tax
 		}
 	}
@@ -103,7 +131,12 @@ law_noble_liability = {
 	# Taxes this step does not allow go back to None
 	on_activate = {
 		if = {
-			limit = { NOT = { has_law = law_type:law_no_income_tax } }
+			limit = {
+				OR = {
+					has_law = law_type:law_low_income_tax
+					has_law = law_type:law_medium_income_tax
+				}
+			}
 			activate_law = law_type:law_no_income_tax
 		}
 	}
