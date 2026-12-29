@@ -251,7 +251,7 @@
  law_noble_liability: "Noble Liability"
  law_noble_liability_desc: "The nobility answers for its income like any other subject. Only the clergy still stands apart from the fisc."
  law_universal_taxation: "Universal Taxation"
- law_universal_taxation_desc: "No estate is exempt. Every subject is assessed on what they own and earn, at the cost of a large body of assessors."
+ law_universal_taxation_desc: "No estate is exempt. Every subject is assessed on what they own and earn."
  
   # Income Tax group
  lawgroup_income_tax: "Income Taxation"

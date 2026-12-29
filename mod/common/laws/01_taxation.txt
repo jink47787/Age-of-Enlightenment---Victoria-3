@@ -6,6 +6,7 @@
 #   Noble Liability       - + Guild Tax (dividends)
 #   Universal Taxation    - + Income Tax
 # The rates themselves live in the tax laws (common/laws/01_lawgroup_*_tax.txt).
+# These laws only give permissions. Collection and its bureaucracy cost come from the Taxation institution (max level 1 + 2).
 # Gating: enable triggers on the tax law groups in common/law_groups/00_laws.txt hide the groups a step does not allow.
 # Moving down the ladder also sets those taxes back to None, so a hidden group never keeps collecting.
 # The country_aoe_unlocks_lawgroup_*_bool modifiers only add an "Allows <law group>" tooltip line.
@@ -18,8 +19,7 @@ law_commoners_only_taxation = {
 	progressiveness = -100
 
 	modifier = {
-		state_bureaucracy_population_base_cost_factor_mult = -0.25
-		state_tax_waste_add = 0.10	# tax farming
+		country_institution_taxation_max_investment_add = 2
 		country_aoe_unlocks_lawgroup_land_tax_bool = yes
 		country_aoe_unlocks_lawgroup_consumption_tax_bool = yes
 	}
@@ -74,8 +74,7 @@ law_estate_contributions = {
 	progressiveness = -50
 
 	modifier = {
-		state_bureaucracy_population_base_cost_factor_mult = -0.10
-		state_tax_waste_add = 0.05
+		country_institution_taxation_max_investment_add = 2
 		country_aoe_unlocks_lawgroup_land_tax_bool = yes
 		country_aoe_unlocks_lawgroup_consumption_tax_bool = yes
 		country_aoe_unlocks_lawgroup_per_capita_tax_bool = yes
@@ -121,7 +120,7 @@ law_noble_liability = {
 	progressiveness = 0
 
 	modifier = {
-		# baseline collection
+		country_institution_taxation_max_investment_add = 2
 		country_aoe_unlocks_lawgroup_land_tax_bool = yes
 		country_aoe_unlocks_lawgroup_consumption_tax_bool = yes
 		country_aoe_unlocks_lawgroup_per_capita_tax_bool = yes
@@ -158,8 +157,7 @@ law_universal_taxation = {
 	progressiveness = 50
 
 	modifier = {
-		state_bureaucracy_population_base_cost_factor_mult = 0.15
-		state_tax_waste_add = -0.05
+		country_institution_taxation_max_investment_add = 2
 		country_aoe_unlocks_lawgroup_land_tax_bool = yes
 		country_aoe_unlocks_lawgroup_consumption_tax_bool = yes
 		country_aoe_unlocks_lawgroup_per_capita_tax_bool = yes

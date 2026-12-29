@@ -1,4 +1,6 @@
 ﻿# Land Tax. Always available (Commoners Only and up). Rates follow vanilla's very low / medium / very high land tax.
+# Rates: 40% of the full rate on the law, plus 20% per level of the Taxation institution, so level 3 gives the full rate.
+# Higher rates make every level of the institution cost more bureaucracy (Low +50%, Medium +100%, High +150%).
 law_no_land_tax = {
 	group = lawgroup_land_tax
 
@@ -19,8 +21,16 @@ law_low_land_tax = {
 
 	progressiveness = -100
 
+	institution = institution_taxation
+
 	modifier = {
-		tax_land_add = 0.40
+		tax_land_add = 0.16
+		country_institution_cost_institution_taxation_mult = 0.50
+		state_tax_capacity_mult = -0.025
+	}
+
+	institution_modifier = {
+		tax_land_add = 0.08
 	}
 
 	# AI shouldn't try to abolish institutions
@@ -36,8 +46,16 @@ law_medium_land_tax = {
 
 	progressiveness = 0
 
+	institution = institution_taxation
+
 	modifier = {
-		tax_land_add = 0.70
+		tax_land_add = 0.28
+		country_institution_cost_institution_taxation_mult = 1.00
+		state_tax_capacity_mult = -0.075
+	}
+
+	institution_modifier = {
+		tax_land_add = 0.14
 	}
 }
 
@@ -48,7 +66,15 @@ law_high_land_tax = {
 
 	progressiveness = 25
 
+	institution = institution_taxation
+
 	modifier = {
-		tax_land_add = 1.00
+		tax_land_add = 0.40
+		country_institution_cost_institution_taxation_mult = 1.50
+		state_tax_capacity_mult = -0.15
+	}
+
+	institution_modifier = {
+		tax_land_add = 0.20
 	}
 }

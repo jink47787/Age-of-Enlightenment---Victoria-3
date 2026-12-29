@@ -44,6 +44,24 @@ country_institution_cost_institution_foreign_affairs_mult={
 	}
 }
 
+# Taxation institution (tax laws)
+country_institution_taxation_max_investment_add={
+	decimals=0
+	color=good
+	game_data={
+		ai_value=0
+	}
+}
+
+country_institution_cost_institution_taxation_mult={
+	decimals=0
+	color=bad
+	percent=yes
+	game_data={
+		ai_value=0
+	}
+}
+
 # Local Government laws. These booleans only add a tooltip line to each law listing the decree it gives
 # under each governor law, with effects. The unlock itself is unlocking_laws + country_trigger in
 # common/decrees/aoe_local_government_decrees.txt.

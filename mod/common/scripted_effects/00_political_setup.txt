@@ -21,13 +21,17 @@ effect_starting_politics_absolutist = {
 	activate_law = law_type:law_commoners_only_taxation
 	activate_law = law_type:law_medium_land_tax
 	activate_law = law_type:law_medium_consumption_tax
-	activate_law = law_type:law_low_per_capita_tax
+	activate_law = law_type:law_no_per_capita_tax
 	activate_law = law_type:law_no_guild_tax
 	activate_law = law_type:law_no_income_tax
 	activate_law = law_type:law_lese_majeste
 	activate_law = law_type:law_heavy_mercantilism
 	activate_law = law_type:law_ecclesiastical_universities
 	activate_law = law_type:law_officer_corps_centred
+	set_institution_investment_level = {
+		institution = institution_taxation
+		level = 2
+	}
 }
 
 # Traditional monarchy (the default). Decentralized nations get a chiefdom branch.
@@ -62,6 +66,10 @@ effect_starting_politics_traditional = {
 		activate_law = law_type:law_medium_land_tax
 		activate_law = law_type:law_light_mercantilism
 	}
+	set_institution_investment_level = {
+		institution = institution_taxation
+		level = 2
+	}
 }
 
 # Parliamentary monarchy: an assembly of estates or a parliament shares power with the crown.
@@ -83,6 +91,10 @@ effect_starting_politics_parliamentary = {
 	activate_law = law_type:law_light_mercantilism
 	activate_law = law_type:law_ecclesiastical_universities
 	activate_law = law_type:law_regimental_proprietor
+	set_institution_investment_level = {
+		institution = institution_taxation
+		level = 2
+	}
 }
 
 # Merchant republic: a city or maritime republic governed by its patrician and merchant councils.
@@ -104,6 +116,10 @@ effect_starting_politics_merchant_republic = {
 	activate_law = law_type:law_light_mercantilism
 	activate_law = law_type:law_state_sponsored_universities
 	activate_law = law_type:law_regimental_proprietor
+	set_institution_investment_level = {
+		institution = institution_taxation
+		level = 2
+	}
 }
 
 ###############

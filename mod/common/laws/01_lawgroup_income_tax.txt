@@ -1,4 +1,6 @@
 ﻿# Income Tax. The law group only shows under Universal Taxation (enable trigger in common/law_groups/00_laws.txt).
+# Rates: 40% of the full rate on the law, plus 20% per level of the Taxation institution, so level 3 gives the full rate.
+# Higher rates make every level of the institution cost more bureaucracy (Low +50%, Medium +100%, no High).
 law_no_income_tax = {
 	group = lawgroup_income_tax
 
@@ -19,8 +21,16 @@ law_low_income_tax = {
 
 	progressiveness = 0
 
+	institution = institution_taxation
+
 	modifier = {
-		tax_income_add = 0.10
+		tax_income_add = 0.04
+		country_institution_cost_institution_taxation_mult = 0.50
+		state_tax_capacity_mult = -0.025
+	}
+
+	institution_modifier = {
+		tax_income_add = 0.02
 	}
 }
 
@@ -31,7 +41,15 @@ law_medium_income_tax = {
 
 	progressiveness = 25
 
+	institution = institution_taxation
+
 	modifier = {
-		tax_income_add = 0.20
+		tax_income_add = 0.08
+		country_institution_cost_institution_taxation_mult = 1.00
+		state_tax_capacity_mult = -0.075
+	}
+
+	institution_modifier = {
+		tax_income_add = 0.04
 	}
 }
