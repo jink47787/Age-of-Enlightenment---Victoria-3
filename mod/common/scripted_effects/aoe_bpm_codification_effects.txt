@@ -3,7 +3,8 @@
 # common/on_actions/aoe_bpm_codification_on_actions.txt.
 # Changes from BPM:
 # - The effects are used in country scope, with the law type in $LAW$.
-# - Starting levels depend on the country: where a legislature makes the laws they are Laws, elsewhere they are customs and edicts.
+# - Starting levels depend on the country: where a legislature makes the laws they are Laws, elsewhere they are customs and edicts. Foundation laws are always Laws,
+#   or Constitutional in a few countries (aoe_bpm_setup_starting_constitutions).
 #   (BPM: governance laws are Constitutional, or Traditional before 1848, and everything else is a Law.)
 
 ### SETTING A LEVEL ---------------------------------
@@ -69,12 +70,12 @@ bpm_setup_codification = {
 					limit = { aoe_bpm_country_is_parliamentary = yes }
 					bpm_codification_set_legal = { LAW = scope:aoe_bpm_codified_type }
 				}
-				# How the realm is ruled is a matter of custom
+				# How the realm is ruled is settled law
 				else_if = {
 					limit = {
 						scope:aoe_bpm_codified_type = { aoe_law_type_is_foundation = yes }
 					}
-					bpm_codification_set_traditional = { LAW = scope:aoe_bpm_codified_type }
+					bpm_codification_set_legal = { LAW = scope:aoe_bpm_codified_type }
 				}
 				# Taxes are agreed with the estates
 				else_if = {
@@ -89,6 +90,37 @@ bpm_setup_codification = {
 				}
 			}
 		}
+	}
+}
+
+# No scope. Only at the start, after bpm_setup_codification: countries with a written, binding settlement by 1700.
+aoe_bpm_setup_starting_constitutions = {
+	# The King's Law, 1665
+	c:DNN ?= {
+		aoe_bpm_codification_start_constitutional = { LAW = law_type:law_monarchy }
+		aoe_bpm_codification_start_constitutional = { LAW = law_type:law_unified_executive }
+	}
+	# Bill of Rights, 1689
+	c:ENG ?= {
+		aoe_bpm_codification_start_constitutional = { LAW = law_type:law_monarchy }
+		aoe_bpm_codification_start_constitutional = { LAW = law_type:law_seperation_of_powers }
+	}
+	# Claim of Right, 1689
+	c:SCO ?= {
+		aoe_bpm_codification_start_constitutional = { LAW = law_type:law_monarchy }
+		aoe_bpm_codification_start_constitutional = { LAW = law_type:law_seperation_of_powers }
+	}
+	# Henrician Articles, 1573
+	c:PLC ?= {
+		aoe_bpm_codification_start_constitutional = { LAW = law_type:law_elective_monarchy }
+	}
+}
+
+# Scope: country. Only if the law is in force.
+aoe_bpm_codification_start_constitutional = {
+	if = {
+		limit = { has_law = $LAW$ }
+		bpm_codification_set_constitutional = { LAW = $LAW$ }
 	}
 }
 

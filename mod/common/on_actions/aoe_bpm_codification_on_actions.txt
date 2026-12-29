@@ -14,6 +14,7 @@ aoe_bpm_codification_on_game_started = {
 		every_country = {
 			bpm_setup_codification = yes
 		}
+		aoe_bpm_setup_starting_constitutions = yes
 	}
 }
 

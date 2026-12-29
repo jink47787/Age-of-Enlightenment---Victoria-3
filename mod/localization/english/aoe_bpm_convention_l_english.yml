@@ -5,7 +5,7 @@
  # gui/aoe_bpm_law_voting_types.gui, events/aoe_bpm_convention_events.txt and common/journal_entries/aoe_bpm_je_codifying_constitution.txt.
 
  concept_bpm_constitutional_convention:0 "Constitutional Convention"
- concept_bpm_constitutional_convention_desc:0 "A $concept_bpm_constitutional_convention$ drafts a constitution and puts it to a vote. We can call one from the Foundation Laws row while no [concept_law] or [concept_bpm_edict] is under way. While it sits, no [concept_law] can be enacted.\n\nAny law can go into the draft, one per law group, current laws included, but not old customs or laws we could not enact. Each [concept_interest_group] that is not [concept_marginalized] judges the draft by its stance on each law in it, and dislikes change: it needs to like the draft clearly before it votes #P Yea#!, and the more laws in the draft, the stronger its feelings. [concept_bpm_political_stability] above #v 50#! lowers every group’s support, as in a vote on a [concept_law]. [Concept('concept_bpm_law_sway', 'Law Sways')] can win groups over.\n\nThe draft needs more than two thirds of the vote. If it passes, every law in it takes effect at once and becomes #v Constitutional#!: replacing one by vote then needs two thirds #P Yea#!. The next $concept_bpm_constitutional_convention$ can be called #v 2#! years after an adopted draft, or #v 1#! year after a rejected one. A convention dissolves itself after a year without a vote."
+ concept_bpm_constitutional_convention_desc:0 "A $concept_bpm_constitutional_convention$ drafts a constitution and puts it to a vote. We can call one from the Foundation row while no [concept_law] or [concept_bpm_edict] is under way. While it sits, no [concept_law] can be enacted.\n\nAny law can go into the draft, one per law group, current laws included, but not old customs or laws we could not enact. Each [concept_interest_group] that is not [concept_marginalized] judges the draft by its stance on each law in it, and dislikes change: it needs to like the draft clearly before it votes #P Yea#!, and the more laws in the draft, the stronger its feelings. [concept_bpm_political_stability] above #v 50#! lowers every group’s support, as in a vote on a [concept_law]. [Concept('concept_bpm_law_sway', 'Law Sways')] can win groups over.\n\nThe draft needs more than two thirds of the vote. If it passes, every law in it takes effect at once and becomes #v Constitutional#!: replacing one by vote then needs two thirds #P Yea#!. The next $concept_bpm_constitutional_convention$ can be called #v 2#! years after an adopted draft, or #v 1#! year after a rejected one. A convention dissolves itself after a year without a vote."
 
  # Conditions
  aoe_bpm_convention_no_edict_tt:0 "We have no [concept_bpm_edict] under way"
@@ -59,7 +59,7 @@
 
  # Formalizing our Traditions
  je_bpm_codifying_constitution:0 "Formalizing our Traditions"
- je_bpm_codifying_constitution_reason:0 "Our system of government still rests on custom and precedent rather than written law. Through [Concept('concept_bpm_constitutional_convention', 'Constitutional Conventions')], called from the Foundation Laws row, we can write all our foundation laws into a constitution."
+ je_bpm_codifying_constitution_reason:0 "Our system of government rests on ordinary laws that any vote can overturn. Through [Concept('concept_bpm_constitutional_convention', 'Constitutional Conventions')], called from the Foundation row, we can write all our foundation laws into a constitution."
 
  # Events
  aoe_bpm_convention.1.t:0 "A New Constitution"

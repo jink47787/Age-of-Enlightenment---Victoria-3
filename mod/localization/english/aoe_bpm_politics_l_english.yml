@@ -1,6 +1,6 @@
 ﻿l_english:
  # Politics panel text from Better Politics Mod 3.0 (3.0-dev branch), used by gui/politics_panel_constitution.gui
- FOUNDATION_LAWS:0 "Foundation Laws"
+ FOUNDATION_LAWS:0 "Foundation"
  bpm_current_reform_title:0 "$LAW_FROM_TO$"
  bpm_next_checkpoint_text:0 "Next checkpoint: #tooltippable #tooltip:[Law.GetTooltipTag],LAW_NEXT_CHECKPOINT_TIME_FACTORS_TOOLTIP #v [Law.GetCheckpointEndDateString]#!#!#!"
 
