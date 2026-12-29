@@ -244,7 +244,7 @@ types aoe_bpm_law_voting_types
 			visible = "[GreaterThan_CFixedPoint(InterestGroup.MakeScope.ScriptValue('bpm_negotiation_support'), '(CFixedPoint)0')]"
 		}
 		blockoverride "row_disapproves" {
-			visible = "[LessThanOrEqualTo_CFixedPoint(InterestGroup.MakeScope.ScriptValue('bpm_negotiation_support'), '(CFixedPoint)0')]"
+			visible = "[LessThan_CFixedPoint(InterestGroup.MakeScope.ScriptValue('bpm_negotiation_support'), '(CFixedPoint)0')]"
 		}
 		blockoverride "row_value" {
 			raw_text = "#v ([InterestGroup.MakeScope.ScriptValue('bpm_negotiation_support')|=+0])#!"

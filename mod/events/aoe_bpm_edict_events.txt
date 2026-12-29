@@ -2,8 +2,8 @@
 # localization/english/aoe_bpm_edict_l_english.yml. Effects are in common/scripted_effects/aoe_bpm_edict_effects.txt.
 # Changes from BPM:
 # - The result is rolled by the hidden event .10 when the wait is over. The law changes then, if the edict succeeded.
-# - Great success: one step towards the crown for the legislature, or State Capacity. (BPM: the country becomes an Autocracy.)
-# - Great failure: one step away from the crown. (BPM: straight to a Supreme Legislature.)
+# - There is no great success, so .4 is not used. (BPM: the country becomes an Autocracy.)
+# - Great failure: only radicals. (BPM: straight to a Supreme Legislature.)
 # - .6 is new: the law has become impossible in the meantime.
 # - BPM's event .100, which ended the cooldown, is gone. The cooldown is a variable that runs out.
 
@@ -186,63 +186,6 @@ aoe_bpm_edict.3 = {
 	}
 }
 
-# Great success
-aoe_bpm_edict.4 = {
-	type = country_event
-	placement = root
-
-	title = aoe_bpm_edict.4.t
-	desc = aoe_bpm_edict.4.d
-	flavor = aoe_bpm_edict.4.f
-
-	event_image = {
-		video = "unspecific_ruler_speaking_to_people"
-	}
-
-	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
-
-	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
-
-	duration = 3
-
-	trigger = {
-		# Triggered by aoe_bpm_edict_resolve
-	}
-
-	immediate = {
-		if = {
-			limit = { aoe_bpm_edict_is_about_legislature = yes }
-			save_scope_as = aoe_bpm_edict_legislature_done
-		}
-		aoe_bpm_edict_close = yes
-	}
-
-	# The legislature gives way. Not when the edict itself was about the legislature.
-	option = {
-		name = aoe_bpm_edict.4.a
-		trigger = {
-			NOT = { exists = scope:aoe_bpm_edict_legislature_done }
-			OR = {
-				has_law = law_type:law_diet
-				has_law = law_type:law_seperation_of_powers
-			}
-		}
-		custom_tooltip = aoe_bpm_edict_success_tt
-		aoe_bpm_edict_weaken_legislature = yes
-	}
-
-	# Leave it as it is
-	option = {
-		name = aoe_bpm_edict.4.b
-		default_option = yes
-		custom_tooltip = aoe_bpm_edict_success_tt
-		custom_tooltip = aoe_bpm_edict_great_success_tt
-		hidden_effect = {
-			bpm_auth_gain_state_capacity = { AMOUNT = aoe_bpm_edict_great_success_gain_value }
-		}
-	}
-}
-
 # Great failure
 aoe_bpm_edict.5 = {
 	type = country_event
@@ -273,13 +216,8 @@ aoe_bpm_edict.5 = {
 	option = {
 		name = aoe_bpm_edict.5.a
 		default_option = yes
-		custom_tooltip = aoe_bpm_edict_great_failure_tt
-		aoe_bpm_edict_strengthen_legislature = yes
 		add_radicals = {
 			value = medium_radicals
-		}
-		hidden_effect = {
-			bpm_auth_lose_state_capacity = { AMOUNT = aoe_bpm_edict_great_failure_cost_value }
 		}
 	}
 }

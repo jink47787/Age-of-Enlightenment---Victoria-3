@@ -4,9 +4,13 @@
 # Changes from BPM:
 # - Opposition counts: the armed forces and the officials take support away when they dislike the law (BPM only counted supporters),
 #   and the total can fall below 0.
+# - Interest groups compare the law with the one it replaces, as they do in a vote. (BPM: only what they think of the new law.)
 # - Autocracy and Separation of Powers count. The army's and officials' laws follow AoE's.
+# - Oligarchy, Secret Chancellery and Internal Affairs Ministry +1. Decentralized and Courts & Sovereign Councils -1.
+# - An Advisory Body avoids the penalties for replacing a Law, but adds no support of its own.
 # - Local government: State Subservience +2, Self-Governance -2. (In BPM the -2 was given to every law but the one it was meant for.)
-# - Negotiating: every interest group won over adds 1. (BPM: only "institutional" groups add, the others multiply that by their Clout.)
+# - Negotiating: every interest group adds 1 if its overall view is above 0 and takes 1 away if it is below 0, twice that if it is
+#   powerful. (BPM: only "institutional" groups add, the others multiply that by their Clout.)
 # - The chance of success and the costs are values here, so the texts show the same numbers the effects use.
 
 ### COSTS AND LIMITS ---------------------------------
@@ -15,12 +19,6 @@ aoe_bpm_edict_sign_cost_value = {
 	value = 10
 }
 aoe_bpm_edict_failure_cost_value = {
-	value = 10
-}
-aoe_bpm_edict_great_failure_cost_value = {
-	value = 20
-}
-aoe_bpm_edict_great_success_gain_value = {
 	value = 10
 }
 # Support needed to sign at once, or to negotiate. Political Rigidity of at most 33 or 66 will do as well.
@@ -32,9 +30,11 @@ aoe_bpm_edict_prepare_support_value = {
 }
 
 ### SUPPORT ---------------------------------
+# The laws show their part with modifiers that nothing reads (country_bpm_edict_* in
+# common/modifier_type_definitions/aoe_bpm_law_modifier_types.txt). Change the numbers in common/laws as well.
 
 # Scope: interest group. What they think of the edict's law: 2, 1, 0, -1 or -2.
-aoe_bpm_edict_ig_stance_value = {
+aoe_bpm_edict_ig_new_law_value = {
 	value = 0
 	if = {
 		limit = {
@@ -74,6 +74,104 @@ aoe_bpm_edict_ig_stance_value = {
 	}
 }
 
+# Scope: interest group. What they think of the law it replaces: 2, 1, 0, -1 or -2.
+aoe_bpm_edict_ig_current_law_value = {
+	value = 0
+	if = {
+		limit = {
+			law_stance = {
+				law = owner.var:aoe_bpm_edict_law.currently_active_law_in_group.type
+				value = strongly_approve
+			}
+		}
+		add = 2
+	}
+	else_if = {
+		limit = {
+			law_stance = {
+				law = owner.var:aoe_bpm_edict_law.currently_active_law_in_group.type
+				value = approve
+			}
+		}
+		add = 1
+	}
+	else_if = {
+		limit = {
+			law_stance = {
+				law = owner.var:aoe_bpm_edict_law.currently_active_law_in_group.type
+				value = disapprove
+			}
+		}
+		add = -1
+	}
+	else_if = {
+		limit = {
+			law_stance = {
+				law = owner.var:aoe_bpm_edict_law.currently_active_law_in_group.type
+				value = strongly_disapprove
+			}
+		}
+		add = -2
+	}
+}
+
+# Scope: interest group. How many steps better or worse the edict's law is for them than the law it replaces: -4 to 4.
+aoe_bpm_edict_ig_change_steps_value = {
+	value = aoe_bpm_edict_ig_new_law_value
+	subtract = aoe_bpm_edict_ig_current_law_value
+}
+
+# Scope: interest group. The same for the support of the armed forces and the officials: -2 to 2.
+aoe_bpm_edict_ig_stance_value = {
+	value = aoe_bpm_edict_ig_change_steps_value
+	min = -2
+	max = 2
+}
+
+# Scope: interest group. How their approval changes if the edict succeeds, see aoe_bpm_edict_groups_react. The numbers are the game's
+# own for a law that was voted on (IG_APPROVAL_FROM_LAW_CHANGE), but doubled when they are worse off.
+aoe_bpm_edict_ig_reaction_value = {
+	value = 0
+	if = {
+		limit = {
+			owner = { has_variable = aoe_bpm_edict_law }
+		}
+		if = {
+			limit = { aoe_bpm_edict_ig_change_steps_value >= 3 }
+			add = 20
+		}
+		else_if = {
+			limit = { aoe_bpm_edict_ig_change_steps_value >= 2 }
+			add = 10
+		}
+		else_if = {
+			limit = { aoe_bpm_edict_ig_change_steps_value >= 1 }
+			add = 5
+		}
+		else_if = {
+			limit = { aoe_bpm_edict_ig_change_steps_value <= -3 }
+			add = -40
+		}
+		else_if = {
+			limit = { aoe_bpm_edict_ig_change_steps_value <= -2 }
+			add = -20
+		}
+		else_if = {
+			limit = { aoe_bpm_edict_ig_change_steps_value <= -1 }
+			add = -10
+		}
+	}
+}
+
+# Scope: interest group. The same without the sign, for the modifiers.
+aoe_bpm_edict_ig_reaction_size_value = {
+	value = aoe_bpm_edict_ig_reaction_value
+	if = {
+		limit = { aoe_bpm_edict_ig_reaction_value < 0 }
+		multiply = -1
+	}
+}
+
 # Scope: country, with an edict under way
 bpm_codification_decree_support = {
 	value = 0
@@ -99,15 +197,8 @@ bpm_codification_decree_support = {
 			}
 		}
 
-		# The legislature
+		# The legislature. An Advisory Body only avoids the penalties above, see aoe_bpm_edict_breaks_law.
 		if = {
-			limit = { has_law = law_type:law_advisory_body }
-			add = {
-				value = 3
-				desc = "aoe_bpm_edict_support_advisory_body"
-			}
-		}
-		else_if = {
 			limit = { has_law = law_type:law_seperation_of_powers }
 			add = {
 				value = -2
@@ -121,6 +212,13 @@ bpm_codification_decree_support = {
 			add = {
 				value = 2
 				desc = "aoe_bpm_edict_support_autocracy"
+			}
+		}
+		else_if = {
+			limit = { has_law_or_variant = law_type:law_oligarchy }
+			add = {
+				value = 1
+				desc = "aoe_bpm_edict_support_oligarchy"
 			}
 		}
 		if = {
@@ -142,6 +240,32 @@ bpm_codification_decree_support = {
 			add = {
 				value = 1
 				desc = "aoe_bpm_edict_support_speech"
+			}
+		}
+
+		# Who watches over the realm
+		if = {
+			limit = {
+				OR = {
+					has_law = law_type:law_secret_police
+					has_law = law_type:law_internal_affairs_ministry
+				}
+			}
+			add = {
+				value = 1
+				desc = "aoe_bpm_edict_support_internal_security"
+			}
+		}
+		else_if = {
+			limit = {
+				OR = {
+					has_law = law_type:law_no_home_affairs
+					has_law = law_type:law_courts_and_sovereign_councils
+				}
+			}
+			add = {
+				value = -1
+				desc = "aoe_bpm_edict_support_internal_security"
 			}
 		}
 
@@ -237,14 +361,17 @@ bpm_codification_decree_support = {
 			}
 		}
 
-		# Interest groups won over
+		# The views of the interest groups
 		if = {
 			limit = {
 				has_modifier = bpm_in_negotiation
-				aoe_bpm_edict_groups_won_over > 0
+				OR = {
+					aoe_bpm_edict_negotiation_value > 0
+					aoe_bpm_edict_negotiation_value < 0
+				}
 			}
 			add = {
-				value = aoe_bpm_edict_groups_won_over
+				value = aoe_bpm_edict_negotiation_value
 				desc = "aoe_bpm_edict_support_negotiation"
 			}
 		}
@@ -257,10 +384,7 @@ aoe_bpm_edict_success_chance = {
 	if = {
 		limit = { has_variable = aoe_bpm_edict_law }
 		add = bpm_codification_decree_support
-		if = {
-			limit = { aoe_bpm_edict_breaks_law = yes }
-			subtract = 5
-		}
+		ceiling = yes # the roll is a whole number, so half a point beats one more roll
 		divide = 11
 	}
 	min = 0
@@ -269,13 +393,6 @@ aoe_bpm_edict_success_chance = {
 
 ### THE ROLL ---------------------------------
 # Scope: country. Support has to be above the roll (var:aoe_bpm_edict_roll).
-
-# Above this it is a great success
-aoe_bpm_edict_great_success_value = {
-	value = var:aoe_bpm_edict_roll
-	add = 2
-	min = 8
-}
 
 # Not above this, it is a great failure
 aoe_bpm_edict_great_failure_value = {
@@ -290,7 +407,7 @@ bpm_law_sway_military_concessions_effect_value = {
 	value = 30
 }
 
-# Scope: interest group. Above 0 they are won over. Strong supporters are from the start, others need a push.
+# Scope: interest group. Their overall view of the edict: above 0 they favor it, below 0 they oppose it, at 0 they do not count.
 bpm_negotiation_support = {
 	value = 0
 	if = {
@@ -298,12 +415,12 @@ bpm_negotiation_support = {
 			owner = { has_variable = aoe_bpm_edict_law }
 		}
 		add = {
-			value = aoe_bpm_edict_ig_stance_value
+			value = aoe_bpm_edict_ig_change_steps_value
 			multiply = 25
 			desc = "bpm_negotiation_from_law_support"
 		}
 		add = {
-			value = -25
+			value = -10
 			desc = "bpm_negotiation_from_inertia"
 		}
 		# Promised a bigger army, now or for an earlier edict
@@ -324,14 +441,28 @@ bpm_negotiation_support = {
 	}
 }
 
+# Scope: interest group. What their view adds to the support for the edict.
+aoe_bpm_edict_ig_negotiation_value = {
+	value = 0
+	if = {
+		limit = { bpm_negotiation_support > 0 }
+		add = 1
+	}
+	else_if = {
+		limit = { bpm_negotiation_support < 0 }
+		add = -1
+	}
+	if = {
+		limit = { is_powerful = yes }
+		multiply = 2
+	}
+}
+
 # Scope: country
-aoe_bpm_edict_groups_won_over = {
+aoe_bpm_edict_negotiation_value = {
 	value = 0
 	every_interest_group = {
-		limit = {
-			aoe_bpm_ig_can_vote = yes
-			bpm_negotiation_support > 0
-		}
-		add = 1
+		limit = { aoe_bpm_ig_can_vote = yes }
+		add = aoe_bpm_edict_ig_negotiation_value
 	}
 }

@@ -34,6 +34,7 @@ law_autocracy = {
 		country_officers_pol_str_mult = 0.5
 		country_bpm_auth_authority_per_bureaucracy_add = 1
 		country_bpm_auth_authority_per_army_size_add = 2
+		country_bpm_edict_support_add = 2 # Shown only, see common/script_values/aoe_bpm_edict_values.txt
 	}
 
 	can_enact = {
@@ -180,6 +181,7 @@ law_bakufu = {
 		country_soldiers_pol_str_mult = 0.25
 		country_bpm_auth_authority_per_bureaucracy_add = 1
 		country_bpm_auth_authority_per_army_size_add = 2
+		country_bpm_edict_support_add = 2 # Shown only, see common/script_values/aoe_bpm_edict_values.txt
 	}
 
 	can_impose = {
@@ -402,6 +404,7 @@ law_oligarchy = {
 		country_capitalists_pol_str_mult = 0.25
 		country_bpm_auth_authority_per_bureaucracy_add = 0.5
 		country_bpm_auth_authority_per_army_size_add = 1
+		country_bpm_edict_support_add = 1 # Shown only, see common/script_values/aoe_bpm_edict_values.txt
 	}
 
 	can_enact = {
@@ -535,6 +538,7 @@ law_magnate_oligarchy = {
 		country_bpm_auth_authority_per_bureaucracy_add = 0.5
 		country_bpm_auth_authority_per_army_size_add = 1
 		country_electoral_confidence_impact_mult = -0.3
+		country_bpm_edict_support_add = 1 # Shown only, see common/script_values/aoe_bpm_edict_values.txt
 	}
 
 	can_impose = {
@@ -591,6 +595,7 @@ law_organic_regulation = {
 		country_clerks_pol_str_mult = 0.25
 		country_bpm_auth_authority_per_bureaucracy_add = 0.5
 		country_bpm_auth_authority_per_army_size_add = 1
+		country_bpm_edict_support_add = 1 # Shown only, see common/script_values/aoe_bpm_edict_values.txt
 	}
 
 	can_impose = {

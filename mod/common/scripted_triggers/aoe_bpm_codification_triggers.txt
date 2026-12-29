@@ -148,7 +148,7 @@ aoe_bpm_edict_signer_approves = {
 	}
 }
 
-# Scope: interest group. They like or dislike the edict's law.
+# Scope: interest group. The edict's law is better or worse for them than the law it replaces.
 aoe_bpm_edict_has_stance = {
 	OR = {
 		aoe_bpm_edict_ig_stance_value > 0
@@ -179,16 +179,6 @@ aoe_bpm_edict_can_take_effect = {
 	OR = {
 		enacting_any_law = yes
 		var:aoe_bpm_edict_law = { law_is_available = yes }
-	}
-}
-
-# Scope: country, with an edict under way
-aoe_bpm_edict_is_about_legislature = {
-	var:aoe_bpm_edict_law.type = {
-		save_temporary_scope_as = aoe_bpm_checked_law_type
-	}
-	scope:aoe_bpm_checked_law_type = {
-		is_same_law_group_as = law_type:law_advisory_body
 	}
 }
 

@@ -7,3 +7,13 @@ bpm_in_negotiation = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	country_cannot_start_law_enactment_bool = yes
 }
+
+# The approval of interest groups after an edict (aoe_bpm_edict_groups_react). Used with a multiplier, and fading.
+aoe_bpm_edict_pleased = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	interest_group_approval_add = 1
+}
+aoe_bpm_edict_angered = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	interest_group_approval_add = -1
+}

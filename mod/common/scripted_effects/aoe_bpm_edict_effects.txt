@@ -33,7 +33,8 @@ aoe_bpm_edict_sign = {
 	}
 }
 
-# Scope: country. The result, from the hidden event aoe_bpm_edict.10.
+# Scope: country. The result, from the hidden event aoe_bpm_edict.10. The roll is 0 to 10 for every edict. Replacing a Law or a
+# Constitutional Law is only harder because it takes Support away (bpm_codification_decree_support).
 aoe_bpm_edict_resolve = {
 	set_variable = { name = aoe_bpm_edict_cooldown months = 6 }
 	set_variable = {
@@ -45,21 +46,16 @@ aoe_bpm_edict_resolve = {
 		limit = { aoe_bpm_edict_can_take_effect = no }
 		trigger_event = { id = aoe_bpm_edict.6 popup = yes }
 	}
-	# Replacing a Law: the roll is 5 to 15, and it can go very well or very badly
+	# Replacing a Law: it can go very badly
 	else_if = {
 		limit = { aoe_bpm_edict_breaks_law = yes }
 		set_variable = {
 			name = aoe_bpm_edict_roll
 			value = {
-				integer_range = { min = 5 max = 15 }
+				integer_range = { min = 0 max = 10 }
 			}
 		}
 		if = {
-			limit = { var:aoe_bpm_edict_final_support > aoe_bpm_edict_great_success_value }
-			aoe_bpm_edict_take_effect = yes
-			trigger_event = { id = aoe_bpm_edict.4 popup = yes }
-		}
-		else_if = {
 			limit = { var:aoe_bpm_edict_final_support > var:aoe_bpm_edict_roll }
 			aoe_bpm_edict_take_effect = yes
 			trigger_event = { id = aoe_bpm_edict.3 popup = yes }
@@ -72,7 +68,7 @@ aoe_bpm_edict_resolve = {
 			trigger_event = { id = aoe_bpm_edict.5 popup = yes }
 		}
 	}
-	# Replacing a custom or another edict: the roll is 0 to 10
+	# Replacing a custom or another edict
 	else = {
 		set_variable = {
 			name = aoe_bpm_edict_roll
@@ -100,16 +96,49 @@ aoe_bpm_edict_take_effect = {
 	var:aoe_bpm_edict_law.type = {
 		save_scope_as = aoe_bpm_edict_type
 	}
+	# Before the law changes, while the groups can still compare it with the old one
+	aoe_bpm_edict_groups_react = yes
 	aoe_bpm_activate_edict = { LAW = scope:aoe_bpm_edict_type }
 }
 
-# Scope: country. The level is set first, see aoe_bpm_codification_on_activated.
+# Scope: country. The level is set first, see aoe_bpm_codification_on_activated. enact_law is meant to
+# count as a normal enactment, but the approval of interest groups does not change with it, see aoe_bpm_edict_groups_react. The level
+# is set again afterwards, in case the enactment changed it.
 aoe_bpm_activate_edict = {
 	hidden_effect = {
 		bpm_codification_set_decree = { LAW = $LAW$ }
 		set_variable = { name = aoe_bpm_codified_ahead value = $LAW$ }
 	}
-	activate_law = $LAW$
+	enact_law = $LAW$
+	hidden_effect = {
+		bpm_codification_set_decree = { LAW = $LAW$ }
+		remove_variable = aoe_bpm_codified_ahead
+	}
+}
+
+# Scope: country, with an edict under way, before the law changes. Every interest group that is better or worse off with the new law
+# changes its approval, marginalized ones too. It fades over 60 months. Each edict applies the modifier again, so the reactions to several add up.
+aoe_bpm_edict_groups_react = {
+	hidden_effect = {
+		every_interest_group = {
+			limit = { aoe_bpm_edict_ig_reaction_value > 0 }
+			add_modifier = {
+				name = aoe_bpm_edict_pleased
+				multiplier = aoe_bpm_edict_ig_reaction_size_value
+				months = 60
+				is_decaying = yes
+			}
+		}
+		every_interest_group = {
+			limit = { aoe_bpm_edict_ig_reaction_value < 0 }
+			add_modifier = {
+				name = aoe_bpm_edict_angered
+				multiplier = aoe_bpm_edict_ig_reaction_size_value
+				months = 60
+				is_decaying = yes
+			}
+		}
+	}
 }
 
 # Scope: country. Names for the texts of the result events, and the end of this edict.
@@ -130,32 +159,6 @@ aoe_bpm_edict_clear = {
 	remove_variable = aoe_bpm_edict_old_law
 	remove_variable = aoe_bpm_edict_final_support
 	remove_variable = aoe_bpm_edict_roll
-}
-
-### THE LEGISLATURE ---------------------------------
-
-# Scope: country. One step towards the crown, as an Edict.
-aoe_bpm_edict_weaken_legislature = {
-	if = {
-		limit = { has_law = law_type:law_seperation_of_powers }
-		aoe_bpm_activate_edict = { LAW = law_type:law_diet }
-	}
-	else_if = {
-		limit = { has_law = law_type:law_diet }
-		aoe_bpm_activate_edict = { LAW = law_type:law_advisory_body }
-	}
-}
-
-# Scope: country. One step away from the crown, as a Law.
-aoe_bpm_edict_strengthen_legislature = {
-	if = {
-		limit = { has_law = law_type:law_diet }
-		activate_law = law_type:law_seperation_of_powers
-	}
-	else_if = {
-		limit = { has_law = law_type:law_seperation_of_powers }
-		activate_law = law_type:law_supreme_legislature
-	}
 }
 
 ### NEGOTIATION ---------------------------------

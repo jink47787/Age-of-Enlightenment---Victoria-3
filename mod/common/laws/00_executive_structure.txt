@@ -71,6 +71,6 @@ law_unified_executive = {
 	}
 
 	modifier = {
-		
+		country_bpm_edict_support_add = 1 # Shown only, see common/script_values/aoe_bpm_edict_values.txt
 	}
 }

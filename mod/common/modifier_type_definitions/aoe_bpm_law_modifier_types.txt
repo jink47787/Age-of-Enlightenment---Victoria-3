@@ -14,3 +14,47 @@ interest_group_bpm_can_not_promise_laws_to_bool = {
 	color = bad
 	boolean = yes
 }
+
+### EDICTS ---------------------------------
+# Only shown on the laws, to explain what helps or hinders an edict. Nothing reads them: the support itself is counted in
+# common/script_values/aoe_bpm_edict_values.txt, so change the numbers in both places.
+# Text is in localization/english/aoe_bpm_edict_l_english.yml.
+
+country_bpm_edict_support_add = {
+	script_only = yes
+	decimals = 0
+	color = good
+	game_data = {
+		ai_value = 0
+	}
+}
+
+country_bpm_edict_no_law_penalty_bool = {
+	script_only = yes
+	color = good
+	boolean = yes
+}
+
+country_bpm_edict_forbidden_bool = {
+	script_only = yes
+	color = bad
+	boolean = yes
+}
+
+country_bpm_edict_noble_officials_bool = {
+	script_only = yes
+	color = neutral
+	boolean = yes
+}
+
+country_bpm_edict_appointed_officials_bool = {
+	script_only = yes
+	color = neutral
+	boolean = yes
+}
+
+country_bpm_edict_elected_officials_bool = {
+	script_only = yes
+	color = neutral
+	boolean = yes
+}

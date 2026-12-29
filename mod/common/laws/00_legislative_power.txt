@@ -19,6 +19,7 @@ law_advisory_body = {
 
 	modifier = {
 		country_bpm_auth_state_capacity_loss_from_bureaucratic_ig = 10
+		country_bpm_edict_no_law_penalty_bool = yes
 	}
 
 
@@ -39,6 +40,7 @@ law_seperation_of_powers = {
 	
 	modifier = {
 		country_bpm_auth_state_capacity_loss_from_bureaucratic_ig = 5
+		country_bpm_edict_support_add = -2 # Shown only, see common/script_values/aoe_bpm_edict_values.txt
 	}
 
 }
@@ -51,6 +53,6 @@ law_supreme_legislature = {
 	progressiveness = 25
 
 	modifier = {
-		
+		country_bpm_edict_forbidden_bool = yes
 	}
 }
