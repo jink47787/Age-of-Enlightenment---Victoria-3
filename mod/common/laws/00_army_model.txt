@@ -12,7 +12,7 @@
 		unit_experience_gain_mult = -0.25
 		unit_morale_loss_mult = 0.10
 		country_bpm_auth_authority_per_army_size_add = 0.25
-		country_bpm_auth_state_capacity_loss_from_aristocrat_ig = 10
+		country_bpm_auth_authority_loss_from_aristocrat_ig = 0.10
 	}
 	
 	institution_modifier = {
@@ -39,7 +39,7 @@ law_officer_corps_centred = {
 		country_institution_army_model_max_investment_add = 2
 		unit_provinces_captured_mult = -0.15
 		country_bpm_auth_authority_per_army_size_add = 0.75
-		country_bpm_auth_state_capacity_loss_from_military_ig = 15
+		country_bpm_auth_authority_loss_from_military_ig = 0.15
 	}
 
 	institution_modifier = {
@@ -63,7 +63,7 @@ law_regimental_administration = {
 		unit_provinces_captured_mult = -0.15
 		country_institution_army_model_max_investment_add = 3
 		country_bpm_auth_authority_per_army_size_add = 0.75
-		country_bpm_auth_state_capacity_loss_from_military_ig = 10
+		country_bpm_auth_authority_loss_from_military_ig = 0.10
 	}
 }
 
@@ -85,7 +85,7 @@ law_division_corps_system = {
 		unit_provinces_captured_mult = 0.15
 		country_institution_army_model_max_investment_add = 3
 		country_bpm_auth_authority_per_army_size_add = 0.5
-		country_bpm_auth_state_capacity_loss_from_military_ig = 5
+		country_bpm_auth_authority_loss_from_military_ig = 0.05
 	}
 }
 
@@ -108,7 +108,7 @@ law_warrior_caste = {
 		state_building_conscription_center_max_level_add = 10
 		country_institution_army_model_max_investment_add = 2
 		country_bpm_auth_authority_per_army_size_add = 0.5
-		country_bpm_auth_state_capacity_loss_from_military_ig = 10
+		country_bpm_auth_authority_loss_from_military_ig = 0.10
 	}
 
 	can_impose = {

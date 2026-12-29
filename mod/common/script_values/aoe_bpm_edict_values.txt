@@ -11,16 +11,10 @@
 # - Local government: State Subservience +2, Self-Governance -2. (In BPM the -2 was given to every law but the one it was meant for.)
 # - Negotiating: every interest group adds 1 if its overall view is above 0 and takes 1 away if it is below 0, twice that if it is
 #   powerful. (BPM: only "institutional" groups add, the others multiply that by their Clout.)
-# - The chance of success and the costs are values here, so the texts show the same numbers the effects use.
+# - The chance of success is a value here, so the texts show the same numbers the effects use.
 
-### COSTS AND LIMITS ---------------------------------
+### LIMITS ---------------------------------
 
-aoe_bpm_edict_sign_cost_value = {
-	value = 10
-}
-aoe_bpm_edict_failure_cost_value = {
-	value = 10
-}
 # Support needed to sign at once, or to negotiate. Political Rigidity of at most 33 or 66 will do as well.
 aoe_bpm_edict_sign_support_value = {
 	value = 5

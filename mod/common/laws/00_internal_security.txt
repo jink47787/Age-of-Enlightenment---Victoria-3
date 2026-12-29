@@ -19,7 +19,6 @@ law_no_home_affairs = {
 		interest_group_ig_landowners_pol_str_mult = 0.25
 		interest_group_ig_lesser_nobility_pol_str_mult = 0.25
 		state_bureaucracy_population_base_cost_factor_mult = -0.33
-		country_bpm_auth_state_capacity_loss_from_radicals_add = 0.25
 		country_bpm_edict_support_add = -1 # Shown only, see common/script_values/aoe_bpm_edict_values.txt
 	}
 
@@ -46,7 +45,6 @@ law_courts_and_sovereign_councils = {
 
 	modifier = {
 		country_institution_cost_institution_home_affairs_mult = -0.8
-		country_bpm_auth_state_capacity_loss_from_radicals_add = -0.05
 		country_bpm_edict_support_add = -1 # Shown only, see common/script_values/aoe_bpm_edict_values.txt
 	}
 
@@ -79,7 +77,6 @@ law_centralized_court = {
 	modifier = {
 		country_bpm_auth_authority_per_bureaucracy_add = 0.5
 		country_institution_cost_institution_home_affairs_mult = -0.95
-		country_bpm_auth_state_capacity_loss_from_radicals_add = -0.08
 	}
 
 	institution = institution_home_affairs
@@ -114,8 +111,7 @@ law_secret_police = {
 	modifier = {
 		country_officers_pol_str_mult = 0.25
 		interest_group_ideology_radical_leader_chance_mult = 0.25
-		country_bpm_auth_state_capacity_loss_from_radicals_add = -0.15
-		country_bpm_auth_state_capacity_loss_from_bureaucratic_ig = 15
+		country_bpm_auth_authority_loss_from_bureaucratic_ig = 0.15
 		country_bpm_edict_support_add = 1 # Shown only, see common/script_values/aoe_bpm_edict_values.txt
 	}
 
@@ -150,7 +146,6 @@ law_national_guard = {
 	modifier = {
 		country_officers_pol_str_mult = -0.25
 		state_political_strength_from_wealth_mult = -0.10
-		country_bpm_auth_state_capacity_loss_from_radicals_add = -0.08
 	}
 
 	institution = institution_home_affairs
@@ -189,8 +184,7 @@ law_internal_affairs_ministry = {
 		country_bureaucrats_pol_str_mult = 0.15
 		country_institution_home_affairs_max_investment_add = 3
 		country_institution_cost_institution_home_affairs_mult = -0.20
-		country_bpm_auth_state_capacity_loss_from_radicals_add = -0.13
-		country_bpm_auth_state_capacity_loss_from_bureaucratic_ig = 10
+		country_bpm_auth_authority_loss_from_bureaucratic_ig = 0.10
 		country_bpm_edict_support_add = 1 # Shown only, see common/script_values/aoe_bpm_edict_values.txt
 	}
 

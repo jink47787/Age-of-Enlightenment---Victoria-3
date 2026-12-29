@@ -3,7 +3,7 @@
 # A sway costs 1 point per 1% of the group's Clout and can be used once per law and group. Support is added by
 # bpm_law_enactment_sway_modifiers_value (common/script_values/aoe_bpm_law_values.txt).
 # Changes from BPM:
-# - Asserting authority costs State Capacity (AoE has no 500 Authority threshold).
+# - Asserting authority only costs sway points (AoE has no 500 Authority threshold).
 # - Tax breaks are offered when the country really levies that tax, at least as much as the break takes away. In BPM they
 #   looked at BPM's taxation laws, and the dividends one needed two taxation laws at once.
 # - The public debate is for groups outside the government (BPM: groups that are not "institutional", which AoE lacks).
@@ -24,16 +24,8 @@ bpm_assert_authority_sway_gui = {
 	}
 	is_valid = {
 		aoe_bpm_law_can_afford_sway = yes
-		custom_tooltip = {
-			text = aoe_bpm_law_sway_enough_state_capacity_tt
-			owner = {
-				has_variable = bpm_state_capacity
-				var:bpm_state_capacity >= aoe_bpm_law_sway_assert_authority_cost_value
-			}
-		}
 	}
 	effect = {
-		owner = { bpm_auth_lose_state_capacity = { AMOUNT = aoe_bpm_law_sway_assert_authority_cost_value } }
 		aoe_bpm_law_use_sway = { SWAY = bpm_assert_authority_sway_used }
 	}
 }

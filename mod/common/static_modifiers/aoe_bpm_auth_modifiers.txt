@@ -1,8 +1,8 @@
-﻿# State Capacity and Authority modifiers for the AoE port of Better Politics Mod 3.0
+﻿# Authority modifiers for the AoE port of Better Politics Mod 3.0
 # (BPM common/static_modifiers/zz_BPM_modifiers.txt and BPM_code_static_modifiers.txt).
 
 # AUTHORITY ---------------------------------
-# Both are multiplied by the amounts in common/script_values/aoe_bpm_auth_values.txt every month
+# All three are multiplied by the amounts in common/script_values/aoe_bpm_auth_values.txt every month
 # (bpm_auth_update_authority in common/scripted_effects/aoe_bpm_auth_effects.txt).
 
 bpm_auth_buro_to_auth_modifier = {
@@ -15,26 +15,14 @@ bpm_auth_army_to_auth_modifier = {
 	country_authority_add = 1
 }
 
-# STATE CAPACITY ---------------------------------
-# Added and scaled each month by bpm_auth_update_state_capacity_modifiers. The two add up below 25.
-
-# 50 down to 25
-bpm_low_statecap = {
-	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
-	country_bpm_auth_state_capacity_trend_positive_mult = -0.5
-	state_radicals_from_political_movements_mult = 0.5
-}
-
-# 25 down to 0, on top of the one above
-bpm_very_low_statecap = {
-	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
-	country_bpm_auth_state_capacity_trend_positive_mult = -0.4
-	state_radicals_from_political_movements_mult = 0.5
+bpm_auth_unhappy_igs_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_authority_add = -1
 }
 
 # BASE VALUES ---------------------------------
 # Copy of vanilla 1.15's base_values (common/static_modifiers/00_code_static_modifiers.txt) without its
-# country_authority_add = 100, plus the Authority rates and State Capacity base values at the end.
+# country_authority_add = 100, plus the Authority rates at the end.
 # After a game update, compare it with vanilla's.
 REPLACE:base_values = {
 	country_weekly_innovation_add = 50
@@ -110,9 +98,4 @@ REPLACE:base_values = {
 	# AUTHORITY: what every country gets before its laws
 	country_bpm_auth_authority_per_bureaucracy_add = 0.5
 	country_bpm_auth_authority_per_army_size_add = 1
-
-	# STATE CAPACITY
-	country_bpm_auth_state_capacity_target_add = 100
-	country_bpm_auth_state_capacity_trend_add = 4
-	country_bpm_auth_state_capacity_loss_from_radicals_add = 1
 }

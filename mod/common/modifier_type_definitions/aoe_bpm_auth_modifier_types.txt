@@ -1,4 +1,4 @@
-﻿# Modifier types for State Capacity and Authority, from Better Politics Mod 3.0
+﻿# Modifier types for Authority, from Better Politics Mod 3.0
 # (common/modifier_type_definitions/BPM_auth_modifiers.txt). Used by common/script_values/aoe_bpm_auth_values.txt.
 
 # AUTHORITY ---------------------------------
@@ -23,80 +23,32 @@ country_bpm_auth_authority_per_army_size_add = {
 	}
 }
 
-# STATE CAPACITY ---------------------------------
-
-country_bpm_auth_state_capacity_target_add = {
+# The part of the Authority from bureaucracy and army that is lost while the interest group is unhappy (0.1 = 10%)
+country_bpm_auth_authority_loss_from_aristocrat_ig = {
 	script_only = yes
 	decimals = 0
-	color = good
-	game_data = {
-		ai_value = 0
-	}
-}
-
-# For decrees: changes the target of the country that owns the state
-state_bpm_auth_state_capacity_target_add = {
-	script_only = yes
-	decimals = 0
-	color = good
-	game_data = {
-		ai_value = 0
-	}
-}
-
-# Points a month
-country_bpm_auth_state_capacity_trend_add = {
-	script_only = yes
-	decimals = 1
-	color = neutral
-	game_data = {
-		ai_value = 0
-	}
-}
-
-country_bpm_auth_state_capacity_trend_positive_mult = {
-	script_only = yes
-	decimals = 0
-	color = good
+	color = bad
 	percent = yes
 	game_data = {
 		ai_value = 0
 	}
 }
 
-# Points lost for every 1% of the population that is radical
-country_bpm_auth_state_capacity_loss_from_radicals_add = {
+country_bpm_auth_authority_loss_from_bureaucratic_ig = {
 	script_only = yes
-	decimals = 2
+	decimals = 0
 	color = bad
+	percent = yes
 	game_data = {
 		ai_value = 0
 	}
 }
 
-# Points lost while the interest group is unhappy
-country_bpm_auth_state_capacity_loss_from_aristocrat_ig = {
+country_bpm_auth_authority_loss_from_military_ig = {
 	script_only = yes
 	decimals = 0
 	color = bad
-	game_data = {
-		ai_value = 0
-	}
-}
-
-country_bpm_auth_state_capacity_loss_from_bureaucratic_ig = {
-	script_only = yes
-	decimals = 0
-	color = bad
-	game_data = {
-		ai_value = 0
-	}
-}
-
-country_bpm_auth_state_capacity_loss_from_military_ig = {
-	script_only = yes
-	decimals = 0
-	color = bad
+	percent = yes
 	game_data = {
 		ai_value = 0
 	}

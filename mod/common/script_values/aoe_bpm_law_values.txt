@@ -61,11 +61,6 @@ bpm_law_sway_promise_effect_value = {
 	value = 30
 }
 
-# State Capacity lost by asserting authority
-aoe_bpm_law_sway_assert_authority_cost_value = {
-	value = 20
-}
-
 # Scope: interest group
 bpm_law_enactment_sway_modifiers_value = {
 	value = 0

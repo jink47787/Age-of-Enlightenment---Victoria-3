@@ -145,9 +145,10 @@ aoe_bpm_edict.2 = {
 	option = {
 		name = aoe_bpm_edict.2.a
 		default_option = yes
-		custom_tooltip = aoe_bpm_edict_failure_tt
-		hidden_effect = {
-			bpm_auth_lose_state_capacity = { AMOUNT = aoe_bpm_edict_failure_cost_value }
+		add_modifier = {
+			name = aoe_bpm_edict_failed
+			months = 12
+			is_decaying = yes
 		}
 	}
 }
@@ -216,6 +217,11 @@ aoe_bpm_edict.5 = {
 	option = {
 		name = aoe_bpm_edict.5.a
 		default_option = yes
+		add_modifier = {
+			name = aoe_bpm_edict_failed
+			months = 12
+			is_decaying = yes
+		}
 		add_radicals = {
 			value = medium_radicals
 		}

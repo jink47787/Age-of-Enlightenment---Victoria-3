@@ -96,11 +96,10 @@
  bpm_law_support_sway_maneuvers:0 "Remaining: @maneuvers![GetPlayer.MakeScope.ScriptValue('bpm_law_sway_maneuvers_value')|v0] (#P +[GetPlayer.MakeScope.ScriptValue('bpm_law_sways_per_phase_value')|0]#! per [Concept('concept_enactment_phase', 'Phase')])"
  aoe_bpm_law_sway_item_tooltip:0 "Adds to this group’s support. Can be used once per [concept_law].\n\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot(InterestGroup.MakeScope).End )]"
  aoe_bpm_law_can_afford_sway_tt:0 "We have enough @maneuvers! Sway Maneuvers left"
- aoe_bpm_law_sway_enough_state_capacity_tt:0 "We have at least #v 20#! [Concept('concept_bpm_state_capacity', 'State Capacity')]"
 
  bpm_law_sway_assert_authority:0 "#v Assert Authority#!"
  bpm_law_sway_assert_authority_used:0 "Asserted Authority"
- bpm_law_sway_assert_authority_cost:0 "#N -20#! [Concept('concept_bpm_state_capacity', 'State Capacity')]"
+ bpm_law_sway_assert_authority_cost:0 "No other cost"
  bpm_law_sway_assert_authority_effect:0 "[GetPlayer.MakeScope.ScriptValue('bpm_law_sway_assert_authority_effect_value')|+=0]"
  bpm_law_sway_redeem_favors:0 "#v Redeem Favors#!"
  bpm_law_sway_redeem_favors_used:0 "Redeemed Favors"

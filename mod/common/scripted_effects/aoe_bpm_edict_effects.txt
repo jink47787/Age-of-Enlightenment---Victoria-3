@@ -6,7 +6,7 @@
 # Changes from BPM:
 # - The law changes when the result is known, and only if the edict succeeds. (BPM changes it at once and changes it back after a
 #   failure, which would run the effects of AoE's laws twice.)
-# - Signing and failing cost State Capacity.
+# - A failed edict costs 20% Authority, fading over 12 months.
 # - A negotiation can be cancelled, does not cost 200 Authority, and uses the Law Sways.
 # Country variables: aoe_bpm_edict_law = the law, from the first event until the result is known. aoe_bpm_edict_old_law = the law it
 # replaces. aoe_bpm_edict_final_support = the support when it was signed. aoe_bpm_edict_roll = the roll it has to beat.
@@ -18,7 +18,6 @@
 aoe_bpm_edict_sign = {
 	set_variable = { name = aoe_bpm_edict_final_support value = bpm_codification_decree_support }
 	aoe_bpm_edict_end_negotiation = yes
-	bpm_auth_lose_state_capacity = { AMOUNT = aoe_bpm_edict_sign_cost_value }
 	# The result comes 1 to 9 weeks later
 	random_list = {
 		1 = { trigger_event = { id = aoe_bpm_edict.10 days = 7 } }

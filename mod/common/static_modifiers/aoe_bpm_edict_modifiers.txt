@@ -17,3 +17,9 @@ aoe_bpm_edict_angered = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
 	interest_group_approval_add = -1
 }
+
+# Authority after a failed edict, great failures too (events/aoe_bpm_edict_events.txt). Lasts 12 months, fading.
+aoe_bpm_edict_failed = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_authority_mult = -0.2
+}
