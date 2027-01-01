@@ -22,6 +22,6 @@ institution_foreign_affairs = {
 
 # Brought by the Low/Medium/High laws of all five tax law groups (common/laws/01_lawgroup_*_tax.txt), which also hold its effects per level.
 institution_taxation = {
-	icon = "gfx/interface/icons/institution_icons/social_security.dds"							# placeholder: vanilla social_security.dds
-	background_texture = "gfx/interface/illustrations/institutions/social_security.dds"		# placeholder: social_security.dds
+	icon = "gfx/interface/icons/institution_icons/taxation.dds"							# placeholder: vanilla social_security.dds
+	background_texture = "gfx/interface/illustrations/institutions/taxation.dds"		# placeholder: social_security.dds
 }
