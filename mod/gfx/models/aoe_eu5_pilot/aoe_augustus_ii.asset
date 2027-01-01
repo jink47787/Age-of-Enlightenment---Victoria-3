@@ -1,0 +1,210 @@
+﻿# Augustus II of Saxony and Poland after his portrait: gilt plate armour (from Europa Universalis V) over a brown knee coat with red scalloped lining,
+# blue velvet mantle with white fur, star and clasp, light blue sash with the Golden Fleece, white neckcloth with a pin, white wig tied in curls on the shoulders.
+# The mantle and the wig are draped for his own pose (aoe_augustus_ii_idle in gfx/portraits/portrait_animations/animations.txt).
+pdxmesh = {
+	name = "aoe_male_clothes_plate_armour_augustus_mesh"
+	file = "aoe_male_clothes_plate_armour_augustus.mesh"
+
+	blend_shape = { id = "aoe_male_clothes_plate_armour_augustus_bs_fat"		type = "aoe_male_clothes_plate_armour_augustus_bs_fat.mesh" }
+	blend_shape = { id = "aoe_male_clothes_plate_armour_augustus_bs_gaunt"		type = "aoe_male_clothes_plate_armour_augustus_bs_gaunt.mesh" }
+	blend_shape = { id = "aoe_male_clothes_plate_armour_augustus_bs_infant"		type = "aoe_male_clothes_plate_armour_augustus_bs_infant.mesh" }
+	blend_shape = { id = "aoe_male_clothes_plate_armour_augustus_bs_old"		type = "aoe_male_clothes_plate_armour_augustus_bs_old.mesh" }
+	blend_shape = { id = "aoe_male_clothes_plate_armour_augustus_bs_thick"		type = "aoe_male_clothes_plate_armour_augustus_bs_thick.mesh" }
+	blend_shape = { id = "aoe_male_clothes_plate_armour_augustus_bs_thin"		type = "aoe_male_clothes_plate_armour_augustus_bs_thin.mesh" }
+
+	meshsettings = {
+		name = "aoe_male_clothes_plate_armour_augustus_plateShape"
+		index = 0
+		texture_diffuse = "aoe_armour_plate_diffuse.dds"
+		texture_normal = "aoe_armour_plate_normal.dds"
+		texture_specular = "aoe_armour_plate_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+
+	meshsettings = {
+		name = "aoe_male_clothes_plate_armour_augustus_trimShape"
+		index = 0
+		texture_diffuse = "aoe_augustus_trim_diffuse.dds"
+		texture_normal = "aoe_augustus_trim_normal.dds"
+		texture_specular = "aoe_augustus_trim_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+
+	meshsettings = {
+		name = "aoe_male_clothes_plate_armour_augustus_skirtShape"
+		index = 0
+		texture_diffuse = "aoe_military_coat_plain_diffuse.dds"
+		texture_normal = "aoe_military_coat_plain_normal.dds"
+		texture_specular = "aoe_military_coat_plain_properties.dds"
+		shader = "portrait_attachment_pattern"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "aoe_male_clothes_plate_armour_augustus_entity"
+	pdxmesh = "aoe_male_clothes_plate_armour_augustus_mesh"
+
+	attribute = { name = "body_bs_fat"		blend_shape = "aoe_male_clothes_plate_armour_augustus_bs_fat" }
+	attribute = { name = "body_bs_gaunt"		blend_shape = "aoe_male_clothes_plate_armour_augustus_bs_gaunt" }
+	attribute = { name = "body_bs_infant"		blend_shape = "aoe_male_clothes_plate_armour_augustus_bs_infant" }
+	attribute = { name = "body_bs_old"		blend_shape = "aoe_male_clothes_plate_armour_augustus_bs_old" }
+	attribute = { name = "body_bs_thick"		blend_shape = "aoe_male_clothes_plate_armour_augustus_bs_thick" }
+	attribute = { name = "body_bs_thin"		blend_shape = "aoe_male_clothes_plate_armour_augustus_bs_thin" }
+
+	game_data = {
+		portrait_entity_user_data = {
+			portrait_accessory = {
+				pattern_mask = "gfx/models/aoe_eu5_pilot/aoe_military_coat_plain_masks.dds"
+				variation = "aoe_augustus_skirt"
+			}
+		}
+	}
+}
+
+pdxmesh = {
+	name = "aoe_male_cape_mantle_augustus_mesh"
+	file = "aoe_male_cape_mantle_augustus.mesh"
+
+	blend_shape = { id = "aoe_male_cape_mantle_augustus_bs_fat"		type = "aoe_male_cape_mantle_augustus_bs_fat.mesh" }
+	blend_shape = { id = "aoe_male_cape_mantle_augustus_bs_gaunt"		type = "aoe_male_cape_mantle_augustus_bs_gaunt.mesh" }
+	blend_shape = { id = "aoe_male_cape_mantle_augustus_bs_infant"		type = "aoe_male_cape_mantle_augustus_bs_infant.mesh" }
+	blend_shape = { id = "aoe_male_cape_mantle_augustus_bs_old"		type = "aoe_male_cape_mantle_augustus_bs_old.mesh" }
+	blend_shape = { id = "aoe_male_cape_mantle_augustus_bs_thick"		type = "aoe_male_cape_mantle_augustus_bs_thick.mesh" }
+	blend_shape = { id = "aoe_male_cape_mantle_augustus_bs_thin"		type = "aoe_male_cape_mantle_augustus_bs_thin.mesh" }
+
+	meshsettings = {
+		name = "aoe_male_cape_mantle_augustus_clothShape"
+		index = 0
+		texture_diffuse = "aoe_mantle_shoulder_diffuse.dds"
+		texture_normal = "aoe_mantle_shoulder_normal.dds"
+		texture_specular = "aoe_mantle_shoulder_properties.dds"
+		shader = "portrait_attachment_pattern"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "aoe_male_cape_mantle_augustus_entity"
+	pdxmesh = "aoe_male_cape_mantle_augustus_mesh"
+
+	attribute = { name = "body_bs_fat"		blend_shape = "aoe_male_cape_mantle_augustus_bs_fat" }
+	attribute = { name = "body_bs_gaunt"		blend_shape = "aoe_male_cape_mantle_augustus_bs_gaunt" }
+	attribute = { name = "body_bs_infant"		blend_shape = "aoe_male_cape_mantle_augustus_bs_infant" }
+	attribute = { name = "body_bs_old"		blend_shape = "aoe_male_cape_mantle_augustus_bs_old" }
+	attribute = { name = "body_bs_thick"		blend_shape = "aoe_male_cape_mantle_augustus_bs_thick" }
+	attribute = { name = "body_bs_thin"		blend_shape = "aoe_male_cape_mantle_augustus_bs_thin" }
+
+	game_data = {
+		portrait_entity_user_data = {
+			portrait_accessory = {
+				pattern_mask = "gfx/models/aoe_eu5_pilot/aoe_mantle_shoulder_masks.dds"
+				variation = "aoe_augustus_mantle"
+			}
+		}
+	}
+}
+
+pdxmesh = {
+	name = "aoe_male_sash_augustus_mesh"
+	file = "aoe_male_sash_augustus.mesh"
+
+	blend_shape = { id = "aoe_male_sash_augustus_bs_fat"		type = "aoe_male_sash_augustus_bs_fat.mesh" }
+	blend_shape = { id = "aoe_male_sash_augustus_bs_gaunt"		type = "aoe_male_sash_augustus_bs_gaunt.mesh" }
+	blend_shape = { id = "aoe_male_sash_augustus_bs_infant"		type = "aoe_male_sash_augustus_bs_infant.mesh" }
+	blend_shape = { id = "aoe_male_sash_augustus_bs_old"		type = "aoe_male_sash_augustus_bs_old.mesh" }
+	blend_shape = { id = "aoe_male_sash_augustus_bs_thick"		type = "aoe_male_sash_augustus_bs_thick.mesh" }
+	blend_shape = { id = "aoe_male_sash_augustus_bs_thin"		type = "aoe_male_sash_augustus_bs_thin.mesh" }
+
+	meshsettings = {
+		name = "aoe_male_sash_augustus_clothShape"
+		index = 0
+		texture_diffuse = "aoe_augustus_cloth_diffuse.dds"
+		texture_normal = "aoe_augustus_cloth_normal.dds"
+		texture_specular = "aoe_augustus_cloth_properties.dds"
+		shader = "portrait_attachment_pattern"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+
+	meshsettings = {
+		name = "aoe_male_sash_augustus_badgeShape"
+		index = 0
+		texture_diffuse = "aoe_badge_augustus_diffuse.dds"
+		texture_normal = "aoe_badge_augustus_normal.dds"
+		texture_specular = "aoe_badge_augustus_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+
+	meshsettings = {
+		name = "aoe_male_sash_augustus_pinShape"
+		index = 0
+		texture_diffuse = "aoe_mantle_shoulder_diffuse.dds"
+		texture_normal = "aoe_mantle_shoulder_normal.dds"
+		texture_specular = "aoe_mantle_shoulder_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "aoe_male_sash_augustus_entity"
+	pdxmesh = "aoe_male_sash_augustus_mesh"
+
+	attribute = { name = "body_bs_fat"		blend_shape = "aoe_male_sash_augustus_bs_fat" }
+	attribute = { name = "body_bs_gaunt"		blend_shape = "aoe_male_sash_augustus_bs_gaunt" }
+	attribute = { name = "body_bs_infant"		blend_shape = "aoe_male_sash_augustus_bs_infant" }
+	attribute = { name = "body_bs_old"		blend_shape = "aoe_male_sash_augustus_bs_old" }
+	attribute = { name = "body_bs_thick"		blend_shape = "aoe_male_sash_augustus_bs_thick" }
+	attribute = { name = "body_bs_thin"		blend_shape = "aoe_male_sash_augustus_bs_thin" }
+
+	game_data = {
+		portrait_entity_user_data = {
+			portrait_accessory = {
+				pattern_mask = "gfx/models/aoe_eu5_pilot/aoe_augustus_cloth_masks.dds"
+				variation = "aoe_augustus_sash"
+			}
+		}
+	}
+}
+
+# the wig is white in its own texture; the normal maps have blue 0, which keeps the hair colour of the character out
+pdxmesh = {
+	name = "aoe_male_hair_wig_augustus_mesh"
+	file = "aoe_male_hair_wig_augustus.mesh"
+
+	meshsettings = {
+		name = "aoe_wig_curlsShape"
+		index = 0
+		texture_diffuse = "aoe_male_hair_wig_augustus_curls_diffuse.dds"
+		texture_normal = "aoe_male_hair_wig_augustus_curls_normal.dds"
+		texture_specular = "aoe_male_hair_wig_augustus_curls_properties.dds"
+		shader = "portrait_hair"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+
+	meshsettings = {
+		name = "aoe_wig_hairlineShape"
+		index = 0
+		texture_diffuse = "aoe_male_hair_wig_augustus_diffuse.dds"
+		texture_normal = "aoe_male_hair_wig_augustus_normal.dds"
+		texture_specular = "aoe_male_hair_wig_augustus_properties.dds"
+		shader = "portrait_hair"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "aoe_male_hair_wig_augustus_entity"
+	pdxmesh = "aoe_male_hair_wig_augustus_mesh"
+
+	game_data = {
+		portrait_entity_user_data = {
+			color_mask_remap_interval = {
+				interval = {0.0 1.0}
+			}
+		}
+	}
+}

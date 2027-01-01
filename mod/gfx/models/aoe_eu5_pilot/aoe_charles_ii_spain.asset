@@ -1,0 +1,213 @@
+﻿# Charles II of Spain after the portrait by Juan Carreno de Miranda: the royal suit in black with white neckcloth and cuffs, black breeches and shoes,
+# black cape, golden chain of the Golden Fleece, own brown hair. The cape is draped for his own pose (aoe_charles_ii_idle in gfx/portraits/portrait_animations/animations.txt).
+# The suit and the breeches use the meshes of aoe_male_clothes_ditto_suit.asset and aoe_male_legwear_suit.asset.
+pdxmesh = {
+	name = "aoe_male_clothes_ditto_suit_charles_ii_mesh"
+	file = "aoe_male_clothes_ditto_suit.mesh"
+
+	blend_shape = { id = "aoe_male_clothes_ditto_suit_charles_ii_bs_fat"		type = "aoe_male_clothes_ditto_suit_bs_fat.mesh" }
+	blend_shape = { id = "aoe_male_clothes_ditto_suit_charles_ii_bs_gaunt"		type = "aoe_male_clothes_ditto_suit_bs_gaunt.mesh" }
+	blend_shape = { id = "aoe_male_clothes_ditto_suit_charles_ii_bs_infant"		type = "aoe_male_clothes_ditto_suit_bs_infant.mesh" }
+	blend_shape = { id = "aoe_male_clothes_ditto_suit_charles_ii_bs_old"		type = "aoe_male_clothes_ditto_suit_bs_old.mesh" }
+	blend_shape = { id = "aoe_male_clothes_ditto_suit_charles_ii_bs_thick"		type = "aoe_male_clothes_ditto_suit_bs_thick.mesh" }
+	blend_shape = { id = "aoe_male_clothes_ditto_suit_charles_ii_bs_thin"		type = "aoe_male_clothes_ditto_suit_bs_thin.mesh" }
+
+	meshsettings = {
+		name = "male_clothes_german_late_ditto_suitShape"
+		index = 0
+		texture_diffuse = "aoe_ditto_suit_diffuse.dds"
+		texture_normal = "aoe_ditto_suit_normal.dds"
+		texture_specular = "aoe_ditto_suit_black_properties.dds"
+		shader = "portrait_attachment_pattern"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "aoe_male_clothes_ditto_suit_charles_ii_entity"
+	pdxmesh = "aoe_male_clothes_ditto_suit_charles_ii_mesh"
+
+	attribute = { name = "body_bs_fat"		blend_shape = "aoe_male_clothes_ditto_suit_charles_ii_bs_fat" }
+	attribute = { name = "body_bs_gaunt"		blend_shape = "aoe_male_clothes_ditto_suit_charles_ii_bs_gaunt" }
+	attribute = { name = "body_bs_infant"		blend_shape = "aoe_male_clothes_ditto_suit_charles_ii_bs_infant" }
+	attribute = { name = "body_bs_old"		blend_shape = "aoe_male_clothes_ditto_suit_charles_ii_bs_old" }
+	attribute = { name = "body_bs_thick"		blend_shape = "aoe_male_clothes_ditto_suit_charles_ii_bs_thick" }
+	attribute = { name = "body_bs_thin"		blend_shape = "aoe_male_clothes_ditto_suit_charles_ii_bs_thin" }
+
+	game_data = {
+		portrait_entity_user_data = {
+			portrait_accessory = {
+				pattern_mask = "gfx/models/aoe_eu5_pilot/aoe_ditto_suit_black_masks.dds"
+				variation = "aoe_charles_ii_suit"
+			}
+		}
+	}
+}
+
+pdxmesh = {
+	name = "aoe_male_legwear_suit_charles_ii_mesh"
+	file = "aoe_male_legwear_suit.mesh"
+
+	blend_shape = { id = "aoe_male_legwear_suit_charles_ii_bs_fat"		type = "aoe_male_legwear_suit_bs_fat.mesh" }
+	blend_shape = { id = "aoe_male_legwear_suit_charles_ii_bs_gaunt"		type = "aoe_male_legwear_suit_bs_gaunt.mesh" }
+	blend_shape = { id = "aoe_male_legwear_suit_charles_ii_bs_infant"		type = "aoe_male_legwear_suit_bs_infant.mesh" }
+	blend_shape = { id = "aoe_male_legwear_suit_charles_ii_bs_old"		type = "aoe_male_legwear_suit_bs_old.mesh" }
+	blend_shape = { id = "aoe_male_legwear_suit_charles_ii_bs_thick"		type = "aoe_male_legwear_suit_bs_thick.mesh" }
+	blend_shape = { id = "aoe_male_legwear_suit_charles_ii_bs_thin"		type = "aoe_male_legwear_suit_bs_thin.mesh" }
+
+	meshsettings = {
+		name = "male_legwear_european_01Shape"
+		index = 0
+		texture_diffuse = "aoe_legwear_suit_diffuse.dds"
+		texture_normal = "aoe_legwear_suit_normal.dds"
+		texture_specular = "aoe_legwear_suit_black_properties.dds"
+		shader = "portrait_attachment_pattern"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "aoe_male_legwear_suit_charles_ii_entity"
+	pdxmesh = "aoe_male_legwear_suit_charles_ii_mesh"
+
+	attribute = { name = "body_bs_fat"		blend_shape = "aoe_male_legwear_suit_charles_ii_bs_fat" }
+	attribute = { name = "body_bs_gaunt"		blend_shape = "aoe_male_legwear_suit_charles_ii_bs_gaunt" }
+	attribute = { name = "body_bs_infant"		blend_shape = "aoe_male_legwear_suit_charles_ii_bs_infant" }
+	attribute = { name = "body_bs_old"		blend_shape = "aoe_male_legwear_suit_charles_ii_bs_old" }
+	attribute = { name = "body_bs_thick"		blend_shape = "aoe_male_legwear_suit_charles_ii_bs_thick" }
+	attribute = { name = "body_bs_thin"		blend_shape = "aoe_male_legwear_suit_charles_ii_bs_thin" }
+
+	game_data = {
+		portrait_entity_user_data = {
+			portrait_accessory = {
+				pattern_mask = "gfx/models/aoe_eu5_pilot/aoe_legwear_suit_black_masks.dds"
+				variation = "aoe_charles_ii_legwear"
+			}
+		}
+	}
+}
+
+pdxmesh = {
+	name = "aoe_male_cape_spanish_mesh"
+	file = "aoe_male_cape_spanish.mesh"
+
+	blend_shape = { id = "aoe_male_cape_spanish_bs_fat"		type = "aoe_male_cape_spanish_bs_fat.mesh" }
+	blend_shape = { id = "aoe_male_cape_spanish_bs_gaunt"		type = "aoe_male_cape_spanish_bs_gaunt.mesh" }
+	blend_shape = { id = "aoe_male_cape_spanish_bs_infant"		type = "aoe_male_cape_spanish_bs_infant.mesh" }
+	blend_shape = { id = "aoe_male_cape_spanish_bs_old"		type = "aoe_male_cape_spanish_bs_old.mesh" }
+	blend_shape = { id = "aoe_male_cape_spanish_bs_thick"		type = "aoe_male_cape_spanish_bs_thick.mesh" }
+	blend_shape = { id = "aoe_male_cape_spanish_bs_thin"		type = "aoe_male_cape_spanish_bs_thin.mesh" }
+
+	meshsettings = {
+		name = "aoe_male_cape_spanishShape"
+		index = 0
+		texture_diffuse = "aoe_cape_charles_diffuse.dds"
+		texture_normal = "aoe_cape_charles_normal.dds"
+		texture_specular = "aoe_cape_charles_properties.dds"
+		shader = "portrait_attachment_pattern"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "aoe_male_cape_spanish_entity"
+	pdxmesh = "aoe_male_cape_spanish_mesh"
+
+	attribute = { name = "body_bs_fat"		blend_shape = "aoe_male_cape_spanish_bs_fat" }
+	attribute = { name = "body_bs_gaunt"		blend_shape = "aoe_male_cape_spanish_bs_gaunt" }
+	attribute = { name = "body_bs_infant"		blend_shape = "aoe_male_cape_spanish_bs_infant" }
+	attribute = { name = "body_bs_old"		blend_shape = "aoe_male_cape_spanish_bs_old" }
+	attribute = { name = "body_bs_thick"		blend_shape = "aoe_male_cape_spanish_bs_thick" }
+	attribute = { name = "body_bs_thin"		blend_shape = "aoe_male_cape_spanish_bs_thin" }
+
+	game_data = {
+		portrait_entity_user_data = {
+			portrait_accessory = {
+				pattern_mask = "gfx/models/aoe_eu5_pilot/aoe_cape_charles_masks.dds"
+				variation = "aoe_charles_ii_cape"
+			}
+		}
+	}
+}
+
+pdxmesh = {
+	name = "aoe_male_neckwear_golden_fleece_collar_mesh"
+	file = "aoe_male_neckwear_golden_fleece_collar.mesh"
+
+	blend_shape = { id = "aoe_male_neckwear_golden_fleece_collar_bs_fat"		type = "aoe_male_neckwear_golden_fleece_collar_bs_fat.mesh" }
+	blend_shape = { id = "aoe_male_neckwear_golden_fleece_collar_bs_gaunt"		type = "aoe_male_neckwear_golden_fleece_collar_bs_gaunt.mesh" }
+	blend_shape = { id = "aoe_male_neckwear_golden_fleece_collar_bs_infant"		type = "aoe_male_neckwear_golden_fleece_collar_bs_infant.mesh" }
+	blend_shape = { id = "aoe_male_neckwear_golden_fleece_collar_bs_old"		type = "aoe_male_neckwear_golden_fleece_collar_bs_old.mesh" }
+	blend_shape = { id = "aoe_male_neckwear_golden_fleece_collar_bs_thick"		type = "aoe_male_neckwear_golden_fleece_collar_bs_thick.mesh" }
+	blend_shape = { id = "aoe_male_neckwear_golden_fleece_collar_bs_thin"		type = "aoe_male_neckwear_golden_fleece_collar_bs_thin.mesh" }
+
+	meshsettings = {
+		name = "aoe_male_neckwear_golden_fleece_collarShape"
+		index = 0
+		texture_diffuse = "aoe_golden_fleece_diffuse.dds"
+		texture_normal = "aoe_golden_fleece_normal.dds"
+		texture_specular = "aoe_golden_fleece_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "aoe_male_neckwear_golden_fleece_collar_entity"
+	pdxmesh = "aoe_male_neckwear_golden_fleece_collar_mesh"
+
+	attribute = { name = "body_bs_fat"		blend_shape = "aoe_male_neckwear_golden_fleece_collar_bs_fat" }
+	attribute = { name = "body_bs_gaunt"		blend_shape = "aoe_male_neckwear_golden_fleece_collar_bs_gaunt" }
+	attribute = { name = "body_bs_infant"		blend_shape = "aoe_male_neckwear_golden_fleece_collar_bs_infant" }
+	attribute = { name = "body_bs_old"		blend_shape = "aoe_male_neckwear_golden_fleece_collar_bs_old" }
+	attribute = { name = "body_bs_thick"		blend_shape = "aoe_male_neckwear_golden_fleece_collar_bs_thick" }
+	attribute = { name = "body_bs_thin"		blend_shape = "aoe_male_neckwear_golden_fleece_collar_bs_thin" }
+}
+
+pdxmesh = {
+	name = "aoe_male_hair_wig_charles_ii_mesh"
+	file = "aoe_male_hair_wig_charles_ii.mesh"
+
+	meshsettings = {
+		name = "aoe_wig_curlsShape"
+		index = 0
+		texture_diffuse = "aoe_male_hair_wig_curls_diffuse.dds"
+		texture_normal = "aoe_male_hair_wig_curls_normal.dds"
+		texture_specular = "aoe_male_hair_wig_curls_properties.dds"
+		shader = "portrait_hair"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+
+	meshsettings = {
+		name = "aoe_wig_hairlineShape"
+		index = 0
+		texture_diffuse = "aoe_male_hair_wig_natural_diffuse.dds"
+		texture_normal = "aoe_male_hair_wig_natural_normal.dds"
+		texture_specular = "aoe_male_hair_wig_properties.dds"
+		shader = "portrait_hair"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+
+	meshsettings = {
+		name = "aoe_wig_topShape"
+		index = 0
+		texture_diffuse = "aoe_male_hair_wig_natural_diffuse.dds"
+		texture_normal = "aoe_male_hair_wig_natural_normal.dds"
+		texture_specular = "aoe_male_hair_wig_properties.dds"
+		shader = "portrait_hair"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "aoe_male_hair_wig_charles_ii_entity"
+	pdxmesh = "aoe_male_hair_wig_charles_ii_mesh"
+
+	game_data = {
+		portrait_entity_user_data = {
+			color_mask_remap_interval = {
+				interval = {0.0 1.0}
+			}
+		}
+	}
+}

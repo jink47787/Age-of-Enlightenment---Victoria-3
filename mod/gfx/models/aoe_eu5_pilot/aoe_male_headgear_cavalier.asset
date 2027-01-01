@@ -1,0 +1,52 @@
+﻿# Age of Enlightenment - broad-brimmed Cavalier hat with one big ostrich feather, worn over the long wavy wigs (aoe_big_wigs.asset, _cavalier versions)
+# The hat is our own model. The gold braid comes from the EU5 noble tricorn, the barbs of the feather from the EU5 helmet plumes.
+
+pdxmesh = {
+	name = "aoe_male_headgear_cavalier_mesh"
+	file = "aoe_male_headgear_cavalier.mesh"
+
+	meshsettings = {
+		name = "aoe_cavalier_feltShape"
+		index = 0
+		texture_diffuse = "aoe_cavalier_felt_diffuse.dds"
+		texture_normal = "aoe_cavalier_felt_normal.dds"
+		texture_specular = "aoe_cavalier_felt_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+
+	meshsettings = {
+		name = "aoe_cavalier_bandShape"
+		index = 0
+		texture_diffuse = "aoe_cavalier_felt_diffuse.dds"
+		texture_normal = "aoe_cavalier_felt_normal.dds"
+		texture_specular = "aoe_cavalier_band_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+
+	meshsettings = {
+		name = "aoe_cavalier_braidShape"
+		index = 0
+		texture_diffuse = "aoe_cavalier_braid_diffuse.dds"
+		texture_normal = "aoe_cavalier_braid_normal.dds"
+		texture_specular = "aoe_cavalier_braid_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+
+	meshsettings = {
+		name = "aoe_cavalier_plumeShape"
+		index = 0
+		texture_diffuse = "aoe_cavalier_plume_diffuse.dds"
+		texture_normal = "aoe_cavalier_plume_normal.dds"
+		texture_specular = "aoe_cavalier_plume_properties.dds"
+		shader = "portrait_attachment_alpha_to_coverage"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "aoe_male_headgear_cavalier_entity"
+	pdxmesh = "aoe_male_headgear_cavalier_mesh"
+}

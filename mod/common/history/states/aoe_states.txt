@@ -2440,7 +2440,6 @@
 			state_type = unincorporated
 		}
 		add_homeland = cu:spanish
-		add_homeland = cu:british
 	}
 	s:STATE_GOA = {
 		create_state = {

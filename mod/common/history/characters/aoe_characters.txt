@@ -135,14 +135,20 @@
 	}
 	c:AUS ?= {
 		create_character = {
-			first_name = aoe_ruler_AUS_first
-			last_name = aoe_ruler_AUS_last
-			historical = yes
+			template = aoe_leopold_i_template
 			ruler = yes
-			birth_date = 1640.6.9
-			interest_group = ig_landowners
-			ideology = ideology_aoe_cabinet_statesman
-			traits = { pious }
+			on_created = {
+				set_variable = aoe_leopold_i	# his dress and pose, see gfx/portraits/portrait_modifiers/zz_aoe_eu5_pilot.txt
+			}
+		}
+		create_character = {
+			template = aoe_eugene_of_savoy_template
+			hq = region_central_europe
+			commander_rank = commander_rank_5
+			ig_leader = yes
+			on_created = {
+				set_variable = aoe_eugene_of_savoy	# his dress, see gfx/portraits/portrait_modifiers/zz_aoe_eu5_pilot.txt
+			}
 		}
 	}
 	c:AVR ?= {
@@ -226,7 +232,7 @@
 			ruler = yes
 			birth_date = 1662.7.11
 			interest_group = ig_landowners
-			ideology = ideology_aoe_cabinet_statesman
+			ideology = ideology_jingoist_leader
 			traits = { ambitious }
 		}
 	}
@@ -316,14 +322,11 @@
 	}
 	c:BRN ?= {
 		create_character = {
-			first_name = aoe_ruler_BRN_first
-			last_name = aoe_ruler_BRN_last
-			historical = yes
+			template = aoe_frederick_i_template
 			ruler = yes
-			birth_date = 1657.7.11
-			interest_group = ig_absolutists
-			ideology = ideology_aoe_cameralist
-			traits = { ambitious }
+			on_created = {
+				set_variable = aoe_frederick_i	# his coronation dress, also after Brandenburg has become Prussia: portrait_modifiers/zz_aoe_eu5_pilot.txt
+			}
 		}
 	}
 	c:BRR ?= {
@@ -660,20 +663,14 @@
 			birth_date = 1648.11.12
 			culture = cu:french
 			interest_group = ig_landowners
-			ideology = ideology_aoe_cabinet_statesman
+			ideology = ideology_jingoist_leader
 			traits = { brave }
 		}
 	}
 	c:FRA ?= {
 		create_character = {
-			first_name = aoe_ruler_FRA_first
-			last_name = aoe_ruler_FRA_last
-			historical = yes
+			template = aoe_louis_xiv_template
 			ruler = yes
-			birth_date = 1638.9.5
-			interest_group = ig_absolutists
-			ideology = ideology_aoe_regalist
-			traits = { imperious }
 		}
 	}
 	c:FRM ?= {
@@ -707,15 +704,8 @@
 	}
 	c:ENG ?= {
 		create_character = {
-			first_name = aoe_ruler_GBR_first
-			last_name = aoe_ruler_GBR_last
-			historical = yes
+			template = aoe_william_iii_template
 			ruler = yes
-			birth_date = 1650.11.14
-			culture = cu:dutch
-			interest_group = ig_armed_forces
-			ideology = ideology_aoe_cabinet_statesman
-			traits = { reserved }
 			on_created = { # William III lives until his real death, 8 March 1702 (common/on_actions/aoe_formation_on_actions.txt)
 				set_variable = aoe_william_iii
 				set_character_immortal = yes
@@ -732,6 +722,15 @@
 			interest_group = ig_landowners
 			ideology = ideology_moderate
 			traits = { sickly }
+		}
+		create_character = {
+			template = aoe_john_churchill_template
+			hq = region_western_europe
+			commander_rank = commander_rank_3
+			ig_leader = yes
+			on_created = {
+				set_variable = aoe_john_churchill	# his dress, see gfx/portraits/portrait_modifiers/zz_aoe_eu5_pilot.txt
+			}
 		}
 	}
 	c:GBU ?= {
@@ -846,7 +845,7 @@
 			ruler = yes
 			birth_date = 1660.6.7
 			interest_group = ig_landowners
-			ideology = ideology_aoe_cabinet_statesman
+			ideology = ideology_jingoist_leader
 			traits = { reserved }
 		}
 	}
@@ -904,7 +903,7 @@
 			ruler = yes
 			birth_date = 1639.3.30
 			interest_group = ig_lesser_nobility
-			ideology = ideology_aoe_cabinet_statesman
+			ideology = ideology_traditionalist
 			traits = { ambitious }
 		}
 	}
@@ -1123,7 +1122,7 @@
 			ruler = yes
 			birth_date = 1642.1.1
 			interest_group = ig_landowners
-			ideology = ideology_aoe_cabinet_statesman
+			ideology = ideology_traditionalist
 			traits = { tactful }
 		}
 	}
@@ -1816,15 +1815,11 @@
 	}
 	c:SAX ?= {
 		create_character = {
-			first_name = aoe_ruler_PLC_first
-			last_name = aoe_ruler_PLC_last
-			historical = yes
+			template = aoe_augustus_ii_template
 			ruler = yes
-			birth_date = 1670.5.12
-			culture = cu:north_german
-			interest_group = ig_absolutists
-			ideology = ideology_aoe_cabinet_statesman
-			traits = { hedonist }
+			on_created = {
+				set_variable = aoe_augustus_ii	# his dress and pose, see gfx/portraits/portrait_modifiers/zz_aoe_eu5_pilot.txt
+			}
 		}
 	}
 	c:PLM ?= {
@@ -1857,7 +1852,7 @@
 			ruler = yes
 			birth_date = 1648.4.26
 			interest_group = ig_landowners
-			ideology = ideology_aoe_cabinet_statesman
+			ideology = ideology_traditionalist
 			traits = { cautious }
 		}
 	}
@@ -1899,7 +1894,7 @@
 			ruler = yes
 			birth_date = 1654.5.4
 			interest_group = ig_landowners
-			ideology = ideology_aoe_cabinet_statesman
+			ideology = ideology_aoe_regalist
 			traits = { meticulous }
 		}
 	}
@@ -1947,14 +1942,8 @@
 	}
 	c:RUS ?= {
 		create_character = {
-			first_name = aoe_ruler_RUS_first
-			last_name = aoe_ruler_RUS_last
-			historical = yes
+			template = aoe_peter_i_template
 			ruler = yes
-			birth_date = 1672.6.9
-			interest_group = ig_absolutists
-			ideology = ideology_modernizer_leader
-			traits = { innovative }
 		}
 	}
 	c:SAA ?= {
@@ -2124,14 +2113,11 @@
 	}
 	c:SPA ?= {
 		create_character = {
-			first_name = aoe_ruler_SPA_first
-			last_name = aoe_ruler_SPA_last
-			historical = yes
+			template = aoe_charles_ii_spain_template
 			ruler = yes
-			birth_date = 1661.11.6
-			interest_group = ig_landowners
-			ideology = ideology_traditionalist
-			traits = { compliant sickly }
+			on_created = {
+				set_variable = aoe_charles_ii_spain	# his dress and pose, see gfx/portraits/portrait_modifiers/zz_aoe_eu5_pilot.txt
+			}
 		}
 	}
 	c:SUD ?= {
@@ -2422,7 +2408,7 @@
 			ruler = yes
 			birth_date = 1654.8.15
 			interest_group = ig_landowners
-			ideology = ideology_aoe_cabinet_statesman
+			ideology = ideology_traditionalist
 			traits = { aesthete }
 		}
 	}

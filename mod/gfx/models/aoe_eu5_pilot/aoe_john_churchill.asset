@@ -1,0 +1,207 @@
+﻿# John Churchill, later Duke of Marlborough: red military coat with gold lace, blue sash, ochre scarf as a belt, breeches with tall boots,
+# dark grey wig cut for the tricorn below (wear it only with this hat), tricorn with a gold lace edge.
+pdxmesh = {
+	name = "aoe_male_clothes_military_coat_red_mesh"
+	file = "aoe_male_clothes_military_coat.mesh"
+
+	blend_shape = { id = "aoe_male_clothes_military_coat_red_bs_fat"		type = "aoe_male_clothes_military_coat_bs_fat.mesh" }
+	blend_shape = { id = "aoe_male_clothes_military_coat_red_bs_gaunt"		type = "aoe_male_clothes_military_coat_bs_gaunt.mesh" }
+	blend_shape = { id = "aoe_male_clothes_military_coat_red_bs_infant"		type = "aoe_male_clothes_military_coat_bs_infant.mesh" }
+	blend_shape = { id = "aoe_male_clothes_military_coat_red_bs_old"		type = "aoe_male_clothes_military_coat_bs_old.mesh" }
+	blend_shape = { id = "aoe_male_clothes_military_coat_red_bs_thick"		type = "aoe_male_clothes_military_coat_bs_thick.mesh" }
+	blend_shape = { id = "aoe_male_clothes_military_coat_red_bs_thin"		type = "aoe_male_clothes_military_coat_bs_thin.mesh" }
+
+	meshsettings = {
+		name = "male_clothes_german_late_ditto_suitShape"
+		index = 0
+		texture_diffuse = "aoe_military_coat_diffuse.dds"
+		texture_normal = "aoe_military_coat_normal.dds"
+		texture_specular = "aoe_military_coat_properties.dds"
+		shader = "portrait_attachment_pattern"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "aoe_male_clothes_military_coat_red_entity"
+	pdxmesh = "aoe_male_clothes_military_coat_red_mesh"
+
+	attribute = { name = "body_bs_fat"		blend_shape = "aoe_male_clothes_military_coat_red_bs_fat" }
+	attribute = { name = "body_bs_gaunt"		blend_shape = "aoe_male_clothes_military_coat_red_bs_gaunt" }
+	attribute = { name = "body_bs_infant"		blend_shape = "aoe_male_clothes_military_coat_red_bs_infant" }
+	attribute = { name = "body_bs_old"		blend_shape = "aoe_male_clothes_military_coat_red_bs_old" }
+	attribute = { name = "body_bs_thick"		blend_shape = "aoe_male_clothes_military_coat_red_bs_thick" }
+	attribute = { name = "body_bs_thin"		blend_shape = "aoe_male_clothes_military_coat_red_bs_thin" }
+
+	game_data = {
+		portrait_entity_user_data = {
+			portrait_accessory = {
+				pattern_mask = "gfx/models/aoe_eu5_pilot/aoe_military_coat_masks.dds"
+				variation = "aoe_military_coat_red"
+			}
+		}
+	}
+}
+
+pdxmesh = {
+	name = "aoe_male_sash_military_blue_mesh"
+	file = "aoe_male_sash_military.mesh"
+
+	blend_shape = { id = "aoe_male_sash_military_blue_bs_fat"		type = "aoe_male_sash_military_bs_fat.mesh" }
+	blend_shape = { id = "aoe_male_sash_military_blue_bs_gaunt"		type = "aoe_male_sash_military_bs_gaunt.mesh" }
+	blend_shape = { id = "aoe_male_sash_military_blue_bs_infant"		type = "aoe_male_sash_military_bs_infant.mesh" }
+	blend_shape = { id = "aoe_male_sash_military_blue_bs_old"		type = "aoe_male_sash_military_bs_old.mesh" }
+	blend_shape = { id = "aoe_male_sash_military_blue_bs_thick"		type = "aoe_male_sash_military_bs_thick.mesh" }
+	blend_shape = { id = "aoe_male_sash_military_blue_bs_thin"		type = "aoe_male_sash_military_bs_thin.mesh" }
+
+	meshsettings = {
+		name = "aoe_male_sash_militaryShape"
+		index = 0
+		texture_diffuse = "aoe_military_sash_diffuse.dds"
+		texture_normal = "aoe_military_sash_normal.dds"
+		texture_specular = "aoe_military_sash_properties.dds"
+		shader = "portrait_attachment_pattern"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "aoe_male_sash_military_blue_entity"
+	pdxmesh = "aoe_male_sash_military_blue_mesh"
+
+	attribute = { name = "body_bs_fat"		blend_shape = "aoe_male_sash_military_blue_bs_fat" }
+	attribute = { name = "body_bs_gaunt"		blend_shape = "aoe_male_sash_military_blue_bs_gaunt" }
+	attribute = { name = "body_bs_infant"		blend_shape = "aoe_male_sash_military_blue_bs_infant" }
+	attribute = { name = "body_bs_old"		blend_shape = "aoe_male_sash_military_blue_bs_old" }
+	attribute = { name = "body_bs_thick"		blend_shape = "aoe_male_sash_military_blue_bs_thick" }
+	attribute = { name = "body_bs_thin"		blend_shape = "aoe_male_sash_military_blue_bs_thin" }
+
+	game_data = {
+		portrait_entity_user_data = {
+			portrait_accessory = {
+				pattern_mask = "gfx/models/aoe_eu5_pilot/aoe_military_sash_masks.dds"
+				variation = "aoe_military_sash_blue"
+			}
+		}
+	}
+}
+
+pdxmesh = {
+	name = "aoe_male_belt_military_scarf_mesh"
+	file = "aoe_male_belt_military_scarf.mesh"
+
+	blend_shape = { id = "aoe_male_belt_military_scarf_bs_fat"		type = "aoe_male_belt_military_scarf_bs_fat.mesh" }
+	blend_shape = { id = "aoe_male_belt_military_scarf_bs_gaunt"		type = "aoe_male_belt_military_scarf_bs_gaunt.mesh" }
+	blend_shape = { id = "aoe_male_belt_military_scarf_bs_infant"		type = "aoe_male_belt_military_scarf_bs_infant.mesh" }
+	blend_shape = { id = "aoe_male_belt_military_scarf_bs_old"		type = "aoe_male_belt_military_scarf_bs_old.mesh" }
+	blend_shape = { id = "aoe_male_belt_military_scarf_bs_thick"		type = "aoe_male_belt_military_scarf_bs_thick.mesh" }
+	blend_shape = { id = "aoe_male_belt_military_scarf_bs_thin"		type = "aoe_male_belt_military_scarf_bs_thin.mesh" }
+
+	meshsettings = {
+		name = "aoe_male_belt_military_scarfShape"
+		index = 0
+		texture_diffuse = "aoe_military_scarf_diffuse.dds"
+		texture_normal = "aoe_military_scarf_normal.dds"
+		texture_specular = "aoe_military_scarf_properties.dds"
+		shader = "portrait_attachment_pattern_alpha_to_coverage"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "aoe_male_belt_military_scarf_entity"
+	pdxmesh = "aoe_male_belt_military_scarf_mesh"
+
+	attribute = { name = "body_bs_fat"		blend_shape = "aoe_male_belt_military_scarf_bs_fat" }
+	attribute = { name = "body_bs_gaunt"		blend_shape = "aoe_male_belt_military_scarf_bs_gaunt" }
+	attribute = { name = "body_bs_infant"		blend_shape = "aoe_male_belt_military_scarf_bs_infant" }
+	attribute = { name = "body_bs_old"		blend_shape = "aoe_male_belt_military_scarf_bs_old" }
+	attribute = { name = "body_bs_thick"		blend_shape = "aoe_male_belt_military_scarf_bs_thick" }
+	attribute = { name = "body_bs_thin"		blend_shape = "aoe_male_belt_military_scarf_bs_thin" }
+
+	game_data = {
+		portrait_entity_user_data = {
+			portrait_accessory = {
+				pattern_mask = "gfx/models/aoe_eu5_pilot/aoe_military_scarf_masks.dds"
+				variation = "aoe_military_scarf"
+			}
+		}
+	}
+}
+
+pdxmesh = {
+	name = "aoe_male_hair_wig_churchill_mesh"
+	file = "aoe_male_hair_wig_churchill.mesh"
+
+	meshsettings = {
+		name = "aoe_wig_curlsShape"
+		index = 0
+		texture_diffuse = "aoe_male_hair_wig_curls_diffuse.dds"
+		texture_normal = "aoe_male_hair_wig_curls_normal.dds"
+		texture_specular = "aoe_male_hair_wig_curls_properties.dds"
+		shader = "portrait_hair"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+
+	meshsettings = {
+		name = "aoe_wig_hairlineShape"
+		index = 0
+		texture_diffuse = "aoe_male_hair_wig_churchill_locks_diffuse.dds"
+		texture_normal = "aoe_male_hair_wig_natural_normal.dds"
+		texture_specular = "aoe_male_hair_wig_properties.dds"
+		shader = "portrait_hair"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+
+	meshsettings = {
+		name = "aoe_wig_topShape"
+		index = 0
+		texture_diffuse = "aoe_male_hair_wig_churchill_locks_diffuse.dds"
+		texture_normal = "aoe_male_hair_wig_natural_normal.dds"
+		texture_specular = "aoe_male_hair_wig_properties.dds"
+		shader = "portrait_hair"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "aoe_male_hair_wig_churchill_entity"
+	pdxmesh = "aoe_male_hair_wig_churchill_mesh"
+
+	game_data = {
+		portrait_entity_user_data = {
+			color_mask_remap_interval = {
+				interval = {0.0 1.0}
+			}
+		}
+	}
+}
+
+pdxmesh = {
+	name = "aoe_male_headgear_tricorn_churchill_mesh"
+	file = "aoe_male_headgear_tricorn_churchill.mesh"
+
+	meshsettings = {
+		name = "male_headwear_german_high_tricorn_hatShape"
+		index = 0
+		texture_diffuse = "aoe_tricorn_laced_diffuse.dds"
+		texture_normal = "aoe_tricorn_laced_normal.dds"
+		texture_specular = "aoe_tricorn_laced_properties.dds"
+		shader = "portrait_attachment_pattern_alpha_to_coverage"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "aoe_male_headgear_tricorn_churchill_entity"
+	pdxmesh = "aoe_male_headgear_tricorn_churchill_mesh"
+
+	game_data = {
+		portrait_entity_user_data = {
+			portrait_accessory = {
+				pattern_mask = "gfx/models/aoe_eu5_pilot/aoe_tricorn_laced_masks.dds"
+				variation = "aoe_tricorn_laced"
+			}
+		}
+	}
+}

@@ -99,7 +99,7 @@ effect_starting_politics_parliamentary = {
 
 # Merchant republic: a city or maritime republic governed by its patrician and merchant councils.
 effect_starting_politics_merchant_republic = {
-	activate_law = law_type:law_presidential_republic
+	activate_law = law_type:law_republic
 	activate_law = law_type:law_exclusion_from_public_office
 	activate_law = law_type:law_wealth_voting
 	activate_law = law_type:law_middling_sort_represented

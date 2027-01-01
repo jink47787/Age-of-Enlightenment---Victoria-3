@@ -1426,10 +1426,7 @@ VEN = { # Venetia-Lombardy
 
 		trigger = {
 			scope:actor ?= {
-				OR = {
-					has_law_or_variant = law_type:law_parliamentary_republic
-					has_law_or_variant = law_type:law_presidential_republic
-				}
+				has_law_or_variant = law_type:law_republic
 			}
 		}
 	}
@@ -3374,10 +3371,7 @@ FRA = {
 		trigger = {
 			exists = scope:actor
 			scope:actor ?= {
-				OR = {
-					has_law_or_variant = law_type:law_parliamentary_republic
-					has_law_or_variant = law_type:law_presidential_republic
-				}
+				has_law_or_variant = law_type:law_republic
 			}
 		}
 	}
@@ -3462,10 +3456,7 @@ HRE = {
 		trigger = {
 			exists = scope:actor
 			scope:actor ?= {
-				OR = {
-					has_law_or_variant = law_type:law_parliamentary_republic
-					has_law_or_variant = law_type:law_presidential_republic
-				}
+				has_law_or_variant = law_type:law_republic
 			}
 		}
 	}
@@ -3494,8 +3485,7 @@ HRE = {
 		trigger = {
 			scope:actor ?= {
 				OR = {
-					has_law_or_variant = law_type:law_parliamentary_republic
-					has_law_or_variant = law_type:law_presidential_republic
+					has_law_or_variant = law_type:law_republic
 					has_law_or_variant = law_type:law_corporate_state
 				}
 				has_law_or_variant = law_type:law_technocracy
@@ -4761,10 +4751,7 @@ SPA = {
 		trigger = {
 			exists = scope:actor
 			scope:actor ?= {
-				OR = {
-					has_law_or_variant = law_type:law_parliamentary_republic
-					has_law_or_variant = law_type:law_presidential_republic
-				}
+				has_law_or_variant = law_type:law_republic
 			}
 		}
 	}
@@ -4904,8 +4891,7 @@ IBE = { # Iberia
 		trigger = {
 			scope:actor ?= {
 				OR = {
-					has_law_or_variant = law_type:law_presidential_republic
-					has_law_or_variant = law_type:law_parliamentary_republic
+					has_law_or_variant = law_type:law_republic
 					AND = {
 						has_law_or_variant = law_type:law_council_republic
 						NOT = {

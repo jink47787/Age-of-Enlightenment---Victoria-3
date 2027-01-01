@@ -387,7 +387,10 @@ REPLACE:ig_rural_folk = {
 		if = {
 			limit = {
 				owner = {
-					has_law_or_variant = law_type:law_serfdom
+					OR = {
+						has_law = law_type:law_heavy_peasant_burden
+						has_law = law_type:law_symbolic_lordship
+					}
 				}
 			}
 			multiply = {

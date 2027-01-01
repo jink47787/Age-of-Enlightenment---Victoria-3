@@ -16,8 +16,11 @@ aoe_bpm_reorder_ideologies = {
 		# Government
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_gov_placeholder }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_gov_moderate_monarchist }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_gov_golden_liberty }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_gov_interrex }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_gov_government_of_laws }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_gov_absolute_monarchist }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_gov_absolutum_dominium }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_gov_throne_and_altar }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_gov_limited_monarchist }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_gov_radical_republican }
@@ -36,7 +39,9 @@ aoe_bpm_reorder_ideologies = {
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_dop_traditional_power }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_dop_king_and_estates }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_dop_oligarch }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_dop_magnate_rule }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_dop_noble_estates }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_dop_clientelism }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_dop_state_power }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_dop_moderate_parliamentarian }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_dop_plutocrat }
@@ -97,6 +102,7 @@ aoe_bpm_reorder_ideologies = {
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_rel_placeholder }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_rel_radical_moralist }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_rel_faith_of_our_fathers }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_rel_dhimma }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_rel_crown_church }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_rel_toleration }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_rel_enlightened }
@@ -117,7 +123,9 @@ aoe_bpm_reorder_ideologies = {
 		# Nobility
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_nob_placeholder }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_nob_blood_nobility }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_nob_great_houses }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_nob_service_nobility }
+		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_nob_noble_brotherhood }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_nob_rank_by_the_sword }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_nob_rank_by_the_purse }
 		aoe_bpm_re_add_ideology = { IDEOLOGY = ideology_nob_rank_by_honest_trade }

@@ -1,0 +1,15 @@
+﻿# Historical characters of Saxony with a face of their own (common/dna_data).
+
+aoe_augustus_ii_template = { # created in common/history/characters/aoe_characters.txt
+	first_name = aoe_ruler_PLC_first
+	last_name = aoe_ruler_PLC_last
+	dna = dna_aoe_augustus_ii
+	historical = yes
+	birth_date = 1670.5.12
+	culture = cu:north_german
+	interest_group = ig_absolutists
+	ideology = ideology_authoritarian
+	traits = {
+		hedonist
+	}
+}

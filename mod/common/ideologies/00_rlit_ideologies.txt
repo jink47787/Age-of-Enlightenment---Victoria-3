@@ -8,8 +8,7 @@ ideology_autocratic = {
 	lawgroup_governance_principles = {
 		law_monarchy = strongly_approve
 		law_theocracy = neutral
-		law_presidential_republic = neutral
-		law_parliamentary_republic = neutral
+		law_republic = neutral
 		law_corporate_state = neutral
 		law_social_monarchy = approve
 		law_council_republic = strongly_disapprove
@@ -100,7 +99,8 @@ ideology_universalist = {
 	}
 
 	lawgroup_migration = {
-		law_migration_controls = disapprove
+		law_serf_retrieval = disapprove
+		law_urban_freedom = disapprove
 		law_closed_borders = strongly_disapprove
 		law_no_migration_controls = approve
 	}
@@ -138,7 +138,8 @@ ideology_universalist_modern = {
 	}
 
 	lawgroup_migration = {
-		law_migration_controls = disapprove
+		law_serf_retrieval = disapprove
+		law_urban_freedom = disapprove
 		law_closed_borders = strongly_disapprove
 		law_no_migration_controls = approve
 	}

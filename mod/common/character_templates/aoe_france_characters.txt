@@ -1,0 +1,16 @@
+﻿# Historical characters of France with a face of their own (common/dna_data).
+
+aoe_louis_xiv_template = { # created in common/history/characters/aoe_characters.txt
+	first_name = aoe_ruler_FRA_first
+	last_name = aoe_ruler_FRA_last
+	dna = dna_aoe_louis_xiv
+	historical = yes
+	birth_date = 1638.9.5
+	culture = cu:french
+	religion = rel:catholic
+	interest_group = ig_absolutists
+	ideology = ideology_aoe_regalist
+	traits = {
+		imperious
+	}
+}

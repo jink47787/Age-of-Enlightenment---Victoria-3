@@ -1,0 +1,170 @@
+﻿# Age of Enlightenment - coronation costume of the king of France
+# All models here are our own: blue velvet mantle with gold fleurs-de-lis and ermine lining, open at both sides for the arms, ermine shoulder cape,
+# three tiers of lace, gold chain with blue stones and the silver cross. The blue cloth uses the same silk brocade material as the EU5 coats, with the lilies woven in: aoe_coronation_mantle in aoe_eu5_pilot_variations.txt; all other colours are in the textures.
+# Under it the monarchs' late-era suit and breeches in bronze brocade: aoe_coronation_* in aoe_eu5_pilot_variations.txt
+
+pdxmesh = {
+	name = "aoe_male_cape_coronation_france_mesh"
+	file = "aoe_male_cape_coronation_france.mesh"
+
+	blend_shape = { id = "aoe_male_cape_coronation_france_bs_fat"		type = "aoe_male_cape_coronation_france_bs_fat.mesh" }
+	blend_shape = { id = "aoe_male_cape_coronation_france_bs_gaunt"		type = "aoe_male_cape_coronation_france_bs_gaunt.mesh" }
+	blend_shape = { id = "aoe_male_cape_coronation_france_bs_infant"		type = "aoe_male_cape_coronation_france_bs_infant.mesh" }
+	blend_shape = { id = "aoe_male_cape_coronation_france_bs_old"		type = "aoe_male_cape_coronation_france_bs_old.mesh" }
+	blend_shape = { id = "aoe_male_cape_coronation_france_bs_thick"		type = "aoe_male_cape_coronation_france_bs_thick.mesh" }
+	blend_shape = { id = "aoe_male_cape_coronation_france_bs_thin"		type = "aoe_male_cape_coronation_france_bs_thin.mesh" }
+
+	meshsettings = {
+		name = "aoe_coronation_1_velvetShape"
+		index = 0
+		texture_diffuse = "aoe_coronation_velvet_diffuse.dds"
+		texture_normal = "aoe_coronation_velvet_normal.dds"
+		texture_specular = "aoe_coronation_velvet_properties.dds"
+		shader = "portrait_attachment_pattern"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+
+	meshsettings = {
+		name = "aoe_coronation_2_ermineShape"
+		index = 0
+		texture_diffuse = "aoe_coronation_ermine_diffuse.dds"
+		texture_normal = "aoe_coronation_fur_normal.dds"
+		texture_specular = "aoe_coronation_fur_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+
+	meshsettings = {
+		name = "aoe_coronation_3_furShape"
+		index = 0
+		texture_diffuse = "aoe_coronation_fur_diffuse.dds"
+		texture_normal = "aoe_coronation_fur_normal.dds"
+		texture_specular = "aoe_coronation_fur_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+
+	meshsettings = {
+		name = "aoe_coronation_4_trimShape"
+		index = 0
+		texture_diffuse = "aoe_coronation_trim_diffuse.dds"
+		texture_normal = "aoe_coronation_trim_normal.dds"
+		texture_specular = "aoe_coronation_trim_properties.dds"
+		shader = "portrait_attachment_alpha_to_coverage"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "aoe_male_cape_coronation_france_entity"
+	pdxmesh = "aoe_male_cape_coronation_france_mesh"
+
+	attribute = { name = "body_bs_fat"		blend_shape = "aoe_male_cape_coronation_france_bs_fat" }
+	attribute = { name = "body_bs_gaunt"		blend_shape = "aoe_male_cape_coronation_france_bs_gaunt" }
+	attribute = { name = "body_bs_infant"		blend_shape = "aoe_male_cape_coronation_france_bs_infant" }
+	attribute = { name = "body_bs_old"		blend_shape = "aoe_male_cape_coronation_france_bs_old" }
+	attribute = { name = "body_bs_thick"		blend_shape = "aoe_male_cape_coronation_france_bs_thick" }
+	attribute = { name = "body_bs_thin"		blend_shape = "aoe_male_cape_coronation_france_bs_thin" }
+
+	game_data = {
+		portrait_entity_user_data = {
+			portrait_accessory = {
+				pattern_mask = "gfx/models/aoe_eu5_pilot/aoe_coronation_velvet_masks.dds"
+				variation = "aoe_coronation_mantle"
+			}
+		}
+	}
+}
+
+entity = {
+	name = "aoe_male_clothes_ditto_suit_coronation_france_entity"
+	pdxmesh = "aoe_male_clothes_ditto_suit_mesh"
+
+	attribute = { name = "body_bs_fat"		blend_shape = "aoe_male_clothes_ditto_suit_bs_fat" }
+	attribute = { name = "body_bs_gaunt"		blend_shape = "aoe_male_clothes_ditto_suit_bs_gaunt" }
+	attribute = { name = "body_bs_infant"		blend_shape = "aoe_male_clothes_ditto_suit_bs_infant" }
+	attribute = { name = "body_bs_old"		blend_shape = "aoe_male_clothes_ditto_suit_bs_old" }
+	attribute = { name = "body_bs_thick"		blend_shape = "aoe_male_clothes_ditto_suit_bs_thick" }
+	attribute = { name = "body_bs_thin"		blend_shape = "aoe_male_clothes_ditto_suit_bs_thin" }
+
+	game_data = {
+		portrait_entity_user_data = {
+			portrait_accessory = {
+				pattern_mask = "gfx/models/aoe_eu5_pilot/aoe_ditto_suit_masks.dds"
+				variation = "aoe_coronation_suit"
+			}
+		}
+	}
+}
+
+entity = {
+	name = "aoe_male_legwear_suit_coronation_france_entity"
+	pdxmesh = "aoe_male_legwear_suit_mesh"
+
+	attribute = { name = "body_bs_fat"		blend_shape = "aoe_male_legwear_suit_bs_fat" }
+	attribute = { name = "body_bs_gaunt"		blend_shape = "aoe_male_legwear_suit_bs_gaunt" }
+	attribute = { name = "body_bs_infant"		blend_shape = "aoe_male_legwear_suit_bs_infant" }
+	attribute = { name = "body_bs_old"		blend_shape = "aoe_male_legwear_suit_bs_old" }
+	attribute = { name = "body_bs_thick"		blend_shape = "aoe_male_legwear_suit_bs_thick" }
+	attribute = { name = "body_bs_thin"		blend_shape = "aoe_male_legwear_suit_bs_thin" }
+
+	game_data = {
+		portrait_entity_user_data = {
+			portrait_accessory = {
+				pattern_mask = "gfx/models/aoe_eu5_pilot/aoe_legwear_suit_masks.dds"
+				variation = "aoe_coronation_breeches"
+			}
+		}
+	}
+}
+
+# Giant full-bottomed wig that lies over the ermine cape, in the character's own hair colour (see aoe_male_hair_wig_natural.asset for how).
+# Its own dark textures keep it nearly black for every king of France, because the game brightens dark hair colours a lot.
+# The curls are our own model; hairline and swept-back front come from the EU5 long wig.
+pdxmesh = {
+	name = "aoe_male_hair_wig_giant_cape_mesh"
+	file = "aoe_male_hair_wig_giant_cape.mesh"
+
+	meshsettings = {
+		name = "aoe_wig_curlsShape"
+		index = 0
+		texture_diffuse = "aoe_male_hair_wig_dark_curls_diffuse.dds"
+		texture_normal = "aoe_male_hair_wig_curls_normal.dds"
+		texture_specular = "aoe_male_hair_wig_dark_curls_properties.dds"
+		shader = "portrait_hair"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+
+	meshsettings = {
+		name = "aoe_wig_hairlineShape"
+		index = 0
+		texture_diffuse = "aoe_male_hair_wig_dark_hairline_diffuse.dds"
+		texture_normal = "aoe_male_hair_wig_natural_normal.dds"
+		texture_specular = "aoe_male_hair_wig_dark_hairline_properties.dds"
+		shader = "portrait_hair"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+
+	meshsettings = {
+		name = "aoe_wig_topShape"
+		index = 0
+		texture_diffuse = "aoe_male_hair_wig_dark_hairline_diffuse.dds"
+		texture_normal = "aoe_male_hair_wig_natural_normal.dds"
+		texture_specular = "aoe_male_hair_wig_dark_hairline_properties.dds"
+		shader = "portrait_hair"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "aoe_male_hair_wig_giant_cape_entity"
+	pdxmesh = "aoe_male_hair_wig_giant_cape_mesh"
+
+	game_data = {
+		portrait_entity_user_data = {
+			color_mask_remap_interval = {
+				interval = {0.0 1.0}
+			}
+		}
+	}
+}

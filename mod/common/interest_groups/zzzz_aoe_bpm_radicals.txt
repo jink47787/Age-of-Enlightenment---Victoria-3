@@ -286,7 +286,7 @@ ig_radicals = {
 		# Never in a monarchy
 		if = {
 			limit = {
-				owner = { has_law_or_variant = law_type:law_monarchy }
+				owner = { country_has_monarchy_law = yes }
 			}
 			multiply = {
 				value = 0

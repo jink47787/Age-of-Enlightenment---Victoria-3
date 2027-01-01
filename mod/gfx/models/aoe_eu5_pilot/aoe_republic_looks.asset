@@ -1,0 +1,401 @@
+﻿# Age of Enlightenment - EU5 clothing pilot: rulers of European republics
+# Robe and knee coat: the EU5 long coat of Charles XII (aoe_male_clothes_long_coat.asset) continued from its own hem, buttoned all the way down.
+# Shoes: the vanilla legwear cut off at the ankles. Shoulder cape: the EU5 royal ermine without its mantle. Ruff and burgher tricorn: converted from EU5.
+# The doge's horned hat (corno) is our own model. The crimson suit and the breeches reuse the monarchs' models.
+# Colours: aoe_*republic*, aoe_corno and aoe_tricorn_burgher in aoe_eu5_pilot_variations.txt
+
+pdxmesh = {
+	name = "aoe_male_clothes_republic_robe_mesh"
+	file = "aoe_male_clothes_republic_robe.mesh"
+
+	blend_shape = { id = "aoe_male_clothes_republic_robe_bs_fat"		type = "aoe_male_clothes_republic_robe_bs_fat.mesh" }
+	blend_shape = { id = "aoe_male_clothes_republic_robe_bs_gaunt"		type = "aoe_male_clothes_republic_robe_bs_gaunt.mesh" }
+	blend_shape = { id = "aoe_male_clothes_republic_robe_bs_infant"		type = "aoe_male_clothes_republic_robe_bs_infant.mesh" }
+	blend_shape = { id = "aoe_male_clothes_republic_robe_bs_old"		type = "aoe_male_clothes_republic_robe_bs_old.mesh" }
+	blend_shape = { id = "aoe_male_clothes_republic_robe_bs_thick"		type = "aoe_male_clothes_republic_robe_bs_thick.mesh" }
+	blend_shape = { id = "aoe_male_clothes_republic_robe_bs_thin"		type = "aoe_male_clothes_republic_robe_bs_thin.mesh" }
+
+	meshsettings = {
+		name = "male_ger_cloth_long_coat_collar_late_ageShape"
+		index = 0
+		texture_diffuse = "aoe_long_coat_diffuse.dds"
+		texture_normal = "aoe_long_coat_normal.dds"
+		texture_specular = "aoe_long_coat_properties.dds"
+		shader = "portrait_attachment_pattern"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+pdxmesh = {
+	name = "aoe_male_clothes_republic_coat_mesh"
+	file = "aoe_male_clothes_republic_coat.mesh"
+
+	blend_shape = { id = "aoe_male_clothes_republic_coat_bs_fat"		type = "aoe_male_clothes_republic_coat_bs_fat.mesh" }
+	blend_shape = { id = "aoe_male_clothes_republic_coat_bs_gaunt"		type = "aoe_male_clothes_republic_coat_bs_gaunt.mesh" }
+	blend_shape = { id = "aoe_male_clothes_republic_coat_bs_infant"		type = "aoe_male_clothes_republic_coat_bs_infant.mesh" }
+	blend_shape = { id = "aoe_male_clothes_republic_coat_bs_old"		type = "aoe_male_clothes_republic_coat_bs_old.mesh" }
+	blend_shape = { id = "aoe_male_clothes_republic_coat_bs_thick"		type = "aoe_male_clothes_republic_coat_bs_thick.mesh" }
+	blend_shape = { id = "aoe_male_clothes_republic_coat_bs_thin"		type = "aoe_male_clothes_republic_coat_bs_thin.mesh" }
+
+	meshsettings = {
+		name = "male_ger_cloth_long_coat_collar_late_ageShape"
+		index = 0
+		texture_diffuse = "aoe_long_coat_diffuse.dds"
+		texture_normal = "aoe_long_coat_normal.dds"
+		texture_specular = "aoe_long_coat_properties.dds"
+		shader = "portrait_attachment_pattern"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+pdxmesh = {
+	name = "aoe_male_legwear_republic_shoes_mesh"
+	file = "aoe_male_legwear_republic_shoes.mesh"
+
+	blend_shape = { id = "aoe_male_legwear_republic_shoes_bs_fat"		type = "aoe_male_legwear_republic_shoes_bs_fat.mesh" }
+	blend_shape = { id = "aoe_male_legwear_republic_shoes_bs_gaunt"		type = "aoe_male_legwear_republic_shoes_bs_gaunt.mesh" }
+	blend_shape = { id = "aoe_male_legwear_republic_shoes_bs_infant"		type = "aoe_male_legwear_republic_shoes_bs_infant.mesh" }
+	blend_shape = { id = "aoe_male_legwear_republic_shoes_bs_old"		type = "aoe_male_legwear_republic_shoes_bs_old.mesh" }
+	blend_shape = { id = "aoe_male_legwear_republic_shoes_bs_thick"		type = "aoe_male_legwear_republic_shoes_bs_thick.mesh" }
+	blend_shape = { id = "aoe_male_legwear_republic_shoes_bs_thin"		type = "aoe_male_legwear_republic_shoes_bs_thin.mesh" }
+
+	meshsettings = {
+		name = "male_legwear_european_01Shape"
+		index = 0
+		texture_diffuse = "aoe_legwear_suit_diffuse.dds"
+		texture_normal = "aoe_legwear_suit_normal.dds"
+		texture_specular = "aoe_legwear_suit_properties.dds"
+		shader = "portrait_attachment_pattern"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+pdxmesh = {
+	name = "aoe_male_cape_ermine_shoulder_mesh"
+	file = "aoe_male_cape_ermine_shoulder.mesh"
+
+	blend_shape = { id = "aoe_male_cape_ermine_shoulder_bs_fat"		type = "aoe_male_cape_ermine_shoulder_bs_fat.mesh" }
+	blend_shape = { id = "aoe_male_cape_ermine_shoulder_bs_gaunt"		type = "aoe_male_cape_ermine_shoulder_bs_gaunt.mesh" }
+	blend_shape = { id = "aoe_male_cape_ermine_shoulder_bs_infant"		type = "aoe_male_cape_ermine_shoulder_bs_infant.mesh" }
+	blend_shape = { id = "aoe_male_cape_ermine_shoulder_bs_old"		type = "aoe_male_cape_ermine_shoulder_bs_old.mesh" }
+	blend_shape = { id = "aoe_male_cape_ermine_shoulder_bs_thick"		type = "aoe_male_cape_ermine_shoulder_bs_thick.mesh" }
+	blend_shape = { id = "aoe_male_cape_ermine_shoulder_bs_thin"		type = "aoe_male_cape_ermine_shoulder_bs_thin.mesh" }
+
+	meshsettings = {
+		name = "aoe_male_cape_ermine_shoulder_furShape"
+		index = 0
+		texture_diffuse = "aoe_cape_ermine_laid_diffuse.dds"
+		texture_normal = "aoe_cape_ermine_laid_normal.dds"
+		texture_specular = "aoe_cape_ermine_laid_properties.dds"
+		shader = "portrait_attachment_pattern_alpha_to_coverage"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+pdxmesh = {
+	name = "aoe_male_neckwear_ruff_mesh"
+	file = "aoe_male_neckwear_ruff.mesh"
+
+	blend_shape = { id = "aoe_male_neckwear_ruff_bs_fat"		type = "aoe_male_neckwear_ruff_bs_fat.mesh" }
+	blend_shape = { id = "aoe_male_neckwear_ruff_bs_gaunt"		type = "aoe_male_neckwear_ruff_bs_gaunt.mesh" }
+	blend_shape = { id = "aoe_male_neckwear_ruff_bs_infant"		type = "aoe_male_neckwear_ruff_bs_infant.mesh" }
+	blend_shape = { id = "aoe_male_neckwear_ruff_bs_old"		type = "aoe_male_neckwear_ruff_bs_old.mesh" }
+	blend_shape = { id = "aoe_male_neckwear_ruff_bs_thick"		type = "aoe_male_neckwear_ruff_bs_thick.mesh" }
+	blend_shape = { id = "aoe_male_neckwear_ruff_bs_thin"		type = "aoe_male_neckwear_ruff_bs_thin.mesh" }
+
+	meshsettings = {
+		name = "male_ger_cloth_long_coat_collar_late_ageShape"
+		index = 0
+		texture_diffuse = "aoe_neckwear_ruff_diffuse.dds"
+		texture_normal = "aoe_neckwear_ruff_normal.dds"
+		texture_specular = "aoe_neckwear_ruff_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+pdxmesh = {
+	name = "aoe_male_headgear_tricorn_burgher_mesh"
+	file = "aoe_male_headgear_tricorn_burgher.mesh"
+
+	meshsettings = {
+		name = "male_headwear_german_high_tricorn_hatShape"
+		index = 0
+		texture_diffuse = "aoe_tricorn_burgher_diffuse.dds"
+		texture_normal = "aoe_tricorn_noble_normal.dds"
+		texture_specular = "aoe_tricorn_noble_properties.dds"
+		shader = "portrait_attachment_pattern_alpha_to_coverage"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+pdxmesh = {
+	name = "aoe_male_headgear_corno_mesh"
+	file = "aoe_male_headgear_corno.mesh"
+
+	meshsettings = {
+		name = "male_headwear_german_high_tricorn_hatShape"
+		index = 0
+		texture_diffuse = "aoe_corno_diffuse.dds"
+		texture_normal = "aoe_corno_normal.dds"
+		texture_specular = "aoe_corno_properties.dds"
+		shader = "portrait_attachment_pattern"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+# Venice: gold brocade robe
+entity = {
+	name = "aoe_male_clothes_republic_robe_gold_entity"
+	pdxmesh = "aoe_male_clothes_republic_robe_mesh"
+
+	attribute = { name = "body_bs_fat"		blend_shape = "aoe_male_clothes_republic_robe_bs_fat" }
+	attribute = { name = "body_bs_gaunt"		blend_shape = "aoe_male_clothes_republic_robe_bs_gaunt" }
+	attribute = { name = "body_bs_infant"		blend_shape = "aoe_male_clothes_republic_robe_bs_infant" }
+	attribute = { name = "body_bs_old"		blend_shape = "aoe_male_clothes_republic_robe_bs_old" }
+	attribute = { name = "body_bs_thick"		blend_shape = "aoe_male_clothes_republic_robe_bs_thick" }
+	attribute = { name = "body_bs_thin"		blend_shape = "aoe_male_clothes_republic_robe_bs_thin" }
+
+	game_data = {
+		portrait_entity_user_data = {
+			portrait_accessory = {
+				pattern_mask = "gfx/models/aoe_eu5_pilot/aoe_republic_coat_masks.dds"
+				variation = "aoe_republic_robe_gold"
+			}
+		}
+	}
+}
+
+# Ragusa: crimson robe
+entity = {
+	name = "aoe_male_clothes_republic_robe_crimson_entity"
+	pdxmesh = "aoe_male_clothes_republic_robe_mesh"
+
+	attribute = { name = "body_bs_fat"		blend_shape = "aoe_male_clothes_republic_robe_bs_fat" }
+	attribute = { name = "body_bs_gaunt"		blend_shape = "aoe_male_clothes_republic_robe_bs_gaunt" }
+	attribute = { name = "body_bs_infant"		blend_shape = "aoe_male_clothes_republic_robe_bs_infant" }
+	attribute = { name = "body_bs_old"		blend_shape = "aoe_male_clothes_republic_robe_bs_old" }
+	attribute = { name = "body_bs_thick"		blend_shape = "aoe_male_clothes_republic_robe_bs_thick" }
+	attribute = { name = "body_bs_thin"		blend_shape = "aoe_male_clothes_republic_robe_bs_thin" }
+
+	game_data = {
+		portrait_entity_user_data = {
+			portrait_accessory = {
+				pattern_mask = "gfx/models/aoe_eu5_pilot/aoe_republic_coat_masks.dds"
+				variation = "aoe_republic_robe_crimson"
+			}
+		}
+	}
+}
+
+# The free cities: black coat
+entity = {
+	name = "aoe_male_clothes_republic_coat_black_entity"
+	pdxmesh = "aoe_male_clothes_republic_coat_mesh"
+
+	attribute = { name = "body_bs_fat"		blend_shape = "aoe_male_clothes_republic_coat_bs_fat" }
+	attribute = { name = "body_bs_gaunt"		blend_shape = "aoe_male_clothes_republic_coat_bs_gaunt" }
+	attribute = { name = "body_bs_infant"		blend_shape = "aoe_male_clothes_republic_coat_bs_infant" }
+	attribute = { name = "body_bs_old"		blend_shape = "aoe_male_clothes_republic_coat_bs_old" }
+	attribute = { name = "body_bs_thick"		blend_shape = "aoe_male_clothes_republic_coat_bs_thick" }
+	attribute = { name = "body_bs_thin"		blend_shape = "aoe_male_clothes_republic_coat_bs_thin" }
+
+	game_data = {
+		portrait_entity_user_data = {
+			portrait_accessory = {
+				pattern_mask = "gfx/models/aoe_eu5_pilot/aoe_republic_coat_masks.dds"
+				variation = "aoe_republic_coat_black"
+			}
+		}
+	}
+}
+
+# Switzerland and other republics: plain coat in brown, dark blue or dark green
+entity = {
+	name = "aoe_male_clothes_republic_coat_plain_entity"
+	pdxmesh = "aoe_male_clothes_republic_coat_mesh"
+
+	attribute = { name = "body_bs_fat"		blend_shape = "aoe_male_clothes_republic_coat_bs_fat" }
+	attribute = { name = "body_bs_gaunt"		blend_shape = "aoe_male_clothes_republic_coat_bs_gaunt" }
+	attribute = { name = "body_bs_infant"		blend_shape = "aoe_male_clothes_republic_coat_bs_infant" }
+	attribute = { name = "body_bs_old"		blend_shape = "aoe_male_clothes_republic_coat_bs_old" }
+	attribute = { name = "body_bs_thick"		blend_shape = "aoe_male_clothes_republic_coat_bs_thick" }
+	attribute = { name = "body_bs_thin"		blend_shape = "aoe_male_clothes_republic_coat_bs_thin" }
+
+	game_data = {
+		portrait_entity_user_data = {
+			portrait_accessory = {
+				pattern_mask = "gfx/models/aoe_eu5_pilot/aoe_republic_coat_masks.dds"
+				variation = "aoe_republic_coat_plain"
+			}
+		}
+	}
+}
+
+# Genoa and Lucca: crimson suit
+entity = {
+	name = "aoe_male_clothes_ditto_suit_republic_crimson_entity"
+	pdxmesh = "aoe_male_clothes_ditto_suit_mesh"
+
+	attribute = { name = "body_bs_fat"		blend_shape = "aoe_male_clothes_ditto_suit_bs_fat" }
+	attribute = { name = "body_bs_gaunt"		blend_shape = "aoe_male_clothes_ditto_suit_bs_gaunt" }
+	attribute = { name = "body_bs_infant"		blend_shape = "aoe_male_clothes_ditto_suit_bs_infant" }
+	attribute = { name = "body_bs_old"		blend_shape = "aoe_male_clothes_ditto_suit_bs_old" }
+	attribute = { name = "body_bs_thick"		blend_shape = "aoe_male_clothes_ditto_suit_bs_thick" }
+	attribute = { name = "body_bs_thin"		blend_shape = "aoe_male_clothes_ditto_suit_bs_thin" }
+
+	game_data = {
+		portrait_entity_user_data = {
+			portrait_accessory = {
+				pattern_mask = "gfx/models/aoe_eu5_pilot/aoe_ditto_suit_masks.dds"
+				variation = "aoe_republic_suit_crimson"
+			}
+		}
+	}
+}
+
+entity = {
+	name = "aoe_male_legwear_suit_republic_crimson_entity"
+	pdxmesh = "aoe_male_legwear_suit_mesh"
+
+	attribute = { name = "body_bs_fat"		blend_shape = "aoe_male_legwear_suit_bs_fat" }
+	attribute = { name = "body_bs_gaunt"		blend_shape = "aoe_male_legwear_suit_bs_gaunt" }
+	attribute = { name = "body_bs_infant"		blend_shape = "aoe_male_legwear_suit_bs_infant" }
+	attribute = { name = "body_bs_old"		blend_shape = "aoe_male_legwear_suit_bs_old" }
+	attribute = { name = "body_bs_thick"		blend_shape = "aoe_male_legwear_suit_bs_thick" }
+	attribute = { name = "body_bs_thin"		blend_shape = "aoe_male_legwear_suit_bs_thin" }
+
+	game_data = {
+		portrait_entity_user_data = {
+			portrait_accessory = {
+				pattern_mask = "gfx/models/aoe_eu5_pilot/aoe_legwear_suit_masks.dds"
+				variation = "aoe_republic_breeches_crimson"
+			}
+		}
+	}
+}
+
+entity = {
+	name = "aoe_male_legwear_suit_republic_black_entity"
+	pdxmesh = "aoe_male_legwear_suit_mesh"
+
+	attribute = { name = "body_bs_fat"		blend_shape = "aoe_male_legwear_suit_bs_fat" }
+	attribute = { name = "body_bs_gaunt"		blend_shape = "aoe_male_legwear_suit_bs_gaunt" }
+	attribute = { name = "body_bs_infant"		blend_shape = "aoe_male_legwear_suit_bs_infant" }
+	attribute = { name = "body_bs_old"		blend_shape = "aoe_male_legwear_suit_bs_old" }
+	attribute = { name = "body_bs_thick"		blend_shape = "aoe_male_legwear_suit_bs_thick" }
+	attribute = { name = "body_bs_thin"		blend_shape = "aoe_male_legwear_suit_bs_thin" }
+
+	game_data = {
+		portrait_entity_user_data = {
+			portrait_accessory = {
+				pattern_mask = "gfx/models/aoe_eu5_pilot/aoe_legwear_suit_masks.dds"
+				variation = "aoe_republic_breeches_black"
+			}
+		}
+	}
+}
+
+entity = {
+	name = "aoe_male_legwear_suit_republic_dark_entity"
+	pdxmesh = "aoe_male_legwear_suit_mesh"
+
+	attribute = { name = "body_bs_fat"		blend_shape = "aoe_male_legwear_suit_bs_fat" }
+	attribute = { name = "body_bs_gaunt"		blend_shape = "aoe_male_legwear_suit_bs_gaunt" }
+	attribute = { name = "body_bs_infant"		blend_shape = "aoe_male_legwear_suit_bs_infant" }
+	attribute = { name = "body_bs_old"		blend_shape = "aoe_male_legwear_suit_bs_old" }
+	attribute = { name = "body_bs_thick"		blend_shape = "aoe_male_legwear_suit_bs_thick" }
+	attribute = { name = "body_bs_thin"		blend_shape = "aoe_male_legwear_suit_bs_thin" }
+
+	game_data = {
+		portrait_entity_user_data = {
+			portrait_accessory = {
+				pattern_mask = "gfx/models/aoe_eu5_pilot/aoe_legwear_suit_masks.dds"
+				variation = "aoe_republic_breeches_dark"
+			}
+		}
+	}
+}
+
+entity = {
+	name = "aoe_male_legwear_republic_shoes_entity"
+	pdxmesh = "aoe_male_legwear_republic_shoes_mesh"
+
+	attribute = { name = "body_bs_fat"		blend_shape = "aoe_male_legwear_republic_shoes_bs_fat" }
+	attribute = { name = "body_bs_gaunt"		blend_shape = "aoe_male_legwear_republic_shoes_bs_gaunt" }
+	attribute = { name = "body_bs_infant"		blend_shape = "aoe_male_legwear_republic_shoes_bs_infant" }
+	attribute = { name = "body_bs_old"		blend_shape = "aoe_male_legwear_republic_shoes_bs_old" }
+	attribute = { name = "body_bs_thick"		blend_shape = "aoe_male_legwear_republic_shoes_bs_thick" }
+	attribute = { name = "body_bs_thin"		blend_shape = "aoe_male_legwear_republic_shoes_bs_thin" }
+
+	game_data = {
+		portrait_entity_user_data = {
+			portrait_accessory = {
+				pattern_mask = "gfx/models/aoe_eu5_pilot/aoe_legwear_suit_masks.dds"
+				variation = "aoe_republic_shoes"
+			}
+		}
+	}
+}
+
+# The ermine is in the texture itself
+entity = {
+	name = "aoe_male_cape_ermine_shoulder_entity"
+	pdxmesh = "aoe_male_cape_ermine_shoulder_mesh"
+
+	attribute = { name = "body_bs_fat"		blend_shape = "aoe_male_cape_ermine_shoulder_bs_fat" }
+	attribute = { name = "body_bs_gaunt"		blend_shape = "aoe_male_cape_ermine_shoulder_bs_gaunt" }
+	attribute = { name = "body_bs_infant"		blend_shape = "aoe_male_cape_ermine_shoulder_bs_infant" }
+	attribute = { name = "body_bs_old"		blend_shape = "aoe_male_cape_ermine_shoulder_bs_old" }
+	attribute = { name = "body_bs_thick"		blend_shape = "aoe_male_cape_ermine_shoulder_bs_thick" }
+	attribute = { name = "body_bs_thin"		blend_shape = "aoe_male_cape_ermine_shoulder_bs_thin" }
+
+	game_data = {
+		portrait_entity_user_data = {
+			portrait_accessory = {
+				pattern_mask = "gfx/models/aoe_eu5_pilot/aoe_cape_ermine_laid_masks.dds"
+				variation = "aoe_frederick_mantle"
+			}
+		}
+	}
+}
+
+entity = {
+	name = "aoe_male_neckwear_ruff_entity"
+	pdxmesh = "aoe_male_neckwear_ruff_mesh"
+
+	attribute = { name = "body_bs_fat"		blend_shape = "aoe_male_neckwear_ruff_bs_fat" }
+	attribute = { name = "body_bs_gaunt"		blend_shape = "aoe_male_neckwear_ruff_bs_gaunt" }
+	attribute = { name = "body_bs_infant"		blend_shape = "aoe_male_neckwear_ruff_bs_infant" }
+	attribute = { name = "body_bs_old"		blend_shape = "aoe_male_neckwear_ruff_bs_old" }
+	attribute = { name = "body_bs_thick"		blend_shape = "aoe_male_neckwear_ruff_bs_thick" }
+	attribute = { name = "body_bs_thin"		blend_shape = "aoe_male_neckwear_ruff_bs_thin" }
+}
+
+entity = {
+	name = "aoe_male_headgear_tricorn_burgher_entity"
+	pdxmesh = "aoe_male_headgear_tricorn_burgher_mesh"
+
+	game_data = {
+		portrait_entity_user_data = {
+			portrait_accessory = {
+				pattern_mask = "gfx/models/aoe_eu5_pilot/aoe_tricorn_burgher_masks.dds"
+				variation = "aoe_tricorn_burgher"
+			}
+		}
+	}
+}
+
+entity = {
+	name = "aoe_male_headgear_corno_entity"
+	pdxmesh = "aoe_male_headgear_corno_mesh"
+
+	game_data = {
+		portrait_entity_user_data = {
+			portrait_accessory = {
+				pattern_mask = "gfx/models/aoe_eu5_pilot/aoe_corno_masks.dds"
+				variation = "aoe_corno"
+			}
+		}
+	}
+}

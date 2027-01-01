@@ -1,7 +1,7 @@
 ﻿# Age of Enlightenment: vanilla land reform laws that AoE does not use, hidden.
 # Each is an exact copy of vanilla's law (common/laws/01_land_reform.txt) with REPLACE: and
 # is_visible = { always = no } in place of vanilla's own visibility trigger. They stay defined
-# because vanilla scripts and the two AoE serfdom variants (parent = law_serfdom) refer to them.
+# because vanilla scripts refer to them.
 # Tenant Farmers, Peasant Proprietorship and Commercialized Agriculture are not touched.
 # The file name starts with 99_ so it loads after vanilla's 01_land_reform.txt.
 

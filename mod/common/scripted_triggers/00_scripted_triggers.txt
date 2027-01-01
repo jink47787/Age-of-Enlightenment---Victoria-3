@@ -19,7 +19,7 @@ can_have_favorites = {
 	NOT = { is_subject_type = subject_type_personal_union }
 	OR = {
 		has_law_or_variant = law_type:law_autocracy
-		has_law_or_variant = law_type:law_oligarchy
+		aoe_has_oligarchy_law = yes # AoE: also the Magnate Oligarchy
 		has_law_or_variant = law_type:law_landed_voting
 		has_law_or_variant = law_type:law_technocracy
 	}
@@ -844,7 +844,8 @@ law_can_hurt_minorities = {
 		is_enacting_law = law_type:law_cultural_exclusion
 		is_enacting_law = law_type:law_traditionalism
 		is_enacting_law = law_type:law_isolationism
-		is_enacting_law = law_type:law_mercantilism
+		is_enacting_law = law_type:law_heavy_mercantilism
+		is_enacting_law = law_type:law_light_mercantilism
 		is_enacting_law = law_type:law_agrarianism
 		is_enacting_law = law_type:law_free_trade
 		is_enacting_law = law_type:law_command_economy
@@ -854,9 +855,11 @@ law_can_hurt_minorities = {
 		is_enacting_law = law_type:law_graduated_taxation
 		is_enacting_law = law_type:law_proportional_taxation
 		is_enacting_law = law_type:law_secret_police
-		is_enacting_law = law_type:law_serfdom
+		is_enacting_law = law_type:law_heavy_peasant_burden
+		is_enacting_law = law_type:law_symbolic_lordship
 		is_enacting_law = law_type:law_no_migration_controls
-		is_enacting_law = law_type:law_migration_controls
+		is_enacting_law = law_type:law_serf_retrieval
+		is_enacting_law = law_type:law_urban_freedom
 		is_enacting_law = law_type:law_closed_borders
 		is_enacting_law = law_type:law_no_social_security
 		is_enacting_law = law_type:law_debt_slavery
@@ -1112,7 +1115,10 @@ can_be_reached_by_target_country_to_protect = {
 is_peasant_under_serfdom = {
 	is_pop_type = peasants
 	owner = {
-		has_law_or_variant = law_type:law_serfdom
+		OR = {
+			has_law = law_type:law_heavy_peasant_burden
+			has_law = law_type:law_symbolic_lordship
+		}
 	}
 }
 

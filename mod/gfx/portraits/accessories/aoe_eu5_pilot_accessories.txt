@@ -91,6 +91,26 @@ aoe_male_gauntlet_cuffs_charles = {
 	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_gauntlet_cuffs_charles_entity" }
 }
 
+# Charles XII: opened coat, waistcoat skirt, cape, Carolean gloves
+aoe_male_clothes_coat_charles = {
+	set_tags = "shrink_arms,shrink_chest,shrink_belly"
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_clothes_coat_charles_entity" }
+}
+aoe_male_waistcoat_skirt_charles = {
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_waistcoat_skirt_charles_entity" }
+}
+aoe_male_cape_charles = {
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_cape_charles_entity" }
+}
+aoe_male_gloves_carolean = {
+	set_tags = "shrink_arms,shrink_chest,shrink_belly"
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_gloves_carolean_entity" }
+}
+# Sheathed saber, shown only in his own pose (see portrait_modifiers/aoe_animation_props.txt)
+aoe_prop_saber_sheathed = {
+	entity = { required_tags = ""					node = "bn_l_prop"		entity = "aoe_prop_saber_sheathed_entity" }
+}
+
 # ---- European monarchs: EU5 late-era suit and matching coat skirt, seven colourways ----
 aoe_male_clothes_ditto_suit_monarch_1 = {
 	set_tags = "shrink_arms,shrink_chest,shrink_belly"
@@ -149,4 +169,401 @@ aoe_male_clothes_ditto_suit_stuart = {
 }
 aoe_male_coat_skirt_stuart = {
 	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_coat_skirt_stuart_entity" }
+}
+
+# ---- Breeches for the late-era suits, in the coat's cloth. Cut off below the waist, so nothing can poke through the coat ----
+aoe_male_legwear_suit_monarch_1 = {
+	set_tags = "shrink_legs"
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_legwear_suit_monarch_1_entity" }
+}
+aoe_male_legwear_suit_monarch_2 = {
+	set_tags = "shrink_legs"
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_legwear_suit_monarch_2_entity" }
+}
+aoe_male_legwear_suit_monarch_3 = {
+	set_tags = "shrink_legs"
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_legwear_suit_monarch_3_entity" }
+}
+aoe_male_legwear_suit_monarch_4 = {
+	set_tags = "shrink_legs"
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_legwear_suit_monarch_4_entity" }
+}
+aoe_male_legwear_suit_monarch_5 = {
+	set_tags = "shrink_legs"
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_legwear_suit_monarch_5_entity" }
+}
+aoe_male_legwear_suit_monarch_6 = {
+	set_tags = "shrink_legs"
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_legwear_suit_monarch_6_entity" }
+}
+aoe_male_legwear_suit_monarch_7 = {
+	set_tags = "shrink_legs"
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_legwear_suit_monarch_7_entity" }
+}
+aoe_male_legwear_suit_frederick = {
+	set_tags = "shrink_legs"
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_legwear_suit_frederick_entity" }
+}
+aoe_male_legwear_suit_stuart = {
+	set_tags = "shrink_legs"
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_legwear_suit_stuart_entity" }
+}
+
+# ---- Rulers of European republics (aoe_republic_looks.asset) ----
+aoe_male_clothes_republic_robe_gold = {
+	set_tags = "shrink_arms,shrink_chest,shrink_belly"
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_clothes_republic_robe_gold_entity" }
+}
+aoe_male_clothes_republic_robe_crimson = {
+	set_tags = "shrink_arms,shrink_chest,shrink_belly"
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_clothes_republic_robe_crimson_entity" }
+}
+aoe_male_clothes_republic_coat_black = {
+	set_tags = "shrink_arms,shrink_chest,shrink_belly"
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_clothes_republic_coat_black_entity" }
+}
+aoe_male_clothes_republic_coat_plain = {
+	set_tags = "shrink_arms,shrink_chest,shrink_belly"
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_clothes_republic_coat_plain_entity" }
+}
+aoe_male_clothes_ditto_suit_republic_crimson = {
+	set_tags = "shrink_arms,shrink_chest,shrink_belly"
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_clothes_ditto_suit_republic_crimson_entity" }
+}
+aoe_male_legwear_suit_republic_crimson = {
+	set_tags = "shrink_legs"
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_legwear_suit_republic_crimson_entity" }
+}
+aoe_male_legwear_suit_republic_black = {
+	set_tags = "shrink_legs"
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_legwear_suit_republic_black_entity" }
+}
+aoe_male_legwear_suit_republic_dark = {
+	set_tags = "shrink_legs"
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_legwear_suit_republic_dark_entity" }
+}
+aoe_male_legwear_republic_shoes = {
+	set_tags = "shrink_legs"
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_legwear_republic_shoes_entity" }
+}
+# Ermine shoulder cape and ruff
+aoe_male_cape_ermine_shoulder = {
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_cape_ermine_shoulder_entity" }
+}
+aoe_male_neckwear_ruff = {
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_neckwear_ruff_entity" }
+}
+# Burgher tricorn without feathers. Sets "cap1" like the noble tricorn.
+aoe_male_headgear_tricorn_burgher = {
+	set_tags = "cap1"
+	entity = { required_tags = ""					shared_pose_entity = head		entity = "aoe_male_headgear_tricorn_burgher_entity" }
+}
+# Cavalier hat: broad brim turned up on one side, one big ostrich feather. "aoe_broad_brim" picks the wavy wigs cut for this brim; other hair goes by "cap1".
+aoe_male_headgear_cavalier = {
+	set_tags = "cap1,aoe_broad_brim"
+	entity = { required_tags = ""					shared_pose_entity = head		entity = "aoe_male_headgear_cavalier_entity" }
+}
+# The doge's hat sets no tag: the full wig shows below it.
+aoe_male_headgear_corno = {
+	entity = { required_tags = ""					shared_pose_entity = head		entity = "aoe_male_headgear_corno_entity" }
+}
+
+# ---- Governors of the colonies (aoe_colony_looks.asset) ----
+aoe_male_clothes_ditto_suit_colony_spain = {
+	set_tags = "shrink_arms,shrink_chest,shrink_belly"
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_clothes_ditto_suit_colony_spain_entity" }
+}
+aoe_male_legwear_suit_colony_spain = {
+	set_tags = "shrink_legs"
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_legwear_suit_colony_spain_entity" }
+}
+aoe_male_clothes_ditto_suit_colony_france = {
+	set_tags = "shrink_arms,shrink_chest,shrink_belly"
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_clothes_ditto_suit_colony_france_entity" }
+}
+aoe_male_legwear_suit_colony_france = {
+	set_tags = "shrink_legs"
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_legwear_suit_colony_france_entity" }
+}
+aoe_male_clothes_ditto_suit_colony_england = {
+	set_tags = "shrink_arms,shrink_chest,shrink_belly"
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_clothes_ditto_suit_colony_england_entity" }
+}
+aoe_male_legwear_suit_colony_england = {
+	set_tags = "shrink_legs"
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_legwear_suit_colony_england_entity" }
+}
+aoe_male_clothes_ditto_suit_colony_portugal = {
+	set_tags = "shrink_arms,shrink_chest,shrink_belly"
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_clothes_ditto_suit_colony_portugal_entity" }
+}
+aoe_male_legwear_suit_colony_portugal = {
+	set_tags = "shrink_legs"
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_legwear_suit_colony_portugal_entity" }
+}
+
+# ---- King of France in coronation costume (aoe_coronation_france.asset) ----
+aoe_male_clothes_ditto_suit_coronation_france = {
+	set_tags = "shrink_arms,shrink_chest,shrink_belly"
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_clothes_ditto_suit_coronation_france_entity" }
+}
+aoe_male_legwear_suit_coronation_france = {
+	set_tags = "shrink_legs"
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_legwear_suit_coronation_france_entity" }
+}
+aoe_male_cape_coronation_france = {
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_cape_coronation_france_entity" }
+}
+# Giant wig over the ermine cape. Not made for hats.
+aoe_male_hair_wig_giant_cape = {
+	set_tags = "no_hair"
+	entity = { required_tags = ""					shared_pose_entity = head		entity = "aoe_male_hair_wig_giant_cape_entity" }
+}
+
+# ---- Big wigs (aoe_big_wigs.asset) ----
+# Giant wig: not made for hats.
+aoe_male_hair_wig_giant = {
+	set_tags = "no_hair"
+	entity = { required_tags = ""					shared_pose_entity = head		entity = "aoe_male_hair_wig_giant_entity" }
+}
+# Flat wavy wigs: under the Cavalier hat ("aoe_broad_brim") the version cut for its brim, under any other hat ("cap1") the one cut for a tricorn.
+aoe_male_hair_wig_waves_front = {
+	set_tags = "no_hair"
+	entity = { required_tags = "aoe_broad_brim"	shared_pose_entity = head		entity = "aoe_male_hair_wig_waves_front_cavalier_entity" }
+	entity = { required_tags = "cap1"				shared_pose_entity = head		entity = "aoe_male_hair_wig_waves_front_hat_entity" }
+	entity = { required_tags = ""					shared_pose_entity = head		entity = "aoe_male_hair_wig_waves_front_entity" }
+}
+# The same wig nearly black, for William III.
+aoe_male_hair_wig_waves_front_dark = {
+	set_tags = "no_hair"
+	entity = { required_tags = "aoe_broad_brim"	shared_pose_entity = head		entity = "aoe_male_hair_wig_waves_front_dark_cavalier_entity" }
+	entity = { required_tags = "cap1"				shared_pose_entity = head		entity = "aoe_male_hair_wig_waves_front_dark_hat_entity" }
+	entity = { required_tags = ""					shared_pose_entity = head		entity = "aoe_male_hair_wig_waves_front_dark_entity" }
+}
+aoe_male_hair_wig_waves_back = {
+	set_tags = "no_hair"
+	entity = { required_tags = "aoe_broad_brim"	shared_pose_entity = head		entity = "aoe_male_hair_wig_waves_back_cavalier_entity" }
+	entity = { required_tags = "cap1"				shared_pose_entity = head		entity = "aoe_male_hair_wig_waves_back_hat_entity" }
+	entity = { required_tags = ""					shared_pose_entity = head		entity = "aoe_male_hair_wig_waves_back_entity" }
+}
+aoe_male_hair_wig_waves_short = {
+	set_tags = "no_hair"
+	entity = { required_tags = "aoe_broad_brim"	shared_pose_entity = head		entity = "aoe_male_hair_wig_waves_short_cavalier_entity" }
+	entity = { required_tags = ""					shared_pose_entity = head		entity = "aoe_male_hair_wig_waves_short_entity" }
+}
+
+# ---- Friedrich I of Prussia in coronation dress (aoe_coronation_frederick.asset) ----
+aoe_male_cape_coronation_frederick = {
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_cape_coronation_frederick_entity" }
+}
+aoe_male_sash_coronation_frederick = {
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_sash_coronation_frederick_entity" }
+}
+# Shoulder-long wavy wig that lies on the ermine cape. Not made for hats.
+aoe_male_hair_wig_waves_mantle = {
+	set_tags = "no_hair"
+	entity = { required_tags = ""					shared_pose_entity = head		entity = "aoe_male_hair_wig_waves_mantle_entity" }
+}
+
+# ---- Peter I of Russia (aoe_peter_i.asset) ----
+aoe_male_clothes_peter_coat = {
+	set_tags = "shrink_arms,shrink_chest,shrink_belly"
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_clothes_peter_coat_entity" }
+}
+aoe_male_gorget_gold = {
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_gorget_gold_entity" }
+}
+aoe_male_sash_peter = {
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_sash_peter_entity" }
+}
+aoe_male_belt_peter = {
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_belt_peter_entity" }
+}
+# base game moustache of Sandor Petofi: thin, with turned-up ends
+aoe_male_mustache_peter = {
+	set_tags = "no_beard"
+	entity = { required_tags = ""					shared_pose_entity = head		entity = "male_mustache_sandor_petofi_entity" }
+}
+
+# ---- Prince Eugene of Savoy (aoe_eugene_of_savoy.asset) ----
+aoe_male_clothes_military_coat_gorget = {
+	set_tags = "shrink_arms,shrink_chest,shrink_belly"
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_clothes_military_coat_gorget_entity" }
+}
+aoe_male_armour_breastplate = {
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_armour_breastplate_entity" }
+}
+aoe_male_neckwear_gorget_eugene = {
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_neckwear_gorget_eugene_entity" }
+}
+aoe_male_neckwear_golden_fleece = {
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_neckwear_golden_fleece_entity" }
+}
+aoe_male_legwear_military = {
+	set_tags = "shrink_legs"
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_legwear_military_entity" }
+}
+# made for a bare head: no version for hats
+aoe_male_hair_wig_eugene = {
+	set_tags = "no_hair"
+	entity = { required_tags = ""					shared_pose_entity = head		entity = "aoe_male_hair_wig_eugene_entity" }
+}
+
+# ---- John Churchill (aoe_john_churchill.asset) ----
+aoe_male_clothes_military_coat_red = {
+	set_tags = "shrink_arms,shrink_chest,shrink_belly"
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_clothes_military_coat_red_entity" }
+}
+aoe_male_sash_military_blue = {
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_sash_military_blue_entity" }
+}
+aoe_male_belt_military_scarf = {
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_belt_military_scarf_entity" }
+}
+aoe_male_hair_wig_churchill = {
+	set_tags = "no_hair"
+	entity = { required_tags = ""					shared_pose_entity = head		entity = "aoe_male_hair_wig_churchill_entity" }
+}
+aoe_male_headgear_tricorn_churchill = {
+	set_tags = "cap1"
+	entity = { required_tags = ""					shared_pose_entity = head		entity = "aoe_male_headgear_tricorn_churchill_entity" }
+}
+
+# ---- Military men (aoe_military_uniforms.asset) ----
+aoe_male_clothes_military_coat_plain_red = {
+	set_tags = "shrink_arms,shrink_chest,shrink_belly"
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_clothes_military_coat_plain_red_entity" }
+}
+aoe_male_clothes_military_coat_armour_red = {
+	set_tags = "shrink_arms,shrink_chest,shrink_belly"
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_clothes_military_coat_armour_red_entity" }
+}
+aoe_male_clothes_military_coat_plain_blue = {
+	set_tags = "shrink_arms,shrink_chest,shrink_belly"
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_clothes_military_coat_plain_blue_entity" }
+}
+aoe_male_clothes_military_coat_armour_blue = {
+	set_tags = "shrink_arms,shrink_chest,shrink_belly"
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_clothes_military_coat_armour_blue_entity" }
+}
+aoe_male_clothes_military_coat_plain_white = {
+	set_tags = "shrink_arms,shrink_chest,shrink_belly"
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_clothes_military_coat_plain_white_entity" }
+}
+aoe_male_clothes_military_coat_armour_white = {
+	set_tags = "shrink_arms,shrink_chest,shrink_belly"
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_clothes_military_coat_armour_white_entity" }
+}
+aoe_male_clothes_military_coat_plain_green = {
+	set_tags = "shrink_arms,shrink_chest,shrink_belly"
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_clothes_military_coat_plain_green_entity" }
+}
+aoe_male_clothes_military_coat_armour_green = {
+	set_tags = "shrink_arms,shrink_chest,shrink_belly"
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_clothes_military_coat_armour_green_entity" }
+}
+aoe_male_clothes_military_coat_plain_sweden = {
+	set_tags = "shrink_arms,shrink_chest,shrink_belly"
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_clothes_military_coat_plain_sweden_entity" }
+}
+aoe_male_clothes_military_coat_armour_sweden = {
+	set_tags = "shrink_arms,shrink_chest,shrink_belly"
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_clothes_military_coat_armour_sweden_entity" }
+}
+aoe_male_sash_military_orange = {
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_sash_military_orange_entity" }
+}
+aoe_male_sash_military_red = {
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_sash_military_red_entity" }
+}
+aoe_male_sash_military_light_blue = {
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_sash_military_light_blue_entity" }
+}
+aoe_male_belt_military_buckle_natural = {
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_belt_military_buckle_natural_entity" }
+}
+aoe_male_belt_military_buckle_white = {
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_belt_military_buckle_white_entity" }
+}
+aoe_male_belt_military_buckle_red_brown = {
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_belt_military_buckle_red_brown_entity" }
+}
+aoe_male_belt_military_buckle_dark_brown = {
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_belt_military_buckle_dark_brown_entity" }
+}
+aoe_male_belt_military_buckle_black = {
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_belt_military_buckle_black_entity" }
+}
+aoe_male_gorget_military = {
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_gorget_military_entity" }
+}
+aoe_male_gorget_royal = {
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_gorget_royal_entity" }
+}
+aoe_male_headgear_tricorn_laced = {
+	set_tags = "cap1"
+	entity = { required_tags = ""					shared_pose_entity = head		entity = "aoe_male_headgear_tricorn_laced_entity" }
+}
+
+# ---- Charles II of Spain (aoe_charles_ii_spain.asset) ----
+aoe_male_clothes_ditto_suit_charles_ii = {
+	set_tags = "shrink_arms,shrink_chest,shrink_belly"
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_clothes_ditto_suit_charles_ii_entity" }
+}
+aoe_male_legwear_suit_charles_ii = {
+	set_tags = "shrink_legs"
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_legwear_suit_charles_ii_entity" }
+}
+aoe_male_cape_spanish = {
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_cape_spanish_entity" }
+}
+aoe_male_neckwear_golden_fleece_collar = {
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_neckwear_golden_fleece_collar_entity" }
+}
+# made for a bare head: no version for hats
+aoe_male_hair_wig_charles_ii = {
+	set_tags = "no_hair"
+	entity = { required_tags = ""					shared_pose_entity = head		entity = "aoe_male_hair_wig_charles_ii_entity" }
+}
+
+# ---- Augustus II of Saxony (aoe_augustus_ii.asset) ----
+aoe_male_clothes_plate_armour_augustus = {
+	set_tags = "shrink_arms,shrink_chest,shrink_belly"
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_clothes_plate_armour_augustus_entity" }
+}
+aoe_male_cape_mantle_augustus = {
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_cape_mantle_augustus_entity" }
+}
+aoe_male_sash_augustus = {
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_sash_augustus_entity" }
+}
+# made for a bare head: no version for hats
+aoe_male_hair_wig_augustus = {
+	set_tags = "no_hair"
+	entity = { required_tags = ""					shared_pose_entity = head		entity = "aoe_male_hair_wig_augustus_entity" }
+}
+
+# ---- Leopold I of Austria (aoe_leopold_i.asset) ----
+aoe_male_clothes_ditto_suit_leopold = {
+	set_tags = "shrink_arms,shrink_chest,shrink_belly"
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_clothes_ditto_suit_leopold_entity" }
+}
+aoe_male_legwear_suit_leopold = {
+	set_tags = "shrink_legs"
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_legwear_suit_leopold_entity" }
+}
+aoe_male_neckwear_lace_cravat_leopold = {
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_neckwear_lace_cravat_leopold_entity" }
+}
+aoe_male_neckwear_golden_fleece_collar_leopold = {
+	entity = { required_tags = ""					shared_pose_entity = torso		entity = "aoe_male_neckwear_golden_fleece_collar_leopold_entity" }
+}
+# made for a bare head: no version for hats
+aoe_male_hair_wig_leopold = {
+	set_tags = "no_hair"
+	entity = { required_tags = ""					shared_pose_entity = head		entity = "aoe_male_hair_wig_leopold_entity" }
+}
+aoe_male_mustache_leopold = {
+	set_tags = "no_beard"
+	entity = { required_tags = ""					shared_pose_entity = head		entity = "aoe_male_mustache_leopold_entity" }
 }

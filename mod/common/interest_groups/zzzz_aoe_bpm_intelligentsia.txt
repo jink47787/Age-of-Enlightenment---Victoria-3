@@ -190,8 +190,7 @@ REPLACE:ig_intelligentsia = {
 							c:BIC ?= this
 						}
 					}
-					has_law_or_variant = law_type:law_presidential_republic
-					has_law_or_variant = law_type:law_parliamentary_republic
+					has_law_or_variant = law_type:law_republic
 					has_law_or_variant = law_type:law_corporate_state
 					has_law_or_variant = law_type:law_council_republic
 					has_law_or_variant = law_type:law_theocracy
@@ -334,7 +333,10 @@ REPLACE:ig_intelligentsia = {
 			limit = {
 				is_pop_type = shopkeepers
 				owner = {
-					has_law_or_variant = law_type:law_mercantilism
+					OR = {
+						has_law = law_type:law_heavy_mercantilism
+						has_law = law_type:law_light_mercantilism
+					}
 				}
 			}
 			add = {

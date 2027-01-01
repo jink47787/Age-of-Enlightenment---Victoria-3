@@ -482,6 +482,30 @@ REPLACE:ig_devout = {
 			}
 		}
 
+		### The Commonwealth
+		if = {
+			limit = {
+				c:PLC ?= this
+			}
+			ig:ig_devout ?= {
+				remove_ideology = ideology_gov_moderate_monarchist
+				add_ideology = ideology_gov_interrex
+				aoe_bpm_reorder_ideologies = yes
+			}
+		}
+
+		### Muslim countries
+		if = {
+			limit = {
+				country_is_islamic = yes
+			}
+			ig:ig_devout ?= {
+				remove_ideology = ideology_rel_radical_moralist
+				add_ideology = ideology_rel_dhimma
+				aoe_bpm_reorder_ideologies = yes
+			}
+		}
+
 		### Corporatism
 		if = {
 			limit = {

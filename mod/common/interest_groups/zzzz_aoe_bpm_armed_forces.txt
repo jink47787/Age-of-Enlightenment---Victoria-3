@@ -32,7 +32,6 @@ REPLACE:ig_armed_forces = {
 		ideology_moderate
 		ideology_authoritarian
 		ideology_jingoist_leader
-		ideology_aoe_cabinet_statesman
 	}
 
 	enable = {
@@ -474,7 +473,7 @@ REPLACE:ig_armed_forces = {
 			limit = {
 				owner = {
 					OR = {
-						has_law_or_variant = law_type:law_oligarchy
+						aoe_has_oligarchy_law = yes
 						has_law_or_variant = law_type:law_autocracy
 						has_law_or_variant = law_type:law_single_party_state
 					}

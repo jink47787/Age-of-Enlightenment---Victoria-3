@@ -2619,7 +2619,10 @@ gov_feudal_empire = {
 			has_law_or_variant = law_type:law_technocracy
 			has_law = law_type:law_bakufu
 		}
-		has_law_or_variant = law_type:law_serfdom
+		OR = {
+			has_law = law_type:law_heavy_peasant_burden
+			has_law = law_type:law_symbolic_lordship
+		}
 		OR = {
 			country_tier = hegemony
 			country_tier = empire
@@ -2775,7 +2778,10 @@ gov_feudal_kingdom = {
 		NOT = {
 			has_law_or_variant = law_type:law_technocracy
 		}
-		has_law_or_variant = law_type:law_serfdom
+		OR = {
+			has_law = law_type:law_heavy_peasant_burden
+			has_law = law_type:law_symbolic_lordship
+		}
 		country_tier = kingdom
 		NOT = { is_subject_type = subject_type_crown_land }
 		has_gov_regency = no

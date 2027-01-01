@@ -33,7 +33,6 @@ REPLACE:ig_landowners = {
 		ideology_moderate
 		ideology_traditionalist
 		ideology_aoe_patrician
-		ideology_aoe_cabinet_statesman
 		ideology_aoe_parliamentarian
 		ideology_aoe_sarmatian_traditionalist # only in Poland
 	}
@@ -221,6 +220,13 @@ REPLACE:ig_landowners = {
 				}
 				ig:ig_landowners ?= {
 					set_interest_group_name = ig_plc_magnaci
+					remove_ideology = ideology_gov_moderate_monarchist
+					add_ideology = ideology_gov_golden_liberty
+					remove_ideology = ideology_dop_oligarch
+					add_ideology = ideology_dop_magnate_rule
+					remove_ideology = ideology_nob_blood_nobility
+					add_ideology = ideology_nob_great_houses
+					aoe_bpm_reorder_ideologies = yes
 				}
 			}
 		}
@@ -556,7 +562,8 @@ REPLACE:ig_landowners = {
 			limit = {
 				owner = {
 					OR = {
-						has_law_or_variant = law_type:law_serfdom
+						has_law = law_type:law_heavy_peasant_burden
+						has_law = law_type:law_symbolic_lordship
 						has_law_or_variant = law_type:law_slave_trade
 						has_law_or_variant = law_type:law_legacy_slavery
 					}
@@ -571,7 +578,7 @@ REPLACE:ig_landowners = {
 			limit = {
 				owner = {
 					OR = {
-						has_law_or_variant = law_type:law_oligarchy
+						aoe_has_oligarchy_law = yes
 						has_law_or_variant = law_type:law_autocracy
 						has_law_or_variant = law_type:law_landed_voting
 					}

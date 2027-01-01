@@ -47,7 +47,7 @@ bpm_hog_title_country_spec = {
 	text = {
 		trigger = {
 			c:PLC ?= this
-			has_law_or_variant = law_type:law_monarchy
+			country_has_monarchy_law = yes
 		}
 		localization_key = aoe_bpm_hog_title_plc
 	}

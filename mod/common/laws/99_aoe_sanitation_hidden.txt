@@ -1,7 +1,7 @@
 ﻿# Age of Enlightenment: vanilla health laws that AoE does not use, hidden.
 # Each is an exact copy of vanilla's law (common/laws/01_health_system.txt) with REPLACE: and
-# is_visible = { always = no } added. They stay defined because vanilla scripts and the three AoE
-# Sanitation laws (00_aoe_sanitation.txt, parent = ...) refer to them.
+# is_visible = { always = no } added. They stay defined because vanilla scripts refer to
+# them.
 # The file name starts with 99_ so it loads after vanilla's 01_health_system.txt.
 
 REPLACE:law_no_health_system = {

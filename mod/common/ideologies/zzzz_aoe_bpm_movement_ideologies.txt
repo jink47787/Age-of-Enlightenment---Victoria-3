@@ -11,8 +11,9 @@ REPLACE:ideology_absolutist_movement = {
 
 	lawgroup_governance_principles = {
 		law_monarchy = strongly_approve
+		law_elective_monarchy = strongly_approve
 		law_theocracy = disapprove
-		law_presidential_republic = strongly_disapprove
+		law_republic = strongly_disapprove
 	}
 
 	lawgroup_executive_structure = {
@@ -32,6 +33,7 @@ REPLACE:ideology_absolutist_movement = {
 	lawgroup_distribution_of_power = {
 		law_autocracy = strongly_approve
 		law_oligarchy = disapprove
+		law_magnate_oligarchy = disapprove
 		law_landed_voting = disapprove
 		law_wealth_voting = disapprove
 		law_census_voting = strongly_disapprove
@@ -44,8 +46,9 @@ REPLACE:ideology_tsarist_movement = {
 
 	lawgroup_governance_principles = {
 		law_monarchy = strongly_approve
+		law_elective_monarchy = strongly_approve
 		law_theocracy = disapprove
-		law_presidential_republic = strongly_disapprove
+		law_republic = strongly_disapprove
 	}
 
 	lawgroup_executive_structure = {
@@ -65,6 +68,7 @@ REPLACE:ideology_tsarist_movement = {
 	lawgroup_distribution_of_power = {
 		law_autocracy = strongly_approve
 		law_oligarchy = disapprove
+		law_magnate_oligarchy = disapprove
 		law_landed_voting = disapprove
 		law_wealth_voting = disapprove
 		law_census_voting = strongly_disapprove
@@ -79,8 +83,9 @@ REPLACE:ideology_royalist_movement = {
 
 	lawgroup_governance_principles = {
 		law_monarchy = strongly_approve
+		law_elective_monarchy = strongly_approve
 		law_theocracy = disapprove
-		law_presidential_republic = disapprove
+		law_republic = disapprove
 	}
 
 	lawgroup_executive_structure = {
@@ -102,6 +107,7 @@ REPLACE:ideology_royalist_movement = {
 		law_census_voting = approve
 		law_universal_suffrage = disapprove
 		law_oligarchy = disapprove
+		law_magnate_oligarchy = disapprove
 		law_autocracy = strongly_disapprove
 	}
 }
@@ -111,8 +117,9 @@ REPLACE:ideology_tsarist_constitutional_movement = {
 
 	lawgroup_governance_principles = {
 		law_monarchy = strongly_approve
+		law_elective_monarchy = strongly_approve
 		law_theocracy = disapprove
-		law_presidential_republic = disapprove
+		law_republic = disapprove
 	}
 
 	lawgroup_executive_structure = {
@@ -134,6 +141,7 @@ REPLACE:ideology_tsarist_constitutional_movement = {
 		law_census_voting = approve
 		law_universal_suffrage = disapprove
 		law_oligarchy = disapprove
+		law_magnate_oligarchy = disapprove
 		law_autocracy = strongly_disapprove
 	}
 }
@@ -224,8 +232,9 @@ REPLACE:ideology_radical_movement = {
 	icon = "gfx/interface/icons/ideology_icons/radical.dds"
 
 	lawgroup_governance_principles = {
-		law_presidential_republic = strongly_approve
+		law_republic = strongly_approve
 		law_monarchy = strongly_disapprove
+		law_elective_monarchy = strongly_disapprove
 		law_theocracy = strongly_disapprove
 	}
 
@@ -242,6 +251,7 @@ REPLACE:ideology_radical_movement = {
 		law_wealth_voting = disapprove
 		law_landed_voting = strongly_disapprove
 		law_oligarchy = strongly_disapprove
+		law_magnate_oligarchy = strongly_disapprove
 		law_autocracy = strongly_disapprove
 	}
 
@@ -279,8 +289,6 @@ REPLACE:ideology_modernizer_movement_1 = {
 
 	lawgroup_rel_minorities = {
 		law_freedom_of_religion = strongly_approve
-		law_millet_system = approve
-		law_people_of_the_book = approve
 		law_exclusion_from_public_office = disapprove
 		law_criminilized_apostasy = strongly_disapprove
 		law_persecusion = strongly_disapprove
@@ -297,7 +305,8 @@ REPLACE:ideology_modernizer_movement_1 = {
 		law_commercialized_agriculture = strongly_approve
 		law_tenant_farmers = approve
 		law_peasant_proprietorship = approve
-		law_serfdom = strongly_disapprove
+		law_heavy_peasant_burden = strongly_disapprove
+		law_symbolic_lordship = strongly_disapprove
 	}
 }
 
@@ -319,8 +328,6 @@ REPLACE:ideology_modernizer_movement_2 = {
 
 	lawgroup_rel_minorities = {
 		law_freedom_of_religion = strongly_approve
-		law_millet_system = approve
-		law_people_of_the_book = approve
 		law_exclusion_from_public_office = disapprove
 		law_criminilized_apostasy = strongly_disapprove
 		law_persecusion = strongly_disapprove
@@ -337,7 +344,8 @@ REPLACE:ideology_modernizer_movement_2 = {
 		law_commercialized_agriculture = strongly_approve
 		law_tenant_farmers = approve
 		law_peasant_proprietorship = approve
-		law_serfdom = strongly_disapprove
+		law_heavy_peasant_burden = strongly_disapprove
+		law_symbolic_lordship = strongly_disapprove
 	}
 }
 
@@ -388,7 +396,8 @@ REPLACE:ideology_land_reformer_movement = {
 		law_peasant_proprietorship = strongly_approve
 		law_tenant_farmers = disapprove
 		law_commercialized_agriculture = strongly_disapprove
-		law_serfdom = strongly_disapprove
+		law_heavy_peasant_burden = strongly_disapprove
+		law_symbolic_lordship = strongly_disapprove
 	}
 
 	lawgroup_local_government = {
@@ -465,8 +474,6 @@ REPLACE:ideology_traditionalist_minoritarian_movement = {
 
 	lawgroup_rel_minorities = {
 		law_freedom_of_religion = strongly_approve
-		law_millet_system = approve
-		law_people_of_the_book = approve
 		law_exclusion_from_public_office = disapprove
 		law_criminilized_apostasy = strongly_disapprove
 		law_persecusion = strongly_disapprove
@@ -558,8 +565,6 @@ REPLACE:ideology_pluralist_movement_3 = {
 
 	lawgroup_rel_minorities = {
 		law_freedom_of_religion = strongly_approve
-		law_millet_system = approve
-		law_people_of_the_book = approve
 		law_exclusion_from_public_office = disapprove
 		law_criminilized_apostasy = disapprove
 		law_persecusion = strongly_disapprove
@@ -585,7 +590,8 @@ REPLACE:ideology_cossack_movement = {
 	lawgroup_land_reform = {
 		law_peasant_proprietorship = strongly_approve
 		law_tenant_farmers = disapprove
-		law_serfdom = strongly_disapprove
+		law_heavy_peasant_burden = strongly_disapprove
+		law_symbolic_lordship = strongly_disapprove
 	}
 
 	lawgroup_army_model = {
@@ -664,7 +670,8 @@ REPLACE:ideology_slave_revolt_movement = {
 	lawgroup_land_reform = {
 		law_peasant_proprietorship = strongly_approve
 		law_tenant_farmers = disapprove
-		law_serfdom = strongly_disapprove
+		law_heavy_peasant_burden = strongly_disapprove
+		law_symbolic_lordship = strongly_disapprove
 	}
 }
 

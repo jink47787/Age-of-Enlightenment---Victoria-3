@@ -1,0 +1,580 @@
+﻿# European generals, admirals and leaders of the Military Interests: plain coat with one line of gold lace in the colour of their army, sash of their crown, broad leather belt like that of Charles XII,
+# breeches with tall boots, tricorn with gold lace. Optional gorget under the neckcloth. Alternative to sash and belt: a blackened breastplate, which needs its own coat (military_coat_armour, drawn in under the plates).
+pdxmesh = {
+	name = "aoe_male_clothes_military_coat_plain_mesh"
+	file = "aoe_male_clothes_military_coat.mesh"
+
+	blend_shape = { id = "aoe_male_clothes_military_coat_plain_bs_fat"		type = "aoe_male_clothes_military_coat_bs_fat.mesh" }
+	blend_shape = { id = "aoe_male_clothes_military_coat_plain_bs_gaunt"		type = "aoe_male_clothes_military_coat_bs_gaunt.mesh" }
+	blend_shape = { id = "aoe_male_clothes_military_coat_plain_bs_infant"		type = "aoe_male_clothes_military_coat_bs_infant.mesh" }
+	blend_shape = { id = "aoe_male_clothes_military_coat_plain_bs_old"		type = "aoe_male_clothes_military_coat_bs_old.mesh" }
+	blend_shape = { id = "aoe_male_clothes_military_coat_plain_bs_thick"		type = "aoe_male_clothes_military_coat_bs_thick.mesh" }
+	blend_shape = { id = "aoe_male_clothes_military_coat_plain_bs_thin"		type = "aoe_male_clothes_military_coat_bs_thin.mesh" }
+
+	meshsettings = {
+		name = "male_clothes_german_late_ditto_suitShape"
+		index = 0
+		texture_diffuse = "aoe_military_coat_plain_diffuse.dds"
+		texture_normal = "aoe_military_coat_plain_normal.dds"
+		texture_specular = "aoe_military_coat_plain_properties.dds"
+		shader = "portrait_attachment_pattern"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "aoe_male_clothes_military_coat_plain_red_entity"
+	pdxmesh = "aoe_male_clothes_military_coat_plain_mesh"
+
+	attribute = { name = "body_bs_fat"		blend_shape = "aoe_male_clothes_military_coat_plain_bs_fat" }
+	attribute = { name = "body_bs_gaunt"		blend_shape = "aoe_male_clothes_military_coat_plain_bs_gaunt" }
+	attribute = { name = "body_bs_infant"		blend_shape = "aoe_male_clothes_military_coat_plain_bs_infant" }
+	attribute = { name = "body_bs_old"		blend_shape = "aoe_male_clothes_military_coat_plain_bs_old" }
+	attribute = { name = "body_bs_thick"		blend_shape = "aoe_male_clothes_military_coat_plain_bs_thick" }
+	attribute = { name = "body_bs_thin"		blend_shape = "aoe_male_clothes_military_coat_plain_bs_thin" }
+
+	game_data = {
+		portrait_entity_user_data = {
+			portrait_accessory = {
+				pattern_mask = "gfx/models/aoe_eu5_pilot/aoe_military_coat_plain_masks.dds"
+				variation = "aoe_military_coat_red"
+			}
+		}
+	}
+}
+
+pdxmesh = {
+	name = "aoe_male_clothes_military_coat_armour_mesh"
+	file = "aoe_male_clothes_military_coat_armour.mesh"
+
+	blend_shape = { id = "aoe_male_clothes_military_coat_armour_bs_fat"		type = "aoe_male_clothes_military_coat_armour_bs_fat.mesh" }
+	blend_shape = { id = "aoe_male_clothes_military_coat_armour_bs_gaunt"		type = "aoe_male_clothes_military_coat_armour_bs_gaunt.mesh" }
+	blend_shape = { id = "aoe_male_clothes_military_coat_armour_bs_infant"		type = "aoe_male_clothes_military_coat_armour_bs_infant.mesh" }
+	blend_shape = { id = "aoe_male_clothes_military_coat_armour_bs_old"		type = "aoe_male_clothes_military_coat_armour_bs_old.mesh" }
+	blend_shape = { id = "aoe_male_clothes_military_coat_armour_bs_thick"		type = "aoe_male_clothes_military_coat_armour_bs_thick.mesh" }
+	blend_shape = { id = "aoe_male_clothes_military_coat_armour_bs_thin"		type = "aoe_male_clothes_military_coat_armour_bs_thin.mesh" }
+
+	meshsettings = {
+		name = "male_clothes_german_late_ditto_suitShape"
+		index = 0
+		texture_diffuse = "aoe_military_coat_plain_diffuse.dds"
+		texture_normal = "aoe_military_coat_plain_normal.dds"
+		texture_specular = "aoe_military_coat_plain_properties.dds"
+		shader = "portrait_attachment_pattern"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "aoe_male_clothes_military_coat_armour_red_entity"
+	pdxmesh = "aoe_male_clothes_military_coat_armour_mesh"
+
+	attribute = { name = "body_bs_fat"		blend_shape = "aoe_male_clothes_military_coat_armour_bs_fat" }
+	attribute = { name = "body_bs_gaunt"		blend_shape = "aoe_male_clothes_military_coat_armour_bs_gaunt" }
+	attribute = { name = "body_bs_infant"		blend_shape = "aoe_male_clothes_military_coat_armour_bs_infant" }
+	attribute = { name = "body_bs_old"		blend_shape = "aoe_male_clothes_military_coat_armour_bs_old" }
+	attribute = { name = "body_bs_thick"		blend_shape = "aoe_male_clothes_military_coat_armour_bs_thick" }
+	attribute = { name = "body_bs_thin"		blend_shape = "aoe_male_clothes_military_coat_armour_bs_thin" }
+
+	game_data = {
+		portrait_entity_user_data = {
+			portrait_accessory = {
+				pattern_mask = "gfx/models/aoe_eu5_pilot/aoe_military_coat_plain_masks.dds"
+				variation = "aoe_military_coat_red"
+			}
+		}
+	}
+}
+
+entity = {
+	name = "aoe_male_clothes_military_coat_plain_blue_entity"
+	pdxmesh = "aoe_male_clothes_military_coat_plain_mesh"
+
+	attribute = { name = "body_bs_fat"		blend_shape = "aoe_male_clothes_military_coat_plain_bs_fat" }
+	attribute = { name = "body_bs_gaunt"		blend_shape = "aoe_male_clothes_military_coat_plain_bs_gaunt" }
+	attribute = { name = "body_bs_infant"		blend_shape = "aoe_male_clothes_military_coat_plain_bs_infant" }
+	attribute = { name = "body_bs_old"		blend_shape = "aoe_male_clothes_military_coat_plain_bs_old" }
+	attribute = { name = "body_bs_thick"		blend_shape = "aoe_male_clothes_military_coat_plain_bs_thick" }
+	attribute = { name = "body_bs_thin"		blend_shape = "aoe_male_clothes_military_coat_plain_bs_thin" }
+
+	game_data = {
+		portrait_entity_user_data = {
+			portrait_accessory = {
+				pattern_mask = "gfx/models/aoe_eu5_pilot/aoe_military_coat_plain_masks.dds"
+				variation = "aoe_military_coat_blue"
+			}
+		}
+	}
+}
+
+entity = {
+	name = "aoe_male_clothes_military_coat_armour_blue_entity"
+	pdxmesh = "aoe_male_clothes_military_coat_armour_mesh"
+
+	attribute = { name = "body_bs_fat"		blend_shape = "aoe_male_clothes_military_coat_armour_bs_fat" }
+	attribute = { name = "body_bs_gaunt"		blend_shape = "aoe_male_clothes_military_coat_armour_bs_gaunt" }
+	attribute = { name = "body_bs_infant"		blend_shape = "aoe_male_clothes_military_coat_armour_bs_infant" }
+	attribute = { name = "body_bs_old"		blend_shape = "aoe_male_clothes_military_coat_armour_bs_old" }
+	attribute = { name = "body_bs_thick"		blend_shape = "aoe_male_clothes_military_coat_armour_bs_thick" }
+	attribute = { name = "body_bs_thin"		blend_shape = "aoe_male_clothes_military_coat_armour_bs_thin" }
+
+	game_data = {
+		portrait_entity_user_data = {
+			portrait_accessory = {
+				pattern_mask = "gfx/models/aoe_eu5_pilot/aoe_military_coat_plain_masks.dds"
+				variation = "aoe_military_coat_blue"
+			}
+		}
+	}
+}
+
+entity = {
+	name = "aoe_male_clothes_military_coat_plain_white_entity"
+	pdxmesh = "aoe_male_clothes_military_coat_plain_mesh"
+
+	attribute = { name = "body_bs_fat"		blend_shape = "aoe_male_clothes_military_coat_plain_bs_fat" }
+	attribute = { name = "body_bs_gaunt"		blend_shape = "aoe_male_clothes_military_coat_plain_bs_gaunt" }
+	attribute = { name = "body_bs_infant"		blend_shape = "aoe_male_clothes_military_coat_plain_bs_infant" }
+	attribute = { name = "body_bs_old"		blend_shape = "aoe_male_clothes_military_coat_plain_bs_old" }
+	attribute = { name = "body_bs_thick"		blend_shape = "aoe_male_clothes_military_coat_plain_bs_thick" }
+	attribute = { name = "body_bs_thin"		blend_shape = "aoe_male_clothes_military_coat_plain_bs_thin" }
+
+	game_data = {
+		portrait_entity_user_data = {
+			portrait_accessory = {
+				pattern_mask = "gfx/models/aoe_eu5_pilot/aoe_military_coat_plain_masks.dds"
+				variation = "aoe_military_coat_white"
+			}
+		}
+	}
+}
+
+entity = {
+	name = "aoe_male_clothes_military_coat_armour_white_entity"
+	pdxmesh = "aoe_male_clothes_military_coat_armour_mesh"
+
+	attribute = { name = "body_bs_fat"		blend_shape = "aoe_male_clothes_military_coat_armour_bs_fat" }
+	attribute = { name = "body_bs_gaunt"		blend_shape = "aoe_male_clothes_military_coat_armour_bs_gaunt" }
+	attribute = { name = "body_bs_infant"		blend_shape = "aoe_male_clothes_military_coat_armour_bs_infant" }
+	attribute = { name = "body_bs_old"		blend_shape = "aoe_male_clothes_military_coat_armour_bs_old" }
+	attribute = { name = "body_bs_thick"		blend_shape = "aoe_male_clothes_military_coat_armour_bs_thick" }
+	attribute = { name = "body_bs_thin"		blend_shape = "aoe_male_clothes_military_coat_armour_bs_thin" }
+
+	game_data = {
+		portrait_entity_user_data = {
+			portrait_accessory = {
+				pattern_mask = "gfx/models/aoe_eu5_pilot/aoe_military_coat_plain_masks.dds"
+				variation = "aoe_military_coat_white"
+			}
+		}
+	}
+}
+
+entity = {
+	name = "aoe_male_clothes_military_coat_plain_green_entity"
+	pdxmesh = "aoe_male_clothes_military_coat_plain_mesh"
+
+	attribute = { name = "body_bs_fat"		blend_shape = "aoe_male_clothes_military_coat_plain_bs_fat" }
+	attribute = { name = "body_bs_gaunt"		blend_shape = "aoe_male_clothes_military_coat_plain_bs_gaunt" }
+	attribute = { name = "body_bs_infant"		blend_shape = "aoe_male_clothes_military_coat_plain_bs_infant" }
+	attribute = { name = "body_bs_old"		blend_shape = "aoe_male_clothes_military_coat_plain_bs_old" }
+	attribute = { name = "body_bs_thick"		blend_shape = "aoe_male_clothes_military_coat_plain_bs_thick" }
+	attribute = { name = "body_bs_thin"		blend_shape = "aoe_male_clothes_military_coat_plain_bs_thin" }
+
+	game_data = {
+		portrait_entity_user_data = {
+			portrait_accessory = {
+				pattern_mask = "gfx/models/aoe_eu5_pilot/aoe_military_coat_plain_masks.dds"
+				variation = "aoe_military_coat_green"
+			}
+		}
+	}
+}
+
+entity = {
+	name = "aoe_male_clothes_military_coat_armour_green_entity"
+	pdxmesh = "aoe_male_clothes_military_coat_armour_mesh"
+
+	attribute = { name = "body_bs_fat"		blend_shape = "aoe_male_clothes_military_coat_armour_bs_fat" }
+	attribute = { name = "body_bs_gaunt"		blend_shape = "aoe_male_clothes_military_coat_armour_bs_gaunt" }
+	attribute = { name = "body_bs_infant"		blend_shape = "aoe_male_clothes_military_coat_armour_bs_infant" }
+	attribute = { name = "body_bs_old"		blend_shape = "aoe_male_clothes_military_coat_armour_bs_old" }
+	attribute = { name = "body_bs_thick"		blend_shape = "aoe_male_clothes_military_coat_armour_bs_thick" }
+	attribute = { name = "body_bs_thin"		blend_shape = "aoe_male_clothes_military_coat_armour_bs_thin" }
+
+	game_data = {
+		portrait_entity_user_data = {
+			portrait_accessory = {
+				pattern_mask = "gfx/models/aoe_eu5_pilot/aoe_military_coat_plain_masks.dds"
+				variation = "aoe_military_coat_green"
+			}
+		}
+	}
+}
+
+entity = {
+	name = "aoe_male_clothes_military_coat_plain_sweden_entity"
+	pdxmesh = "aoe_male_clothes_military_coat_plain_mesh"
+
+	attribute = { name = "body_bs_fat"		blend_shape = "aoe_male_clothes_military_coat_plain_bs_fat" }
+	attribute = { name = "body_bs_gaunt"		blend_shape = "aoe_male_clothes_military_coat_plain_bs_gaunt" }
+	attribute = { name = "body_bs_infant"		blend_shape = "aoe_male_clothes_military_coat_plain_bs_infant" }
+	attribute = { name = "body_bs_old"		blend_shape = "aoe_male_clothes_military_coat_plain_bs_old" }
+	attribute = { name = "body_bs_thick"		blend_shape = "aoe_male_clothes_military_coat_plain_bs_thick" }
+	attribute = { name = "body_bs_thin"		blend_shape = "aoe_male_clothes_military_coat_plain_bs_thin" }
+
+	game_data = {
+		portrait_entity_user_data = {
+			portrait_accessory = {
+				pattern_mask = "gfx/models/aoe_eu5_pilot/aoe_military_coat_plain_masks.dds"
+				variation = "aoe_military_coat_sweden"
+			}
+		}
+	}
+}
+
+entity = {
+	name = "aoe_male_clothes_military_coat_armour_sweden_entity"
+	pdxmesh = "aoe_male_clothes_military_coat_armour_mesh"
+
+	attribute = { name = "body_bs_fat"		blend_shape = "aoe_male_clothes_military_coat_armour_bs_fat" }
+	attribute = { name = "body_bs_gaunt"		blend_shape = "aoe_male_clothes_military_coat_armour_bs_gaunt" }
+	attribute = { name = "body_bs_infant"		blend_shape = "aoe_male_clothes_military_coat_armour_bs_infant" }
+	attribute = { name = "body_bs_old"		blend_shape = "aoe_male_clothes_military_coat_armour_bs_old" }
+	attribute = { name = "body_bs_thick"		blend_shape = "aoe_male_clothes_military_coat_armour_bs_thick" }
+	attribute = { name = "body_bs_thin"		blend_shape = "aoe_male_clothes_military_coat_armour_bs_thin" }
+
+	game_data = {
+		portrait_entity_user_data = {
+			portrait_accessory = {
+				pattern_mask = "gfx/models/aoe_eu5_pilot/aoe_military_coat_plain_masks.dds"
+				variation = "aoe_military_coat_sweden"
+			}
+		}
+	}
+}
+
+pdxmesh = {
+	name = "aoe_male_sash_military_mesh"
+	file = "aoe_male_sash_military.mesh"
+
+	blend_shape = { id = "aoe_male_sash_military_bs_fat"		type = "aoe_male_sash_military_bs_fat.mesh" }
+	blend_shape = { id = "aoe_male_sash_military_bs_gaunt"		type = "aoe_male_sash_military_bs_gaunt.mesh" }
+	blend_shape = { id = "aoe_male_sash_military_bs_infant"		type = "aoe_male_sash_military_bs_infant.mesh" }
+	blend_shape = { id = "aoe_male_sash_military_bs_old"		type = "aoe_male_sash_military_bs_old.mesh" }
+	blend_shape = { id = "aoe_male_sash_military_bs_thick"		type = "aoe_male_sash_military_bs_thick.mesh" }
+	blend_shape = { id = "aoe_male_sash_military_bs_thin"		type = "aoe_male_sash_military_bs_thin.mesh" }
+
+	meshsettings = {
+		name = "aoe_male_sash_militaryShape"
+		index = 0
+		texture_diffuse = "aoe_military_sash_diffuse.dds"
+		texture_normal = "aoe_military_sash_normal.dds"
+		texture_specular = "aoe_military_sash_properties.dds"
+		shader = "portrait_attachment_pattern"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "aoe_male_sash_military_orange_entity"
+	pdxmesh = "aoe_male_sash_military_mesh"
+
+	attribute = { name = "body_bs_fat"		blend_shape = "aoe_male_sash_military_bs_fat" }
+	attribute = { name = "body_bs_gaunt"		blend_shape = "aoe_male_sash_military_bs_gaunt" }
+	attribute = { name = "body_bs_infant"		blend_shape = "aoe_male_sash_military_bs_infant" }
+	attribute = { name = "body_bs_old"		blend_shape = "aoe_male_sash_military_bs_old" }
+	attribute = { name = "body_bs_thick"		blend_shape = "aoe_male_sash_military_bs_thick" }
+	attribute = { name = "body_bs_thin"		blend_shape = "aoe_male_sash_military_bs_thin" }
+
+	game_data = {
+		portrait_entity_user_data = {
+			portrait_accessory = {
+				pattern_mask = "gfx/models/aoe_eu5_pilot/aoe_military_sash_masks.dds"
+				variation = "aoe_military_sash_orange"
+			}
+		}
+	}
+}
+
+entity = {
+	name = "aoe_male_sash_military_red_entity"
+	pdxmesh = "aoe_male_sash_military_mesh"
+
+	attribute = { name = "body_bs_fat"		blend_shape = "aoe_male_sash_military_bs_fat" }
+	attribute = { name = "body_bs_gaunt"		blend_shape = "aoe_male_sash_military_bs_gaunt" }
+	attribute = { name = "body_bs_infant"		blend_shape = "aoe_male_sash_military_bs_infant" }
+	attribute = { name = "body_bs_old"		blend_shape = "aoe_male_sash_military_bs_old" }
+	attribute = { name = "body_bs_thick"		blend_shape = "aoe_male_sash_military_bs_thick" }
+	attribute = { name = "body_bs_thin"		blend_shape = "aoe_male_sash_military_bs_thin" }
+
+	game_data = {
+		portrait_entity_user_data = {
+			portrait_accessory = {
+				pattern_mask = "gfx/models/aoe_eu5_pilot/aoe_military_sash_masks.dds"
+				variation = "aoe_military_sash_red"
+			}
+		}
+	}
+}
+
+entity = {
+	name = "aoe_male_sash_military_light_blue_entity"
+	pdxmesh = "aoe_male_sash_military_mesh"
+
+	attribute = { name = "body_bs_fat"		blend_shape = "aoe_male_sash_military_bs_fat" }
+	attribute = { name = "body_bs_gaunt"		blend_shape = "aoe_male_sash_military_bs_gaunt" }
+	attribute = { name = "body_bs_infant"		blend_shape = "aoe_male_sash_military_bs_infant" }
+	attribute = { name = "body_bs_old"		blend_shape = "aoe_male_sash_military_bs_old" }
+	attribute = { name = "body_bs_thick"		blend_shape = "aoe_male_sash_military_bs_thick" }
+	attribute = { name = "body_bs_thin"		blend_shape = "aoe_male_sash_military_bs_thin" }
+
+	game_data = {
+		portrait_entity_user_data = {
+			portrait_accessory = {
+				pattern_mask = "gfx/models/aoe_eu5_pilot/aoe_military_sash_masks.dds"
+				variation = "aoe_military_sash_light_blue"
+			}
+		}
+	}
+}
+
+pdxmesh = {
+	name = "aoe_male_belt_military_buckle_mesh"
+	file = "aoe_male_belt_military_buckle.mesh"
+
+	blend_shape = { id = "aoe_male_belt_military_buckle_bs_fat"		type = "aoe_male_belt_military_buckle_bs_fat.mesh" }
+	blend_shape = { id = "aoe_male_belt_military_buckle_bs_gaunt"		type = "aoe_male_belt_military_buckle_bs_gaunt.mesh" }
+	blend_shape = { id = "aoe_male_belt_military_buckle_bs_infant"		type = "aoe_male_belt_military_buckle_bs_infant.mesh" }
+	blend_shape = { id = "aoe_male_belt_military_buckle_bs_old"		type = "aoe_male_belt_military_buckle_bs_old.mesh" }
+	blend_shape = { id = "aoe_male_belt_military_buckle_bs_thick"		type = "aoe_male_belt_military_buckle_bs_thick.mesh" }
+	blend_shape = { id = "aoe_male_belt_military_buckle_bs_thin"		type = "aoe_male_belt_military_buckle_bs_thin.mesh" }
+
+	meshsettings = {
+		name = "aoe_male_belt_military_buckleShape"
+		index = 0
+		texture_diffuse = "aoe_belt_military_diffuse.dds"
+		texture_normal = "aoe_belt_military_normal.dds"
+		texture_specular = "aoe_belt_military_properties.dds"
+		shader = "portrait_attachment_pattern"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "aoe_male_belt_military_buckle_natural_entity"
+	pdxmesh = "aoe_male_belt_military_buckle_mesh"
+
+	attribute = { name = "body_bs_fat"		blend_shape = "aoe_male_belt_military_buckle_bs_fat" }
+	attribute = { name = "body_bs_gaunt"		blend_shape = "aoe_male_belt_military_buckle_bs_gaunt" }
+	attribute = { name = "body_bs_infant"		blend_shape = "aoe_male_belt_military_buckle_bs_infant" }
+	attribute = { name = "body_bs_old"		blend_shape = "aoe_male_belt_military_buckle_bs_old" }
+	attribute = { name = "body_bs_thick"		blend_shape = "aoe_male_belt_military_buckle_bs_thick" }
+	attribute = { name = "body_bs_thin"		blend_shape = "aoe_male_belt_military_buckle_bs_thin" }
+
+	game_data = {
+		portrait_entity_user_data = {
+			portrait_accessory = {
+				pattern_mask = "gfx/models/aoe_eu5_pilot/aoe_belt_military_masks.dds"
+				variation = "aoe_military_belt_natural"
+			}
+		}
+	}
+}
+
+entity = {
+	name = "aoe_male_belt_military_buckle_white_entity"
+	pdxmesh = "aoe_male_belt_military_buckle_mesh"
+
+	attribute = { name = "body_bs_fat"		blend_shape = "aoe_male_belt_military_buckle_bs_fat" }
+	attribute = { name = "body_bs_gaunt"		blend_shape = "aoe_male_belt_military_buckle_bs_gaunt" }
+	attribute = { name = "body_bs_infant"		blend_shape = "aoe_male_belt_military_buckle_bs_infant" }
+	attribute = { name = "body_bs_old"		blend_shape = "aoe_male_belt_military_buckle_bs_old" }
+	attribute = { name = "body_bs_thick"		blend_shape = "aoe_male_belt_military_buckle_bs_thick" }
+	attribute = { name = "body_bs_thin"		blend_shape = "aoe_male_belt_military_buckle_bs_thin" }
+
+	game_data = {
+		portrait_entity_user_data = {
+			portrait_accessory = {
+				pattern_mask = "gfx/models/aoe_eu5_pilot/aoe_belt_military_masks.dds"
+				variation = "aoe_military_belt_white"
+			}
+		}
+	}
+}
+
+entity = {
+	name = "aoe_male_belt_military_buckle_red_brown_entity"
+	pdxmesh = "aoe_male_belt_military_buckle_mesh"
+
+	attribute = { name = "body_bs_fat"		blend_shape = "aoe_male_belt_military_buckle_bs_fat" }
+	attribute = { name = "body_bs_gaunt"		blend_shape = "aoe_male_belt_military_buckle_bs_gaunt" }
+	attribute = { name = "body_bs_infant"		blend_shape = "aoe_male_belt_military_buckle_bs_infant" }
+	attribute = { name = "body_bs_old"		blend_shape = "aoe_male_belt_military_buckle_bs_old" }
+	attribute = { name = "body_bs_thick"		blend_shape = "aoe_male_belt_military_buckle_bs_thick" }
+	attribute = { name = "body_bs_thin"		blend_shape = "aoe_male_belt_military_buckle_bs_thin" }
+
+	game_data = {
+		portrait_entity_user_data = {
+			portrait_accessory = {
+				pattern_mask = "gfx/models/aoe_eu5_pilot/aoe_belt_military_masks.dds"
+				variation = "aoe_military_belt_red_brown"
+			}
+		}
+	}
+}
+
+entity = {
+	name = "aoe_male_belt_military_buckle_dark_brown_entity"
+	pdxmesh = "aoe_male_belt_military_buckle_mesh"
+
+	attribute = { name = "body_bs_fat"		blend_shape = "aoe_male_belt_military_buckle_bs_fat" }
+	attribute = { name = "body_bs_gaunt"		blend_shape = "aoe_male_belt_military_buckle_bs_gaunt" }
+	attribute = { name = "body_bs_infant"		blend_shape = "aoe_male_belt_military_buckle_bs_infant" }
+	attribute = { name = "body_bs_old"		blend_shape = "aoe_male_belt_military_buckle_bs_old" }
+	attribute = { name = "body_bs_thick"		blend_shape = "aoe_male_belt_military_buckle_bs_thick" }
+	attribute = { name = "body_bs_thin"		blend_shape = "aoe_male_belt_military_buckle_bs_thin" }
+
+	game_data = {
+		portrait_entity_user_data = {
+			portrait_accessory = {
+				pattern_mask = "gfx/models/aoe_eu5_pilot/aoe_belt_military_masks.dds"
+				variation = "aoe_military_belt_dark_brown"
+			}
+		}
+	}
+}
+
+entity = {
+	name = "aoe_male_belt_military_buckle_black_entity"
+	pdxmesh = "aoe_male_belt_military_buckle_mesh"
+
+	attribute = { name = "body_bs_fat"		blend_shape = "aoe_male_belt_military_buckle_bs_fat" }
+	attribute = { name = "body_bs_gaunt"		blend_shape = "aoe_male_belt_military_buckle_bs_gaunt" }
+	attribute = { name = "body_bs_infant"		blend_shape = "aoe_male_belt_military_buckle_bs_infant" }
+	attribute = { name = "body_bs_old"		blend_shape = "aoe_male_belt_military_buckle_bs_old" }
+	attribute = { name = "body_bs_thick"		blend_shape = "aoe_male_belt_military_buckle_bs_thick" }
+	attribute = { name = "body_bs_thin"		blend_shape = "aoe_male_belt_military_buckle_bs_thin" }
+
+	game_data = {
+		portrait_entity_user_data = {
+			portrait_accessory = {
+				pattern_mask = "gfx/models/aoe_eu5_pilot/aoe_belt_military_masks.dds"
+				variation = "aoe_military_belt_black"
+			}
+		}
+	}
+}
+
+pdxmesh = {
+	name = "aoe_male_gorget_military_mesh"
+	file = "aoe_male_gorget_military.mesh"
+
+	blend_shape = { id = "aoe_male_gorget_military_bs_fat"		type = "aoe_male_gorget_military_bs_fat.mesh" }
+	blend_shape = { id = "aoe_male_gorget_military_bs_gaunt"		type = "aoe_male_gorget_military_bs_gaunt.mesh" }
+	blend_shape = { id = "aoe_male_gorget_military_bs_infant"		type = "aoe_male_gorget_military_bs_infant.mesh" }
+	blend_shape = { id = "aoe_male_gorget_military_bs_old"		type = "aoe_male_gorget_military_bs_old.mesh" }
+	blend_shape = { id = "aoe_male_gorget_military_bs_thick"		type = "aoe_male_gorget_military_bs_thick.mesh" }
+	blend_shape = { id = "aoe_male_gorget_military_bs_thin"		type = "aoe_male_gorget_military_bs_thin.mesh" }
+
+	meshsettings = {
+		name = "aoe_gorget_militaryShape"
+		index = 0
+		texture_diffuse = "aoe_gorget_military_diffuse.dds"
+		texture_normal = "aoe_gorget_military_normal.dds"
+		texture_specular = "aoe_gorget_military_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "aoe_male_gorget_military_entity"
+	pdxmesh = "aoe_male_gorget_military_mesh"
+
+	attribute = { name = "body_bs_fat"		blend_shape = "aoe_male_gorget_military_bs_fat" }
+	attribute = { name = "body_bs_gaunt"		blend_shape = "aoe_male_gorget_military_bs_gaunt" }
+	attribute = { name = "body_bs_infant"		blend_shape = "aoe_male_gorget_military_bs_infant" }
+	attribute = { name = "body_bs_old"		blend_shape = "aoe_male_gorget_military_bs_old" }
+	attribute = { name = "body_bs_thick"		blend_shape = "aoe_male_gorget_military_bs_thick" }
+	attribute = { name = "body_bs_thin"		blend_shape = "aoe_male_gorget_military_bs_thin" }
+
+	game_data = {
+		portrait_entity_user_data = {
+			color_mask_remap_interval = {
+				interval = { 0.0 1.0 }
+			}
+		}
+	}
+}
+
+pdxmesh = {
+	name = "aoe_male_gorget_royal_mesh"
+	file = "aoe_male_gorget_royal.mesh"
+
+	blend_shape = { id = "aoe_male_gorget_royal_bs_fat"		type = "aoe_male_gorget_royal_bs_fat.mesh" }
+	blend_shape = { id = "aoe_male_gorget_royal_bs_gaunt"		type = "aoe_male_gorget_royal_bs_gaunt.mesh" }
+	blend_shape = { id = "aoe_male_gorget_royal_bs_infant"		type = "aoe_male_gorget_royal_bs_infant.mesh" }
+	blend_shape = { id = "aoe_male_gorget_royal_bs_old"		type = "aoe_male_gorget_royal_bs_old.mesh" }
+	blend_shape = { id = "aoe_male_gorget_royal_bs_thick"		type = "aoe_male_gorget_royal_bs_thick.mesh" }
+	blend_shape = { id = "aoe_male_gorget_royal_bs_thin"		type = "aoe_male_gorget_royal_bs_thin.mesh" }
+
+	meshsettings = {
+		name = "aoe_gorget_royalShape"
+		index = 0
+		texture_diffuse = "aoe_gorget_royal_diffuse.dds"
+		texture_normal = "aoe_gorget_royal_normal.dds"
+		texture_specular = "aoe_gorget_royal_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "aoe_male_gorget_royal_entity"
+	pdxmesh = "aoe_male_gorget_royal_mesh"
+
+	attribute = { name = "body_bs_fat"		blend_shape = "aoe_male_gorget_royal_bs_fat" }
+	attribute = { name = "body_bs_gaunt"		blend_shape = "aoe_male_gorget_royal_bs_gaunt" }
+	attribute = { name = "body_bs_infant"		blend_shape = "aoe_male_gorget_royal_bs_infant" }
+	attribute = { name = "body_bs_old"		blend_shape = "aoe_male_gorget_royal_bs_old" }
+	attribute = { name = "body_bs_thick"		blend_shape = "aoe_male_gorget_royal_bs_thick" }
+	attribute = { name = "body_bs_thin"		blend_shape = "aoe_male_gorget_royal_bs_thin" }
+
+	game_data = {
+		portrait_entity_user_data = {
+			color_mask_remap_interval = {
+				interval = { 0.0 1.0 }
+			}
+		}
+	}
+}
+
+pdxmesh = {
+	name = "aoe_male_headgear_tricorn_laced_mesh"
+	file = "aoe_male_headgear_tricorn_laced.mesh"
+
+	meshsettings = {
+		name = "male_headwear_german_high_tricorn_hatShape"
+		index = 0
+		texture_diffuse = "aoe_tricorn_laced_diffuse.dds"
+		texture_normal = "aoe_tricorn_laced_normal.dds"
+		texture_specular = "aoe_tricorn_laced_properties.dds"
+		shader = "portrait_attachment_pattern_alpha_to_coverage"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "aoe_male_headgear_tricorn_laced_entity"
+	pdxmesh = "aoe_male_headgear_tricorn_laced_mesh"
+
+	game_data = {
+		portrait_entity_user_data = {
+			portrait_accessory = {
+				pattern_mask = "gfx/models/aoe_eu5_pilot/aoe_tricorn_laced_masks.dds"
+				variation = "aoe_tricorn_laced"
+			}
+		}
+	}
+}

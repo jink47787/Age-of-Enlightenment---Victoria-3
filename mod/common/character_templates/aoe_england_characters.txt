@@ -1,0 +1,32 @@
+﻿# Historical characters of England with a face of their own (common/dna_data).
+
+aoe_william_iii_template = { # created in common/history/characters/aoe_characters.txt
+	first_name = aoe_ruler_GBR_first
+	last_name = aoe_ruler_GBR_last
+	dna = dna_aoe_william_iii
+	historical = yes
+	birth_date = 1650.11.14
+	culture = cu:dutch
+	interest_group = ig_armed_forces
+	ideology = ideology_jingoist_leader
+	traits = {
+		reserved
+	}
+}
+
+aoe_john_churchill_template = { # Earl of Marlborough in 1700, Duke from 1702; created in common/history/characters/aoe_characters.txt
+	first_name = aoe_john_churchill_first
+	last_name = aoe_john_churchill_last
+	dna = dna_aoe_john_churchill
+	historical = yes
+	birth_date = 1650.5.26
+	is_general = yes
+	culture = cu:british
+	religion = rel:protestant
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+	traits = {
+		tactful
+		basic_offensive_planner
+	}
+}

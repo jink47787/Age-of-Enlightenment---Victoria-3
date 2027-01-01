@@ -2,7 +2,7 @@
 # Each group holds at most one belief per topic, so two beliefs of a group never judge the same law.
 # Laws that are switched off (never visible, only for decentralized countries, or in a disabled law group) are not listed.
 # The game judges a law that has a parent law by the stance on the parent, so only the parent is listed. That is why some hidden parents are
-# here (law_serfdom, law_mercantilism, the old school, health and migration laws): they carry the stance on the AoE laws under them.
+# here (the old school laws and law_no_migration_controls): they carry the stance on the AoE law under them.
 # A group without a belief on a topic holds the placeholder of that topic: aoe_bpm_placeholder_ideologies.txt.
 # Nobility, Land and Taxes are topics BPM does not have. Which group holds which belief: common/interest_groups/zzzz_aoe_bpm_*.txt.
 
@@ -14,9 +14,49 @@ ideology_gov_moderate_monarchist = {
 
 	lawgroup_governance_principles = {
 		law_monarchy = strongly_approve
+		law_elective_monarchy = strongly_approve
 		law_theocracy = approve
 		law_colonial_administration = neutral
-		law_presidential_republic = neutral
+		law_republic = neutral
+	}
+}
+
+# The Commonwealth's version (c:PLC), put in place by common/interest_groups/zzzz_aoe_bpm_landowners.txt and zzzz_aoe_bpm_lesser_nobility.txt
+ideology_gov_golden_liberty = {
+	icon = "gfx/interface/icons/ideology_icons/gov_ideology/moderate_monarchist.dds"
+	priority = 1000
+
+	lawgroup_governance_principles = {
+		law_elective_monarchy = strongly_approve
+		law_monarchy = neutral
+		law_theocracy = disapprove
+		law_republic = strongly_disapprove
+	}
+}
+
+# The Commonwealth's version (c:PLC), put in place by common/interest_groups/zzzz_aoe_bpm_absolutists.txt
+ideology_gov_absolutum_dominium = {
+	icon = "gfx/interface/icons/ideology_icons/gov_ideology/radical_monarchist.dds"
+	priority = 1000
+
+	lawgroup_governance_principles = {
+		law_monarchy = strongly_approve
+		law_elective_monarchy = disapprove
+		law_theocracy = disapprove
+		law_republic = strongly_disapprove
+	}
+}
+
+# The Commonwealth's version (c:PLC), put in place by common/interest_groups/zzzz_aoe_bpm_devout.txt
+ideology_gov_interrex = {
+	icon = "gfx/interface/icons/ideology_icons/gov_ideology/moderate_monarchist.dds"
+	priority = 1000
+
+	lawgroup_governance_principles = {
+		law_elective_monarchy = strongly_approve
+		law_theocracy = approve
+		law_monarchy = neutral
+		law_republic = disapprove
 	}
 }
 
@@ -26,7 +66,8 @@ ideology_gov_government_of_laws = {
 
 	lawgroup_governance_principles = {
 		law_monarchy = approve
-		law_presidential_republic = approve
+		law_elective_monarchy = approve
+		law_republic = approve
 		law_theocracy = strongly_disapprove
 	}
 }
@@ -41,6 +82,7 @@ ideology_dop_traditional_power = {
 		law_autocracy = approve
 		law_landed_voting = strongly_approve
 		law_oligarchy = approve
+		law_magnate_oligarchy = approve
 		law_wealth_voting = disapprove
 		law_census_voting = strongly_disapprove
 		law_universal_suffrage = strongly_disapprove
@@ -69,6 +111,7 @@ ideology_dop_king_and_estates = {
 		law_autocracy = strongly_approve
 		law_landed_voting = neutral
 		law_oligarchy = approve
+		law_magnate_oligarchy = approve
 		law_wealth_voting = disapprove
 		law_census_voting = strongly_disapprove
 		law_universal_suffrage = strongly_disapprove
@@ -96,6 +139,7 @@ ideology_dop_oligarch = {
 	lawgroup_distribution_of_power = {
 		law_landed_voting = strongly_approve
 		law_oligarchy = approve
+		law_magnate_oligarchy = approve
 		law_wealth_voting = approve
 		law_autocracy = neutral
 		law_census_voting = disapprove
@@ -117,6 +161,35 @@ ideology_dop_oligarch = {
 	}
 }
 
+# The Commonwealth's version (c:PLC), put in place by common/interest_groups/zzzz_aoe_bpm_landowners.txt. No view on law_oligarchy.
+ideology_dop_magnate_rule = {
+	icon = "gfx/interface/icons/ideology_icons/dop_ideology/oligarch.dds"
+	priority = 1000
+
+	lawgroup_distribution_of_power = {
+		law_magnate_oligarchy = strongly_approve
+		law_landed_voting = approve
+		law_wealth_voting = disapprove
+		law_census_voting = disapprove
+		law_autocracy = strongly_disapprove
+		law_universal_suffrage = strongly_disapprove
+	}
+
+	lawgroup_legislative_power = {
+		law_diet = strongly_approve
+		law_supreme_legislature = approve
+		law_seperation_of_powers = disapprove
+		law_advisory_body = strongly_disapprove
+	}
+
+	lawgroup_bureaucracy = {
+		law_hereditary_bureaucrats = strongly_approve
+		law_lifetime_appointed = approve
+		law_appointed_bureaucrats = disapprove
+		law_elected_bureaucrats = strongly_disapprove
+	}
+}
+
 ideology_dop_noble_estates = {
 	icon = "gfx/interface/icons/ideology_icons/dop_ideology/authoritarian_parliamentarian.dds"
 	priority = 1000
@@ -125,6 +198,7 @@ ideology_dop_noble_estates = {
 		law_landed_voting = strongly_approve
 		law_autocracy = neutral
 		law_oligarchy = disapprove
+		law_magnate_oligarchy = disapprove
 		law_wealth_voting = disapprove
 		law_census_voting = strongly_disapprove
 		law_universal_suffrage = strongly_disapprove
@@ -142,6 +216,35 @@ ideology_dop_noble_estates = {
 		law_lifetime_appointed = strongly_approve
 		law_appointed_bureaucrats = approve
 		law_elected_bureaucrats = disapprove
+	}
+}
+
+# The Commonwealth's version (c:PLC), put in place by common/interest_groups/zzzz_aoe_bpm_lesser_nobility.txt. No view on law_oligarchy.
+ideology_dop_clientelism = {
+	icon = "gfx/interface/icons/ideology_icons/dop_ideology/authoritarian_parliamentarian.dds"
+	priority = 1000
+
+	lawgroup_distribution_of_power = {
+		law_landed_voting = strongly_approve
+		law_magnate_oligarchy = strongly_approve
+		law_wealth_voting = disapprove
+		law_census_voting = strongly_disapprove
+		law_autocracy = strongly_disapprove
+		law_universal_suffrage = strongly_disapprove
+	}
+
+	lawgroup_legislative_power = {
+		law_diet = strongly_approve
+		law_supreme_legislature = approve
+		law_seperation_of_powers = neutral
+		law_advisory_body = strongly_disapprove
+	}
+
+	lawgroup_bureaucracy = {
+		law_lifetime_appointed = strongly_approve
+		law_elected_bureaucrats = approve
+		law_hereditary_bureaucrats = neutral
+		law_appointed_bureaucrats = disapprove
 	}
 }
 
@@ -174,6 +277,7 @@ ideology_dop_moderate_parliamentarian = {
 		law_universal_suffrage = disapprove
 		law_autocracy = strongly_disapprove
 		law_oligarchy = disapprove
+		law_magnate_oligarchy = disapprove
 		law_landed_voting = neutral
 	}
 
@@ -199,6 +303,7 @@ ideology_dop_plutocrat = {
 	lawgroup_distribution_of_power = {
 		law_wealth_voting = strongly_approve
 		law_oligarchy = approve
+		law_magnate_oligarchy = approve
 		law_landed_voting = neutral
 		law_census_voting = neutral
 		law_autocracy = disapprove
@@ -224,6 +329,7 @@ ideology_dop_middling_vote = {
 		law_landed_voting = disapprove
 		law_universal_suffrage = disapprove
 		law_oligarchy = strongly_disapprove
+		law_magnate_oligarchy = strongly_disapprove
 	}
 
 	lawgroup_legislative_power = {
@@ -613,8 +719,26 @@ ideology_rel_faith_of_our_fathers = {
 		law_exclusion_from_public_office = approve
 		law_persecusion = strongly_approve
 		law_criminilized_apostasy = neutral
-		law_millet_system = neutral
-		law_people_of_the_book = neutral
+		law_freedom_of_religion = strongly_disapprove
+	}
+}
+
+# The version of Muslim countries, put in place by common/interest_groups/zzzz_aoe_bpm_devout.txt and zzzz_aoe_bpm_traditionalists.txt.
+# law_people_of_the_book and law_millet_system follow law_exclusion_from_public_office, their parent.
+ideology_rel_dhimma = {
+	icon = "gfx/interface/icons/ideology_icons/rel_ideology/radical_moralist.dds"
+	priority = 1000
+
+	lawgroup_church_and_state = {
+		law_sovereign_rel_authority = strongly_approve
+		law_cesaropapism = neutral
+		law_total_separation = strongly_disapprove
+	}
+
+	lawgroup_rel_minorities = {
+		law_exclusion_from_public_office = strongly_approve
+		law_criminilized_apostasy = approve
+		law_persecusion = neutral
 		law_freedom_of_religion = strongly_disapprove
 	}
 }
@@ -930,7 +1054,9 @@ ideology_eco_estate_economy = {
 
 	lawgroup_trade_policy = {
 		law_protectionism = approve
+		law_light_mercantilism = neutral
 		law_isolationism = neutral
+		law_heavy_mercantilism = disapprove
 	}
 
 	lawgroup_investment_rights = {
@@ -962,7 +1088,8 @@ ideology_eco_home_market = {
 
 	lawgroup_trade_policy = {
 		law_protectionism = approve
-		law_mercantilism = neutral
+		law_heavy_mercantilism = neutral
+		law_light_mercantilism = neutral
 		law_isolationism = disapprove
 	}
 
@@ -1043,11 +1170,9 @@ ideology_wel_religious_welfare = {
 	}
 
 	lawgroup_health_system = {
-		law_charitable_health_system = approve # fallback for the two laws below
 		law_charity_hospitals = strongly_approve
 		law_lazaretto_sanitation = neutral
-		law_no_health_system = approve
-		law_private_health_insurance = neutral # fallback for the two laws below
+		law_local_sanitation = approve
 		law_husbandry_remedies = neutral
 		law_free_pratique = disapprove
 	}
@@ -1119,11 +1244,9 @@ ideology_wel_alms_and_providence = {
 	}
 
 	lawgroup_health_system = {
-		law_charitable_health_system = approve # fallback for the two laws below
 		law_charity_hospitals = strongly_approve
 		law_lazaretto_sanitation = neutral
-		law_no_health_system = approve
-		law_private_health_insurance = disapprove # fallback for the two laws below
+		law_local_sanitation = approve
 		law_husbandry_remedies = disapprove
 		law_free_pratique = strongly_disapprove
 	}
@@ -1208,6 +1331,32 @@ ideology_nob_blood_nobility = {
 	}
 }
 
+# The Commonwealth's version (c:PLC), put in place by common/interest_groups/zzzz_aoe_bpm_landowners.txt
+ideology_nob_great_houses = {
+	icon = "gfx/interface/icons/ideology_icons/hierarchic.dds"
+	priority = 1000
+
+	lawgroup_ennoblement = {
+		law_equal_nobility = approve
+		law_strict_nobile_hierarchy = strongly_approve
+		law_loose_nobile_hierarchy = disapprove
+		law_very_loose_nobile_hierarchy = strongly_disapprove
+		law_international_nobility = neutral
+	}
+
+	lawgroup_land_titles = {
+		law_strict_land_titles_hierarchy = approve
+		law_loose_land_titles_hierarchy = disapprove
+		law_very_loose_land_titles_hierarchy = strongly_disapprove
+	}
+
+	lawgroup_state_ranks = {
+		law_loose_state_hierarchy = strongly_disapprove
+		law_strict_state_hierarchy = neutral
+		law_very_loose_state_hierarchy = disapprove
+	}
+}
+
 ideology_nob_service_nobility = {
 	icon = "gfx/interface/icons/ideology_icons/hierarchic.dds"
 	priority = 1000
@@ -1228,6 +1377,32 @@ ideology_nob_service_nobility = {
 	lawgroup_state_ranks = {
 		law_loose_state_hierarchy = approve
 		law_strict_state_hierarchy = approve
+		law_very_loose_state_hierarchy = neutral
+	}
+}
+
+# The Commonwealth's version (c:PLC), put in place by common/interest_groups/zzzz_aoe_bpm_lesser_nobility.txt
+ideology_nob_noble_brotherhood = {
+	icon = "gfx/interface/icons/ideology_icons/hierarchic.dds"
+	priority = 1000
+
+	lawgroup_ennoblement = {
+		law_equal_nobility = strongly_approve
+		law_loose_nobile_hierarchy = neutral
+		law_very_loose_nobile_hierarchy = disapprove
+		law_strict_nobile_hierarchy = strongly_disapprove
+		law_international_nobility = strongly_disapprove
+	}
+
+	lawgroup_land_titles = {
+		law_strict_land_titles_hierarchy = approve
+		law_loose_land_titles_hierarchy = disapprove
+		law_very_loose_land_titles_hierarchy = strongly_disapprove
+	}
+
+	lawgroup_state_ranks = {
+		law_loose_state_hierarchy = approve
+		law_strict_state_hierarchy = disapprove
 		law_very_loose_state_hierarchy = neutral
 	}
 }
@@ -1300,7 +1475,6 @@ ideology_lan_manorial_estates = {
 	lawgroup_land_reform = {
 		law_heavy_peasant_burden = strongly_approve
 		law_symbolic_lordship = approve
-		law_serfdom = approve
 		law_tenant_farmers = neutral
 		law_commercialized_agriculture = disapprove
 		law_peasant_proprietorship = strongly_disapprove
@@ -1321,7 +1495,6 @@ ideology_lan_custom_of_the_manor = {
 	lawgroup_land_reform = {
 		law_heavy_peasant_burden = approve
 		law_symbolic_lordship = strongly_approve
-		law_serfdom = approve
 		law_tenant_farmers = neutral
 		law_commercialized_agriculture = disapprove
 		law_peasant_proprietorship = strongly_disapprove
@@ -1343,7 +1516,6 @@ ideology_lan_country_gentry = {
 		law_tenant_farmers = strongly_approve
 		law_heavy_peasant_burden = approve
 		law_symbolic_lordship = approve
-		law_serfdom = approve # fallback for the two laws above
 		law_commercialized_agriculture = disapprove
 		law_peasant_proprietorship = strongly_disapprove
 	}

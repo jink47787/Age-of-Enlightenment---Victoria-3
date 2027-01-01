@@ -1,0 +1,175 @@
+﻿# Age of Enlightenment - EU5 clothing pilot: governors of the colonies, in the colours of their mother country
+# The monarchs' late-era suit (aoe_male_clothes_ditto_suit.asset) and its breeches (aoe_male_legwear_suit.asset) in four sober colourways.
+# Colours: aoe_colony_* in aoe_eu5_pilot_variations.txt
+
+# Spain: purple coat with a gold pattern (viceroy Sarmiento y Valladares at the oath of 1701), ivory waistcoat
+entity = {
+	name = "aoe_male_clothes_ditto_suit_colony_spain_entity"
+	pdxmesh = "aoe_male_clothes_ditto_suit_mesh"
+
+	attribute = { name = "body_bs_fat"		blend_shape = "aoe_male_clothes_ditto_suit_bs_fat" }
+	attribute = { name = "body_bs_gaunt"		blend_shape = "aoe_male_clothes_ditto_suit_bs_gaunt" }
+	attribute = { name = "body_bs_infant"		blend_shape = "aoe_male_clothes_ditto_suit_bs_infant" }
+	attribute = { name = "body_bs_old"		blend_shape = "aoe_male_clothes_ditto_suit_bs_old" }
+	attribute = { name = "body_bs_thick"		blend_shape = "aoe_male_clothes_ditto_suit_bs_thick" }
+	attribute = { name = "body_bs_thin"		blend_shape = "aoe_male_clothes_ditto_suit_bs_thin" }
+
+	game_data = {
+		portrait_entity_user_data = {
+			portrait_accessory = {
+				pattern_mask = "gfx/models/aoe_eu5_pilot/aoe_ditto_suit_masks.dds"
+				variation = "aoe_colony_suit_spain"
+			}
+		}
+	}
+}
+
+entity = {
+	name = "aoe_male_legwear_suit_colony_spain_entity"
+	pdxmesh = "aoe_male_legwear_suit_mesh"
+
+	attribute = { name = "body_bs_fat"		blend_shape = "aoe_male_legwear_suit_bs_fat" }
+	attribute = { name = "body_bs_gaunt"		blend_shape = "aoe_male_legwear_suit_bs_gaunt" }
+	attribute = { name = "body_bs_infant"		blend_shape = "aoe_male_legwear_suit_bs_infant" }
+	attribute = { name = "body_bs_old"		blend_shape = "aoe_male_legwear_suit_bs_old" }
+	attribute = { name = "body_bs_thick"		blend_shape = "aoe_male_legwear_suit_bs_thick" }
+	attribute = { name = "body_bs_thin"		blend_shape = "aoe_male_legwear_suit_bs_thin" }
+
+	game_data = {
+		portrait_entity_user_data = {
+			portrait_accessory = {
+				pattern_mask = "gfx/models/aoe_eu5_pilot/aoe_legwear_suit_masks.dds"
+				variation = "aoe_colony_breeches_spain"
+			}
+		}
+	}
+}
+
+# France: dark blue coat, red waistcoat
+entity = {
+	name = "aoe_male_clothes_ditto_suit_colony_france_entity"
+	pdxmesh = "aoe_male_clothes_ditto_suit_mesh"
+
+	attribute = { name = "body_bs_fat"		blend_shape = "aoe_male_clothes_ditto_suit_bs_fat" }
+	attribute = { name = "body_bs_gaunt"		blend_shape = "aoe_male_clothes_ditto_suit_bs_gaunt" }
+	attribute = { name = "body_bs_infant"		blend_shape = "aoe_male_clothes_ditto_suit_bs_infant" }
+	attribute = { name = "body_bs_old"		blend_shape = "aoe_male_clothes_ditto_suit_bs_old" }
+	attribute = { name = "body_bs_thick"		blend_shape = "aoe_male_clothes_ditto_suit_bs_thick" }
+	attribute = { name = "body_bs_thin"		blend_shape = "aoe_male_clothes_ditto_suit_bs_thin" }
+
+	game_data = {
+		portrait_entity_user_data = {
+			portrait_accessory = {
+				pattern_mask = "gfx/models/aoe_eu5_pilot/aoe_ditto_suit_masks.dds"
+				variation = "aoe_colony_suit_france"
+			}
+		}
+	}
+}
+
+entity = {
+	name = "aoe_male_legwear_suit_colony_france_entity"
+	pdxmesh = "aoe_male_legwear_suit_mesh"
+
+	attribute = { name = "body_bs_fat"		blend_shape = "aoe_male_legwear_suit_bs_fat" }
+	attribute = { name = "body_bs_gaunt"		blend_shape = "aoe_male_legwear_suit_bs_gaunt" }
+	attribute = { name = "body_bs_infant"		blend_shape = "aoe_male_legwear_suit_bs_infant" }
+	attribute = { name = "body_bs_old"		blend_shape = "aoe_male_legwear_suit_bs_old" }
+	attribute = { name = "body_bs_thick"		blend_shape = "aoe_male_legwear_suit_bs_thick" }
+	attribute = { name = "body_bs_thin"		blend_shape = "aoe_male_legwear_suit_bs_thin" }
+
+	game_data = {
+		portrait_entity_user_data = {
+			portrait_accessory = {
+				pattern_mask = "gfx/models/aoe_eu5_pilot/aoe_legwear_suit_masks.dds"
+				variation = "aoe_colony_breeches_france"
+			}
+		}
+	}
+}
+
+# England and Great Britain: red coat, buff waistcoat
+entity = {
+	name = "aoe_male_clothes_ditto_suit_colony_england_entity"
+	pdxmesh = "aoe_male_clothes_ditto_suit_mesh"
+
+	attribute = { name = "body_bs_fat"		blend_shape = "aoe_male_clothes_ditto_suit_bs_fat" }
+	attribute = { name = "body_bs_gaunt"		blend_shape = "aoe_male_clothes_ditto_suit_bs_gaunt" }
+	attribute = { name = "body_bs_infant"		blend_shape = "aoe_male_clothes_ditto_suit_bs_infant" }
+	attribute = { name = "body_bs_old"		blend_shape = "aoe_male_clothes_ditto_suit_bs_old" }
+	attribute = { name = "body_bs_thick"		blend_shape = "aoe_male_clothes_ditto_suit_bs_thick" }
+	attribute = { name = "body_bs_thin"		blend_shape = "aoe_male_clothes_ditto_suit_bs_thin" }
+
+	game_data = {
+		portrait_entity_user_data = {
+			portrait_accessory = {
+				pattern_mask = "gfx/models/aoe_eu5_pilot/aoe_ditto_suit_masks.dds"
+				variation = "aoe_colony_suit_england"
+			}
+		}
+	}
+}
+
+entity = {
+	name = "aoe_male_legwear_suit_colony_england_entity"
+	pdxmesh = "aoe_male_legwear_suit_mesh"
+
+	attribute = { name = "body_bs_fat"		blend_shape = "aoe_male_legwear_suit_bs_fat" }
+	attribute = { name = "body_bs_gaunt"		blend_shape = "aoe_male_legwear_suit_bs_gaunt" }
+	attribute = { name = "body_bs_infant"		blend_shape = "aoe_male_legwear_suit_bs_infant" }
+	attribute = { name = "body_bs_old"		blend_shape = "aoe_male_legwear_suit_bs_old" }
+	attribute = { name = "body_bs_thick"		blend_shape = "aoe_male_legwear_suit_bs_thick" }
+	attribute = { name = "body_bs_thin"		blend_shape = "aoe_male_legwear_suit_bs_thin" }
+
+	game_data = {
+		portrait_entity_user_data = {
+			portrait_accessory = {
+				pattern_mask = "gfx/models/aoe_eu5_pilot/aoe_legwear_suit_masks.dds"
+				variation = "aoe_colony_breeches_england"
+			}
+		}
+	}
+}
+
+# Portugal: dark green coat, ochre waistcoat
+entity = {
+	name = "aoe_male_clothes_ditto_suit_colony_portugal_entity"
+	pdxmesh = "aoe_male_clothes_ditto_suit_mesh"
+
+	attribute = { name = "body_bs_fat"		blend_shape = "aoe_male_clothes_ditto_suit_bs_fat" }
+	attribute = { name = "body_bs_gaunt"		blend_shape = "aoe_male_clothes_ditto_suit_bs_gaunt" }
+	attribute = { name = "body_bs_infant"		blend_shape = "aoe_male_clothes_ditto_suit_bs_infant" }
+	attribute = { name = "body_bs_old"		blend_shape = "aoe_male_clothes_ditto_suit_bs_old" }
+	attribute = { name = "body_bs_thick"		blend_shape = "aoe_male_clothes_ditto_suit_bs_thick" }
+	attribute = { name = "body_bs_thin"		blend_shape = "aoe_male_clothes_ditto_suit_bs_thin" }
+
+	game_data = {
+		portrait_entity_user_data = {
+			portrait_accessory = {
+				pattern_mask = "gfx/models/aoe_eu5_pilot/aoe_ditto_suit_masks.dds"
+				variation = "aoe_colony_suit_portugal"
+			}
+		}
+	}
+}
+
+entity = {
+	name = "aoe_male_legwear_suit_colony_portugal_entity"
+	pdxmesh = "aoe_male_legwear_suit_mesh"
+
+	attribute = { name = "body_bs_fat"		blend_shape = "aoe_male_legwear_suit_bs_fat" }
+	attribute = { name = "body_bs_gaunt"		blend_shape = "aoe_male_legwear_suit_bs_gaunt" }
+	attribute = { name = "body_bs_infant"		blend_shape = "aoe_male_legwear_suit_bs_infant" }
+	attribute = { name = "body_bs_old"		blend_shape = "aoe_male_legwear_suit_bs_old" }
+	attribute = { name = "body_bs_thick"		blend_shape = "aoe_male_legwear_suit_bs_thick" }
+	attribute = { name = "body_bs_thin"		blend_shape = "aoe_male_legwear_suit_bs_thin" }
+
+	game_data = {
+		portrait_entity_user_data = {
+			portrait_accessory = {
+				pattern_mask = "gfx/models/aoe_eu5_pilot/aoe_legwear_suit_masks.dds"
+				variation = "aoe_colony_breeches_portugal"
+			}
+		}
+	}
+}

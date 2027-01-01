@@ -12,8 +12,9 @@ ideology_gov_absolute_monarchist = {
 
 	lawgroup_governance_principles = {
 		law_monarchy = strongly_approve
+		law_elective_monarchy = strongly_approve
 		law_theocracy = disapprove
-		law_presidential_republic = strongly_disapprove
+		law_republic = strongly_disapprove
 	}
 }
 
@@ -23,8 +24,9 @@ ideology_gov_throne_and_altar = {
 
 	lawgroup_governance_principles = {
 		law_monarchy = strongly_approve
+		law_elective_monarchy = strongly_approve
 		law_theocracy = approve
-		law_presidential_republic = strongly_disapprove
+		law_republic = strongly_disapprove
 	}
 }
 
@@ -34,7 +36,8 @@ ideology_gov_limited_monarchist = {
 
 	lawgroup_governance_principles = {
 		law_monarchy = approve
-		law_presidential_republic = neutral
+		law_elective_monarchy = approve
+		law_republic = neutral
 		law_theocracy = strongly_disapprove
 	}
 }
@@ -44,8 +47,9 @@ ideology_gov_radical_republican = {
 	priority = 1000
 
 	lawgroup_governance_principles = {
-		law_presidential_republic = strongly_approve
+		law_republic = strongly_approve
 		law_monarchy = neutral
+		law_elective_monarchy = neutral
 		law_theocracy = neutral
 	}
 }
@@ -99,6 +103,7 @@ ideology_dop_royal_power = {
 	lawgroup_distribution_of_power = {
 		law_autocracy = strongly_approve
 		law_oligarchy = disapprove
+		law_magnate_oligarchy = disapprove
 		law_landed_voting = disapprove
 		law_wealth_voting = disapprove
 		law_census_voting = strongly_disapprove
@@ -131,6 +136,7 @@ ideology_dop_rule_of_reason = {
 		law_landed_voting = disapprove
 		law_universal_suffrage = disapprove
 		law_oligarchy = strongly_disapprove
+		law_magnate_oligarchy = strongly_disapprove
 	}
 
 	lawgroup_legislative_power = {
@@ -158,6 +164,7 @@ ideology_dop_radical_democrat = {
 		law_wealth_voting = neutral
 		law_landed_voting = disapprove
 		law_oligarchy = strongly_disapprove
+		law_magnate_oligarchy = strongly_disapprove
 		law_autocracy = strongly_disapprove
 	}
 
@@ -255,7 +262,6 @@ ideology_eco_cameralist = {
 	lawgroup_trade_policy = {
 		law_heavy_mercantilism = strongly_approve
 		law_light_mercantilism = approve
-		law_mercantilism = approve
 		law_protectionism = neutral
 		law_isolationism = disapprove
 	}
@@ -293,7 +299,8 @@ ideology_eco_old_customs = {
 	lawgroup_trade_policy = {
 		law_protectionism = neutral
 		law_isolationism = approve
-		law_mercantilism = disapprove
+		law_heavy_mercantilism = disapprove
+		law_light_mercantilism = disapprove
 	}
 
 	lawgroup_guild_system = {
@@ -407,9 +414,7 @@ ideology_wel_crown_welfare = {
 		law_husbandry_remedies = approve
 		law_charity_hospitals = neutral
 		law_free_pratique = disapprove
-		law_charitable_health_system = approve
-		law_private_health_insurance = neutral
-		law_no_health_system = strongly_disapprove
+		law_local_sanitation = strongly_disapprove
 	}
 
 	lawgroup_welfare = {
@@ -432,8 +437,11 @@ ideology_wel_parish_and_charity = {
 	}
 
 	lawgroup_health_system = {
-		law_charitable_health_system = approve
-		law_private_health_insurance = approve
+		law_local_sanitation = neutral
+		law_lazaretto_sanitation = neutral
+		law_husbandry_remedies = approve
+		law_charity_hospitals = strongly_approve
+		law_free_pratique = disapprove
 	}
 
 	lawgroup_welfare = {

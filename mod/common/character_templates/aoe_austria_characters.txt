@@ -1,0 +1,33 @@
+﻿# Historical characters of Austria with a face of their own (common/dna_data).
+
+aoe_eugene_of_savoy_template = { # created in common/history/characters/aoe_characters.txt
+	first_name = aoe_eugene_of_savoy_first
+	last_name = aoe_eugene_of_savoy_last
+	dna = dna_aoe_eugene_of_savoy
+	historical = yes
+	birth_date = 1663.10.18
+	is_general = yes
+	culture = cu:north_italian
+	religion = rel:catholic
+	interest_group = ig_armed_forces
+	ideology = ideology_jingoist_leader
+	traits = {
+		brave
+		basic_offensive_planner
+	}
+}
+
+aoe_leopold_i_template = { # created in common/history/characters/aoe_characters.txt
+	first_name = aoe_ruler_AUS_first
+	last_name = aoe_ruler_AUS_last
+	dna = dna_aoe_leopold_i
+	historical = yes
+	birth_date = 1640.6.9
+	culture = cu:south_german
+	religion = rel:catholic
+	interest_group = ig_landowners
+	ideology = ideology_aoe_cameralist
+	traits = {
+		pious
+	}
+}

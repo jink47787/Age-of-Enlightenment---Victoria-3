@@ -1,0 +1,44 @@
+﻿# AoE has one republic law, law_republic, in place of vanilla's law_presidential_republic and law_parliamentary_republic.
+# Hooks onto vanilla's on_actions without replacing them.
+
+on_law_enactment_started = {
+	on_actions = {
+		aoe_abolish_monarchy_on_action
+	}
+}
+
+on_law_activated = {
+	on_actions = {
+		aoe_old_republic_law_on_action
+	}
+}
+
+# Root = owner Country of the Law
+# Vanilla starts je_abolish_monarchy here only for its own two republic laws
+aoe_abolish_monarchy_on_action = {
+	trigger = {
+		has_law = law_type:law_monarchy
+		is_enacting_law = law_type:law_republic
+	}
+	effect = {
+		country_launch_abolish_monarchy_effect = yes # launch je_abolish_monarchy
+	}
+}
+
+# Root = the Law that was activated
+# Vanilla files that AoE does not copy can still give a country one of the two old laws: it becomes law_republic
+aoe_old_republic_law_on_action = {
+	trigger = {
+		owner ?= {
+			OR = {
+				has_law = law_type:law_presidential_republic
+				has_law = law_type:law_parliamentary_republic
+			}
+		}
+	}
+	effect = {
+		owner = {
+			activate_law = law_type:law_republic
+		}
+	}
+}

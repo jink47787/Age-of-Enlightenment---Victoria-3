@@ -1,8 +1,55 @@
 ﻿# Age of Enlightenment - EU5 clothing pilot
-# Two new special accessory genes, so vanilla gene files stay untouched.
+# New special genes, so vanilla gene files stay untouched.
 # Index 0 is empty: anyone the pilot portrait modifier doesn't pick gets nothing from these genes.
 
 special_genes = {
+	morph_genes = {
+
+		# Marks painted on the face of one historical character. Unlike the vanilla wrinkles they do not wait for old age.
+		aoe_face_decals = {
+			aoe_no_face_decal = {
+				index = 0
+				male = {}
+			}
+
+			aoe_augustus_folds = {	# folds from the nose to the corners of the mouth
+				index = 1
+				male = {
+					decal = {
+						body_part = head
+						textures = {
+							diffuse = "gfx/models/aoe_eu5_pilot/aoe_decal_augustus_folds_diffuse.dds"
+							normal = "gfx/models/aoe_eu5_pilot/aoe_decal_augustus_folds_normal.dds"
+						}
+						blend_modes = {
+							diffuse = multiply
+							normal = overlay
+						}
+						priority = 0
+					}
+				}
+			}
+
+			aoe_leopold_colour = {	# red lips, pink cheeks, wrinkles and bags under the eyes
+				index = 2
+				male = {
+					decal = {
+						body_part = head
+						textures = {
+							diffuse = "gfx/models/aoe_eu5_pilot/aoe_decal_leopold_diffuse.dds"
+							normal = "gfx/models/aoe_eu5_pilot/aoe_decal_leopold_normal.dds"
+						}
+						blend_modes = {
+							diffuse = multiply
+							normal = overlay
+						}
+						priority = 0
+					}
+				}
+			}
+		}
+	}
+
 	accessory_genes = {
 
 		aoe_eu5_wigs = {
@@ -41,6 +88,163 @@ special_genes = {
 				boy = male
 				girl = female
 			}
+
+			aoe_eu5_wig_giant_cape = {
+				index = 3
+				male = {
+					1 = aoe_male_hair_wig_giant_cape
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_wig_giant = {
+				index = 4
+				male = {
+					1 = aoe_male_hair_wig_giant
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_wig_waves_front = {
+				index = 5
+				male = {
+					1 = aoe_male_hair_wig_waves_front
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_wig_waves_back = {
+				index = 6
+				male = {
+					1 = aoe_male_hair_wig_waves_back
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_wig_waves_front_dark = {
+				index = 7
+				male = {
+					1 = aoe_male_hair_wig_waves_front_dark
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_wig_waves_short = {
+				index = 8
+				male = {
+					1 = aoe_male_hair_wig_waves_short
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_wig_waves_mixed = {	# three in five with the hair before the shoulders, two in five behind them
+				index = 9
+				male = {
+					3 = aoe_male_hair_wig_waves_front
+					2 = aoe_male_hair_wig_waves_back
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_wig_waves_mantle = {
+				index = 10
+				male = {
+					1 = aoe_male_hair_wig_waves_mantle
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_wig_eugene = {
+				index = 11
+				male = {
+					1 = aoe_male_hair_wig_eugene
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_wig_churchill = {
+				index = 12
+				male = {
+					1 = aoe_male_hair_wig_churchill
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_wig_charles_ii = {
+				index = 13
+				male = {
+					1 = aoe_male_hair_wig_charles_ii
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_wig_augustus = {
+				index = 14
+				male = {
+					1 = aoe_male_hair_wig_augustus
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_wig_leopold = {
+				index = 15
+				male = {
+					1 = aoe_male_hair_wig_leopold
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
 		}
 
 		aoe_eu5_hats = {
@@ -60,6 +264,79 @@ special_genes = {
 				index = 1
 				male = {
 					1 = aoe_male_headgear_tricorn_noble
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_corno = {
+				index = 2
+				male = {
+					1 = aoe_male_headgear_corno
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_tricorn_burgher = {
+				index = 3
+				male = {
+					1 = aoe_male_headgear_tricorn_burgher
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_cavalier = {
+				index = 4
+				male = {
+					1 = aoe_male_headgear_cavalier
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_cavalier_sometimes = {	# republics and trading companies: one in three wears it
+				index = 5
+				male = {
+					2 = empty
+					1 = aoe_male_headgear_cavalier
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_tricorn_churchill = {
+				index = 6
+				male = {
+					1 = aoe_male_headgear_tricorn_churchill
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_tricorn_laced = {
+				index = 7
+				male = {
+					1 = aoe_male_headgear_tricorn_laced
 				}
 				female = {
 					1 = empty
@@ -87,6 +364,30 @@ special_genes = {
 				index = 1
 				male = {
 					1 = aoe_male_mustache_european_03
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_mustache_peter = {
+				index = 2
+				male = {
+					1 = aoe_male_mustache_peter
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_mustache_leopold = {
+				index = 3
+				male = {
+					1 = aoe_male_mustache_leopold
 				}
 				female = {
 					1 = empty
@@ -241,6 +542,330 @@ special_genes = {
 				boy = male
 				girl = female
 			}
+
+			aoe_eu5_robe_republic_gold = {
+				index = 12
+				male = {
+					1 = aoe_male_clothes_republic_robe_gold
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_robe_republic_crimson = {
+				index = 13
+				male = {
+					1 = aoe_male_clothes_republic_robe_crimson
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_coat_republic_black = {
+				index = 14
+				male = {
+					1 = aoe_male_clothes_republic_coat_black
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_coat_republic_plain = {
+				index = 15
+				male = {
+					1 = aoe_male_clothes_republic_coat_plain
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_ditto_suit_republic_crimson = {
+				index = 16
+				male = {
+					1 = aoe_male_clothes_ditto_suit_republic_crimson
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_ditto_suit_colony_spain = {
+				index = 17
+				male = {
+					1 = aoe_male_clothes_ditto_suit_colony_spain
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_ditto_suit_colony_france = {
+				index = 18
+				male = {
+					1 = aoe_male_clothes_ditto_suit_colony_france
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_ditto_suit_colony_england = {
+				index = 19
+				male = {
+					1 = aoe_male_clothes_ditto_suit_colony_england
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_ditto_suit_colony_portugal = {
+				index = 20
+				male = {
+					1 = aoe_male_clothes_ditto_suit_colony_portugal
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_ditto_suit_coronation_france = {
+				index = 21
+				male = {
+					1 = aoe_male_clothes_ditto_suit_coronation_france
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_coat_peter = {
+				index = 22
+				male = {
+					1 = aoe_male_clothes_peter_coat
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_military_coat_eugene = {
+				index = 23
+				male = {
+					1 = aoe_male_clothes_military_coat_gorget
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_military_coat_red = {
+				index = 24
+				male = {
+					1 = aoe_male_clothes_military_coat_red
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_military_coat_plain_red = {
+				index = 25
+				male = {
+					1 = aoe_male_clothes_military_coat_plain_red
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_military_coat_armour_red = {
+				index = 26
+				male = {
+					1 = aoe_male_clothes_military_coat_armour_red
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_military_coat_plain_blue = {
+				index = 27
+				male = {
+					1 = aoe_male_clothes_military_coat_plain_blue
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_military_coat_armour_blue = {
+				index = 28
+				male = {
+					1 = aoe_male_clothes_military_coat_armour_blue
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_military_coat_plain_white = {
+				index = 29
+				male = {
+					1 = aoe_male_clothes_military_coat_plain_white
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_military_coat_armour_white = {
+				index = 30
+				male = {
+					1 = aoe_male_clothes_military_coat_armour_white
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_military_coat_plain_green = {
+				index = 31
+				male = {
+					1 = aoe_male_clothes_military_coat_plain_green
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_military_coat_armour_green = {
+				index = 32
+				male = {
+					1 = aoe_male_clothes_military_coat_armour_green
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_military_coat_plain_sweden = {
+				index = 33
+				male = {
+					1 = aoe_male_clothes_military_coat_plain_sweden
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_military_coat_armour_sweden = {
+				index = 34
+				male = {
+					1 = aoe_male_clothes_military_coat_armour_sweden
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_coat_charles = {
+				index = 35
+				male = {
+					1 = aoe_male_clothes_coat_charles
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_ditto_suit_charles_ii = {
+				index = 36
+				male = {
+					1 = aoe_male_clothes_ditto_suit_charles_ii
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_plate_armour_augustus = {
+				index = 37
+				male = {
+					1 = aoe_male_clothes_plate_armour_augustus
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_ditto_suit_leopold = {
+				index = 38
+				male = {
+					1 = aoe_male_clothes_ditto_suit_leopold
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
 		}
 
 		# EU5 royal mantles (Frederick test)
@@ -280,6 +905,150 @@ special_genes = {
 				boy = male
 				girl = female
 			}
+
+			aoe_eu5_cape_ermine_shoulder = {
+				index = 3
+				male = {
+					1 = aoe_male_cape_ermine_shoulder
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_ruff = {
+				index = 4
+				male = {
+					1 = aoe_male_neckwear_ruff
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_cape_coronation_france = {
+				index = 5
+				male = {
+					1 = aoe_male_cape_coronation_france
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_cape_coronation_frederick = {
+				index = 6
+				male = {
+					1 = aoe_male_cape_coronation_frederick
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_gorget_gold = {
+				index = 7
+				male = {
+					1 = aoe_male_gorget_gold
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_armour_breastplate = {
+				index = 8
+				male = {
+					1 = aoe_male_armour_breastplate
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_gorget_military = {
+				index = 9
+				male = {
+					1 = aoe_male_gorget_military
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_gorget_royal = {
+				index = 10
+				male = {
+					1 = aoe_male_gorget_royal
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_cape_charles = {
+				index = 11
+				male = {
+					1 = aoe_male_cape_charles
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_cape_spanish = {
+				index = 12
+				male = {
+					1 = aoe_male_cape_spanish
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_mantle_augustus = {
+				index = 13
+				male = {
+					1 = aoe_male_cape_mantle_augustus
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_lace_cravat_leopold = {
+				index = 14
+				male = {
+					1 = aoe_male_neckwear_lace_cravat_leopold
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
 		}
 
 		# EU5 sashes (Frederick test)
@@ -312,6 +1081,126 @@ special_genes = {
 				index = 2
 				male = {
 					1 = aoe_male_sash_frederick
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_sash_coronation_frederick = {
+				index = 3
+				male = {
+					1 = aoe_male_sash_coronation_frederick
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_sash_peter = {
+				index = 4
+				male = {
+					1 = aoe_male_sash_peter
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_golden_fleece = {
+				index = 5
+				male = {
+					1 = aoe_male_neckwear_golden_fleece
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_sash_military_blue = {
+				index = 6
+				male = {
+					1 = aoe_male_sash_military_blue
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_sash_military_orange = {
+				index = 7
+				male = {
+					1 = aoe_male_sash_military_orange
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_sash_military_red = {
+				index = 8
+				male = {
+					1 = aoe_male_sash_military_red
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_sash_military_light_blue = {
+				index = 9
+				male = {
+					1 = aoe_male_sash_military_light_blue
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_golden_fleece_collar = {
+				index = 10
+				male = {
+					1 = aoe_male_neckwear_golden_fleece_collar
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_sash_augustus = {
+				index = 11
+				male = {
+					1 = aoe_male_sash_augustus
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_golden_fleece_collar_leopold = {
+				index = 12
+				male = {
+					1 = aoe_male_neckwear_golden_fleece_collar_leopold
 				}
 				female = {
 					1 = empty
@@ -454,6 +1343,18 @@ special_genes = {
 				boy = male
 				girl = female
 			}
+
+			aoe_waistcoat_skirt_charles = {
+				index = 11
+				male = {
+					1 = aoe_male_waistcoat_skirt_charles
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
 		}
 
 		# Vanilla hairstyle chosen for specific characters (the vanilla hairstyles gene picks at random from a list)
@@ -508,9 +1409,105 @@ special_genes = {
 				boy = male
 				girl = female
 			}
+
+			aoe_belt_peter = {
+				index = 2
+				male = {
+					1 = aoe_male_belt_peter
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_eu5_gorget_eugene = {
+				index = 3
+				male = {
+					1 = aoe_male_neckwear_gorget_eugene
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_belt_military_scarf = {
+				index = 4
+				male = {
+					1 = aoe_male_belt_military_scarf
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_belt_military_buckle_natural = {
+				index = 5
+				male = {
+					1 = aoe_male_belt_military_buckle_natural
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_belt_military_buckle_white = {
+				index = 6
+				male = {
+					1 = aoe_male_belt_military_buckle_white
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_belt_military_buckle_red_brown = {
+				index = 7
+				male = {
+					1 = aoe_male_belt_military_buckle_red_brown
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_belt_military_buckle_dark_brown = {
+				index = 8
+				male = {
+					1 = aoe_male_belt_military_buckle_dark_brown
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_belt_military_buckle_black = {
+				index = 9
+				male = {
+					1 = aoe_male_belt_military_buckle_black
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
 		}
 
-		# Riding breeches and boots in fixed colours (Charles XII test)
+		# Riding breeches and boots in fixed colours (Charles XII test), and the breeches of the late-era suits
 		aoe_legwear = {
 			inheritable = no
 
@@ -528,6 +1525,258 @@ special_genes = {
 				index = 1
 				male = {
 					1 = aoe_male_legwear_charles
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_legwear_suit_monarch_1 = {
+				index = 2
+				male = {
+					1 = aoe_male_legwear_suit_monarch_1
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_legwear_suit_monarch_2 = {
+				index = 3
+				male = {
+					1 = aoe_male_legwear_suit_monarch_2
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_legwear_suit_monarch_3 = {
+				index = 4
+				male = {
+					1 = aoe_male_legwear_suit_monarch_3
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_legwear_suit_monarch_4 = {
+				index = 5
+				male = {
+					1 = aoe_male_legwear_suit_monarch_4
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_legwear_suit_monarch_5 = {
+				index = 6
+				male = {
+					1 = aoe_male_legwear_suit_monarch_5
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_legwear_suit_monarch_6 = {
+				index = 7
+				male = {
+					1 = aoe_male_legwear_suit_monarch_6
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_legwear_suit_monarch_7 = {
+				index = 8
+				male = {
+					1 = aoe_male_legwear_suit_monarch_7
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_legwear_suit_frederick = {
+				index = 9
+				male = {
+					1 = aoe_male_legwear_suit_frederick
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_legwear_suit_stuart = {
+				index = 10
+				male = {
+					1 = aoe_male_legwear_suit_stuart
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_legwear_suit_republic_crimson = {
+				index = 11
+				male = {
+					1 = aoe_male_legwear_suit_republic_crimson
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_legwear_suit_republic_black = {
+				index = 12
+				male = {
+					1 = aoe_male_legwear_suit_republic_black
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_legwear_suit_republic_dark = {
+				index = 13
+				male = {
+					1 = aoe_male_legwear_suit_republic_dark
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_legwear_republic_shoes = {
+				index = 14
+				male = {
+					1 = aoe_male_legwear_republic_shoes
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_legwear_suit_colony_spain = {
+				index = 15
+				male = {
+					1 = aoe_male_legwear_suit_colony_spain
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_legwear_suit_colony_france = {
+				index = 16
+				male = {
+					1 = aoe_male_legwear_suit_colony_france
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_legwear_suit_colony_england = {
+				index = 17
+				male = {
+					1 = aoe_male_legwear_suit_colony_england
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_legwear_suit_colony_portugal = {
+				index = 18
+				male = {
+					1 = aoe_male_legwear_suit_colony_portugal
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_legwear_suit_coronation_france = {
+				index = 19
+				male = {
+					1 = aoe_male_legwear_suit_coronation_france
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_legwear_military = {
+				index = 20
+				male = {
+					1 = aoe_male_legwear_military
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_legwear_suit_charles_ii = {
+				index = 21
+				male = {
+					1 = aoe_male_legwear_suit_charles_ii
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_legwear_suit_leopold = {
+				index = 22
+				male = {
+					1 = aoe_male_legwear_suit_leopold
 				}
 				female = {
 					1 = empty
@@ -562,6 +1811,18 @@ special_genes = {
 				boy = male
 				girl = female
 			}
+
+			aoe_gloves_carolean = {
+				index = 2
+				male = {
+					1 = aoe_male_gloves_carolean
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
 		}
 
 		# Gauntlet cuffs worn over the coat cuffs, with the gloves (Charles XII test)
@@ -582,6 +1843,18 @@ special_genes = {
 				index = 1
 				male = {
 					1 = aoe_male_gauntlet_cuffs_charles
+				}
+				female = {
+					1 = empty
+				}
+				boy = male
+				girl = female
+			}
+
+			aoe_saber_sheathed = {
+				index = 2
+				male = {
+					1 = aoe_prop_saber_sheathed
 				}
 				female = {
 					1 = empty

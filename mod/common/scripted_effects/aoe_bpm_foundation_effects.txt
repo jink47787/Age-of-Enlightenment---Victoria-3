@@ -14,34 +14,29 @@
 #   - Monarchies without voting keep a unified executive only if their history gives them one, because Autocracy with a unified
 #     executive counts as absolutist (aoe_absolutist_monarchy). BPM decides this with the romanticism technology.
 #   - Added: a Republic with a Supreme Legislature counts as a parliamentary republic. AoE has only one law for republics
-#     (law_presidential_republic), and Venice, Genoa, Switzerland and most free cities start with it. Augsburg and Ulm have a
+#     (law_republic), and Venice, Genoa, Switzerland and most free cities start with it. Augsburg and Ulm have a
 #     Supreme Legislature too, but keep the unified executive that their history gives them.
 #   - Added: governments BPM leaves unset (chiefdom, theocracy, council republic, corporate state, social monarchy) get a
 #     unified executive.
 bpm_setup_foundation_laws = {
 	if = {
 		limit = {
-			OR = {
-				has_law_or_variant = law_type:law_parliamentary_republic
-				AND = {
-					has_law_or_variant = law_type:law_presidential_republic
-					has_law_or_variant = law_type:law_supreme_legislature
-					NOT = { has_law = law_type:law_unified_executive }
-				}
-			}
+			has_law_or_variant = law_type:law_republic
+			has_law_or_variant = law_type:law_supreme_legislature
+			NOT = { has_law = law_type:law_unified_executive }
 		}
 		activate_law = law_type:law_ceremonial_monarch
 	}
 	else_if = {
 		limit = {
-			has_law_or_variant = law_type:law_presidential_republic
+			has_law_or_variant = law_type:law_republic
 		}
 		activate_law = law_type:law_unified_executive
 	}
 	else_if = {
 		limit = {
 			OR = {
-				has_law_or_variant = law_type:law_monarchy
+				country_has_monarchy_law = yes
 				has_law = law_type:law_colonial_administration
 			}
 		}

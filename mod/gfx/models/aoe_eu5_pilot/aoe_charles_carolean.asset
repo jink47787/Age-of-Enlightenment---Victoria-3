@@ -1,0 +1,199 @@
+﻿# Age of Enlightenment - Charles XII of Sweden: coat opened below the belt, long waistcoat under it, wide cape, Carolean gauntlet gloves and a sheathed saber.
+# The cape is draped for his own pose (aoe_male_body_charles_saber.anim in gfx/models/portraits/male_body).
+
+# Coat (textures of the EU5 long coat)
+pdxmesh = {
+	name = "aoe_male_clothes_coat_charles_mesh"
+	file = "aoe_male_clothes_coat_charles.mesh"
+
+	blend_shape = { id = "aoe_male_clothes_coat_charles_bs_fat"		type = "aoe_male_clothes_coat_charles_bs_fat.mesh" }
+	blend_shape = { id = "aoe_male_clothes_coat_charles_bs_gaunt"		type = "aoe_male_clothes_coat_charles_bs_gaunt.mesh" }
+	blend_shape = { id = "aoe_male_clothes_coat_charles_bs_infant"		type = "aoe_male_clothes_coat_charles_bs_infant.mesh" }
+	blend_shape = { id = "aoe_male_clothes_coat_charles_bs_old"		type = "aoe_male_clothes_coat_charles_bs_old.mesh" }
+	blend_shape = { id = "aoe_male_clothes_coat_charles_bs_thick"		type = "aoe_male_clothes_coat_charles_bs_thick.mesh" }
+	blend_shape = { id = "aoe_male_clothes_coat_charles_bs_thin"		type = "aoe_male_clothes_coat_charles_bs_thin.mesh" }
+
+	meshsettings = {
+		name = "male_ger_cloth_long_coat_collar_late_ageShape"
+		index = 0
+		texture_diffuse = "aoe_long_coat_diffuse.dds"
+		texture_normal = "aoe_long_coat_normal.dds"
+		texture_specular = "aoe_long_coat_properties.dds"
+		shader = "portrait_attachment_pattern"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "aoe_male_clothes_coat_charles_entity"
+	pdxmesh = "aoe_male_clothes_coat_charles_mesh"
+
+	attribute = { name = "body_bs_fat"		blend_shape = "aoe_male_clothes_coat_charles_bs_fat" }
+	attribute = { name = "body_bs_gaunt"		blend_shape = "aoe_male_clothes_coat_charles_bs_gaunt" }
+	attribute = { name = "body_bs_infant"		blend_shape = "aoe_male_clothes_coat_charles_bs_infant" }
+	attribute = { name = "body_bs_old"		blend_shape = "aoe_male_clothes_coat_charles_bs_old" }
+	attribute = { name = "body_bs_thick"		blend_shape = "aoe_male_clothes_coat_charles_bs_thick" }
+	attribute = { name = "body_bs_thin"		blend_shape = "aoe_male_clothes_coat_charles_bs_thin" }
+
+	game_data = {
+		portrait_entity_user_data = {
+			portrait_accessory = {
+				pattern_mask = "gfx/models/aoe_eu5_pilot/aoe_long_coat_masks.dds"
+				variation = "aoe_charles_coat"
+			}
+		}
+	}
+}
+
+# Skirt of the waistcoat, seen in the opening of the coat
+pdxmesh = {
+	name = "aoe_male_waistcoat_skirt_charles_mesh"
+	file = "aoe_male_waistcoat_skirt_charles.mesh"
+
+	blend_shape = { id = "aoe_male_waistcoat_skirt_charles_bs_fat"		type = "aoe_male_waistcoat_skirt_charles_bs_fat.mesh" }
+	blend_shape = { id = "aoe_male_waistcoat_skirt_charles_bs_gaunt"		type = "aoe_male_waistcoat_skirt_charles_bs_gaunt.mesh" }
+	blend_shape = { id = "aoe_male_waistcoat_skirt_charles_bs_infant"		type = "aoe_male_waistcoat_skirt_charles_bs_infant.mesh" }
+	blend_shape = { id = "aoe_male_waistcoat_skirt_charles_bs_old"		type = "aoe_male_waistcoat_skirt_charles_bs_old.mesh" }
+	blend_shape = { id = "aoe_male_waistcoat_skirt_charles_bs_thick"		type = "aoe_male_waistcoat_skirt_charles_bs_thick.mesh" }
+	blend_shape = { id = "aoe_male_waistcoat_skirt_charles_bs_thin"		type = "aoe_male_waistcoat_skirt_charles_bs_thin.mesh" }
+
+	meshsettings = {
+		name = "aoe_male_waistcoat_skirt_charlesShape"
+		index = 0
+		texture_diffuse = "aoe_waistcoat_skirt_charles_diffuse.dds"
+		texture_normal = "aoe_waistcoat_skirt_charles_normal.dds"
+		texture_specular = "aoe_waistcoat_skirt_charles_properties.dds"
+		shader = "portrait_attachment_pattern"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "aoe_male_waistcoat_skirt_charles_entity"
+	pdxmesh = "aoe_male_waistcoat_skirt_charles_mesh"
+
+	attribute = { name = "body_bs_fat"		blend_shape = "aoe_male_waistcoat_skirt_charles_bs_fat" }
+	attribute = { name = "body_bs_gaunt"		blend_shape = "aoe_male_waistcoat_skirt_charles_bs_gaunt" }
+	attribute = { name = "body_bs_infant"		blend_shape = "aoe_male_waistcoat_skirt_charles_bs_infant" }
+	attribute = { name = "body_bs_old"		blend_shape = "aoe_male_waistcoat_skirt_charles_bs_old" }
+	attribute = { name = "body_bs_thick"		blend_shape = "aoe_male_waistcoat_skirt_charles_bs_thick" }
+	attribute = { name = "body_bs_thin"		blend_shape = "aoe_male_waistcoat_skirt_charles_bs_thin" }
+
+	game_data = {
+		portrait_entity_user_data = {
+			portrait_accessory = {
+				pattern_mask = "gfx/models/aoe_eu5_pilot/aoe_waistcoat_skirt_charles_masks.dds"
+				variation = "aoe_charles_waistcoat_skirt"
+			}
+		}
+	}
+}
+
+# Cape
+pdxmesh = {
+	name = "aoe_male_cape_charles_mesh"
+	file = "aoe_male_cape_charles.mesh"
+
+	blend_shape = { id = "aoe_male_cape_charles_bs_fat"		type = "aoe_male_cape_charles_bs_fat.mesh" }
+	blend_shape = { id = "aoe_male_cape_charles_bs_gaunt"		type = "aoe_male_cape_charles_bs_gaunt.mesh" }
+	blend_shape = { id = "aoe_male_cape_charles_bs_infant"		type = "aoe_male_cape_charles_bs_infant.mesh" }
+	blend_shape = { id = "aoe_male_cape_charles_bs_old"		type = "aoe_male_cape_charles_bs_old.mesh" }
+	blend_shape = { id = "aoe_male_cape_charles_bs_thick"		type = "aoe_male_cape_charles_bs_thick.mesh" }
+	blend_shape = { id = "aoe_male_cape_charles_bs_thin"		type = "aoe_male_cape_charles_bs_thin.mesh" }
+
+	meshsettings = {
+		name = "aoe_male_cape_charlesShape"
+		index = 0
+		texture_diffuse = "aoe_cape_charles_diffuse.dds"
+		texture_normal = "aoe_cape_charles_normal.dds"
+		texture_specular = "aoe_cape_charles_properties.dds"
+		shader = "portrait_attachment_pattern"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "aoe_male_cape_charles_entity"
+	pdxmesh = "aoe_male_cape_charles_mesh"
+
+	attribute = { name = "body_bs_fat"		blend_shape = "aoe_male_cape_charles_bs_fat" }
+	attribute = { name = "body_bs_gaunt"		blend_shape = "aoe_male_cape_charles_bs_gaunt" }
+	attribute = { name = "body_bs_infant"		blend_shape = "aoe_male_cape_charles_bs_infant" }
+	attribute = { name = "body_bs_old"		blend_shape = "aoe_male_cape_charles_bs_old" }
+	attribute = { name = "body_bs_thick"		blend_shape = "aoe_male_cape_charles_bs_thick" }
+	attribute = { name = "body_bs_thin"		blend_shape = "aoe_male_cape_charles_bs_thin" }
+
+	game_data = {
+		portrait_entity_user_data = {
+			portrait_accessory = {
+				pattern_mask = "gfx/models/aoe_eu5_pilot/aoe_cape_charles_masks.dds"
+				variation = "aoe_charles_cape"
+			}
+		}
+	}
+}
+
+# Gloves, hand and gauntlet in one piece
+pdxmesh = {
+	name = "aoe_male_gloves_carolean_mesh"
+	file = "aoe_male_gloves_carolean.mesh"
+
+	blend_shape = { id = "aoe_male_gloves_carolean_bs_fat"		type = "aoe_male_gloves_carolean_bs_fat.mesh" }
+	blend_shape = { id = "aoe_male_gloves_carolean_bs_gaunt"		type = "aoe_male_gloves_carolean_bs_gaunt.mesh" }
+	blend_shape = { id = "aoe_male_gloves_carolean_bs_infant"		type = "aoe_male_gloves_carolean_bs_infant.mesh" }
+	blend_shape = { id = "aoe_male_gloves_carolean_bs_old"		type = "aoe_male_gloves_carolean_bs_old.mesh" }
+	blend_shape = { id = "aoe_male_gloves_carolean_bs_thick"		type = "aoe_male_gloves_carolean_bs_thick.mesh" }
+	blend_shape = { id = "aoe_male_gloves_carolean_bs_thin"		type = "aoe_male_gloves_carolean_bs_thin.mesh" }
+
+	meshsettings = {
+		name = "aoe_male_gloves_caroleanShape"
+		index = 0
+		texture_diffuse = "aoe_gloves_carolean_diffuse.dds"
+		texture_normal = "aoe_gloves_carolean_normal.dds"
+		texture_specular = "aoe_gloves_carolean_properties.dds"
+		shader = "portrait_attachment_pattern"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "aoe_male_gloves_carolean_entity"
+	pdxmesh = "aoe_male_gloves_carolean_mesh"
+
+	attribute = { name = "body_bs_fat"		blend_shape = "aoe_male_gloves_carolean_bs_fat" }
+	attribute = { name = "body_bs_gaunt"		blend_shape = "aoe_male_gloves_carolean_bs_gaunt" }
+	attribute = { name = "body_bs_infant"		blend_shape = "aoe_male_gloves_carolean_bs_infant" }
+	attribute = { name = "body_bs_old"		blend_shape = "aoe_male_gloves_carolean_bs_old" }
+	attribute = { name = "body_bs_thick"		blend_shape = "aoe_male_gloves_carolean_bs_thick" }
+	attribute = { name = "body_bs_thin"		blend_shape = "aoe_male_gloves_carolean_bs_thin" }
+
+	game_data = {
+		portrait_entity_user_data = {
+			portrait_accessory = {
+				pattern_mask = "gfx/models/aoe_eu5_pilot/aoe_gloves_carolean_masks.dds"
+				variation = "aoe_charles_gloves_carolean"
+			}
+		}
+	}
+}
+
+# Sheathed saber hanging from the belt (hilt of the vanilla prop_saber). Fits only his own pose.
+pdxmesh = {
+	name = "aoe_prop_saber_sheathed_mesh"
+	file = "aoe_prop_saber_sheathed.mesh"
+
+	meshsettings = {
+		name = "aoe_prop_saber_sheathedShape"
+		index = 0
+		texture_diffuse = "aoe_prop_saber_sheathed_diffuse.dds"
+		texture_normal = "aoe_prop_saber_sheathed_normal.dds"
+		texture_specular = "aoe_prop_saber_sheathed_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "aoe_prop_saber_sheathed_entity"
+	pdxmesh = "aoe_prop_saber_sheathed_mesh"
+}

@@ -29,7 +29,6 @@ ig_absolutists = {
 		ideology_royalist
 		ideology_aoe_cameralist
 		ideology_aoe_regalist
-		ideology_aoe_cabinet_statesman
 		ideology_authoritarian
 	}
 
@@ -56,6 +55,9 @@ ig_absolutists = {
 			}
 			ig:ig_absolutists ?= {
 				set_interest_group_name = ig_plc_gabinet_saski
+				remove_ideology = ideology_gov_absolute_monarchist
+				add_ideology = ideology_gov_absolutum_dominium
+				aoe_bpm_reorder_ideologies = yes
 			}
 		}
 	}

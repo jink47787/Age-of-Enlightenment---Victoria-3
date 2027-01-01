@@ -28,7 +28,6 @@ ig_lesser_nobility = {
 		ideology_traditionalist
 		ideology_aoe_parliamentarian
 		ideology_aoe_physiocrat
-		ideology_aoe_cabinet_statesman
 		ideology_aoe_sarmatian_traditionalist # only in Poland
 	}
 
@@ -85,6 +84,15 @@ ig_lesser_nobility = {
 			}
 			ig:ig_lesser_nobility ?= {
 				set_interest_group_name = ig_plc_srednia_szlachta
+				remove_ideology = ideology_gov_moderate_monarchist
+				add_ideology = ideology_gov_golden_liberty
+				remove_ideology = ideology_dop_noble_estates
+				add_ideology = ideology_dop_clientelism
+				remove_ideology = ideology_cit_birth_and_service
+				add_ideology = ideology_cit_order_of_estates
+				remove_ideology = ideology_nob_service_nobility
+				add_ideology = ideology_nob_noble_brotherhood
+				aoe_bpm_reorder_ideologies = yes
 			}
 		}
 	}
@@ -284,7 +292,8 @@ ig_lesser_nobility = {
 			limit = {
 				owner = {
 					OR = {
-						has_law_or_variant = law_type:law_serfdom
+						has_law = law_type:law_heavy_peasant_burden
+						has_law = law_type:law_symbolic_lordship
 						has_law_or_variant = law_type:law_slave_trade
 						has_law_or_variant = law_type:law_legacy_slavery
 					}
@@ -299,7 +308,7 @@ ig_lesser_nobility = {
 			limit = {
 				owner = {
 					OR = {
-						has_law_or_variant = law_type:law_oligarchy
+						aoe_has_oligarchy_law = yes
 						has_law_or_variant = law_type:law_autocracy
 						has_law_or_variant = law_type:law_landed_voting
 					}

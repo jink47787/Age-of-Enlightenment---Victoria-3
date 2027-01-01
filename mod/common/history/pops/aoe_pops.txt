@@ -2335,9 +2335,7 @@
 	}
 	s:STATE_GIBRALTAR_AND_MENORCA = {
 		region_state:SPA = {
-			create_pop = { culture = spanish religion = catholic size = 3316 }
-			create_pop = { culture = british religion = protestant size = 800 }
-			create_pop = { culture = sephardic religion = jewish size = 284 }
+			create_pop = { culture = spanish religion = catholic size = 4400 }
 		}
 	}
 	s:STATE_GOA = {

@@ -48,6 +48,26 @@ ig_traditionalists = {
 			set_ig_trait = ig_trait:ig_trait_family_ties
 			set_ig_trait = ig_trait:ig_trait_temporal_mandate
 		}
+		if = { # Muslim countries
+			limit = {
+				country_is_islamic = yes
+			}
+			ig:ig_traditionalists ?= {
+				remove_ideology = ideology_rel_faith_of_our_fathers
+				add_ideology = ideology_rel_dhimma
+				aoe_bpm_reorder_ideologies = yes
+			}
+		}
+		if = { # The Commonwealth
+			limit = {
+				c:PLC ?= this
+			}
+			ig:ig_traditionalists ?= {
+				remove_ideology = ideology_dop_king_and_estates
+				add_ideology = ideology_dop_noble_estates
+				aoe_bpm_reorder_ideologies = yes
+			}
+		}
 	}
 	on_disable = {}
 
@@ -290,7 +310,7 @@ ig_traditionalists = {
 		# More likely in a monarchy
 		if = {
 			limit = {
-				owner = { has_law_or_variant = law_type:law_monarchy }
+				owner = { country_has_monarchy_law = yes }
 			}
 			multiply = {
 				value = 2

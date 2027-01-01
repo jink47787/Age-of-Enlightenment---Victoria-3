@@ -24,7 +24,7 @@ country_has_non_monarchy_law = {
     OR = {
         has_law = law_type:law_chiefdom
         has_law = law_type:law_colonial_administration
-        has_law = law_type:law_parliamentary_republic
+        has_law = law_type:law_republic # AoE: the one republic law
         has_law = law_type:law_theocracy
         has_law = law_type:law_council_republic
         has_law = law_type:law_corporate_state
@@ -306,8 +306,7 @@ law_is_governance_principles_law = { # law scope
         type ?= law_type:law_social_monarchy
         type ?= law_type:law_corporate_state
         type ?= law_type:law_chiefdom
-        type ?= law_type:law_presidential_republic
-        type ?= law_type:law_parliamentary_republic
+        type ?= law_type:law_republic
         type ?= law_type:law_council_republic
     }
 }

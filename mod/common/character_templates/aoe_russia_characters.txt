@@ -1,0 +1,16 @@
+﻿# Historical characters of Russia with a face of their own (common/dna_data).
+
+aoe_peter_i_template = { # created in common/history/characters/aoe_characters.txt
+	first_name = aoe_ruler_RUS_first
+	last_name = aoe_ruler_RUS_last
+	dna = dna_aoe_peter_i
+	historical = yes
+	birth_date = 1672.6.9
+	culture = cu:russian
+	religion = rel:orthodox
+	interest_group = ig_absolutists
+	ideology = ideology_modernizer_leader
+	traits = {
+		innovative
+	}
+}

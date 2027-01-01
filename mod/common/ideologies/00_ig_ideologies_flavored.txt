@@ -6,8 +6,7 @@ ideology_republican_paternalistic = {
 	icon = "gfx/interface/icons/ideology_icons/republican_paternalistic.dds"
 
 	lawgroup_governance_principles = {
-		law_presidential_republic = approve
-		law_parliamentary_republic = neutral
+		law_republic = approve
 		law_theocracy = approve
 		law_corporate_state = neutral
 		law_social_monarchy = neutral
@@ -48,8 +47,7 @@ ideology_scholar_paternalistic = {
 	lawgroup_governance_principles = {
 		law_monarchy = strongly_approve
 		law_theocracy = neutral
-		law_presidential_republic = neutral
-		law_parliamentary_republic = neutral
+		law_republic = neutral
 		law_corporate_state = neutral
 		law_social_monarchy = neutral
 		law_council_republic = strongly_disapprove
@@ -94,8 +92,7 @@ ideology_junker_paternalistic = {
 	lawgroup_governance_principles = {
 		law_monarchy = strongly_approve
 		law_theocracy = neutral
-		law_presidential_republic = neutral
-		law_parliamentary_republic = neutral
+		law_republic = neutral
 		law_corporate_state = neutral
 		law_social_monarchy = approve
 		law_council_republic = strongly_disapprove
@@ -134,8 +131,7 @@ ideology_papal_paternalistic = {
 	lawgroup_governance_principles = {
 		law_theocracy = strongly_approve
 		law_monarchy = approve
-		law_presidential_republic = neutral
-		law_parliamentary_republic = neutral
+		law_republic = neutral
 		law_corporate_state = neutral
 		law_social_monarchy = approve
 		law_council_republic = disapprove
@@ -174,8 +170,7 @@ ideology_papal_moralist = {
 	lawgroup_governance_principles = {
 		law_monarchy = approve
 		law_theocracy = strongly_approve
-		law_presidential_republic = neutral
-		law_parliamentary_republic = neutral
+		law_republic = neutral
 		law_corporate_state = neutral
 		law_social_monarchy = approve
 		law_council_republic = strongly_disapprove
@@ -196,8 +191,7 @@ ideology_confucian = {
 	lawgroup_governance_principles = {
 		law_monarchy = strongly_approve
 		law_theocracy = neutral
-		law_presidential_republic = neutral
-		law_parliamentary_republic = neutral
+		law_republic = neutral
 		law_corporate_state = neutral
 		law_social_monarchy = approve
 		law_council_republic = strongly_disapprove
@@ -231,9 +225,8 @@ ideology_bakufu = {
 
 	lawgroup_governance_principles = {
 		law_monarchy = strongly_approve
-		law_presidential_republic = neutral
+		law_republic = neutral
 		law_theocracy = disapprove
-		law_parliamentary_republic = disapprove
 		law_corporate_state = neutral
 		law_social_monarchy = approve
 		law_council_republic = strongly_disapprove
@@ -259,7 +252,8 @@ ideology_bakufu = {
 	}
 
 	lawgroup_land_reform = {
-		law_serfdom = approve
+		law_heavy_peasant_burden = approve
+		law_symbolic_lordship = approve
 		law_tenant_farmers = neutral
 		law_commercialized_agriculture = disapprove
 		law_peasant_proprietorship = disapprove
@@ -273,8 +267,7 @@ ideology_shinto_moralist = {
 	lawgroup_governance_principles = {
 		law_monarchy = strongly_approve
 		law_theocracy = approve
-		law_presidential_republic = neutral
-		law_parliamentary_republic = neutral
+		law_republic = neutral
 		law_corporate_state = neutral
 		law_social_monarchy = approve
 		law_council_republic = disapprove
@@ -312,8 +305,7 @@ ideology_caudillismo = {
 	icon = "gfx/interface/icons/ideology_icons/caudillismo.dds"
 
 	lawgroup_governance_principles = {
-		law_presidential_republic = strongly_approve
-		law_parliamentary_republic = neutral
+		law_republic = strongly_approve
 		law_corporate_state = approve
 		law_monarchy = neutral
 		law_theocracy = disapprove
@@ -381,7 +373,8 @@ ideology_russian_patriarch = {
 	}
 
 	lawgroup_land_reform = {
-		law_serfdom = approve
+		law_heavy_peasant_burden = approve
+		law_symbolic_lordship = approve
 		law_tenant_farmers = neutral
 		law_commercialized_agriculture = disapprove
 		law_peasant_proprietorship = disapprove
@@ -440,8 +433,7 @@ ideology_buddhist_moralist = {
 	lawgroup_governance_principles = {
 		law_theocracy = strongly_approve
 		law_monarchy = approve
-		law_presidential_republic = neutral
-		law_parliamentary_republic = neutral
+		law_republic = neutral
 		law_corporate_state = neutral
 		law_social_monarchy = neutral
 		law_council_republic = strongly_disapprove
@@ -468,8 +460,7 @@ ideology_hindu_moralist = {
 	lawgroup_governance_principles = {
 		law_theocracy = approve
 		law_monarchy = strongly_approve
-		law_presidential_republic = neutral
-		law_parliamentary_republic = neutral
+		law_republic = neutral
 		law_corporate_state = neutral
 		law_social_monarchy = neutral
 		law_council_republic = strongly_disapprove
@@ -504,8 +495,7 @@ ideology_hindu_moralist_british_india = {
 	lawgroup_governance_principles = {
 		law_theocracy = disapprove
 		law_monarchy = strongly_approve
-		law_presidential_republic = neutral
-		law_parliamentary_republic = neutral
+		law_republic = neutral
 		law_corporate_state = neutral
 		law_social_monarchy = neutral
 		law_council_republic = strongly_disapprove
@@ -630,8 +620,7 @@ ideology_heavenly_kingdom_theocratic = {
 	lawgroup_governance_principles = {
 		law_theocracy = strongly_approve
 		law_monarchy = neutral
-		law_presidential_republic = disapprove
-		law_parliamentary_republic = disapprove
+		law_republic = disapprove
 		law_corporate_state = disapprove
 		law_social_monarchy = neutral
 		law_council_republic = strongly_disapprove
@@ -682,7 +671,8 @@ ideology_agrarian_jeffersonian = {
 	}
 
 	lawgroup_land_reform = {
-		law_serfdom = strongly_disapprove
+		law_heavy_peasant_burden = strongly_disapprove
+		law_symbolic_lordship = strongly_disapprove
 		law_collectivized_agriculture = disapprove
 		law_tenant_farmers = disapprove
 		law_commercialized_agriculture = neutral
@@ -695,8 +685,7 @@ ideology_constitutionalist = {
 
 	lawgroup_governance_principles = {
 		law_monarchy = approve
-		law_presidential_republic = approve
-		law_parliamentary_republic = approve
+		law_republic = approve
 		law_corporate_state = neutral
 		law_social_monarchy = neutral
 		law_theocracy = disapprove
@@ -738,7 +727,7 @@ ideology_colonialist = {
 
 	lawgroup_trade_policy = {
 		law_free_trade = approve
-		law_mercantilism = neutral
+		law_heavy_mercantilism = neutral
 		law_protectionism = disapprove
 		law_isolationism = strongly_disapprove
 		law_light_mercantilism = neutral
@@ -746,7 +735,8 @@ ideology_colonialist = {
 
 	lawgroup_land_reform = {
 		law_collectivized_agriculture = strongly_disapprove
-		law_serfdom = disapprove
+		law_heavy_peasant_burden = disapprove
+		law_symbolic_lordship = disapprove
 		law_tenant_farmers = neutral
 		law_peasant_proprietorship = disapprove
 		law_commercialized_agriculture = approve
@@ -819,7 +809,8 @@ ideology_sovereignist = {
 
 	lawgroup_migration = {
 		law_closed_borders = approve
-		law_migration_controls = strongly_approve
+		law_serf_retrieval = strongly_approve
+		law_urban_freedom = strongly_approve
 		law_no_migration_controls = disapprove
 	}
 
@@ -835,8 +826,7 @@ ideology_enclavist = {
 
 	lawgroup_governance_principles = {
 		law_monarchy = approve
-		law_presidential_republic = neutral
-		law_parliamentary_republic = neutral
+		law_republic = neutral
 		law_corporate_state = neutral
 		law_social_monarchy = neutral
 		law_theocracy = disapprove
@@ -907,9 +897,11 @@ ideology_malthusian = {
 	}
 
 	lawgroup_health_system = {
-		law_private_health_insurance = strongly_approve
-		law_no_health_system = approve
-		law_charitable_health_system = neutral
+		law_husbandry_remedies = strongly_approve
+		law_free_pratique = strongly_approve
+		law_local_sanitation = approve
+		law_lazaretto_sanitation = neutral
+		law_charity_hospitals = neutral
 		law_public_health_insurance = disapprove
 	}
 
@@ -922,7 +914,8 @@ ideology_malthusian = {
 
 	lawgroup_migration = {
 		law_no_migration_controls = approve
-		law_migration_controls = disapprove
+		law_serf_retrieval = disapprove
+		law_urban_freedom = disapprove
 		law_closed_borders = strongly_disapprove
 	}
 }
@@ -931,8 +924,7 @@ ideology_technocratic = {
 	icon = "gfx/interface/icons/ideology_icons/technocratic.dds"
 
 	lawgroup_governance_principles = {
-		law_presidential_republic = neutral
-		law_parliamentary_republic = neutral
+		law_republic = neutral
 		law_corporate_state = approve
 		law_social_monarchy = neutral
 		law_monarchy = neutral
@@ -960,8 +952,7 @@ ideology_magnatial = {
 	lawgroup_governance_principles = {
 		law_monarchy = strongly_approve
 		law_theocracy = neutral
-		law_presidential_republic = neutral
-		law_parliamentary_republic = neutral
+		law_republic = neutral
 		law_corporate_state = neutral
 		law_social_monarchy = approve
 		law_council_republic = strongly_disapprove
@@ -989,7 +980,7 @@ ideology_magnatial = {
 
 	lawgroup_trade_policy = {
 		law_isolationism = neutral
-		law_mercantilism = approve
+		law_heavy_mercantilism = approve
 		law_protectionism = approve
 		law_free_trade = disapprove
 		law_light_mercantilism = neutral
@@ -1008,8 +999,7 @@ ideology_moderantist = {
 	lawgroup_governance_principles = {
 		law_monarchy = strongly_approve
 		law_theocracy = neutral
-		law_presidential_republic = neutral
-		law_parliamentary_republic = neutral
+		law_republic = neutral
 		law_corporate_state = neutral
 		law_social_monarchy = approve
 		law_council_republic = strongly_disapprove
@@ -1045,7 +1035,7 @@ ideology_moderantist = {
 
 	lawgroup_trade_policy = {
 		law_isolationism = strongly_disapprove
-		law_mercantilism = neutral
+		law_heavy_mercantilism = neutral
 		law_protectionism = disapprove
 		law_free_trade = approve
 		law_light_mercantilism = neutral
@@ -1063,8 +1053,7 @@ ideology_carlist_ig = {
 
 	lawgroup_governance_principles = {
 		law_monarchy = strongly_approve
-		law_presidential_republic = disapprove
-		law_parliamentary_republic = disapprove
+		law_republic = disapprove
 		law_corporate_state = neutral
 		law_social_monarchy = approve
 		law_theocracy = disapprove
@@ -1111,8 +1100,7 @@ ideology_carlist_ig_2 = {
 
 	lawgroup_governance_principles = {
 		law_monarchy = strongly_approve
-		law_presidential_republic = disapprove
-		law_parliamentary_republic = disapprove
+		law_republic = disapprove
 		law_corporate_state = neutral
 		law_theocracy = approve
 		law_council_republic = strongly_disapprove
@@ -1184,8 +1172,7 @@ ideology_ibadi_imamate = {
 	lawgroup_governance_principles = {
 		law_monarchy = approve
 		law_theocracy = strongly_approve
-		law_presidential_republic = neutral
-		law_parliamentary_republic = neutral
+		law_republic = neutral
 		law_corporate_state = neutral
 		law_social_monarchy = approve
 		law_council_republic = strongly_disapprove
@@ -1283,7 +1270,7 @@ ideology_regenerator = {
 	lawgroup_trade_policy = {
 		law_protectionism = approve
 		law_isolationism = strongly_disapprove
-		law_mercantilism = disapprove
+		law_heavy_mercantilism = disapprove
 		law_free_trade = neutral
 		law_light_mercantilism = neutral
 	}
@@ -1333,8 +1320,7 @@ ideology_liberal_praetorian = {
 
 	lawgroup_governance_principles = {
 		law_monarchy = approve
-		law_presidential_republic = neutral
-		law_parliamentary_republic = neutral
+		law_republic = neutral
 		law_corporate_state = neutral
 		law_social_monarchy = neutral
 		law_theocracy = disapprove
@@ -1372,8 +1358,7 @@ ideology_conservative_praetorian = {
 
 	lawgroup_governance_principles = {
 		law_monarchy = approve
-		law_presidential_republic = neutral
-		law_parliamentary_republic = disapprove
+		law_republic = neutral
 		law_corporate_state = neutral
 		law_social_monarchy = neutral
 		law_theocracy = disapprove
@@ -1418,8 +1403,7 @@ ideology_rangaku = {
 	icon = "gfx/interface/icons/ideology_icons/ilustrado.dds"
 
 	lawgroup_governance_principles = {
-		law_presidential_republic = approve
-		law_parliamentary_republic = approve
+		law_republic = approve
 		law_corporate_state = neutral
 		law_social_monarchy = neutral
 		law_monarchy = approve
@@ -1448,7 +1432,7 @@ ideology_rangaku = {
 
 	lawgroup_trade_policy = {
 		law_isolationism = disapprove
-		law_mercantilism = neutral
+		law_heavy_mercantilism = neutral
 		law_protectionism = approve
 		law_free_trade = approve
 		law_light_mercantilism = neutral
@@ -1456,7 +1440,8 @@ ideology_rangaku = {
 
 	lawgroup_migration = {
 		law_closed_borders = disapprove
-		law_migration_controls = approve
+		law_serf_retrieval = approve
+		law_urban_freedom = approve
 		law_no_migration_controls = neutral
 	}
 }
@@ -1466,7 +1451,7 @@ ideology_mercantile = {
 
 	lawgroup_trade_policy = {
 		law_isolationism = disapprove
-		law_mercantilism = approve
+		law_heavy_mercantilism = approve
 		law_protectionism = approve
 		law_free_trade = neutral
 		law_light_mercantilism = neutral
@@ -1479,8 +1464,7 @@ ideology_japan_paternalistic = {
 	lawgroup_governance_principles = {
 		law_monarchy = strongly_approve
 		law_theocracy = approve
-		law_presidential_republic = neutral
-		law_parliamentary_republic = neutral
+		law_republic = neutral
 		law_corporate_state = neutral
 		law_social_monarchy = approve
 		law_council_republic = strongly_disapprove
@@ -1543,7 +1527,7 @@ ideology_japan_hierarchic = {
 
 	lawgroup_trade_policy = {
 		law_isolationism = approve
-		law_mercantilism = neutral
+		law_heavy_mercantilism = neutral
 		law_protectionism = disapprove
 		law_free_trade = strongly_disapprove
 		law_light_mercantilism = disapprove
@@ -1557,7 +1541,8 @@ ideology_japan_hierarchic = {
 	}
 
 	lawgroup_land_reform = {
-		law_serfdom = strongly_approve
+		law_heavy_peasant_burden = strongly_approve
+		law_symbolic_lordship = strongly_approve
 		law_tenant_farmers = approve
 		law_commercialized_agriculture = neutral
 		law_peasant_proprietorship = strongly_disapprove
@@ -1602,7 +1587,7 @@ ideology_japan_hierarchic_2 = {
 
 	lawgroup_trade_policy = {
 		law_isolationism = approve
-		law_mercantilism = approve
+		law_heavy_mercantilism = approve
 		law_protectionism = neutral
 		law_free_trade = disapprove
 		law_light_mercantilism = neutral
@@ -1616,7 +1601,8 @@ ideology_japan_hierarchic_2 = {
 	}
 
 	lawgroup_land_reform = {
-		law_serfdom = strongly_approve
+		law_heavy_peasant_burden = strongly_approve
+		law_symbolic_lordship = strongly_approve
 		law_tenant_farmers = approve
 		law_commercialized_agriculture = neutral
 		law_peasant_proprietorship = strongly_disapprove
@@ -1637,8 +1623,7 @@ ideology_tsarist = {
 	lawgroup_governance_principles = {
 		law_monarchy = strongly_approve
 		law_theocracy = approve
-		law_presidential_republic = neutral
-		law_parliamentary_republic = neutral
+		law_republic = neutral
 		law_corporate_state = neutral
 		law_social_monarchy = approve
 		law_council_republic = strongly_disapprove

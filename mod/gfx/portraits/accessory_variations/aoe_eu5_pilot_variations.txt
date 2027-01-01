@@ -343,12 +343,52 @@ variation = {
 	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_charles_cuffs.dds" }
 }
 
+# Charles XII: cape, waistcoat skirt and Carolean gloves
+variation = {
+	name = "aoe_charles_cape"
+	pattern = {
+		weight = 1
+		r = { textures = "generic_wool_standard_fine_01"	layout = "aoe_wool_long_coat_layout" }
+		g = { textures = "generic_medal_metals_01"	layout = "aoe_leather_belt_layout" }
+		b = { textures = "generic_wool_standard_fine_01"	layout = "aoe_wool_long_coat_layout" }
+		a = { textures = "generic_wool_standard_fine_01"	layout = "aoe_wool_long_coat_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_charles_cape.dds" }
+}
+
+variation = {
+	name = "aoe_charles_waistcoat_skirt"
+	pattern = {
+		weight = 1
+		r = { textures = "generic_wool_standard_fine_01"	layout = "aoe_wool_long_coat_layout" }
+		g = { textures = "generic_wool_standard_fine_01"	layout = "aoe_wool_long_coat_layout" }
+		b = { textures = "generic_wool_standard_fine_01"	layout = "aoe_wool_long_coat_layout" }
+		a = { textures = "generic_wool_standard_fine_01"	layout = "aoe_wool_long_coat_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_charles_waistcoat_skirt.dds" }
+}
+
+variation = {
+	name = "aoe_charles_gloves_carolean"
+	pattern = {
+		weight = 1
+		r = { textures = "generic_leather_standard_fine_02"	layout = "plain_fabric_layout" }
+		g = { textures = "generic_leather_standard_fine_02"	layout = "plain_fabric_layout" }
+		b = { textures = "generic_leather_standard_fine_02"	layout = "plain_fabric_layout" }
+		a = { textures = "generic_leather_standard_fine_02"	layout = "plain_fabric_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_charles_gloves_carolean.dds" }
+}
+
 # ---- European monarchs: the EU5 late-era suit with a matching coat skirt, in seven fixed colourways ----
-# Colours are the rows of EU5's north_german_high_nobility_02 sheet (aoe_palette_ditto_suit_high.dds), one per colourway,
+# Colours after royal portraits and court dress of around 1700, one colourway per sheet,
 # each on a one-row sheet so the suit and the skirt always match (two random sheets would pick different rows).
 # Suit mask: r waistcoat, g coat, b lace, cuffs and buttons (a unused). The skirt's cloth (r) takes the suit's coat colours (g).
 
-# colourway 1: olive coat, fawn waistcoat, brocade (EU5 row 0)
+# colourway 1: scarlet coat, gold waistcoat, brocade
 variation = {
 	name = "aoe_monarch_suit_1"
 	pattern = {
@@ -374,7 +414,7 @@ variation = {
 	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_monarch_skirt_1.dds" }
 }
 
-# colourway 2: brown coat, pale buff waistcoat, brocade (EU5 row 1)
+# colourway 2: brown coat, crimson waistcoat, brocade
 variation = {
 	name = "aoe_monarch_suit_2"
 	pattern = {
@@ -400,7 +440,7 @@ variation = {
 	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_monarch_skirt_2.dds" }
 }
 
-# colourway 3: plum, brocade (EU5 row 2)
+# colourway 3: plum coat, old gold waistcoat, brocade
 variation = {
 	name = "aoe_monarch_suit_3"
 	pattern = {
@@ -426,7 +466,7 @@ variation = {
 	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_monarch_skirt_3.dds" }
 }
 
-# colourway 4: green coat, olive waistcoat, plain silk (EU5 row 3)
+# colourway 4: green coat, buff waistcoat, plain silk
 variation = {
 	name = "aoe_monarch_suit_4"
 	pattern = {
@@ -452,7 +492,7 @@ variation = {
 	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_monarch_skirt_4.dds" }
 }
 
-# colourway 5: blue-grey, plain silk (EU5 row 4)
+# colourway 5: blue-grey coat, gold waistcoat, plain silk
 variation = {
 	name = "aoe_monarch_suit_5"
 	pattern = {
@@ -478,7 +518,7 @@ variation = {
 	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_monarch_skirt_5.dds" }
 }
 
-# colourway 6: charcoal, brocade (EU5 row 5)
+# colourway 6: light blue coat, orange waistcoat, brocade
 variation = {
 	name = "aoe_monarch_suit_6"
 	pattern = {
@@ -504,7 +544,7 @@ variation = {
 	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_monarch_skirt_6.dds" }
 }
 
-# colourway 7: dark blue coat, slate-blue waistcoat, plain silk (EU5 row 6)
+# colourway 7: dark blue coat, ivory waistcoat, plain silk
 variation = {
 	name = "aoe_monarch_suit_7"
 	pattern = {
@@ -554,4 +594,815 @@ variation = {
 	}
 
 	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_stuart_skirt.dds" }
+}
+
+# ---- Breeches of the late-era suits: the coat's cloth and colours (the sheets of the old coat skirts, whose first group is the coat) ----
+variation = {
+	name = "aoe_monarch_breeches_1"
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_silk_brocade_02"	layout = "aoe_brocade_fabric_layout" }
+		g = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		b = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		a = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_monarch_skirt_1.dds" }
+}
+variation = {
+	name = "aoe_monarch_breeches_2"
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_silk_brocade_08"	layout = "aoe_brocade_fabric_layout" }
+		g = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		b = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		a = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_monarch_skirt_2.dds" }
+}
+variation = {
+	name = "aoe_monarch_breeches_3"
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_silk_brocade_04"	layout = "aoe_brocade_fabric_layout" }
+		g = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		b = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		a = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_monarch_skirt_3.dds" }
+}
+variation = {
+	name = "aoe_monarch_breeches_4"
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		g = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		b = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		a = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_monarch_skirt_4.dds" }
+}
+variation = {
+	name = "aoe_monarch_breeches_5"
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		g = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		b = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		a = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_monarch_skirt_5.dds" }
+}
+variation = {
+	name = "aoe_monarch_breeches_6"
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_silk_brocade_02"	layout = "aoe_brocade_fabric_layout" }
+		g = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		b = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		a = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_monarch_skirt_6.dds" }
+}
+variation = {
+	name = "aoe_monarch_breeches_7"
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		g = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		b = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		a = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_monarch_skirt_7.dds" }
+}
+variation = {
+	name = "aoe_frederick_breeches"
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_silk_brocade_08"	layout = "aoe_brocade_fabric_layout" }
+		g = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		b = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		a = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_frederick_skirt.dds" }
+}
+variation = {
+	name = "aoe_stuart_breeches"
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_silk_brocade_08"	layout = "aoe_brocade_fabric_layout" }
+		g = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		b = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		a = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_stuart_skirt.dds" }
+}
+
+# ---- Rulers of European republics (models in aoe_republic_looks.asset) ----
+# One-row colour sheets again. Coat and robe mask: r cloth, b neckcloth and cuffs, a buttons.
+# Hat of the doge: r brocade, g gold braid, b linen cap. The plain coat picks one of its three sheets at random.
+pattern_layout = {
+	name = "aoe_republic_brocade_layout"
+	scale 		= { min = 0.348	max = 0.348 }
+	rotation 	= { min = 0	max = 0 }
+	offset 		= { x = { min = 0	max = 0 }    y = { min = 0	max = 0 } }
+}
+
+variation = {
+	name = "aoe_republic_robe_gold"
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_silk_brocade_04"	layout = "aoe_republic_brocade_layout" }
+		g = { textures = "aoe_silk_brocade_04"	layout = "aoe_republic_brocade_layout" }
+		b = { textures = "generic_silk_standard_plain_01"	layout = "aoe_wool_long_coat_layout" }
+		a = { textures = "generic_medal_metals_01"	layout = "aoe_wool_long_coat_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_republic_robe_gold.dds" }
+}
+variation = {
+	name = "aoe_republic_robe_crimson"
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		g = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		b = { textures = "generic_silk_standard_plain_01"	layout = "aoe_wool_long_coat_layout" }
+		a = { textures = "generic_medal_metals_01"	layout = "aoe_wool_long_coat_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_republic_robe_crimson.dds" }
+}
+variation = {
+	name = "aoe_republic_coat_black"
+	pattern = {
+		weight = 1
+		r = { textures = "generic_wool_standard_fine_01"	layout = "aoe_wool_long_coat_layout" }
+		g = { textures = "generic_wool_standard_fine_01"	layout = "aoe_wool_long_coat_layout" }
+		b = { textures = "generic_silk_standard_plain_01"	layout = "aoe_wool_long_coat_layout" }
+		a = { textures = "generic_wool_standard_fine_01"	layout = "aoe_wool_long_coat_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_republic_coat_black.dds" }
+}
+variation = {
+	name = "aoe_republic_coat_plain"
+	pattern = {
+		weight = 1
+		r = { textures = "generic_wool_standard_fine_01"	layout = "aoe_wool_long_coat_layout" }
+		g = { textures = "generic_wool_standard_fine_01"	layout = "aoe_wool_long_coat_layout" }
+		b = { textures = "generic_silk_standard_plain_01"	layout = "aoe_wool_long_coat_layout" }
+		a = { textures = "generic_wool_standard_fine_01"	layout = "aoe_wool_long_coat_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_republic_coat_brown.dds" }
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_republic_coat_blue.dds" }
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_republic_coat_green.dds" }
+}
+variation = {
+	name = "aoe_republic_suit_crimson"
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		g = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		b = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		a = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_republic_suit_crimson.dds" }
+}
+variation = {
+	name = "aoe_republic_breeches_crimson"
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		g = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		b = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		a = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_republic_breeches_crimson.dds" }
+}
+variation = {
+	name = "aoe_republic_breeches_black"
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		g = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		b = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		a = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_republic_breeches_black.dds" }
+}
+variation = {
+	name = "aoe_republic_breeches_dark"
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		g = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		b = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		a = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_republic_breeches_dark.dds" }
+}
+variation = {
+	name = "aoe_republic_shoes"
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		g = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		b = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		a = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_republic_shoes.dds" }
+}
+variation = {
+	name = "aoe_corno"
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_silk_brocade_04"	layout = "aoe_republic_brocade_layout" }
+		g = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		b = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		a = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_republic_corno.dds" }
+}
+variation = {
+	name = "aoe_tricorn_burgher"
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_felt_plain_01"	layout = "aoe_plain_fabric_layout" }
+		g = { textures = "aoe_trim_german_01"	layout = "aoe_collar_trim_layout" }
+		b = { textures = "aoe_felt_plain_01"	layout = "aoe_plain_fabric_layout" }
+		a = { textures = "aoe_felt_plain_01"	layout = "aoe_plain_fabric_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_republic_tricorn_burgher.dds" }
+}
+
+# ---- Governors of the colonies (entities in aoe_colony_looks.asset) ----
+# Suit mask: r waistcoat, g coat, b lace, cuffs and buttons. Breeches: r in the coat's colour.
+variation = {
+	name = "aoe_colony_suit_spain"
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		g = { textures = "aoe_silk_brocade_04"	layout = "aoe_brocade_fabric_layout" }
+		b = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		a = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_colony_suit_spain.dds" }
+}
+variation = {
+	name = "aoe_colony_breeches_spain"
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		g = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		b = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		a = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_colony_breeches_spain.dds" }
+}
+variation = {
+	name = "aoe_colony_suit_france"
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		g = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		b = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		a = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_colony_suit_france.dds" }
+}
+variation = {
+	name = "aoe_colony_breeches_france"
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		g = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		b = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		a = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_colony_breeches_france.dds" }
+}
+variation = {
+	name = "aoe_colony_suit_england"
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		g = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		b = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		a = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_colony_suit_england.dds" }
+}
+variation = {
+	name = "aoe_colony_breeches_england"
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		g = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		b = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		a = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_colony_breeches_england.dds" }
+}
+variation = {
+	name = "aoe_colony_suit_portugal"
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		g = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		b = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		a = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_colony_suit_portugal.dds" }
+}
+variation = {
+	name = "aoe_colony_breeches_portugal"
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		g = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		b = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		a = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_colony_breeches_portugal.dds" }
+}
+
+# ---- King of France in coronation costume (entities in aoe_coronation_france.asset) ----
+# Suit mask: r waistcoat, g coat, b lace, cuffs and buttons. Breeches: r cloth. Mantle: r cloth, whose pattern holds brocade and lilies.
+variation = {
+	name = "aoe_coronation_suit"
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		g = { textures = "aoe_silk_brocade_04"	layout = "aoe_brocade_fabric_layout" }
+		b = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		a = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_coronation_suit.dds" }
+}
+variation = {
+	name = "aoe_coronation_breeches"
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		g = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		b = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		a = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_coronation_breeches.dds" }
+}
+
+# The mantle's cloth: EU5 silk brocade 02 with our gold lilies woven in. Colours: ground, brocade motif, gold, shadow of the gold.
+pattern_textures = {
+	name = "aoe_silk_brocade_lilies"
+	colormask	= "gfx/models/aoe_eu5_pilot/aoe_pattern_silk_brocade_lilies_masks.dds"
+	normal		= "gfx/models/aoe_eu5_pilot/aoe_pattern_silk_brocade_lilies_normal.dds"
+	properties	= "gfx/models/aoe_eu5_pilot/aoe_pattern_silk_brocade_lilies_properties.dds"
+}
+pattern_layout = {
+	name = "aoe_coronation_mantle_layout"
+	scale 		= { min = 1	max = 1 }
+	rotation 	= { min = 0	max = 0 }
+	offset 		= { x = { min = 0	max = 0 }    y = { min = 0	max = 0 } }
+}
+variation = {
+	name = "aoe_coronation_mantle"
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_silk_brocade_lilies"	layout = "aoe_coronation_mantle_layout" }
+		g = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		b = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		a = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_coronation_mantle.dds" }
+}
+
+# ---- Friedrich I of Prussia in coronation dress ----
+# mantle: red silk with gold crowns, woven in like the lilies of the king of France's mantle and with the same layout. sash: deep blue silk.
+pattern_textures = {
+	name = "aoe_silk_brocade_crowns"
+	colormask	= "gfx/models/aoe_eu5_pilot/aoe_pattern_silk_brocade_crowns_masks.dds"
+	normal		= "gfx/models/aoe_eu5_pilot/aoe_pattern_silk_brocade_crowns_normal.dds"
+	properties	= "gfx/models/aoe_eu5_pilot/aoe_pattern_silk_brocade_crowns_properties.dds"
+}
+variation = {
+	name = "aoe_coronation_frederick_mantle"
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_silk_brocade_crowns"	layout = "aoe_coronation_mantle_layout" }
+		g = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		b = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		a = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_coronation_frederick_mantle.dds" }
+}
+variation = {
+	name = "aoe_coronation_frederick_sash"
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_silk_plain_02"	layout = "aoe_plain_fabric_layout" }
+		g = { textures = "aoe_silk_plain_02"	layout = "aoe_plain_fabric_layout" }
+		b = { textures = "aoe_felt_plain_01"	layout = "aoe_plain_fabric_layout" }
+		a = { textures = "aoe_silk_plain_02"	layout = "aoe_plain_fabric_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_coronation_frederick_sash.dds" }
+}
+
+# ---- Peter I of Russia: green coat, red collar and cuffs, gilt buttons ----
+variation = {
+	name = "aoe_peter_coat"
+	pattern = {
+		weight = 1
+		r = { textures = "generic_wool_standard_fine_01"	layout = "aoe_wool_long_coat_layout" }
+		g = { textures = "generic_wool_standard_fine_01"	layout = "aoe_wool_long_coat_layout" }
+		b = { textures = "generic_silk_standard_plain_01"	layout = "aoe_wool_long_coat_layout" }
+		a = { textures = "generic_medal_metals_01"	layout = "plain_fabric_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_peter_coat.dds" }
+}
+
+# ---- Prince Eugene of Savoy: brown military coat, buff breeches with black boots ----
+variation = {
+	name = "aoe_eugene_coat"
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_felt_plain_01"	layout = "aoe_wool_long_coat_layout" }
+		g = { textures = "aoe_felt_plain_01"	layout = "aoe_wool_long_coat_layout" }
+		b = { textures = "aoe_felt_plain_01"	layout = "aoe_wool_long_coat_layout" }
+		a = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_eugene_coat.dds" }
+}
+
+variation = {
+	name = "aoe_military_legwear"
+	pattern = {
+		weight = 1
+		r = { textures = "generic_wool_standard_fine_01"	layout = "plain_fabric_layout" }
+		g = { textures = "generic_wool_standard_fine_01"	layout = "plain_fabric_layout" }
+		b = { textures = "generic_wool_standard_fine_01"	layout = "plain_fabric_layout" }
+		a = { textures = "generic_wool_standard_fine_01"	layout = "plain_fabric_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_military_legwear.dds" }
+}
+
+# ---- John Churchill: red military coat, blue sash, scarf belt, tricorn with gold lace ----
+variation = {
+	name = "aoe_military_coat_red"
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_felt_plain_01"	layout = "aoe_wool_long_coat_layout" }
+		g = { textures = "aoe_felt_plain_01"	layout = "aoe_wool_long_coat_layout" }
+		b = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		a = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_military_coat_red.dds" }
+}
+
+variation = {
+	name = "aoe_military_sash_blue"
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		g = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		b = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		a = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_military_sash_blue.dds" }
+}
+
+variation = {
+	name = "aoe_military_scarf"
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		g = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		b = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		a = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_military_scarf.dds" }
+}
+
+variation = {
+	name = "aoe_tricorn_laced"
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_felt_plain_01"	layout = "aoe_plain_fabric_layout" }
+		g = { textures = "aoe_felt_plain_01"	layout = "aoe_plain_fabric_layout" }
+		b = { textures = "aoe_felt_plain_01"	layout = "aoe_plain_fabric_layout" }
+		a = { textures = "aoe_felt_plain_01"	layout = "aoe_plain_fabric_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_tricorn_laced.dds" }
+}
+
+# ---- Military men: coats, sashes, boots and tricorn (aoe_military_uniforms.asset) ----
+variation = {
+	name = "aoe_military_coat_blue"
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_felt_plain_01"	layout = "aoe_wool_long_coat_layout" }
+		g = { textures = "aoe_felt_plain_01"	layout = "aoe_wool_long_coat_layout" }
+		b = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		a = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_military_coat_blue.dds" }
+}
+
+variation = {
+	name = "aoe_military_coat_white"
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_felt_plain_01"	layout = "aoe_wool_long_coat_layout" }
+		g = { textures = "aoe_felt_plain_01"	layout = "aoe_wool_long_coat_layout" }
+		b = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		a = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_military_coat_white.dds" }
+}
+
+variation = {
+	name = "aoe_military_coat_green"
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_felt_plain_01"	layout = "aoe_wool_long_coat_layout" }
+		g = { textures = "aoe_felt_plain_01"	layout = "aoe_wool_long_coat_layout" }
+		b = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		a = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_military_coat_green.dds" }
+}
+
+variation = {
+	name = "aoe_military_coat_sweden"
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_felt_plain_01"	layout = "aoe_wool_long_coat_layout" }
+		g = { textures = "aoe_felt_plain_01"	layout = "aoe_wool_long_coat_layout" }
+		b = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		a = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_military_coat_sweden.dds" }
+}
+
+variation = {
+	name = "aoe_military_sash_orange"
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		g = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		b = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		a = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_military_sash_orange.dds" }
+}
+
+variation = {
+	name = "aoe_military_sash_red"
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		g = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		b = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		a = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_military_sash_red.dds" }
+}
+
+variation = {
+	name = "aoe_military_sash_light_blue"
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		g = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		b = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		a = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_military_sash_light_blue.dds" }
+}
+
+variation = {
+	name = "aoe_military_belt_natural"
+	pattern = {
+		weight = 1
+		r = { textures = "generic_leather_standard_fine_02"	layout = "aoe_leather_belt_layout" }
+		g = { textures = "generic_medal_metals_01"				layout = "aoe_leather_belt_layout" }
+		b = { textures = "generic_velvet_standard_plain_01"		layout = "aoe_leather_belt_layout" }
+		a = { textures = "generic_silk_standard_plain_01"		layout = "aoe_leather_belt_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_military_belt_natural.dds" }
+}
+
+variation = {
+	name = "aoe_military_belt_white"
+	pattern = {
+		weight = 1
+		r = { textures = "generic_leather_standard_fine_02"	layout = "aoe_leather_belt_layout" }
+		g = { textures = "generic_medal_metals_01"				layout = "aoe_leather_belt_layout" }
+		b = { textures = "generic_velvet_standard_plain_01"		layout = "aoe_leather_belt_layout" }
+		a = { textures = "generic_silk_standard_plain_01"		layout = "aoe_leather_belt_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_military_belt_white.dds" }
+}
+
+variation = {
+	name = "aoe_military_belt_red_brown"
+	pattern = {
+		weight = 1
+		r = { textures = "generic_leather_standard_fine_02"	layout = "aoe_leather_belt_layout" }
+		g = { textures = "generic_medal_metals_01"				layout = "aoe_leather_belt_layout" }
+		b = { textures = "generic_velvet_standard_plain_01"		layout = "aoe_leather_belt_layout" }
+		a = { textures = "generic_silk_standard_plain_01"		layout = "aoe_leather_belt_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_military_belt_red_brown.dds" }
+}
+
+variation = {
+	name = "aoe_military_belt_dark_brown"
+	pattern = {
+		weight = 1
+		r = { textures = "generic_leather_standard_fine_02"	layout = "aoe_leather_belt_layout" }
+		g = { textures = "generic_medal_metals_01"				layout = "aoe_leather_belt_layout" }
+		b = { textures = "generic_velvet_standard_plain_01"		layout = "aoe_leather_belt_layout" }
+		a = { textures = "generic_silk_standard_plain_01"		layout = "aoe_leather_belt_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_military_belt_dark_brown.dds" }
+}
+
+variation = {
+	name = "aoe_military_belt_black"
+	pattern = {
+		weight = 1
+		r = { textures = "generic_leather_standard_fine_02"	layout = "aoe_leather_belt_layout" }
+		g = { textures = "generic_medal_metals_01"				layout = "aoe_leather_belt_layout" }
+		b = { textures = "generic_velvet_standard_plain_01"		layout = "aoe_leather_belt_layout" }
+		a = { textures = "generic_silk_standard_plain_01"		layout = "aoe_leather_belt_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_military_belt_black.dds" }
+}
+
+# ---- Charles II of Spain: black suit with white linen, black breeches, black cape ----
+variation = {
+	name = "aoe_charles_ii_suit"
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		g = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		b = { textures = "generic_wool_standard_fine_01"	layout = "aoe_wool_long_coat_layout" }
+		a = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_charles_ii_suit.dds" }
+}
+
+variation = {
+	name = "aoe_charles_ii_legwear"
+	pattern = {
+		weight = 1
+		r = { textures = "generic_wool_standard_fine_01"	layout = "aoe_leather_belt_layout" }
+		g = { textures = "generic_wool_standard_fine_01"	layout = "aoe_leather_belt_layout" }
+		b = { textures = "generic_wool_standard_fine_01"	layout = "aoe_leather_belt_layout" }
+		a = { textures = "generic_wool_standard_fine_01"	layout = "aoe_leather_belt_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_charles_ii_legwear.dds" }
+}
+
+variation = {
+	name = "aoe_charles_ii_cape"
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_silk_plain_01"	layout = "aoe_wool_long_coat_layout" }
+		g = { textures = "aoe_silk_plain_01"	layout = "aoe_wool_long_coat_layout" }
+		b = { textures = "aoe_silk_plain_01"	layout = "aoe_wool_long_coat_layout" }
+		a = { textures = "aoe_silk_plain_01"	layout = "aoe_wool_long_coat_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_charles_ii_cape.dds" }
+}
+
+# ---- Augustus II of Saxony: brown coat skirt, blue velvet mantle with white fur, light blue silk sash and white neckcloth ----
+pattern_textures = {
+	name = "aoe_fur_short_01"
+	colormask	= "gfx/models/aoe_eu5_pilot/aoe_pattern_fur_short_masks.dds"
+	normal		= "gfx/models/aoe_eu5_pilot/aoe_pattern_fur_short_normal.dds"
+	properties	= "gfx/models/aoe_eu5_pilot/aoe_pattern_fur_short_properties.dds"
+}
+pattern_layout = {
+	name = "aoe_fur_short_layout"
+	scale 		= { min = 0.13	max = 0.13 }
+	rotation 	= { min = 0	max = 0 }
+	offset 		= { x = { min = 0	max = 0 }    y = { min = 0	max = 0 } }
+}
+
+variation = {
+	name = "aoe_augustus_skirt"
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_felt_plain_01"	layout = "aoe_wool_long_coat_layout" }
+		g = { textures = "aoe_felt_plain_01"	layout = "aoe_wool_long_coat_layout" }
+		b = { textures = "aoe_felt_plain_01"	layout = "aoe_wool_long_coat_layout" }
+		a = { textures = "aoe_felt_plain_01"	layout = "aoe_wool_long_coat_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_augustus_skirt.dds" }
+}
+
+variation = {
+	name = "aoe_augustus_mantle"
+	pattern = {
+		weight = 1
+		r = { textures = "generic_velvet_standard_plain_01"	layout = "aoe_leather_belt_layout" }
+		g = { textures = "aoe_fur_short_01"	layout = "aoe_fur_short_layout" }
+		b = { textures = "aoe_fur_short_01"	layout = "aoe_fur_short_layout" }
+		a = { textures = "aoe_fur_short_01"	layout = "aoe_fur_short_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_augustus_mantle.dds" }
+}
+
+variation = {
+	name = "aoe_augustus_sash"
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_silk_plain_01"	layout = "plain_fabric_layout" }
+		g = { textures = "generic_wool_standard_fine_01"	layout = "aoe_leather_belt_layout" }
+		b = { textures = "aoe_silk_plain_01"	layout = "plain_fabric_layout" }
+		a = { textures = "generic_wool_standard_fine_01"	layout = "aoe_leather_belt_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_augustus_sash.dds" }
+}
+
+# ---- Leopold I of Austria. Suit: r bright gold braid and buttons, g gold silk, b white linen cuffs, a bands of gold lace (ground, motif). Breeches: r gold silk, the rest black shoes ----
+variation = {
+	name = "aoe_leopold_suit"
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		g = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		b = { textures = "generic_wool_standard_fine_01"	layout = "aoe_wool_long_coat_layout" }
+		a = { textures = "aoe_silk_brocade_02"	layout = "aoe_wool_long_coat_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_leopold_suit.dds" }
+}
+
+variation = {
+	name = "aoe_leopold_legwear"
+	pattern = {
+		weight = 1
+		r = { textures = "aoe_silk_plain_01"	layout = "aoe_plain_fabric_layout" }
+		g = { textures = "generic_wool_standard_fine_01"	layout = "aoe_leather_belt_layout" }
+		b = { textures = "generic_wool_standard_fine_01"	layout = "aoe_leather_belt_layout" }
+		a = { textures = "generic_wool_standard_fine_01"	layout = "aoe_leather_belt_layout" }
+	}
+
+	color_palette = { weight = 1	texture = "gfx/models/aoe_eu5_pilot/aoe_palette_leopold_legwear.dds" }
 }

@@ -92,8 +92,7 @@ gov_aoe_cossack_republic = {
 			c:ZZH ?= this
 		}
 		OR = {
-			has_law_or_variant = law_type:law_presidential_republic
-			has_law_or_variant = law_type:law_parliamentary_republic
+			has_law_or_variant = law_type:law_republic
 			has_law = law_type:law_colonial_administration
 		}
 	}
@@ -117,8 +116,7 @@ gov_aoe_hetmanate = {
 	possible = {
 		c:HET ?= this
 		OR = {
-			has_law_or_variant = law_type:law_presidential_republic
-			has_law_or_variant = law_type:law_parliamentary_republic
+			has_law_or_variant = law_type:law_republic
 			has_law = law_type:law_colonial_administration
 		}
 	}
@@ -488,10 +486,7 @@ gov_aoe_serene_republic = {
 			c:VEN ?= this
 			c:GEN ?= this
 		}
-		OR = {
-			has_law_or_variant = law_type:law_parliamentary_republic
-			has_law_or_variant = law_type:law_presidential_republic
-		}
+		has_law_or_variant = law_type:law_republic
 	}
 
 	on_government_type_change = {
@@ -512,10 +507,7 @@ gov_aoe_ragusan_republic = {
 
 	possible = {
 		c:DLM ?= this
-		OR = {
-			has_law_or_variant = law_type:law_parliamentary_republic
-			has_law_or_variant = law_type:law_presidential_republic
-		}
+		has_law_or_variant = law_type:law_republic
 	}
 
 	on_government_type_change = {
@@ -536,10 +528,7 @@ gov_aoe_lucchese_republic = {
 
 	possible = {
 		c:LUC ?= this
-		OR = {
-			has_law_or_variant = law_type:law_parliamentary_republic
-			has_law_or_variant = law_type:law_presidential_republic
-		}
+		has_law_or_variant = law_type:law_republic
 	}
 
 	on_government_type_change = {
@@ -570,13 +559,9 @@ gov_aoe_free_imperial_city = {
 			c:NUR ?= this # Nuremberg
 			c:ULM ?= this # Ulm
 		}
-		OR = {
-			has_law_or_variant = law_type:law_parliamentary_republic
-			AND = { # the free cities start with this law, and with a ceremonial Burgomaster
-				has_law_or_variant = law_type:law_presidential_republic
-				NOT = { has_law = law_type:law_unified_executive }
-			}
-		}
+		# the free cities start as Republics with a ceremonial Burgomaster
+		has_law_or_variant = law_type:law_republic
+		NOT = { has_law = law_type:law_unified_executive }
 	}
 
 	on_government_type_change = {
@@ -604,7 +589,7 @@ gov_aoe_free_imperial_city_presidential = {
 			c:NUR ?= this # Nuremberg
 			c:ULM ?= this # Ulm
 		}
-		has_law_or_variant = law_type:law_presidential_republic
+		has_law_or_variant = law_type:law_republic
 		has_law = law_type:law_unified_executive
 	}
 
@@ -626,10 +611,7 @@ gov_aoe_swiss_confederation = {
 
 	possible = {
 		c:SWI ?= this
-		OR = {
-			has_law_or_variant = law_type:law_parliamentary_republic
-			has_law_or_variant = law_type:law_presidential_republic
-		}
+		has_law_or_variant = law_type:law_republic
 	}
 
 	on_government_type_change = {
@@ -651,10 +633,7 @@ gov_aoe_united_provinces = {
 
 	possible = {
 		c:NET ?= this
-		OR = {
-			has_law_or_variant = law_type:law_parliamentary_republic
-			has_law_or_variant = law_type:law_presidential_republic
-		}
+		has_law_or_variant = law_type:law_republic
 	}
 
 	on_government_type_change = {

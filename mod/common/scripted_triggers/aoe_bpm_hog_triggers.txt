@@ -12,8 +12,7 @@
 
 bpm_country_is_republic = {
 	OR = {
-		has_law_or_variant = law_type:law_presidential_republic
-		has_law_or_variant = law_type:law_parliamentary_republic
+		has_law_or_variant = law_type:law_republic
 		has_law_or_variant = law_type:law_council_republic
 	}
 }

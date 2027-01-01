@@ -38,6 +38,7 @@ law_subjecthood = {
 
 	unlocking_laws = {
 		law_monarchy
+		law_elective_monarchy
 		law_theocracy
 		law_chiefdom
 		law_colonial_administration
@@ -159,6 +160,7 @@ law_strat_aristo = {
 
 	unlocking_laws = {
 		law_monarchy
+		law_elective_monarchy
 		law_theocracy
 		law_chiefdom
 		law_colonial_administration
@@ -280,6 +282,7 @@ law_state_service_aristo = {
 
 	unlocking_laws = {
 		law_monarchy
+		law_elective_monarchy
 		law_theocracy
 		law_chiefdom
 		law_colonial_administration
@@ -401,8 +404,8 @@ law_middling_sort_represented = {
 
 	unlocking_laws = {
 		law_monarchy
-		law_presidential_republic
-		law_parliamentary_republic
+		law_elective_monarchy
+		law_republic
 		law_theocracy
 		law_chiefdom
 		law_colonial_administration

@@ -1,0 +1,14 @@
+﻿# Historical characters of Brandenburg with a face of their own (common/dna_data).
+
+aoe_frederick_i_template = { # created in common/history/characters/aoe_characters.txt
+	first_name = aoe_ruler_BRN_first
+	last_name = aoe_ruler_BRN_last
+	dna = dna_aoe_frederick_i
+	historical = yes
+	birth_date = 1657.7.11
+	interest_group = ig_absolutists
+	ideology = ideology_aoe_cameralist
+	traits = {
+		ambitious
+	}
+}

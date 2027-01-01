@@ -1,0 +1,129 @@
+﻿# Portraits of European military men, used by gfx/portraits/portrait_modifiers/zz_aoe_eu5_pilot.txt (aoe_pilot_military_*).
+
+# generals, admirals and the leaders of the Military Interests; rulers and the men with a look of their own are left out
+aoe_military_clothes_trigger = {
+	exists = scope:character
+	scope:character = {
+		is_adult = yes
+		is_female = no
+		is_ruler_of_own_country = no
+		culture ?= {
+			has_discrimination_trait_group = heritage_group_european
+		}
+		OR = {
+			has_role_of_type = general
+			has_role_of_type = admiral
+			AND = {
+				is_interest_group_leader = yes
+				is_interest_group_type = ig_armed_forces
+			}
+		}
+		NOR = {
+			has_variable = aoe_jacobite_claimant
+			has_variable = aoe_frederick_i
+			has_variable = aoe_william_iii
+			has_variable = aoe_eugene_of_savoy
+			has_variable = aoe_john_churchill
+		}
+	}
+}
+
+# big wigs and the breastplate go out of fashion with this technology
+aoe_military_new_fashion_trigger = {
+	exists = scope:character
+	scope:character = {
+		owner ?= { has_technology_researched = empiricism }
+	}
+}
+
+# Prussia: blue coat, orange sash (Black Eagle); colonies and trading companies follow their mother country
+aoe_army_prussia_trigger = {
+	exists = scope:character
+	scope:character = {
+		owner ?= {
+			OR = {
+				c:BRN ?= this
+				c:PRU ?= this
+				AND = {
+					OR = {
+						is_country_type = colonial
+						is_country_type = company
+					}
+					overlord ?= {
+						OR = {
+							c:BRN ?= this
+							c:PRU ?= this
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+# Sweden: blue coat, yellow waistcoat, no sash; colonies and trading companies follow their mother country
+aoe_army_sweden_trigger = {
+	exists = scope:character
+	scope:character = {
+		owner ?= {
+			OR = {
+				c:SWE ?= this
+				AND = {
+					OR = {
+						is_country_type = colonial
+						is_country_type = company
+					}
+					overlord ?= {
+						c:SWE ?= this
+					}
+				}
+			}
+		}
+	}
+}
+
+# France and Austria: white coat, red sash; colonies and trading companies follow their mother country
+aoe_army_white_trigger = {
+	exists = scope:character
+	scope:character = {
+		owner ?= {
+			OR = {
+				c:FRA ?= this
+				c:AUS ?= this
+				AND = {
+					OR = {
+						is_country_type = colonial
+						is_country_type = company
+					}
+					overlord ?= {
+						OR = {
+							c:FRA ?= this
+							c:AUS ?= this
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+# Russia: green coat, red waistcoat, light blue sash (Saint Andrew); colonies and trading companies follow their mother country
+aoe_army_russia_trigger = {
+	exists = scope:character
+	scope:character = {
+		owner ?= {
+			OR = {
+				c:RUS ?= this
+				AND = {
+					OR = {
+						is_country_type = colonial
+						is_country_type = company
+					}
+					overlord ?= {
+						c:RUS ?= this
+					}
+				}
+			}
+		}
+	}
+}

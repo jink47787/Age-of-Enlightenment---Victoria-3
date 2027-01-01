@@ -11,7 +11,6 @@ REPLACE:movement_royalist_absolutist = {
 	character_ideologies = {
 		ideology_royalist
 		ideology_authoritarian
-		ideology_aoe_cabinet_statesman
 	}
 	disband_trigger = {
 		OR = {
@@ -59,7 +58,7 @@ REPLACE:movement_royalist_absolutist = {
 		fold_movement_into_anti_communist_movement_effect = yes
 	}
 	creation_trigger = {
-		has_law_or_variant = law_type:law_monarchy
+		country_has_monarchy_law = yes
 		country_has_voting_franchise = no
 		NOT = {
 			any_political_movement = {
@@ -99,7 +98,6 @@ REPLACE:movement_royalist_absolutist = {
 	character_support_trigger = {
 		OR = {
 			has_ideology = ideology:ideology_royalist
-			has_ideology = ideology:ideology_aoe_cabinet_statesman
 			AND = {
 				has_ideology = ideology:ideology_authoritarian
 				scope:interest_group ?= {
@@ -135,7 +133,6 @@ REPLACE:movement_royalist_absolutist = {
 			limit = {
 				OR = {
 					has_ideology = ideology:ideology_royalist
-					has_ideology = ideology:ideology_aoe_cabinet_statesman
 				}
 			}
 			multiply = {
@@ -262,7 +259,7 @@ REPLACE:movement_royalist_absolutist = {
 		if = {
 			limit = {
 				owner ?= {
-					has_law_or_variant = law_type:law_monarchy
+					country_has_monarchy_law = yes
 				}
 				owner.ruler ?= {
 					NOT = {
@@ -286,7 +283,7 @@ REPLACE:movement_royalist_absolutist = {
 		else_if = {
 			limit = {
 				owner ?= {
-					has_law_or_variant = law_type:law_monarchy
+					country_has_monarchy_law = yes
 				}
 				owner.ruler ?= {
 					has_trait = trait_child
@@ -304,7 +301,7 @@ REPLACE:movement_royalist_absolutist = {
 		else_if = {
 			limit = {
 				owner ?= {
-					has_law_or_variant = law_type:law_monarchy
+					country_has_monarchy_law = yes
 				}
 				owner.ruler ?= {
 					law_stance = {
@@ -340,7 +337,7 @@ REPLACE:movement_royalist_absolutist = {
 				if = {
 					limit = {
 						owner ?= {
-							has_law_or_variant = law_type:law_monarchy
+							country_has_monarchy_law = yes
 						}
 					}
 					multiply = 10.0
@@ -369,7 +366,7 @@ REPLACE:movement_royalist_absolutist = {
 				if = {
 					limit = {
 						owner ?= {
-							has_law_or_variant = law_type:law_monarchy
+							country_has_monarchy_law = yes
 						}
 					}
 					multiply = 10.0
@@ -416,7 +413,7 @@ REPLACE:movement_royalist_constitutional = {
 		fold_movement_into_anti_communist_movement_effect = yes
 	}
 	creation_trigger = {
-		has_law_or_variant = law_type:law_monarchy
+		country_has_monarchy_law = yes
 		OR = {
 			country_has_voting_franchise = yes
 			has_technology_researched = democracy
@@ -572,7 +569,7 @@ REPLACE:movement_royalist_constitutional = {
 		if = {
 			limit = {
 				owner ?= {
-					has_law_or_variant = law_type:law_monarchy
+					country_has_monarchy_law = yes
 				}
 				owner.ruler ?= {
 					NOT = {
@@ -592,7 +589,7 @@ REPLACE:movement_royalist_constitutional = {
 		else_if = {
 			limit = {
 				owner ?= {
-					has_law_or_variant = law_type:law_monarchy
+					country_has_monarchy_law = yes
 				}
 				owner.ruler ?= {
 					has_trait = trait_child
@@ -630,7 +627,7 @@ REPLACE:movement_royalist_constitutional = {
 				if = {
 					limit = {
 						owner ?= {
-							has_law_or_variant = law_type:law_monarchy
+							country_has_monarchy_law = yes
 						}
 					}
 					multiply = 10.0
@@ -662,7 +659,7 @@ REPLACE:movement_royalist_constitutional = {
 				if = {
 					limit = {
 						owner ?= {
-							has_law_or_variant = law_type:law_monarchy
+							country_has_monarchy_law = yes
 						}
 					}
 					multiply = 10.0
@@ -712,7 +709,7 @@ REPLACE:movement_liberal = {
 		value = 100
 		if = {
 			limit = {
-				has_law_or_variant = law_type:law_monarchy
+				country_has_monarchy_law = yes
 				country_has_voting_franchise = no
 			}
 			multiply = {
@@ -1036,12 +1033,12 @@ REPLACE:movement_radical = {
 	creation_trigger = {
 		has_technology_researched = egalitarianism
 		NAND = {
-			has_law_or_variant = law_type:law_presidential_republic
+			has_law_or_variant = law_type:law_republic
 			has_law_or_variant = law_type:law_universal_suffrage
 		}
 	}
 	disband_trigger = {
-		has_law_or_variant = law_type:law_presidential_republic
+		has_law_or_variant = law_type:law_republic
 		has_law_or_variant = law_type:law_universal_suffrage
 	}
 	on_disbanded = {
@@ -1051,7 +1048,7 @@ REPLACE:movement_radical = {
 		value = 100
 		if = {
 			limit = {
-				has_law_or_variant = law_type:law_monarchy
+				country_has_monarchy_law = yes
 				country_has_voting_franchise = no
 			}
 			multiply = {

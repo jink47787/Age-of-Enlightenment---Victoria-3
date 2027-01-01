@@ -386,7 +386,7 @@ REPLACE:ig_industrialists = {
 			limit = {
 				owner = {
 					OR = {
-						has_law_or_variant = law_type:law_oligarchy
+						aoe_has_oligarchy_law = yes
 						has_law_or_variant = law_type:law_wealth_voting
 					}
 				}

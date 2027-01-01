@@ -17,3 +17,30 @@ aoe_absolutist_monarchy = {
 	has_law = law_type:law_unified_executive
 	aoe_parliamentary_monarchy = no
 }
+
+# Vanilla's trigger (00_clothes_triggers.txt) with the Commonwealth's Elective Monarchy counted as a monarchy, so that its king does not
+# dress like a president. Re-sync with vanilla after game updates.
+REPLACE:republic_clothes_trigger = {
+	exists = scope:character
+	scope:character = {
+		exists = home_country
+		is_ruler_of_own_country = yes
+		OR = {
+			culture = cu:griqua
+			home_country = {
+				NOR = {
+					country_has_monarchy_law = yes
+					has_law_or_variant = law_type:law_social_monarchy
+				}
+			}
+		}
+	}
+}
+
+# Oligarchy, its variants, or the Commonwealth's Magnate Oligarchy (which has no parent law)
+aoe_has_oligarchy_law = {
+	OR = {
+		has_law_or_variant = law_type:law_oligarchy
+		has_law = law_type:law_magnate_oligarchy
+	}
+}

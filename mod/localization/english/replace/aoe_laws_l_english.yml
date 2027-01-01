@@ -1,6 +1,5 @@
 ﻿l_english:
  # Texts that also exist in vanilla; they sit in this folder so that they replace vanilla cleanly
- law_presidential_republic: "Republic" 
  law_hereditary_bureaucrats: "Hereditary Governors"
  law_appointed_bureaucrats: "Appointed Governors"
  law_elected_bureaucrats: "Elected Governors"

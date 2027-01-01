@@ -1,7 +1,7 @@
 ﻿# Age of Enlightenment: vanilla trade policy laws that AoE does not use, hidden.
 # Each is an exact copy of vanilla's law (common/laws/01_trade_policy.txt) with REPLACE: and
-# is_visible = { always = no }. They stay defined because vanilla scripts and the two AoE
-# mercantilism variants (00_aoe_trade_policy.txt, parent = law_mercantilism) refer to them.
+# is_visible = { always = no }. They stay defined because vanilla scripts refer to
+# them.
 # Protectionism and Sakoku are not touched. Isolationism and Canton System are copied at the end
 # (still visible) only to point s:STATE_GUANGDONG, which AoE's map lacks, at s:STATE_EAST_CANTON.
 # The file name starts with 99_ so it loads after vanilla's 01_trade_policy.txt.

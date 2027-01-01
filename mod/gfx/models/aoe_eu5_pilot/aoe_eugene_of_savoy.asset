@@ -1,0 +1,238 @@
+﻿# Prince Eugene of Savoy after the portrait by Jacob van Schuppen (1718): brown military coat, blackened breastplate, steel gorget with a white linen collar, red ribbon with the Golden Fleece,
+# grey wig to the shoulders, breeches with tall boots. The coat is drawn in under the plates and has no neckcloth:
+# wear it only with both the breastplate and the gorget.
+pdxmesh = {
+	name = "aoe_male_clothes_military_coat_gorget_mesh"
+	file = "aoe_male_clothes_military_coat_gorget.mesh"
+
+	blend_shape = { id = "aoe_male_clothes_military_coat_gorget_bs_fat"		type = "aoe_male_clothes_military_coat_gorget_bs_fat.mesh" }
+	blend_shape = { id = "aoe_male_clothes_military_coat_gorget_bs_gaunt"		type = "aoe_male_clothes_military_coat_gorget_bs_gaunt.mesh" }
+	blend_shape = { id = "aoe_male_clothes_military_coat_gorget_bs_infant"		type = "aoe_male_clothes_military_coat_gorget_bs_infant.mesh" }
+	blend_shape = { id = "aoe_male_clothes_military_coat_gorget_bs_old"		type = "aoe_male_clothes_military_coat_gorget_bs_old.mesh" }
+	blend_shape = { id = "aoe_male_clothes_military_coat_gorget_bs_thick"		type = "aoe_male_clothes_military_coat_gorget_bs_thick.mesh" }
+	blend_shape = { id = "aoe_male_clothes_military_coat_gorget_bs_thin"		type = "aoe_male_clothes_military_coat_gorget_bs_thin.mesh" }
+
+	meshsettings = {
+		name = "male_clothes_german_late_ditto_suitShape"
+		index = 0
+		texture_diffuse = "aoe_military_coat_diffuse.dds"
+		texture_normal = "aoe_military_coat_normal.dds"
+		texture_specular = "aoe_military_coat_properties.dds"
+		shader = "portrait_attachment_pattern"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "aoe_male_clothes_military_coat_gorget_entity"
+	pdxmesh = "aoe_male_clothes_military_coat_gorget_mesh"
+
+	attribute = { name = "body_bs_fat"		blend_shape = "aoe_male_clothes_military_coat_gorget_bs_fat" }
+	attribute = { name = "body_bs_gaunt"		blend_shape = "aoe_male_clothes_military_coat_gorget_bs_gaunt" }
+	attribute = { name = "body_bs_infant"		blend_shape = "aoe_male_clothes_military_coat_gorget_bs_infant" }
+	attribute = { name = "body_bs_old"		blend_shape = "aoe_male_clothes_military_coat_gorget_bs_old" }
+	attribute = { name = "body_bs_thick"		blend_shape = "aoe_male_clothes_military_coat_gorget_bs_thick" }
+	attribute = { name = "body_bs_thin"		blend_shape = "aoe_male_clothes_military_coat_gorget_bs_thin" }
+
+	game_data = {
+		portrait_entity_user_data = {
+			portrait_accessory = {
+				pattern_mask = "gfx/models/aoe_eu5_pilot/aoe_military_coat_masks.dds"
+				variation = "aoe_eugene_coat"
+			}
+		}
+	}
+}
+
+pdxmesh = {
+	name = "aoe_male_armour_breastplate_mesh"
+	file = "aoe_male_armour_breastplate.mesh"
+
+	blend_shape = { id = "aoe_male_armour_breastplate_bs_fat"		type = "aoe_male_armour_breastplate_bs_fat.mesh" }
+	blend_shape = { id = "aoe_male_armour_breastplate_bs_gaunt"		type = "aoe_male_armour_breastplate_bs_gaunt.mesh" }
+	blend_shape = { id = "aoe_male_armour_breastplate_bs_infant"		type = "aoe_male_armour_breastplate_bs_infant.mesh" }
+	blend_shape = { id = "aoe_male_armour_breastplate_bs_old"		type = "aoe_male_armour_breastplate_bs_old.mesh" }
+	blend_shape = { id = "aoe_male_armour_breastplate_bs_thick"		type = "aoe_male_armour_breastplate_bs_thick.mesh" }
+	blend_shape = { id = "aoe_male_armour_breastplate_bs_thin"		type = "aoe_male_armour_breastplate_bs_thin.mesh" }
+
+	meshsettings = {
+		name = "aoe_male_armour_breastplateShape"
+		index = 0
+		texture_diffuse = "aoe_armour_breastplate_diffuse.dds"
+		texture_normal = "aoe_armour_breastplate_normal.dds"
+		texture_specular = "aoe_armour_breastplate_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "aoe_male_armour_breastplate_entity"
+	pdxmesh = "aoe_male_armour_breastplate_mesh"
+
+	attribute = { name = "body_bs_fat"		blend_shape = "aoe_male_armour_breastplate_bs_fat" }
+	attribute = { name = "body_bs_gaunt"		blend_shape = "aoe_male_armour_breastplate_bs_gaunt" }
+	attribute = { name = "body_bs_infant"		blend_shape = "aoe_male_armour_breastplate_bs_infant" }
+	attribute = { name = "body_bs_old"		blend_shape = "aoe_male_armour_breastplate_bs_old" }
+	attribute = { name = "body_bs_thick"		blend_shape = "aoe_male_armour_breastplate_bs_thick" }
+	attribute = { name = "body_bs_thin"		blend_shape = "aoe_male_armour_breastplate_bs_thin" }
+}
+
+pdxmesh = {
+	name = "aoe_male_neckwear_gorget_eugene_mesh"
+	file = "aoe_male_neckwear_gorget_eugene.mesh"
+
+	blend_shape = { id = "aoe_male_neckwear_gorget_eugene_bs_fat"		type = "aoe_male_neckwear_gorget_eugene_bs_fat.mesh" }
+	blend_shape = { id = "aoe_male_neckwear_gorget_eugene_bs_gaunt"		type = "aoe_male_neckwear_gorget_eugene_bs_gaunt.mesh" }
+	blend_shape = { id = "aoe_male_neckwear_gorget_eugene_bs_infant"		type = "aoe_male_neckwear_gorget_eugene_bs_infant.mesh" }
+	blend_shape = { id = "aoe_male_neckwear_gorget_eugene_bs_old"		type = "aoe_male_neckwear_gorget_eugene_bs_old.mesh" }
+	blend_shape = { id = "aoe_male_neckwear_gorget_eugene_bs_thick"		type = "aoe_male_neckwear_gorget_eugene_bs_thick.mesh" }
+	blend_shape = { id = "aoe_male_neckwear_gorget_eugene_bs_thin"		type = "aoe_male_neckwear_gorget_eugene_bs_thin.mesh" }
+
+	meshsettings = {
+		name = "aoe_male_neckwear_gorget_eugeneShape"
+		index = 0
+		texture_diffuse = "aoe_gorget_eugene_diffuse.dds"
+		texture_normal = "aoe_gorget_eugene_normal.dds"
+		texture_specular = "aoe_gorget_eugene_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "aoe_male_neckwear_gorget_eugene_entity"
+	pdxmesh = "aoe_male_neckwear_gorget_eugene_mesh"
+
+	attribute = { name = "body_bs_fat"		blend_shape = "aoe_male_neckwear_gorget_eugene_bs_fat" }
+	attribute = { name = "body_bs_gaunt"		blend_shape = "aoe_male_neckwear_gorget_eugene_bs_gaunt" }
+	attribute = { name = "body_bs_infant"		blend_shape = "aoe_male_neckwear_gorget_eugene_bs_infant" }
+	attribute = { name = "body_bs_old"		blend_shape = "aoe_male_neckwear_gorget_eugene_bs_old" }
+	attribute = { name = "body_bs_thick"		blend_shape = "aoe_male_neckwear_gorget_eugene_bs_thick" }
+	attribute = { name = "body_bs_thin"		blend_shape = "aoe_male_neckwear_gorget_eugene_bs_thin" }
+}
+
+pdxmesh = {
+	name = "aoe_male_legwear_military_mesh"
+	file = "aoe_male_legwear_military.mesh"
+
+	blend_shape = { id = "aoe_male_legwear_military_bs_fat"		type = "aoe_male_legwear_military_bs_fat.mesh" }
+	blend_shape = { id = "aoe_male_legwear_military_bs_gaunt"		type = "aoe_male_legwear_military_bs_gaunt.mesh" }
+	blend_shape = { id = "aoe_male_legwear_military_bs_infant"		type = "aoe_male_legwear_military_bs_infant.mesh" }
+	blend_shape = { id = "aoe_male_legwear_military_bs_old"		type = "aoe_male_legwear_military_bs_old.mesh" }
+	blend_shape = { id = "aoe_male_legwear_military_bs_thick"		type = "aoe_male_legwear_military_bs_thick.mesh" }
+	blend_shape = { id = "aoe_male_legwear_military_bs_thin"		type = "aoe_male_legwear_military_bs_thin.mesh" }
+
+	meshsettings = {
+		name = "male_legwear_european_military_01Shape"
+		index = 0
+		texture_diffuse = "aoe_legwear_military_diffuse.dds"
+		texture_normal = "aoe_legwear_military_normal.dds"
+		texture_specular = "aoe_legwear_military_properties.dds"
+		shader = "portrait_attachment_pattern"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "aoe_male_legwear_military_entity"
+	pdxmesh = "aoe_male_legwear_military_mesh"
+
+	attribute = { name = "body_bs_fat"		blend_shape = "aoe_male_legwear_military_bs_fat" }
+	attribute = { name = "body_bs_gaunt"		blend_shape = "aoe_male_legwear_military_bs_gaunt" }
+	attribute = { name = "body_bs_infant"		blend_shape = "aoe_male_legwear_military_bs_infant" }
+	attribute = { name = "body_bs_old"		blend_shape = "aoe_male_legwear_military_bs_old" }
+	attribute = { name = "body_bs_thick"		blend_shape = "aoe_male_legwear_military_bs_thick" }
+	attribute = { name = "body_bs_thin"		blend_shape = "aoe_male_legwear_military_bs_thin" }
+
+	game_data = {
+		portrait_entity_user_data = {
+			portrait_accessory = {
+				pattern_mask = "gfx/models/aoe_eu5_pilot/aoe_legwear_military_masks.dds"
+				variation = "aoe_military_legwear"
+			}
+		}
+	}
+}
+
+pdxmesh = {
+	name = "aoe_male_neckwear_golden_fleece_mesh"
+	file = "aoe_male_neckwear_golden_fleece.mesh"
+
+	blend_shape = { id = "aoe_male_neckwear_golden_fleece_bs_fat"		type = "aoe_male_neckwear_golden_fleece_bs_fat.mesh" }
+	blend_shape = { id = "aoe_male_neckwear_golden_fleece_bs_gaunt"		type = "aoe_male_neckwear_golden_fleece_bs_gaunt.mesh" }
+	blend_shape = { id = "aoe_male_neckwear_golden_fleece_bs_infant"		type = "aoe_male_neckwear_golden_fleece_bs_infant.mesh" }
+	blend_shape = { id = "aoe_male_neckwear_golden_fleece_bs_old"		type = "aoe_male_neckwear_golden_fleece_bs_old.mesh" }
+	blend_shape = { id = "aoe_male_neckwear_golden_fleece_bs_thick"		type = "aoe_male_neckwear_golden_fleece_bs_thick.mesh" }
+	blend_shape = { id = "aoe_male_neckwear_golden_fleece_bs_thin"		type = "aoe_male_neckwear_golden_fleece_bs_thin.mesh" }
+
+	meshsettings = {
+		name = "aoe_male_neckwear_golden_fleeceShape"
+		index = 0
+		texture_diffuse = "aoe_golden_fleece_diffuse.dds"
+		texture_normal = "aoe_golden_fleece_normal.dds"
+		texture_specular = "aoe_golden_fleece_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "aoe_male_neckwear_golden_fleece_entity"
+	pdxmesh = "aoe_male_neckwear_golden_fleece_mesh"
+
+	attribute = { name = "body_bs_fat"		blend_shape = "aoe_male_neckwear_golden_fleece_bs_fat" }
+	attribute = { name = "body_bs_gaunt"		blend_shape = "aoe_male_neckwear_golden_fleece_bs_gaunt" }
+	attribute = { name = "body_bs_infant"		blend_shape = "aoe_male_neckwear_golden_fleece_bs_infant" }
+	attribute = { name = "body_bs_old"		blend_shape = "aoe_male_neckwear_golden_fleece_bs_old" }
+	attribute = { name = "body_bs_thick"		blend_shape = "aoe_male_neckwear_golden_fleece_bs_thick" }
+	attribute = { name = "body_bs_thin"		blend_shape = "aoe_male_neckwear_golden_fleece_bs_thin" }
+}
+
+pdxmesh = {
+	name = "aoe_male_hair_wig_eugene_mesh"
+	file = "aoe_male_hair_wig_eugene.mesh"
+
+	meshsettings = {
+		name = "aoe_wig_curlsShape"
+		index = 0
+		texture_diffuse = "aoe_male_hair_wig_eugene_diffuse.dds"
+		texture_normal = "aoe_male_hair_wig_eugene_normal.dds"
+		texture_specular = "aoe_male_hair_wig_eugene_properties.dds"
+		shader = "portrait_hair"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+
+	meshsettings = {
+		name = "aoe_wig_hairlineShape"
+		index = 0
+		texture_diffuse = "aoe_male_hair_wig_natural_diffuse.dds"
+		texture_normal = "aoe_male_hair_wig_natural_normal.dds"
+		texture_specular = "aoe_male_hair_wig_properties.dds"
+		shader = "portrait_hair"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+
+	meshsettings = {
+		name = "aoe_wig_topShape"
+		index = 0
+		texture_diffuse = "aoe_male_hair_wig_natural_diffuse.dds"
+		texture_normal = "aoe_male_hair_wig_natural_normal.dds"
+		texture_specular = "aoe_male_hair_wig_properties.dds"
+		shader = "portrait_hair"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "aoe_male_hair_wig_eugene_entity"
+	pdxmesh = "aoe_male_hair_wig_eugene_mesh"
+
+	game_data = {
+		portrait_entity_user_data = {
+			color_mask_remap_interval = {
+				interval = {0.0 1.0}
+			}
+		}
+	}
+}

@@ -1,0 +1,14 @@
+﻿# Age of Enlightenment - props that belong to one animation, used in portrait_animations/animations.txt (like vanilla 01_animation_props.txt)
+aoe_animation_props = {
+	usage = none
+	aoe_saber_sheathed_attachment = {	# Charles XII
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = aoe_gauntlet_cuffs	# Charles leaves this gene free; a new gene would change every stored DNA
+				template = aoe_saber_sheathed
+				value = 1.0
+			}
+		}
+	}
+}

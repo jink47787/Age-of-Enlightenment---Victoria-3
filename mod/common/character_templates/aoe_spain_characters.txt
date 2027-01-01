@@ -1,0 +1,17 @@
+﻿# Historical characters of Spain with a face of their own (common/dna_data).
+
+aoe_charles_ii_spain_template = { # created in common/history/characters/aoe_characters.txt
+	first_name = aoe_ruler_SPA_first
+	last_name = aoe_ruler_SPA_last
+	dna = dna_aoe_charles_ii_spain
+	historical = yes
+	birth_date = 1661.11.6
+	culture = cu:spanish
+	religion = rel:catholic
+	interest_group = ig_landowners
+	ideology = ideology_traditionalist
+	traits = {
+		compliant
+		sickly
+	}
+}

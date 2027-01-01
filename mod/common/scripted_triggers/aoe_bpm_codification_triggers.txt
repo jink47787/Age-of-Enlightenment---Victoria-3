@@ -22,7 +22,7 @@ aoe_bpm_law_is_custom = {
 		type = law_type:law_no_home_affairs			# Decentralized
 		type = law_type:law_no_social_security		# Church Alms
 		type = law_type:law_no_schools
-		type = law_type:law_no_health_system
+		type = law_type:law_local_sanitation
 		type = law_type:law_no_migration_controls
 	}
 }

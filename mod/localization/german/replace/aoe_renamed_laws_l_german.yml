@@ -1,3 +1,8 @@
 ﻿l_german:
  # Vanilla naval law Jeune Ecole, renamed for AoE (key kept: law_jeune_ecole)
  law_jeune_ecole:0 "Light Ship Priority"
+ # The one republic law of AoE. Vanilla texts that still name its two republic laws show the same name
+ law_republic: "Republic"
+ law_republic_desc: "Sovereignty rests with the citizens and the councils they choose, not with a dynasty. The head of state holds an office, not a crown."
+ law_presidential_republic: "$law_republic$"
+ law_parliamentary_republic: "$law_republic$"
